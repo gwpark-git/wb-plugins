@@ -1,0 +1,24 @@
+#+title: Source ownership and license status
+#+language: en
+
+* Author-supplied source summary
+Newly authored synthesis of owner-directed multilingual publication preparation,
+attribution, scoped licensing and the existing reviewed plugin workflow. Version
+0.4.1 clarifies lowercase project abbreviation and a plain-text Org introduction,
+retaining explicit Markdown-to-Org reading and scoped documentation ownership;
+it retains the Workbench namespace and requested human-interest, technical and AI legal/licensing critique,
+actual reciprocal discussion, evidence-based synthesis and a bounded final check.
+It also centralizes author/license explanations while retaining AI/model notices
+and standalone grants. No private source history or case reports are bundled.
+
+* Author-supplied license status
+The standalone [[file:LICENSE][LICENSE]] contains the grant and copyright notice.
+Explicit narrower notices retain their stated material/edition scope.
+
+This summary is not an audit or license grant. Keep private source
+history, user authorization and review receipts in the consumer.
+
+* Documentation provenance
+AI-generated text.
+Documentation revision model: OpenAI =gpt-6.1-sol= (Codex), 2026-11-12.
+Original generation model: gpt-6.1-sol.

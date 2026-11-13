@@ -1,0 +1,39 @@
+#+title: Project knowledge handoff — SOURCE to DESTINATION/SUBSPACE
+#+language: en
+
+* Status, scope and access
+Record PREPARED/RECEIVED/BYTES_VERIFIED/SEMANTICALLY_RECONCILED separately.
+Identify authorized Profiles, private/public boundary, environment and missing
+platform access. Never fill a completion field from an intention or simulation.
+
+* Objectives, architecture and repository boundaries
+Describe independent development/distribution and proposed management location.
+
+* Chronological history and corrections
+For every consequential phase: event, user decision, original rationale,
+implementation/result, later correction/supersession, certainty, source IDs.
+
+* Decision register
+Distinguish current, historical, superseded, proposed and unresolved decisions.
+Include scope/authority/provenance; source recency alone is insufficient.
+
+* Current implementation and evidence
+Separate source/native editions; fixture/native/model/user-report evidence.
+Link behavior contracts and actual logs; test counts are not acceptance criteria.
+
+* Pending obligations and limitations
+Preserve older unresolved work across unrelated later handoffs.
+
+* Full recall index and reference gaps
+For each selected original: stable ID, original path, category, scope, certainty,
+visibility, hash/size, mapped topic, portable payload, references. Include missing,
+excluded and external unavailable references and explicit reasons. Original
+relative links remain historical; give a working bundle/receipt lookup route.
+
+* Destination receiving and future updates
+Inspect actual organization, reconcile conflicts, receive/verify, review semantic
+edits, return actual receipt to source. Explain baseline/lineage and manual copy
+between isolated spaces. Imported Profile receipts remain inert.
+
+AI-generated template, not a completed migration report. OpenAI Codex,
+2026-11-13; exact generation/revision model unverified. MIT LICENSE applies.

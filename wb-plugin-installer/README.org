@@ -1,0 +1,46 @@
+#+title: wb Plugin Installer
+#+language: en
+
+Part of Workbench (=wb=), the project author's independent project.
+Package ID: =wb-plugin-installer=.
+
+Install an independently packaged agent plugin through wb Security Intake review,
+an explicit consumer plan and actual native/runtime/application checks. The
+skill is =wb-plugin-installer:plugin-installer=. Its Python helper inventories and
+stages declarative skill packages without executing their code or native setup.
+
+Read [[file:INSTALLATION.org][installation/bootstrap]] and use the
+[[file:references/installation.org][installation procedure]] for a candidate.
+[[file:assets/security-attestation.example.json][Review attestation]] and
+[[file:assets/approval.example.json][authorization]] are consumer-local input
+templates; never submit their placeholders as performed evidence.
+
+The standalone folder needs no Workbench or Profiles. Dependencies are
+Python 3.10+ stdlib for the helper, wb Security Intake's reviewed procedure and a
+compatible Codex plugin runtime for native installation. Neither package adds
+hooks, servers, telemetry or a background watcher. Native client behavior remains
+separately scoped and verified. A compatible manifest and tests are not a
+security certification. Source 0.2.0 adopts the Workbench namespace and consolidated notices; helper behavior is
+unchanged. Native effects and public uploads still need their own scope.
+
+Source 0.2.2 adds a clear consolidated-approval dialogue after the concrete plan:
+default =No — ask individually=, with a 60-second unanswered branch to individual
+questions and no inferred consent. Combined collection setup distinguishes its
+declarative packages from the separate active-hook plan. Installation reporting
+also separates native packages, hook trust, actual startup activation and Profile
+workflow checks. For a pre-input Codex overview, the agent verifies the ordinary
+start command in a real PTY instead of returning a manual launcher to the user.
+Codex CLI inside Docker sandbox (Linux/POSIX) is the current project environment;
+other environments and host reconnects need their own actual checks.
+
+License and copyright notice: [[file:LICENSE][LICENSE]].
+
+Source 0.2.3 removes a stale fixed package count from the collection setup
+instructions. Declarative staging and Session Protocols' active setup remain
+separate plans; no installer Python behavior or installed consumer changes follow.
+
+* Documentation provenance
+AI-generated text.
+Documentation revision tool: OpenAI Codex; exact revision model unverified, 2026-11-13.
+Earlier recorded revision model: OpenAI =gpt-6.1-sol=.
+Original generation model: not recorded per file before this revision.

@@ -1,0 +1,94 @@
+#+title: Local-file adapter — contracts, commands and recovery
+#+date: 2026-11-13
+#+language: en
+
+* Runtime and trust boundary
+Python 3.11+, POSIX (=fcntl= and no-follow opens), standard library only. Tested
+runtime is documented in verification evidence; no cross-platform claim.
+No hooks, network/model calls, subprocess execution, installs, watchers or uploads.
+Assume a trusted local operator and quiescent selected input directories. Paths
+and symlinks are screened; hostile concurrent directory/symlink swaps and power-
+loss durability are not certified. A receipt/hash is not a signature or approval.
+
+* Input selection v1
+See [[file:../assets/selection.example.json][the synthetic selection]]. Schema =wb-project-knowledge.v1=.
+Top-level fields: schema/source/destination/subspace/mode/items/gaps.
+IDs use ASCII letters, digits, hyphen and underscore, maximum 96 characters.
+Each item requires id/path/target/category/scope/certainty/visibility. Paths are
+normalized relative POSIX paths. =target= is a logical topic inside the proposed
+destination organization, not permission to overwrite a destination file.
+Certainty: confirmed/incomplete/uncertain/historical. Visibility: public/private.
+No broad automatic crawl; selection completeness needs human/agent review.
+Limits: 4,096 items, 32 MiB per file, 256 MiB total available bytes.
+
+* Prepare and inspect
+From this package directory, after source review:
+#+begin_src sh :eval never
+python3 scripts/project_knowledge.py inventory --source /path/to/source --selection /private/selection.json
+python3 scripts/project_knowledge.py pack --source /path/to/source --selection /private/selection.json --out /private/handoff-v1
+#+end_src
+Inventory JSON goes to stdout without writes. Pack creates a new output directory
+and new parents if needed; it never edits selected source inputs or the destination.
+Pre-existing output is rejected. Bundle consists of =bundle.json=, baseline
+receipt (null initially), preparation timestamp, and changed =records/ID.record=.
+Original paths, hashes, logical target topics and metadata remain in bundle.json.
+Treat every payload as inert data, including copied code/configuration/skills.
+
+For an update, use the actual destination receipt returned through an authorized
+manual transfer, independently check its origin, and add =--baseline /private/HEAD.json=.
+Without a baseline pack prepares a new initial migration; an existing receiver
+rejects that initial bundle. =--full= includes all available source bytes for
+repair; it does not override destination conflicts or bypass parent checks.
+Bundle IDs depend on content/parent, not preparation time. Changed metadata is
+included; unchanged payload bytes are omitted by default.
+
+* Receive in the actual destination
+The operator chooses an accessible destination Project root and a store relative
+to it; the example is a proposed layout, not a required Git directory structure.
+The source must not invent or use a simulated directory as the real destination.
+#+begin_src sh :eval never
+python3 scripts/project_knowledge.py plan --bundle /private/handoff-v1 --destination /path/to/workbench --store projects/alpha/imports > /private/plan.json
+python3 scripts/project_knowledge.py receive --bundle /private/handoff-v1 --destination /path/to/workbench --store projects/alpha/imports --plan /private/plan.json
+python3 scripts/project_knowledge.py verify --destination /path/to/workbench --store projects/alpha/imports
+#+end_src
+The caller's shell creates redirected plan output; the plan helper itself is
+read-only. An absent destination fails without creating it. A blocked plan
+cannot be received. Resolve a conflict with a destination-local JSON object:
+#+begin_example
+{"decision-id":{"action":"retain-destination","rationale":"Destination architectural decision owns this scope; source implementation remains historical."}}
+#+end_example
+Allowed actions: retain-destination/accept-source. Run plan again with
+=--decisions /private/decisions.json= and review that exact plan before receive.
+No source-side decision is imported as destination permission. Consequential
+semantic authority ambiguity must be surfaced to the current user.
+
+* Store, atomicity and failure
+=HEAD.json= is the active receipt. =generations/DIGEST/= retains receipt,
+bundle metadata, plan, INDEX.org and accepted =records/ID.record= bytes.
+Receipt items preserve the observed source metadata separately from accepted
+payload/hash/resolution/historical status. Unchanged items can reference older
+generations; deletion/omission preserves history. Imported Org's original links
+may still be source-relative: resolve through source path → item ID in bundle
+metadata → receipt's payload path. Do not rewrite originals merely to repair
+links. Context must include a portable source index and unresolved references.
+
+A POSIX advisory lock serializes cooperating receivers. Under the lock the
+helper rechecks the plan, HEAD and payload bytes. A complete generation is
+written before atomic HEAD replacement. This is a commit pointer, not an atomic
+multi-file filesystem transaction or a guaranteed power-loss recovery system.
+Before HEAD commit, failure leaves pending/orphan data and the old active receipt.
+Inspect rather than delete or reuse an orphan automatically; retry to an existing
+generation is refused. After a transport/report interruption, inspect HEAD and
+run verify before deciding whether receiving committed. Exact replay returns
+ALREADY_APPLIED; a no-change repack returns NO_CHANGES. No garbage collection or
+automatic retry/rollback. Do not edit HEAD to manufacture a successful receipt.
+
+Verify checks active selected payload hashes and equality with one retained
+generation receipt. BYTES_VERIFIED does not certify archive-history integrity
+for every prior generation, complete source selection, semantic correctness,
+privacy authorization, active Profile recovery or receiving platform support.
+Export HEAD to the source only after byte checks and review, with any unresolved
+semantic decisions explicitly recorded. Keep all real receipts consumer-local.
+
+AI-generated text. OpenAI Codex, 2026-11-13; exact generation/revision model
+unverified. MIT LICENSE applies to project-owned material.

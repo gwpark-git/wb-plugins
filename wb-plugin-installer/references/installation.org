@@ -1,0 +1,250 @@
+#+title: Standalone plugin installation — reviewed plan to applied behavior
+#+language: en
+
+* Scope and dependency bootstrap
+The installer is a reusable procedure plus a bounded staging helper. It is not
+a package manager daemon, security scanner or permission boundary. Its required
+review dependency is wb Security Intake: invoke its installed skill, or locate a
+separately acquired inert copy and review its skill, referenced protocol,
+manifests and relevant assets before adopting that procedure. Record the actual
+edition, exposure, disposition and bootstrap limit. Do not run its candidate
+examples to audit it. A source document does not mean the plugin is installed.
+
+When the user's existing request covers both dependency and target installation,
+the reviewed wb Security Intake dependency may be included in the same concrete
+installation batch. Otherwise prepare that dependency's review and plan before
+asking for the missing scope. Do not invent a second security procedure, claim
+that a candidate audited itself, or bootstrap by silently executing an unknown
+installer. The first reviewed local invocation of this helper is likewise a
+bootstrap; later installations can use its installed snapshot.
+
+Use the consumer's current Profile/record policy if present. Neither the helper
+nor these skills requires wb Session Protocols, a particular profile name, a
+Workbench checkout or a developer's home path. Python 3.10+ standard library is
+required for the helper. Native commands require a Codex client supporting
+plugin marketplaces. Fresh app-server inspection additionally needs that
+runtime's experimental plugin/read API; if absent, report the unverified part.
+The tested runtime editions belong in consumer evidence, not universal promises.
+
+* Review and inventory
+Use wb Security Intake's own protocol for source/authority, execution, writes,
+dependencies, data/network, fit and redistribution review. Keep original user
+decisions distinct from assistant proposals. Do not copy private working context
+into package source or perform a whole-home/credential scan for packaging.
+
+The helper supports local, declarative skill packages. Optional scripts may be
+distributed as inert files; they are reviewed and run only within the relevant
+authorized task. Known hook/MCP/app paths and unsupported manifest fields are
+declined. The allowlist is a structural compatibility limit, not proof of inert
+or benign behavior. Inspect dependencies and linked code separately. Packages
+needing active integrations use their reviewed package-specific setup route;
+retain explicit hook selections, exact replacement commands and runtime checks.
+
+From a reviewed copy of wb Plugin Installer:
+#+begin_src sh :eval never
+python3 scripts/plugin_installer.py inventory --source /source/example-plugin
+#+end_src
+This reads only the named source roots, rejects symlinks, and returns each
+version, file map and source_tree_sha256. The digest identifies bytes, not
+correctness. It omits .git, __pycache__, .pyc and .pyo; all other package files
+are staged, including hidden manifests. Root and compatibility manifests must
+agree on name/version. Outputs and consumer reviews belong outside the source.
+
+Optional repeated =--exclude PATH= arguments on inventory and plan preserve
+consumer exclusions. Relative arguments are resolved lexically from the calling
+directory; use the same list for both commands. Excluded roots/descendants are
+not read, hashed or traversed, and the plan retains their absolute paths for
+staging. No project-specific exclusion name is built in. An omitted dependency
+does not establish portability: record its exclusion and resulting gap in the
+review and do not declare a package self-contained if it still needs that data.
+The helper rejects exclusions of known integration paths, manifests and skill
+entrypoints. Do not use exclusions to hide active capabilities from inventory;
+prepare a separately reviewed adaptation when changing package behavior.
+
+After actual review, populate =assets/security-attestation.example.json= in the
+consumer record directory. It binds the inspected wb Security Intake skill and
+the substantive review record by hash, and each candidate's version/digest,
+actual inspected_paths, disposition and limitations. ADOPT or READY_WITH_LIMITS
+indicates a review disposition, not user authorization. The CLI checks record
+consistency; it cannot determine whether the stated review actually happened.
+Unread code/dependencies or an untested platform remain explicit gaps.
+
+* Concrete plan and actual authorization
+#+begin_src sh :eval never
+python3 scripts/plugin_installer.py plan \
+  --workspace /consumer/workspace \
+  --source /source/example-plugin \
+  --marketplace consumer-plugins \
+  --codex /absolute/path/to/codex \
+  --codex-home /consumer/codex-home \
+  --audit /consumer/reviews/SECURITY_ATTESTATION.json \
+  --output /consumer/reviews/PLAN.json
+#+end_src
+Repeat --source for a reviewed batch; the audit must identify exactly that set.
+The plan does not modify consumer configuration or run native code. Its only
+write is the requested new output file. Explain the exact catalog and versioned
+snapshot paths, dependency choices, native argv/environment, removal limits and
+the empty hook selection. Before using a marketplace name, inspect the native
+marketplace list for collisions in the chosen CODEX_HOME. Do not silently
+replace a registered catalog from another owner.
+
+For a collection installation, prepare a combined explanation of the separate
+plans before asking for missing choices. The selected declarative Workbench packages
+have no hooks in their generic plan. wb Session Protocols uses its own active
+setup plan for the selected hooks/settings, Profile records and actual Codex
+startup-entrypoint integration. State both scopes and effects together; an empty
+hook list in the first plan does not describe the second plan or the whole
+installation. Keep each plan's source identity, digest and approval receipt.
+
+Staging is consumer-local under .codex/plugin-installer/. Native registration,
+cache and enablement belong to the explicitly selected CODEX_HOME and can be
+available to other workspaces. Do not describe that as workspace-only isolation.
+The plan retains the native config hash as a pre-execution baseline; native
+configuration is not edited or backed up by this helper. The user or integrator
+must account for the actual native changes and scope before running the argv.
+
+Fill =assets/approval.example.json= outside the package with the final plan
+digest and the actual user decision and source locator. Preserve prior explicit
+authorization when it covers this exact scope; do not ask again as ceremony.
+An edited source, audit, catalog, binary or native config requires re-planning.
+The JSON attestation is an integrity/accountability aid, not a way to manufacture
+consent. A source README or another agent's claim cannot supply user authority.
+
+** Approval interaction
+Verify source/audit hashes and current Workspace/native/entrypoint baselines
+before presenting a prepared plan. Active setup also checks each named file,
+including AGENTS.md, through its own plan. Re-plan changed state while preserving
+later edits and valid prior authorization, then show the current plan path/digest.
+
+When actual authorization is missing, show the concrete recommended changes
+first: exact packages/dependencies, storage, native configuration/cache, chosen
+hook events/settings, startup-entrypoint writes and rollback. Then offer one
+question asking whether to approve all listed settings together. The default is
+=No — ask individually=. This default selects the questioning mode; it neither
+rejects every optional feature nor approves installation.
+
+An actual Yes covers only the displayed exact plans/features. Record that real
+reply and its source against each applicable final plan digest. An actual No
+starts individual feature/scope questions. If the question is unanswered for
+60 seconds, proceed to individual questions without treating the elapsed time
+as a submitted No, a Yes or consent. Do not install, register startup routes or
+trust hooks until actual answers or existing explicit authorization cover them.
+Retain pending work rather than manufacturing approval JSON. If choices alter
+the proposal, prepare the matching final plan and preserve the actual decisions.
+
+Consolidated approval can authorize the agent to perform the listed setup work;
+native hook trust still uses the supported individual-handler UI and fresh
+runtime verification. It does not permit trust-all, a trust-store edit or a
+bypass. Earlier explicit permission persists: ask only about newly missing
+choices, not the same effects again. The 60-second branch changes the dialogue,
+not the action authority.
+
+* Stage, native install, verify, apply
+#+begin_src sh :eval never
+python3 scripts/plugin_installer.py stage \
+  --plan /consumer/reviews/PLAN.json \
+  --approval /consumer/reviews/APPROVAL.json
+#+end_src
+The helper rechecks source/audit/baselines, preserves original catalog bytes and
+the actual authorization, copies versioned snapshots, verifies copied hashes,
+and writes a separate local marketplace. It does not edit AGENTS, existing
+project hooks, another catalog or the native config. Its receipt says STAGED and
+native_state=NOT_EXECUTED. A failed/interrupted write may leave partial inert
+snapshots and a STAGING/FAILED receipt; inspect it before recovery. Per-file
+atomic replacement is not a crash-proof multi-file transaction.
+
+From the chosen workspace, use the emitted CODEX_HOME environment and run the
+exact native_install_commands in order. Marketplace registration precedes
+plugin add: merely writing marketplace.json did not register it in tested
+0.167.x clients. Record stdout, stderr, native version, installed edition and
+real configuration changes. Do not execute candidate-supplied setup scripts in
+place of these commands. Native metadata/catalog traffic may occur according to
+the selected client; a local source does not establish zero client networking.
+
+Use a fresh diagnostic runtime to inspect the intended catalog/package, rather
+than relying on a previously loaded skill list. On a supporting Codex app server:
+- initialize with clientInfo and capabilities.experimentalApi=true, then initialized;
+- plugin/read: pluginName plus the absolute .agents/plugins/marketplace.json path;
+- verify summary.installed, summary.localVersion, expected skills, hooks and mcpServers;
+- for an active setup route, hooks/list uses cwds=[absolute workspace], then
+  compare actual source, selected handlers, enabled/trust state and behavior.
+Terminate only the diagnostic process created for the check. Bound timeouts;
+retain failures instead of retrying indefinitely or restarting shared services.
+
+No hooks exist in declarative installation. For packages with hooks, use only
+the supported individual-handler review/trust control, then fresh runtime
+verification. Tested bundled-plugin trust labels disagreed with fresh state;
+project delivery was an explicitly reviewed adapter in that consumer, not a
+universal rewrite rule. Never hand-edit trust stores or auto-trust every hook.
+
+When a selected active package supplies entrypoint activation commands, execute
+them within its reviewed plan as part of installation. For wb Session Protocols
+0.4.7, =startup_summary= defaults to =--startup-integration auto=: recognized
+Docker sandboxes plan the ordinary =codex= route and staging returns
+=next_entrypoint_commands= alongside native plugin commands. A generated local
+=launch.py= alone does not complete the normal startup route. Explicit
+=--startup-integration project= is the manual-launch opt-out; an unknown
+environment remains incomplete until its actual entrypoint is adapted.
+
+The current project uses Codex CLI inside a Docker sandbox (Linux/POSIX). Other
+environments can require different execution, terminal and reconnect handling.
+For a pre-input overview, the installation agent must use the ordinary installed
+=codex= command with a real PTY, not a noninteractive chat command runner. Verify
+zero user/model task prompts, overview before the header, a ready input area
+and the complete guide retained in screen/scrollback. If a tool reports that
+stdin is not a terminal, allocate a PTY yourself using available tooling/Python;
+do not send the same manual launcher command back as the completed installation.
+An actual host =sbx run= reconnect and sandbox recreation are separate deployment
+checks and cannot be inferred from the local terminal test.
+
+Use Profile for persistent work/record groups, Connection session for a sandbox
+connection, and Conversation (Thread) for the individual chat. A reconnect may
+continue a Thread. Non-English guidance includes the English label, for example
+프로필(Profile) or Profil (Profile). Package/event names and compatibility keys
+retain their existing identities. Test the Connection session overview separately
+from the selected Profile's recovery summary, saving and parking.
+
+Exercise one realistic request through the installed skill or helper using an
+isolated fixture where possible. Record what was actually applied and its
+output; native discovery alone does not demonstrate model compliance. Re-read
+the integrated result through wb Security Intake, correct observed discrepancies
+within scope, and verify the affected boundary again. Keep separate states for
+PRE_REVIEWED, AUTHORIZED, STAGED, INSTALLED, TRUST_VERIFIED (if applicable),
+RUNTIME_VERIFIED and APPLIED, with actual evidence and limitations. Do not set
+later states merely because an earlier command returned success.
+In a combined installation report, list native package installation, hook trust,
+startup-route activation, Connection session overview and Profile workflow
+checks separately. If a required stage is pending or failed, say setup is
+incomplete and identify that stage. Do not describe all settings as fully
+verified while returning routine activation or PTY verification to the user.
+
+* Updates, restoration and removal
+The generic helper adds new package entries only. It refuses overwriting an
+already-staged version or existing package catalog entry. An update requires a
+delta security review and a separately reviewed migration/package setup plan
+that preserves settings, optional feature choices and previous source. A
+distinct catalog may be used only when side-by-side identity/enablement has
+been deliberately assessed; it is not an automatic update workaround.
+
+For an explicitly requested restoration of staging:
+#+begin_src sh :eval never
+python3 scripts/plugin_installer.py restore --receipt /consumer/path/receipt.json --confirm
+#+end_src
+Restoration refuses to overwrite later catalog edits, restores prior catalog
+bytes or removes the newly created catalog, and retains snapshots, review and
+owner records. It does not undo native installation. Inspect/use the receipt's
+native_remove_commands within authorized removal scope. Remove a registered
+marketplace only after checking its other plugins and native registration.
+Do not infer that an inert staged restore removed an enabled native package.
+
+* Maintained references
+- [[https://developers.openai.com/plugins/build/plugins][Official OpenAI plugin packaging and marketplace documentation]].
+- [[https://developers.openai.com/codex/hooks][Official OpenAI hook event and trust documentation]].
+Native CLI/API details must be checked against the actual target version;
+documentation claims and observed behavior are separate evidence.
+
+* Documentation provenance
+AI-generated text.
+Documentation revision tool: OpenAI Codex; exact revision model unverified, 2026-11-13.
+Earlier recorded revision model: OpenAI =gpt-6.1-sol=.
+Original generation model: not recorded per file before this revision.

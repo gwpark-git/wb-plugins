@@ -1,0 +1,33 @@
+#+title: wb Security Intake
+#+language: en
+
+Part of Workbench (=wb=), the project author's independent project.
+Package ID: =wb-security-intake=.
+
+wb Security Intake packages the procedure for newly encountered packages, plugins,
+skills and prompts: identify source/use, review authority/execution/data boundaries,
+adopt or adapt only the needed parts, then recheck the integrated result.
+Review records and private source mappings remain in the consumer workspace.
+
+[[file:skills/security-intake/SKILL.md][The bundled skill]] routes proportionately on new or materially changed agent
+material. [[file:references/protocol.org][The detailed protocol]] and [[file:assets/intake-review.org][record template]] preserve pre-review,
+adoption, re-review, actual coverage and separate installation/runtime status.
+This is newly authored procedural guidance, without imported third-party skill
+packages, private source records, scanners or security-certification claims.
+
+[[file:INSTALLATION.org][Explicit installation]] installs the declarative plugin. There are no hooks,
+install scripts, background watchers, network calls, telemetry or model calls in
+this package. Its trigger is agent skill selection/invocation; it cannot
+intercept every tool call or guarantee that a model obeys the protocol.
+
+Source 0.2.0 adopts the Workbench namespace and consolidated notices; procedural behavior
+is unchanged. Public release still needs its own
+authorization/review and support decision. Packaging, native installation,
+publication and candidate adoption remain separate acts.
+
+License and copyright notice: [[file:LICENSE][LICENSE]].
+
+* Documentation provenance
+AI-generated text.
+Documentation revision model: OpenAI =gpt-6.1-sol= (Codex), 2026-11-12.
+Original generation model: not recorded per file before this revision.

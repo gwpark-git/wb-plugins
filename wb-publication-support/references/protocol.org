@@ -1,0 +1,84 @@
+#+title: Publication support — attribution, multilingual documentation and licensing
+#+language: en
+
+* Establish the public artifact
+Identify the selected repository/package root, intended audience, human project author, documentation languages, public-safe sources, chosen license and authorized phase. Record unknowns explicitly. Public preparation and actual publication are separate actions. Existing user decisions persist; do not ask for the same scope again.
+
+Record the parent project, its exact preferred abbreviation/capitalization and
+chosen package namespace. State the origin in
+the representative entry and standalone package introductions. Keep package IDs,
+folders, manifests, catalog entries, skill selectors and examples aligned; local
+skill names and stable record schemas need not change with the package namespace.
+An installed rename requires a reviewed identity migration with old snapshots,
+new runtime verification and deliberate retirement of old entries. Preserve any
+documented compatibility adapter rather than implying it is newly named code.
+
+For a collection, decide which documentation is shared and which child packages must work independently. Keep private consumer records and current installation/trust state outside generic source. A copied collection includes hidden local-marketplace metadata; a README must explain that copying is not installation.
+
+* Write the landing document and examples
+Apply [[file:documentation-sources.org][the documentation-source policy]] in full: identify the Markdown entry,
+the scoped authoritative source and maintenance/parity method. Prefer Org for
+internal protocols when selected by the consumer, while retaining required
+Markdown entrypoints. An explicit read instruction must route the agent from
+the entry to applicable Org sources; a link alone does not demonstrate reading.
+
+For every README selected for multilingual publication, provide the complete
+document in each selected language, using stable language anchors or linked
+full-language pages. Cover all reader-facing content, including shared opening
+notices, navigation/link captions, verification context, package inventory,
+prerequisites, installation, examples, limits, author/AI/model provenance,
+disclaimer and license explanations. A translated introduction or selected
+sections do not constitute a complete translated README. Provide a partial
+summary only when explicitly requested and label it as partial. The current
+collection selects English, German and Korean; other consumers choose their
+languages and selected README scope.
+
+Retain proper names and technical identifiers in their original English form,
+or use a conventional local term followed by the English term in parentheses.
+Keep executable identifiers, commands, paths, URLs, versions, schema keys and
+model IDs exact; translate surrounding prose and natural-language example
+requests. Preserve canonical labels such as =Profile= and =Conversation/Thread=.
+Identify a linked target's language when it differs from the current page;
+translating a link caption does not translate that target. Keep authoritative
+license texts and imported quotations intact unless their translation is within
+scope; provide the same localized explanation of their status on each page.
+Apply the coverage and maintenance check in documentation-sources.org before
+claiming a complete translation; a link/section count alone is insufficient.
+
+Do not invent a GitHub URL, package-registry release, badge, screenshot or support claim. Use clearly labelled local example paths until a real public source exists. A bootstrap example must work before its own plugin is installed: review inert local source first, then use the actual installer. A staged catalog alone is not native installation. Explain hook selection and reviewed package-specific setup for active integrations.
+
+For Org-backed documentation, include a brief plain-text introduction in the
+Markdown entry for people and agents. Explain Emacs org-mode, optional Emacs use
+for reading, heading levels (# / ## in Markdown versus * / ** in Org), local-link
+and metadata notation. Keep examples literal, match explanations across selected
+languages and distinguish code/example text from an execution request. Use the
+source-policy reference for the detailed reading convention.
+
+* Author and AI provenance
+Credit the human author for the project/conceptual direction, and identify AI-generated documentation text separately. Record the actual generating tool/provider/model and date when known. Obtain model identity from current runtime metadata or a reliable generation record, not a default configuration or the model's guess. An unavailable identifier is unknown, not a fabricated precise version.
+
+Every documentation file needs a visible notice appropriate to Markdown, Org or its format. Keep skill frontmatter valid. Historical documents may have unrecorded original model provenance; identify the current revision model and retain that uncertainty rather than rewriting attribution. A per-file inventory can include path, original/current model status, timestamp, source of model identity and file digest. Do not collect raw conversations, credentials or hidden reasoning to fill it.
+
+Separate project authorship, AI generation, human review and validation. Credit the author's evidenced concept/direction in the representative entry; keep names and license boilerplate out of repetitive document footers. Central author metadata can cover the file inventory. Keep per-document AI/model notices, the actual grant and portable copyright/permission notices. A name in the author field does not establish line-by-line human review. Attribution and generation provenance do not determine copyrightability or ownership. Disclaimers should say what can fail, point to actual license terms and respect mandatory applicable law; they must not introduce additional use restrictions incompatible with an open-source license.
+
+* License scope and independent copies
+Use the owner's explicit license. Keep its standard text in LICENSE. State that it covers project-owned documentation, code, skills, scripts, templates, assets, tests and hidden metadata throughout the chosen root, unless an explicit license file declares a narrower different scope. A child LICENSE repeating the same grant preserves it for standalone copying and is not a different-license exception.
+
+Honor explicit third-party/per-file notices and rights boundaries. Do not imply that a project author can relicense imported content, dependencies, trademarks or services. Record actual exceptions and unresolved rights. Check each independent child carries the required license/notices; a link to a missing parent after copying is insufficient. License selection does not authorize publication or override privacy boundaries.
+Different terms must identify their material and edition; do not describe them as withdrawing earlier MIT permissions. Preserve historical and third-party notices. Separately distributed files or substantial extracts must carry the applicable copyright/permission notice. Put scope explanations centrally and a local license pointer in each independent package entry; repeated prose in every file is unnecessary.
+
+* Review, installation and actual application
+Run wb Security Intake proportionately on new guidance, setup/actions, dependencies and public-facing material. Review translation parity, actual author/model evidence, misleading badges/promises, consumer paths/private data, license exceptions and any new execution. Keep findings with the consumer.
+
+For requested multiple perspectives or reciprocal discussion, use [[file:multi-perspective-review.org][the bounded review/discussion procedure]]. Preserve first findings before peer exposure, exchange substantive questions/replies, reconcile by evidence and check material edits once. Keep role limits, source gaps and unresolved dissent visible. Ordinary edits do not start this cycle automatically.
+
+If packaging as a plugin, create a standalone versioned package and validate its skill/manifests/resources. When installation/application is within current authorization, prepare an exact plan, reuse that authorization, stage, natively install and inspect a fresh runtime through wb Plugin Installer. Existing-entry upgrades need a reviewed migration when the generic helper does not support them; do not claim it performed an unsupported upgrade. Review/trust individually selected hooks only if present. Use the installed publication-support procedure on the selected artifact and recheck the result. If installation is outside scope, report source preparation with installation/application not performed. Do not claim native discovery proves semantic compliance.
+
+* Completion record
+Record produced languages/files, entry/authoritative-source roles, actual required Org read coverage, translation/derived-view maintenance, attribution/model provenance and unknowns, actual license grant/exception scope, source versions, review disposition, performed link/content/native/application checks, unresolved issues and public status. Use the consumer's Profile record-preservation policy where installed. Distinguish LOCALLY_PREPARED, REVIEWED, INSTALLED, APPLIED and PUBLISHED. Do not change a publication state without the actual authorized action and evidence.
+
+* Documentation provenance
+AI-generated text.
+Documentation revision: OpenAI Codex, 2026-11-13; exact revision model unverified.
+Previously recorded revision model: OpenAI =gpt-6.1-sol= (Codex).
+Original generation model: gpt-6.1-sol.

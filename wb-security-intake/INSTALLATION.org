@@ -1,0 +1,49 @@
+#+title: wb Security Intake — explicit installation and removal
+#+language: en
+
+* Reviewable installation scope
+Read the manifest, bundled skill and referenced protocol before enabling it.
+The package is declarative: one skill, one protocol and one output template.
+It has no executable setup, hook or external service. Existing user authorization
+governs; preparing this source alone is not an instruction to install globally.
+
+Explain where the native client stores/enables plugins and whether its enablement
+is user-scoped or project-scoped on the actual runtime. Obtain installation scope
+if not already supplied. No hook selection is needed because this package adds
+none. Do not change other plugins, AGENTS blocks or trust settings by default.
+
+* Native installation
+From an explicitly chosen collection root containing .agents/plugins/marketplace.json:
+#+begin_src sh :eval never
+codex plugin marketplace add /path/to/wb-plugins --json
+codex plugin add wb-security-intake@wb-plugins --json
+codex plugin list --json
+#+end_src
+Use the actual marketplace name if the consumer registered a different catalog.
+The root portable manifest and Codex compatibility manifest describe the same
+package. Verify the installed version, discovered security-intake skill and
+absence of hooks/scripts/services. Installation success is not evidence that a
+model followed the protocol. Keep its invocation available as
+=$wb-security-intake:security-intake= on a supporting runtime.
+
+The package works without wb Session Protocols. If both are installed, confirm
+the Profile under that consumer's existing Profile-selection policy, then retain
+the security review with the owning Profile/Project. Do not embed Profiles in
+either plugin or add a competing Profile-selection gate. This does not describe
+the pre-input Connection guide or change the consumer's startup entrypoint.
+
+* Updates and removal
+Pin and review a changed package/version before installation. Retain the prior
+consumer review records and report material scope changes. Removal uses:
+#+begin_src sh :eval never
+codex plugin remove wb-security-intake@wb-plugins
+#+end_src
+Review records remain consumer-owned. Remove a shared marketplace only after
+checking its other plugins. Neither removal nor a security finding authorizes
+deleting owner records, modifying unrelated packages or transmitting reports.
+
+* Documentation provenance
+AI-generated text.
+Documentation revision: OpenAI Codex, 2026-11-12; exact revision model unverified.
+Previously recorded revision model: OpenAI =gpt-6.1-sol= (Codex).
+Original generation model: not recorded per file before this revision.

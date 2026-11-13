@@ -1,0 +1,19 @@
+{
+  "schema": "wb-project-knowledge.v1",
+  "source": "alpha",
+  "destination": "beta",
+  "subspace": "projects/alpha",
+  "mode": "copy",
+  "gaps": ["Synthetic example; replace with explicitly authorized paths and inspect the actual destination structure."],
+  "items": [
+    {
+      "id": "project-history",
+      "path": "records/HISTORY.org",
+      "target": "history/HISTORY.org",
+      "category": "history",
+      "scope": "project",
+      "certainty": "historical",
+      "visibility": "private"
+    }
+  ]
+}

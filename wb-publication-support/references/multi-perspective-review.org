@@ -1,0 +1,84 @@
+#+title: Bounded publication review, discussion and synthesis
+#+language: en
+
+* Use and authority
+Use when the user requests multiple perspectives or reciprocal discussion of
+publication wording. Match the roles to the actual question; ordinary edits do
+not require a panel. Spawn agents only when the user or applicable instructions
+authorize delegation. Preserve existing authorization and prepare reviewable
+changes before asking about any genuinely missing consequential choice.
+
+Keep case evidence, exact user statements and installation receipts in the
+consumer. The plugin carries the reusable method. A review request does not
+itself authorize installation, publication, external transmission or obtaining
+professional services. Existing scope covering those actions still applies.
+
+* Establish one review edition
+Identify the permitted artifact, languages, audience, author decisions, license,
+current action boundary and material questions. Preserve its version or snapshot
+with file identities. Assign shared files one integration writer and each
+reviewer a separate report area. Give reviewers the same candidate; record
+shared parent context/model and source exposure. Preserve first findings before
+peer conclusions where feasible; disclose earlier peer exposure if it occurred.
+
+* Perspective contracts
+| Perspective | Contribution | Boundary |
+|-------------+--------------+----------|
+| Human-interest/user proxy | Recover explicit user intent, concrete contribution, reader needs, tone and usability; distinguish source from inference. | Cannot impersonate the user, invent motives, accept changes or grant consent. |
+| Technical | Trace capability, setup, permission, version and state claims to source or observed behavior; check relevant examples and portability. | Structural checks, runtime discovery and semantic application are different evidence; no blanket security/compliance certification. |
+| AI legal/licensing | Inspect the grant, scope, notices, third-party rights, provenance/copyright distinctions and disclaimer limits; identify unresolved questions. | No licensed-counsel status, privileged engagement, jurisdictional clearance or guaranteed enforceability. |
+
+For legal questions, identify actual sources and applicable-law assumptions when
+known. An attempted or blocked lookup is not verified legal support. Use qualified
+expertise when a material unresolved question requires it; do not add routine
+lawyer approval to every document edit. Language choice does not select a
+jurisdiction or prove native-speaker/legal review.
+
+* Preserve first findings
+Each reviewer records the artifact's purpose and highest-impact weakness before
+local comments; files/sections actually read; checks actually run and limits;
+findings with source locators, conditions and concrete repairs. For material
+rewrites, explain original function, reader difficulty and added/lost meaning.
+Preserve the first report unchanged before sharing peer reports. Distinct AI
+interpretations are useful criticism; shared-model agreement is not independent
+factual corroboration.
+
+* Conduct actual reciprocal discussion
+Normally use one first pass, one reciprocal pass and one targeted final check.
+After first findings are preserved, each assigned reviewer reads the required
+peer reports. Exchange material questions, evidence and replies directly or
+through the coordinator. Record who challenged which claim, the actual reply
+and its disposition; include objections to coordinator-added claims. Collecting
+three reports without replies does not fulfill a request for discussion.
+
+No disagreement needs to be manufactured. Where views conflict, preserve their
+different assumptions, evidence and costs. Missing expertise or source coverage
+remains a gap; do not resolve it by majority vote or stronger disclaimer prose.
+
+* Integrate and check the actual revised edition
+The coordinator records retained, changed, rejected and deferred findings with
+reasons and remaining dissent. Reconcile human contribution, AI provenance,
+technical evidence, legal rights and publication authorization as separate
+questions. Preserve the user's language/license choices and avoid silently
+strengthening guarantees. Place author credit and scope explanations centrally;
+retain actual grants/notices for independent copies and per-document AI/model
+provenance. A repeated footer is not a substitute for an accompanying license.
+
+Create the concrete candidate and give reviewers its version/file identities.
+Ask for a bounded check of their affected findings and integration changes.
+Correct material omissions and verify the affected boundary. Stop when material
+objections are addressed or explicitly unresolved. Do not force agreement,
+reopen full review for a typo or claim consensus grants release permission.
+
+* Completion evidence
+Retain first findings, actual exchanges, disposition, revised identity, final
+checks, source/legal/translation gaps and authorized completion state. Use
+[[file:../assets/publication-record.org][the publication record]] in the consumer.
+Follow [[file:protocol.org][the publication procedure]] for any authorized
+packaging, installation and real application. Review completion alone changes
+none of the native-installation or public-publication states.
+
+* Documentation provenance
+AI-generated text.
+Documentation revision model: OpenAI =gpt-6.1-sol= (Codex), 2026-11-12.
+Original generation model: gpt-6.1-sol.

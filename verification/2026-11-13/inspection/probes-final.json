@@ -1,0 +1,172 @@
+{
+  "checker_sha256": "dd8898eb268ca918e713d7d5b8b8df9ecc64dbf39036ea690edce628b5f26298",
+  "scope": "Independent inspector synthetic metadata probes; no product code/test/deployment executed",
+  "results": [
+    {
+      "scenario": "baseline",
+      "consistency": "CONSISTENT",
+      "errors": [],
+      "gaps": [],
+      "limits": [
+        "CONSISTENT means only that the declared evidence map is internally consistent and its selected local file hashes match.",
+        "This checker does not execute tests, establish product correctness, decide release readiness or grant action authority.",
+        "Run kinds, commands, environments, source editions, snapshot timing and oracle outcomes are reviewer attestations, not independently observed facts.",
+        "A declared file map may omit relevant code; its completeness and the actual executed snapshot remain the reviewer's responsibility.",
+        "A user_report supports only a user_report requirement; it is not an independently observed native or model check."
+      ]
+    },
+    {
+      "scenario": "duplicate-id",
+      "consistency": "INCONSISTENT",
+      "errors": [
+        {
+          "code": "duplicate_id",
+          "location": "runs",
+          "message": "Duplicate identifier: r"
+        }
+      ],
+      "gaps": [],
+      "limits": [
+        "CONSISTENT means only that the declared evidence map is internally consistent and its selected local file hashes match.",
+        "This checker does not execute tests, establish product correctness, decide release readiness or grant action authority.",
+        "Run kinds, commands, environments, source editions, snapshot timing and oracle outcomes are reviewer attestations, not independently observed facts.",
+        "A declared file map may omit relevant code; its completeness and the actual executed snapshot remain the reviewer's responsibility.",
+        "A user_report supports only a user_report requirement; it is not an independently observed native or model check."
+      ]
+    },
+    {
+      "scenario": "empty-requirement",
+      "consistency": "INCONSISTENT",
+      "errors": [
+        {
+          "code": "type",
+          "location": "q.requirements",
+          "message": "Expected a bounded list with at least one item"
+        }
+      ],
+      "gaps": [],
+      "limits": [
+        "CONSISTENT means only that the declared evidence map is internally consistent and its selected local file hashes match.",
+        "This checker does not execute tests, establish product correctness, decide release readiness or grant action authority.",
+        "Run kinds, commands, environments, source editions, snapshot timing and oracle outcomes are reviewer attestations, not independently observed facts.",
+        "A declared file map may omit relevant code; its completeness and the actual executed snapshot remain the reviewer's responsibility.",
+        "A user_report supports only a user_report requirement; it is not an independently observed native or model check."
+      ]
+    },
+    {
+      "scenario": "user-report-promotion",
+      "consistency": "INCONSISTENT",
+      "errors": [
+        {
+          "code": "unsupported_pass",
+          "location": "q",
+          "message": "PASS claim lacks its required typed evidence"
+        }
+      ],
+      "gaps": [
+        {
+          "claim": "q",
+          "case": "c",
+          "kind": "native",
+          "reason": "No PASS support with the required source, kind and environment"
+        }
+      ],
+      "limits": [
+        "CONSISTENT means only that the declared evidence map is internally consistent and its selected local file hashes match.",
+        "This checker does not execute tests, establish product correctness, decide release readiness or grant action authority.",
+        "Run kinds, commands, environments, source editions, snapshot timing and oracle outcomes are reviewer attestations, not independently observed facts.",
+        "A declared file map may omit relevant code; its completeness and the actual executed snapshot remain the reviewer's responsibility.",
+        "A user_report supports only a user_report requirement; it is not an independently observed native or model check."
+      ]
+    },
+    {
+      "scenario": "wrong-log-hash",
+      "consistency": "INCONSISTENT",
+      "errors": [
+        {
+          "code": "hash",
+          "location": "r.log",
+          "message": "Declared SHA-256 differs from selected file bytes"
+        }
+      ],
+      "gaps": [],
+      "limits": [
+        "CONSISTENT means only that the declared evidence map is internally consistent and its selected local file hashes match.",
+        "This checker does not execute tests, establish product correctness, decide release readiness or grant action authority.",
+        "Run kinds, commands, environments, source editions, snapshot timing and oracle outcomes are reviewer attestations, not independently observed facts.",
+        "A declared file map may omit relevant code; its completeness and the actual executed snapshot remain the reviewer's responsibility.",
+        "A user_report supports only a user_report requirement; it is not an independently observed native or model check."
+      ]
+    },
+    {
+      "scenario": "failed-run-pass-case",
+      "consistency": "INCONSISTENT",
+      "errors": [
+        {
+          "code": "unsupported_pass",
+          "location": "c",
+          "message": "PASS case references a non-PASS run"
+        }
+      ],
+      "gaps": [],
+      "limits": [
+        "CONSISTENT means only that the declared evidence map is internally consistent and its selected local file hashes match.",
+        "This checker does not execute tests, establish product correctness, decide release readiness or grant action authority.",
+        "Run kinds, commands, environments, source editions, snapshot timing and oracle outcomes are reviewer attestations, not independently observed facts.",
+        "A declared file map may omit relevant code; its completeness and the actual executed snapshot remain the reviewer's responsibility.",
+        "A user_report supports only a user_report requirement; it is not an independently observed native or model check."
+      ]
+    },
+    {
+      "scenario": "self-declared-native",
+      "consistency": "CONSISTENT",
+      "errors": [],
+      "gaps": [],
+      "limits": [
+        "CONSISTENT means only that the declared evidence map is internally consistent and its selected local file hashes match.",
+        "This checker does not execute tests, establish product correctness, decide release readiness or grant action authority.",
+        "Run kinds, commands, environments, source editions, snapshot timing and oracle outcomes are reviewer attestations, not independently observed facts.",
+        "A declared file map may omit relevant code; its completeness and the actual executed snapshot remain the reviewer's responsibility.",
+        "A user_report supports only a user_report requirement; it is not an independently observed native or model check."
+      ]
+    },
+    {
+      "scenario": "unrun-with-execution-fields",
+      "consistency": "INCONSISTENT",
+      "errors": [
+        {
+          "code": "evidence",
+          "location": "r",
+          "message": "NOT_RUN/SKIP cannot declare execution fields; retain the plan or reason in notes"
+        }
+      ],
+      "gaps": [],
+      "limits": [
+        "CONSISTENT means only that the declared evidence map is internally consistent and its selected local file hashes match.",
+        "This checker does not execute tests, establish product correctness, decide release readiness or grant action authority.",
+        "Run kinds, commands, environments, source editions, snapshot timing and oracle outcomes are reviewer attestations, not independently observed facts.",
+        "A declared file map may omit relevant code; its completeness and the actual executed snapshot remain the reviewer's responsibility.",
+        "A user_report supports only a user_report requirement; it is not an independently observed native or model check."
+      ]
+    },
+    {
+      "scenario": "deep-json",
+      "consistency": "INCONSISTENT",
+      "errors": [
+        {
+          "code": "type",
+          "location": "manifest",
+          "message": "Expected an object"
+        }
+      ],
+      "gaps": [],
+      "limits": [
+        "CONSISTENT means only that the declared evidence map is internally consistent and its selected local file hashes match.",
+        "This checker does not execute tests, establish product correctness, decide release readiness or grant action authority.",
+        "Run kinds, commands, environments, source editions, snapshot timing and oracle outcomes are reviewer attestations, not independently observed facts.",
+        "A declared file map may omit relevant code; its completeness and the actual executed snapshot remain the reviewer's responsibility.",
+        "A user_report supports only a user_report requirement; it is not an independently observed native or model check."
+      ]
+    }
+  ]
+}

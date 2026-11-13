@@ -1,0 +1,45 @@
+test_an_equally_named_version_under_another_source_id_is_not_support (test_check_evidence.EvidenceContracts.test_an_equally_named_version_under_another_source_id_is_not_support) ... ok
+test_checker_reads_without_executing_manifest_commands_or_writing_files (test_check_evidence.EvidenceContracts.test_checker_reads_without_executing_manifest_commands_or_writing_files) ... ok
+test_claim_requires_its_exact_declared_edition_and_environment (test_check_evidence.EvidenceContracts.test_claim_requires_its_exact_declared_edition_and_environment) ... ok
+test_cli_returns_json_and_distinct_exit_codes_for_consistency_results (test_check_evidence.EvidenceContracts.test_cli_returns_json_and_distinct_exit_codes_for_consistency_results) ... ok
+test_complete_declared_map_has_only_an_integrity_consistency_result (test_check_evidence.EvidenceContracts.test_complete_declared_map_has_only_an_integrity_consistency_result) ... ok
+test_duplicate_json_keys_are_not_silently_overwritten (test_check_evidence.EvidenceContracts.test_duplicate_json_keys_are_not_silently_overwritten) ... ok
+test_duplicate_record_identifiers_are_not_silently_overwritten (test_check_evidence.EvidenceContracts.test_duplicate_record_identifiers_are_not_silently_overwritten) ... ok
+test_empty_collections_environments_and_requirements_cannot_vacuously_pass (test_check_evidence.EvidenceContracts.test_empty_collections_environments_and_requirements_cannot_vacuously_pass) ... ok
+test_excluding_the_explicit_manifest_is_an_internal_scope_contradiction (test_check_evidence.EvidenceContracts.test_excluding_the_explicit_manifest_is_an_internal_scope_contradiction) ... ok
+test_exclusion_is_checked_before_opening_or_stating_the_referenced_path (test_check_evidence.EvidenceContracts.test_exclusion_is_checked_before_opening_or_stating_the_referenced_path) ... ok
+test_fabricated_self_attestation_is_not_mistaken_for_independent_fact_checking (test_check_evidence.EvidenceContracts.test_fabricated_self_attestation_is_not_mistaken_for_independent_fact_checking) ... ok
+test_final_and_ancestor_symlinks_cannot_read_an_external_log (test_check_evidence.EvidenceContracts.test_final_and_ancestor_symlinks_cannot_read_an_external_log) ... ok
+test_invalid_types_and_statuses_are_errors_instead_of_python_crashes (test_check_evidence.EvidenceContracts.test_invalid_types_and_statuses_are_errors_instead_of_python_crashes) ... ok
+test_manifest_and_referenced_file_read_budgets_are_bounded (test_check_evidence.EvidenceContracts.test_manifest_and_referenced_file_read_budgets_are_bounded) ... ok
+test_missing_or_hash_malformed_artifacts_are_not_accepted (test_check_evidence.EvidenceContracts.test_missing_or_hash_malformed_artifacts_are_not_accepted) ... ok
+test_missing_references_fail_at_the_declared_record_boundary (test_check_evidence.EvidenceContracts.test_missing_references_fail_at_the_declared_record_boundary) ... ok
+test_native_record_for_an_unrelated_case_cannot_fill_another_cases_requirement (test_check_evidence.EvidenceContracts.test_native_record_for_an_unrelated_case_cannot_fill_another_cases_requirement) ... ok
+test_nonpass_terminal_outcomes_remain_nonpass_and_have_explicit_gaps (test_check_evidence.EvidenceContracts.test_nonpass_terminal_outcomes_remain_nonpass_and_have_explicit_gaps) ... ok
+test_pass_case_cannot_include_a_failed_timed_out_or_unrun_support_record (test_check_evidence.EvidenceContracts.test_pass_case_cannot_include_a_failed_timed_out_or_unrun_support_record) ... ok
+test_pass_execution_requires_argv_log_and_both_snapshot_phases (test_check_evidence.EvidenceContracts.test_pass_execution_requires_argv_log_and_both_snapshot_phases) ... ok
+test_pathological_json_is_a_bounded_input_error_not_a_python_traceback (test_check_evidence.EvidenceContracts.test_pathological_json_is_a_bounded_input_error_not_a_python_traceback) ... 
+  test_pathological_json_is_a_bounded_input_error_not_a_python_traceback (test_check_evidence.EvidenceContracts.test_pathological_json_is_a_bounded_input_error_not_a_python_traceback) (prefix='[[[[[[[[[[[[[[[[[[[[') ... FAIL
+test_snapshot_after_bytes_cannot_differ_from_the_pinned_source (test_check_evidence.EvidenceContracts.test_snapshot_after_bytes_cannot_differ_from_the_pinned_source) ... ok
+test_snapshot_must_include_the_selected_test_file_before_and_after (test_check_evidence.EvidenceContracts.test_snapshot_must_include_the_selected_test_file_before_and_after) ... ok
+test_snapshot_source_mapping_cannot_add_duplicate_or_unselected_entries (test_check_evidence.EvidenceContracts.test_snapshot_source_mapping_cannot_add_duplicate_or_unselected_entries) ... ok
+test_source_and_log_byte_drift_are_rejected_even_if_labels_say_pass (test_check_evidence.EvidenceContracts.test_source_and_log_byte_drift_are_rejected_even_if_labels_say_pass) ... ok
+test_traversal_absolute_and_noncanonical_file_paths_are_rejected (test_check_evidence.EvidenceContracts.test_traversal_absolute_and_noncanonical_file_paths_are_rejected) ... ok
+test_user_confirmation_can_support_only_the_user_report_requirement (test_check_evidence.EvidenceContracts.test_user_confirmation_can_support_only_the_user_report_requirement) ... ok
+
+======================================================================
+FAIL: test_pathological_json_is_a_bounded_input_error_not_a_python_traceback (test_check_evidence.EvidenceContracts.test_pathological_json_is_a_bounded_input_error_not_a_python_traceback) (prefix='[[[[[[[[[[[[[[[[[[[[')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKSPACE>/wb-plugins-public/wb-test-protocols/tests/test_check_evidence.py", line 191, in test_pathological_json_is_a_bounded_input_error_not_a_python_traceback
+    self.assertEqual("json", result["errors"][0]["code"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'json' != 'type'
+- json
++ type
+
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.069s
+
+FAILED (failures=1)

@@ -1,0 +1,13 @@
+--- baseline/scripts/parking_text.py
++++ mutant/scripts/parking_text.py
+@@ -34,9 +34,7 @@
+ 
+ def columns(text):
+     """Display cells for ordinary Latin/CJK text, without terminal controls."""
+-    return sum(0 if unicodedata.combining(c) else
+-               2 if unicodedata.east_asian_width(c) in ("W", "F") else 1
+-               for c in text)
++    return len(text)
+ 
+ 
+ def clean(text):

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "wb-protocol-to-plugin",
+  "version": "0.2.2",
+  "description": "Extract reusable working protocols into independent plugin packages and verify their authorized installation and application.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "wb Protocol to Plugin",
+        "shortDescription": "Package reusable protocols with provenance, consumer boundaries and an applied installation check."
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+test_guide_is_written_and_flushed_before_nonreturning_native_exec (test_startup_guide.StartupGuideTests.test_guide_is_written_and_flushed_before_nonreturning_native_exec) ... FAIL
+
+======================================================================
+FAIL: test_guide_is_written_and_flushed_before_nonreturning_native_exec (test_startup_guide.StartupGuideTests.test_guide_is_written_and_flushed_before_nonreturning_native_exec)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKSPACE>/.sandbox-plugins/test-protocols/unit-design/runs/flush-removed/wb-session-protocols/tests/test_startup_guide.py", line 143, in test_guide_is_written_and_flushed_before_nonreturning_native_exec
+    self.run_launcher([], stream=output, exec_side_effect=enter_native)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<WORKSPACE>/.sandbox-plugins/test-protocols/unit-design/runs/flush-removed/wb-session-protocols/tests/test_startup_guide.py", line 105, in run_launcher
+    launcher.launch(self.root, args, target)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<WORKSPACE>/.sandbox-plugins/test-protocols/unit-design/runs/flush-removed/wb-session-protocols/scripts/launch_codex.py", line 95, in launch
+    os.execv(native, [native, *forwarded])
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/unittest/mock.py", line 1247, in _execute_mock_call
+    result = effect(*args, **kwargs)
+  File "<WORKSPACE>/.sandbox-plugins/test-protocols/unit-design/runs/flush-removed/wb-session-protocols/tests/test_startup_guide.py", line 136, in enter_native
+    self.assertEqual(output.write_revision, output.flush_revision,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "The last guide write must be flushed before native execution")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : The last guide write must be flushed before native execution
+
+----------------------------------------------------------------------
+Ran 1 test in 0.032s
+
+FAILED (failures=1)

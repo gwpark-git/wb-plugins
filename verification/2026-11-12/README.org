@@ -1,0 +1,109 @@
+#+title: Verification evidence — startup, Profile recovery and installation guards
+#+date: 2026-11-12
+#+language: en
+
+* What this evidence establishes
+This bundle connects behavior claims to named fixture cases and retained logs.
+The suite count is an inventory, not a quality score or proof of complete
+installation. Read the scope and limits of each row before treating a check as
+evidence for a deployment.
+
+Deutsch: Dieser Nachweis ordnet geprüfte Funktionen den Protokollen und ihren
+Grenzen zu. Automatisierte Fixtures, beobachtetes Codex-Verhalten und vom Nutzer
+bestätigte Wiederverbindung sind getrennte Nachweise; die Testanzahl ist kein
+Qualitätsmaß.
+
+한국어: 검사 개수 대신 검증한 동작과 로그를 연결한 기록이다. 자동 fixture,
+실제 Codex 관찰, 사용자 재접속 확인을 구분하며 전체 설치 성공으로 확대하지 않는다.
+
+* Behavior-to-evidence map
+| Behavior checked | Evidence | Scope and limit |
+|------------------+----------+-----------------|
+| Profile choices, confirmed binding, owner isolation and receipt/hash rejection | [[file:automated/wb-session-protocols.log][Session Protocols verbose log]], test_session_protocols.ConsumerTests | Temporary fixture files; does not prove model compliance |
+| Default Profile creation, consent, changed-file refusal, staging and guarded restore | [[file:automated/wb-session-protocols.log][Session Protocols verbose log]], test_session_protocols.InstallationTests | Synthetic plans and authorization; no real user consent inferred |
+| Pre-input guide order, passthrough, exclusions, nested Workspaces, timeout and recursion guards | [[file:automated/wb-session-protocols.log][Session Protocols verbose log]], test_startup_guide.StartupGuideTests | Fake native executables exercise routing; real PTY evidence is separate |
+| Normal-entrypoint activation, multiple registrations, concurrent edits and restoration | [[file:automated/wb-session-protocols.log][Session Protocols verbose log]], test_codex_entrypoint.EntrypointTests | Temporary entrypoint fixtures; does not modify the production entrypoint |
+| Receipt-checked notice, text widths, terminal controls and language presets/translation disclosure | [[file:automated/wb-session-protocols.log][Session Protocols verbose log]], test_parking_text.TextNoticeTests | Renderer/helper checks; no live Conversation closure certified |
+| Declarative staging, changed source/audit/native-config rejection, exclusions and restore | [[file:automated/wb-plugin-installer.log][Installer verbose log]], test_plugin_installer.InstallFixture | Generic Installer only; no all-five native cold install |
+| Actual normal Codex starts with guide before input and retains it | [[file:runtime/normal-codex.json][Native PTY record]], [[file:runtime/english-normal-codex.json][English-locale PTY record]] | Installed 0.4.6, Codex 0.167.2 in Docker/Linux; zero task prompts |
+| Selected hooks enabled and trusted in fresh native inspection | [[file:runtime/hook-trust.json][Hook inspection record]] | Selected structured result after individual UI review; no trust-all or manual trust-data edit |
+| English/Korean choices, recovery content before retained task, no repeated full summary | [[file:runtime/english-korean-workflows.json][Structured model-workflow evidence]] | Synthetic Cedar/alpha; selected checks and visible responses, not a full transcript |
+| Current-plan comparison and English stale-plan recheck | [[file:runtime/approval-comparison.json][Approval comparison]] | An initial English miss is retained; no install/approval occurred |
+| English once plus recent Korean/German; English-only en | [[file:runtime/notice-languages.json][Language checks]], [[file:runtime/notice-preview-en.txt][en]], [[file:runtime/notice-preview-ko.txt][ko]], [[file:runtime/notice-preview-de.txt][de]] | Labelled previews; no save/park/close |
+| Reconnection in the user's environment | [[file:runtime/user-reconnection.json][User confirmation record]] | User-confirmed; no raw command log supplied or independent observation claimed |
+
+Full test identifiers and source locations are in
+[[file:automated/test-inventory.json][the case inventory]]. For example, the logs distinguish
+=test_unbound_hooks_list_profiles_without_opening_owner_records=,
+=test_successful_guide_precedes_exec_and_keeps_native_context_options=,
+=test_no_approval_means_no_activation= and
+=test_source_change_blocks_staging_before_any_consumer_write=.
+
+* New suite execution, source pinning and reproduction
+[[file:automated/run.json][Run metadata]] records exact argv, UTC start/end times, process exit codes,
+durations and log hashes. The logs are the unchanged merged stdout/stderr of a
+new capture on 2026-11-12, with one verbose result per test. Earlier reports
+recorded passing suite totals but did not retain complete per-test suite output
+as files. These are newly captured rerun logs, not reconstructed historical logs.
+
+The source fixture run used Session Protocols 0.4.7 and Installer 0.2.2 in a
+temporary copy, with Python bytecode generation disabled. Tests do not start
+model turns. [[file:automated/source-manifest.json][Source manifest]] pins the package file bytes and records Git HEAD;
+HEAD alone does not identify any uncommitted source changes. The two logged
+processes exited successfully. Suite totals in run metadata are supplementary
+bookkeeping, not the basis for broader completion claims.
+
+From the collection root, reproduce the fixture suites with:
+#+begin_src sh
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s wb-session-protocols/tests -v
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s wb-plugin-installer/tests -v
+#+end_src
+
+Run against the manifest-matching source to compare like with like. The original
+captured environment was Codex CLI inside Docker sandbox, Linux/POSIX; the exact
+Python version and architecture are recorded in run.json. No external testing
+framework is required for these unittest suites.
+
+* Existing native and model evidence
+The native and English/Korean checks predate this suite-log capture; their
+original observation times are retained. They used installed Session Protocols
+0.4.6, while the latest source instructions are 0.4.7. The seven runtime Python
+files were compared again and match; [[file:runtime/editions.json][edition/hash evidence]] records that distinction.
+Matching runtime code does not mean revised source skills were installed.
+
+PTY JSON retains observed screen/scrollback with private Workspace paths and
+Profile labels replaced by placeholders. Model evidence exports selected
+structured checks and visible synthetic responses; it omits private owner
+records, raw prompts, hidden reasoning, tool transcripts and usage counters.
+Each derived agent record identifies its local source and original SHA-256.
+Those local source files are not required to read this bundle and are not
+included as public private-session dumps.
+
+The later user reconnection confirmation completes that user check. It is
+separate from the PTY check, which did not itself perform host reconnection.
+Statements inside older PTY limits describe the scope at the time of that run.
+
+* Material limits
+- English and Korean whole-collection cold intake each stopped after 240 seconds
+  before the final approval question; a clean end-to-end install is unverified.
+- No full German model conversation, sandbox recreation or cross-environment
+  startup verification is established by this bundle.
+- The 60-second transition to individual questions is specified in instructions;
+  the live wait/transition was not exercised in the prepared-plan comparison.
+- Native hook trust was checked separately; fixture success does not replace
+  individual trust or deployment checks.
+- Live parking/Conversation closure, every cold-resume/compact/fork combination,
+  cumulative obligation recall and proposed adaptive checkpoints remain outside
+  these success claims.
+- No new model-performance, token-cost or subscription-usage savings were measured.
+
+* Integrity and publication status
+[[file:CHECKSUMS.json][Artifact checksums]] detect changes relative to this bundle's manifest. They are
+not a signature or independent certification. No new dependency, runtime code,
+native configuration or consumer Profile data is added by these evidence files.
+Keeping this directory in a public source tree does not itself upload a release,
+push a commit or establish a hosted publication.
+
+AI-generated scope/interpretation text prepared with OpenAI Codex. Exact author
+model variant was not independently verified. Suite .log files are captured
+process output; derived JSON is labelled as selected/redacted evidence.

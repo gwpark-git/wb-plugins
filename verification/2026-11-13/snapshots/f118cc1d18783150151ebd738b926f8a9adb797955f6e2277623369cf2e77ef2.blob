@@ -1,0 +1,331 @@
+#+title: wb Session Protocols — explicit installation and removal
+#+date: 2026-11-12
+#+language: en
+
+Use *Profile* for the persistent record/work grouping, *Connection session* for
+the connection through =sbx run= and *Conversation/Thread* for a Codex chat.
+Non-English instructions retain English labels; see [[file:TERMINOLOGY.org][canonical terminology and
+the recorded communication correction]]. Do not use "session start" without
+identifying which startup and display result is meant.
+
+* Execution environment and pre-input guide
+This project runs *Codex CLI inside a Docker sandbox (Linux/POSIX)*. Different
+environments can require different launch commands, binary paths, terminal
+behavior and reconnect integration; verify the actual destination.
+Source 0.4.7 defaults to =--startup-integration auto= when =startup_summary= is
+selected. In the recognized Docker sandbox its reviewed plan includes activating
+the normal =codex= entrypoint for this Workspace. The installer agent must run
+the emitted =next_entrypoint_commands= and verify =codex= in a real PTY before
+reporting completed Connection-guide setup. The guide uses inline mode to retain
+scrollback and leaves Profile/parking hooks active. A host =sbx run= reconnect is
+a separate check; its success is not inferred from local PTY output.
+Read [[file:STARTUP_GUIDE.org][startup-guide content, launch-path integration and zero-input acceptance checks]].
+
+* Completion means configured and verified connection and Profile behavior
+Native package installation and skill discovery alone do not enable Profile
+automation. Inspect the consumer's current =enabled_features= and selected
+events before reporting completion. Empty features, an empty native hook list
+or untrusted handlers are incomplete setup, even when plugin installation
+succeeded. Keep those states separate in the installation report. For selected
+=startup_summary=, also distinguish staged launch files, activated normal
+entrypoint, observed pre-input Connection guide and Profile recovery summary.
+An unrecognized environment remains INCOMPLETE pending its actual entrypoint
+adaptation; do not replace that work with a manual command and call it complete.
+
+Version 0.4.0 adds =startup_summary=. Its =SessionStart= and =UserPromptSubmit=
+handlers guide the agent to show the confirmed Profile's previous work,
+decisions, open items, next action and recovery link. The summary comes from
+the owner's existing handoff; the hook does not run a second model or generate
+an unsaved conversation summary. An unbound chat chooses its profile first;
+the agent shows the summary immediately after binding. A resumed bound chat
+gets its Profile recovery summary in the first response. Do not repeat it on every prompt or resume
+historical work merely because it appears in a record.
+
+Source 0.4.2 moves the exact installer-managed Profile entry to the beginning
+of AGENTS.md during both installation and upgrade. Verify it is first and
+unique, with all unrelated instruction bytes preserved. Unbound hooks must
+supply the actual profile names (or none); bound hooks supply checked recovery
+paths and explicit failures. The agent presents this entry before GitHub or
+other task guidance. This does not reorder native client banners or turn hook
+context into a rendered assistant message. See [[file:STARTUP_FIX.org][repair and end-to-end acceptance]].
+
+* Review and ask before changing the environment
+Source 0.4.3 initializes =wb_plugins_management= on a first installation when
+the configured registry has no profiles. Its registry entry and minimal owner
+guide are included in the reviewed plan and created only on apply. The user
+does not need to supply a first profile name. Existing profiles and thread
+bindings are preserved; upgrades do not seed a profile. Initialization does not
+bind the installation conversation, fabricate a handoff or grant hook trust.
+Unbound conversations still select a profile before work.
+
+Inspect the package, manifests, selected hooks and the user's existing records.
+Explain workspace scope: the policy applies to chats under the configured
+workspace, not to every unrelated client/account conversation. The initial
+profile question occurs before the agent works on the first submitted request;
+no automatic model Conversation is started on opening a blank CLI. With
+=startup_summary=, a local Connection guide is printed through the verified
+startup entrypoint; native hook context and Profile recovery remain separate.
+
+First compare the candidate revision with the installed edition and preserve
+newer source changes. Use the actual source version, not an old cached copy.
+After preparing the concrete plan below, ask only for feature choices not
+already covered by the user's request. Recommend =profile_gate,startup_summary,parking=. Offer
+=end_receipt= separately: it records an actual native end event but cannot
+recover unsaved semantic work. Explain any exact existing-hook replacement.
+Do not treat silence, a preselected UI option or this document as user consent.
+
+** Consolidated approval or individual questions
+Once a concrete reviewable plan exists, show the selected hooks, Profile defaults,
+storage/configuration writes, sandbox entrypoint change, native commands and
+restoration limits together. Offer: "Approve all of these listed settings at
+once?" The default is *No — ask individually*. An explicit Yes covers only the
+displayed final plan; retain the actual answer and its plan digest. Do not
+include unlisted optional accounting, events or broader environment changes.
+
+An explicit No switches to the required individual questions. If the offer is
+unanswered for 60 seconds, the agent switches to individual questions;
+this changes the question flow only. Silence, the default No and elapsed time
+do not approve, reject or activate individual settings. Obtain actual answers
+for missing choices before installation or trust changes. Existing explicit
+authorization persists and must not be requested again as a formality.
+
+Consolidated user authorization does not bypass native controls. The agent still
+reviews/trusts each selected hook using the supported individual-item UI and
+records the fresh runtime result.
+
+* Prepare a concrete plan
+Resource accounting and periodic semantic checkpoints are currently a
+[[file:RESOURCE_RECORDING.org][proposed opt-in extension]], with a concrete Off / metrics-only /
+metrics-plus-checkpoints installation question. They are not implemented 0.4.x
+feature flags. A later implementation must obtain that separate explicit choice
+and show its exact events, thresholds, real-conversation minimum, permitted
+automatic spacing bounds and local writes before activating them;
+do not infer approval from profile/parking selection or this proposal.
+
+Run with the target workspace and selected features:
+#+begin_src sh :eval never
+python3 -B scripts/install.py plan --workspace /path/to/workspace --features profile_gate,startup_summary,parking
+#+end_src
+
+The command prints a read-only JSON plan. Save it outside the distributable.
+Defaults use =.session-protocols/= for records and JSON registry/bindings.
+Existing installations can instead pass =--registry=, =--registry-format org=,
+=--bindings=, =--profiles-root= and repeated =--exclude= paths. Org registry
+support preserves an existing named-profile table and explicit bindings;
+it does not crawl researcher trees.
+Use =--startup-guide RELATIVE_JSON= for a custom curated overview and optionally
+=--native-codex /actual/native/codex= for its launch target. The guide is seeded
+only when absent and retained on upgrade/restore. Edited project launchers are
+preserved as integration conflicts. Default =--startup-integration auto= plans
+the normal entrypoint in the recognized Docker sandbox. The activation step is
+returned after staging as =next_entrypoint_commands=; run it as part of setup.
+=--startup-integration project= is an explicit opt-out using the local-only
+command. Explain its different startup route before selection. Use
+=--codex-entrypoint= and =--entrypoint-root= only for inspected, reviewed custom
+paths; regular executables and unowned launchers need explicit integration.
+With no profiles, the default is stored under the configured =--profiles-root=
+and registered in the selected JSON or Org registry. Empty JSON registry metadata
+and existing Org text are preserved. An existing unregistered default-profile
+directory is a conflict to inspect, not permission to overwrite its contents.
+
+If replacing a known legacy hook, pass its complete =--replace-hook-command=
+as an argv value. Exactly one matching handler must exist. Unrelated hooks and
+the separate startup launcher are preserved. The plan shows that migration.
+
+The plan includes package source hashes, exact file baselines/changes, selected
+features and ordered native installation commands. Before presenting it, compare source/audit hashes, each planned Workspace file
+baseline (including AGENTS.md) and the native/entrypoint baselines with current
+state. Re-plan changes while preserving later edits and existing authorization;
+show the current plan path/digest with the hook source.
+The default =--native-manifest codex-compat= stages the Codex manifest and
+omits root =plugin.json= from the installed snapshot only. In the tested
+0.167.0/0.167.2 environment, the portable root was discoverable as a plugin but
+its bundled hook list was empty; the compatibility-only snapshot exposed the
+plugin hook for normal individual review. The source package keeps both
+manifests. Use =--native-manifest portable= only after separately verifying
+hook discovery on the target runtime. This is an observed compatibility limit,
+not a diagnosis of the client's internal parser.
+Obtain a real answer, then create an approval JSON outside the package:
+#+begin_src json :eval never
+{
+  "approved": true,
+  "plan_sha256": "digest from the final reviewed plan",
+  "features": ["parking", "profile_gate", "startup_summary"],
+  "user_decision": "actual explicit user answer"
+}
+#+end_src
+
+A different feature choice requires a matching plan; source/file changes after
+planning require re-planning. Never manufacture the user_decision. Archive
+private plan/approval receipts in the consumer workspace, not the source package.
+
+* Stage, install and trust
+#+begin_src sh :eval never
+python3 scripts/install.py apply --plan /path/to/plan.json --approval /path/to/approval.json
+#+end_src
+
+The installer stages a package snapshot, selected hook definitions, a local
+marketplace entry, project plugin config, workspace settings and a managed
+AGENTS.md instruction block. It preserves explicit thread bindings and records.
+Default =--hook-delivery project= registers the selected handlers in the
+workspace's .codex/hooks.json, pointing at the versioned plugin snapshot.
+The installed plugin's own hook file is empty in this mode, so handlers run
+once. Their native source is project; the package/installer still owns their
+code and migration. Unrelated project handlers are preserved.
+The immutable =hooks/setup-hooks.json= keeps the selected-handler source template
+separate from that effective hook file. An installed helper can therefore prepare
+another consumer's selected hooks even when its own native hook file is empty.
+Older source layouts fall back to =hooks/hooks.json=; an already-empty legacy
+snapshot needs an updated source/template before setting up a new consumer.
+
+The actual 0.167.x trial repeatedly showed native plugin-bundled hooks as
+Trusted in /hooks while a fresh runtime reported modified, including after
+individual reapproval. The project adapter uses the supported project-hook
+trust workflow and avoids claiming that the bundled path is active.
+=--hook-delivery plugin= remains an explicit alternative for a runtime on
+which bundled-hook trust is independently verified. Do not bypass trust or
+hand-edit the trust store to force either mode.
+It also retains pre-install bytes and a receipt for guarded restoration. A
+managed-file write failure attempts restoration of completed writes, preserves
+later edits and records failure.json; this is not a crash-proof transaction.
+An interrupted staging operation retains its plan/original bytes for recovery.
+
+STAGED is not a claim that the native client installed/trusted the plugin. Run
+the exact native commands printed by the installer, in order, from that workspace:
+first =codex plugin marketplace add WORKSPACE --json=, then
+=codex plugin add SELECTOR --json=. Merely writing a local catalog does not
+register it with the native client. Marketplace registration, cached plugin
+installation and trust use the current CODEX_HOME, while the handler's behavior
+is inactive outside explicitly configured workspaces. The local catalog name
+must be unique in that CODEX_HOME; resolve a collision before installation.
+For selected =startup_summary=, also run every =next_entrypoint_commands= argv
+returned by apply. This activates the reviewed sandbox entrypoint and records an
+activation receipt. Do not leave this work to the user by merely printing
+=python3 .codex/session-protocols/launch.py=. Privileged writes inside the sandbox
+must match the plan; they do not authorize a change on the host. Preserve the
+original native binary and other Workspace registrations.
+
+Then inspect =/plugins= and =/hooks=. Review/trust only this plugin's selected
+handlers using the supported individual-item UI. No trust bypass or fabricated
+trust-store entry is permitted. Record the real install and trust outputs.
+
+Check separately: plugin discovery, native install state, selected handler trust,
+unbound versus confirmed Thread context, Connection-guide output, Profile recovery summary, Profile saving, parking verification,
+and terminal text output (plus optional legacy PNG when requested). A synthetic fixture is not a real researcher handoff.
+A model conversation, actual task archive and host reconnect are separate
+end-to-end checks; disclose when they have not been performed.
+
+For a selected =startup_summary= feature, verify both native =SessionStart=
+and =UserPromptSubmit= events. Use =session_protocols.py --workspace ROOT
+startup --thread ID= with the actual runtime identity: an unbound result lists
+profile choices without reading their handoffs; a confirmed result names only
+that owner's guide and latest linked handoff. Then verify that the agent reads
+those files and shows the summary, rather than merely acknowledging a binding.
+Also check a profile with no prior handoff and that repeated prompts do not
+repeat the summary. Report helper fixtures, hook execution and live model
+behavior as distinct checks; do not pass one off as another.
+In Docker, use the installed normal =codex= entrypoint in a zero-input PTY and
+terminal-emulator check to verify guide order, retained scrollback and native
+readiness. A chat shell-command runner may lack a TTY: the agent must allocate
+one, rather than treat "stdin is not a terminal" as successful verification or
+ask the user to repeat the same command in chat. Plain renderer output proves
+content only. Host reconnect and other environments remain separate checks.
+
+* Remove or roll back
+Use the installation receipt and first inspect later edits. Explicitly requested
+configuration restoration is:
+#+begin_src sh :eval never
+python3 scripts/install.py restore --receipt /path/to/receipt.json --confirm
+#+end_src
+
+The command refuses to overwrite any managed file changed since installation.
+It restores original configuration bytes and retains both profile data and the
+package snapshot. If the plugin was natively installed, use the printed native
+remove argv for this plugin only. The initialized default guide and registry
+also remain, including later user edits or added profiles.
+Remove a retained snapshot later only within
+explicit cleanup scope. Never delete owner records to uninstall a plugin.
+Native marketplace registration remains until separately removed; inspect its
+other entries before removing a shared catalog.
+
+If an entrypoint activation receipt exists, restore/deregister its reviewed
+Workspace registration through the entrypoint helper as part of removal. Retain
+other registered Workspaces and later edits; the original symlink is restored
+only when no registration remains. Workspace configuration restoration alone
+does not prove sandbox entrypoint restoration. Keep its separate receipt and
+report any pending privileged restoration explicitly.
+
+* Update an installed package
+The package ID is =wb-session-protocols=. Configuration/record schemas and
+=.codex/session-protocols.json= retain their compatibility names. The installer
+derives new catalog entries, native selectors and versioned package destinations
+from the actual manifest name. Its ordinary upgrade path preserves identity;
+renaming a legacy installed identity requires a separately reviewed migration.
+
+If that migration intentionally keeps an existing trusted project adapter, retain
+its exact handler bytes and immutable source snapshot, suppress duplicate bundled
+hooks in the new installed package, and record the actual adapter edition. Verify
+the new native identity and effective handler state separately, then retire the
+old native entry. A newly changed hook definition still requires normal individual
+review/trust. Never overwrite trusted old code to conceal a hook change.
+
+Keep the prior installation receipt and prepare a new-version plan with
+=--upgrade-from /path/to/prior/receipt.json=. This preserves the current
+consumer registry, bindings, exclusions, selected features and unrelated AGENTS
+text. The new snapshot and older snapshot remain separate. A conflicting
+marketplace entry or edited managed instruction block requires explicit
+integration instead of replacement. Feature additions require a separately
+reviewed choice; an update does not silently add the optional end event.
+
+Apply with the actual installation/update authorization and the new plan digest,
+then run its native commands. Check the native reported version and review the
+updated hook individually; earlier trust is not evidence for changed code.
+The plan includes the exact selected hook configuration, with the package
+version in its displayed status. Staging uses that reviewed configuration.
+This makes a new release a changed native hook definition requiring review.
+During the 0.167.x installation trial, the UI retained a Trusted label after
+a code-only update while a fresh runtime reported modified. Versioned hook
+definitions and fresh runtime verification are therefore both required; a UI
+label alone does not establish active execution.
+The installed compatibility snapshot can run its own installer using its Codex
+manifest even though root plugin.json is intentionally omitted.
+
+* Parking check evidence
+After saving and performing the agent's checks, write a consumer-local JSON:
+#+begin_src json :eval never
+{
+  "verification": {
+    "owner_links_checked": true,
+    "task_jobs_accounted_for": true,
+    "startup_guide_available": true
+  },
+  "blocking_issues": [],
+  "evidence_paths": ["actual/path/to/HANDOFF.org"],
+  "ui_closure_requested": true
+}
+#+end_src
+These fields attest to performed checks. Use actual evidence paths and facts,
+then run =session_protocols.py --workspace ROOT park --thread ID --receipt
+RELATIVE_RECEIPT --checks-file RELATIVE_CHECKS=. The helper checks saved-file
+identity and the owner link and synchronizes receipt/index state; it cannot
+perform the agent's semantic job-accounting review. The notice renderer checks
+the saved-file hash again before issuing the notice. Terminal text is the default;
+use =--format text --output NOTICE.txt --language TAG=, optionally with =--columns N=.
+Choose TAG from recent substantive user prose or an explicit language preference.
+It displays a parking sign and car before the recovery path, English and the
+recent language. English appears once. English/German/Korean use bundled presets;
+other languages require a matching local =--translation-file= and visibly carry
+=AI-generated translation=. See [[file:README.org][notice language and translation-file format]].
+PNG remains an optional legacy format, with separate Pillow/font dependencies.
+
+* Official references
+- [[https://developers.openai.com/plugins/build/plugins][Plugin manifests, local marketplaces and lifecycle hooks]].
+- [[https://developers.openai.com/codex/hooks][Hook events, trust and output semantics]].
+- Installed =codex plugin add --help= establishes native command availability;
+  runtime version and observed support must accompany actual installation claims.
+
+* Documentation provenance
+AI-generated text.
+Documentation revision tool: OpenAI Codex; exact revision model unverified, 2026-11-12.
+Earlier recorded revision model: OpenAI =gpt-6.1-sol=.
+Original generation model: not recorded per file before this revision.

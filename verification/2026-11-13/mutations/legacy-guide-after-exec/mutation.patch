@@ -1,0 +1,19 @@
+--- baseline/scripts/launch_codex.py
++++ mutant/scripts/launch_codex.py
+@@ -86,14 +86,14 @@
+             )
+             if not result.stdout.strip():
+                 raise ValueError("Empty guide")
+-            sys.stdout.write(result.stdout)
+-            sys.stdout.flush()
+             if "--no-alt-screen" not in forwarded:
+                 forwarded.insert(0, "--no-alt-screen")
+         except (OSError, ValueError, subprocess.SubprocessError):
+             print("Startup guide unavailable; continuing to Codex.", file=sys.stderr)
+     # Existing SessionStart/profile/parking handlers and persisted trust stay active.
+     os.execv(native, [native, *forwarded])
++    sys.stdout.write(result.stdout)
++    sys.stdout.flush()
+ 
+ 
+ if __name__ == "__main__":

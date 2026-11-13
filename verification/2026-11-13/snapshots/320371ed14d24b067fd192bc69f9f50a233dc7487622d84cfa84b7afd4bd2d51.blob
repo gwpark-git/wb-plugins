@@ -1,0 +1,82 @@
+#+title: Local evidence contract and mechanical checker
+#+date: 2026-11-13
+#+language: en
+
+* Purpose and result boundary
+The optional =scripts/check_evidence.py= checks a declared evidence record,
+referenced paths, byte hashes and typed claim support. It does not execute tests,
+parse arbitrary logs as semantic truth, independently observe execution or judge
+whether the written oracle is effective. All records remain attestations needing
+substantive review. =CONSISTENT= is not a product PASS, release-ready decision,
+security certification or user approval. Its exit code describes the checker.
+
+Run from a reviewed copy with an explicit local evidence root:
+#+begin_src sh :eval never
+python3 scripts/check_evidence.py --root /path/to/evidence-root --manifest evidence.json
+#+end_src
+The manifest and all declared source/log/snapshot files must be inside that root.
+The helper requires Python 3.11+ and POSIX directory-fd/no-follow file support.
+It prints JSON to stdout and does not write, execute, download or upload.
+It rejects unsafe referenced paths and child symlinks. The explicitly selected
+manifest is read first to learn its declared exclusions; those exclusions apply
+before referenced source/log/snapshot files are opened. A manifest excluding
+itself is rejected as a scope contradiction, after its declaration is read.
+Keep private evidence in a consumer-local root. A caller chooses
+where to retain stdout; no output path or persistence is implied by invocation.
+
+* Format
+Schema identifier: =wb-test-protocols.evidence.v1=.
+- =exclusions=: consumer-selected relative paths that must not be read.
+- =sources=: unique id, edition and a bounded file map of path/sha256 entries.
+  This is a declared scoped source set, not an automatic whole-repository audit.
+- =runs=: unique id, kind, source ID, environment, status and, when executed,
+  argv, a log path/hash and before/after executed-copy snapshot maps.
+- =cases=: unique id, observable contract, independent oracle description,
+  plausible failure example, declared status and run IDs.
+- =claims=: unique id, statement, source ID/edition, required environment,
+  declared status and nonempty requirements pairing a case ID with a kind.
+
+Kinds are =unit=, =fixture=, =native=, =model= and =user_report=. They are not
+ordered levels. Each case/kind requirement needs its own matching source,
+edition and environment support; native evidence for one case cannot be pooled
+to promote another fixture-only case.
+
+Statuses preserve =PASS=, =FAIL=, =ERROR=, =TIMEOUT=, =INCOMPLETE=, =NOT_RUN= and
+=SKIP=. A missing required dimension must not silently become PASS. A user report
+uses its actual confirmation record; do not invent process argv or executable
+snapshots. A NOT_RUN/SKIP record cannot contain argv, log or snapshot execution
+fields; put a planned command in notes instead. No execution is inferred.
+Use the explicitly =NOT_RUN= [[file:../assets/evidence.example.json][example]] to learn the field structure, not as
+completed evidence. No example template grants authorization.
+
+* Executed-copy snapshot
+For executable runs, each before/after entry identifies =source_path= (a file
+from the selected source map), =path= (the retained executed-copy file inside the
+root) and =sha256=. Retain an exact copy of the executed edition. Compare source,
+before and after maps, including the test/oracle files in the selected scope.
+Declare intentional transformations as a distinct source edition. A snapshot
+created after the fact is not an independently witnessed execution attestation.
+
+Record commands, times and runtime details with the log even where a helper
+checks only their declared metadata. A process exit code or text PASS can be
+fabricated; file/hash consistency cannot prove that either was honestly recorded.
+Review source-map completeness and run/log correspondence separately.
+
+* Failure handling and efficient use
+The checker rejects ambiguous/duplicate identity and unsupported PASS claims,
+bad references, inconsistent source/environment/edition support and invalid file
+integrity. Nonpassing outcomes remain visible, with missing support reported as
+gaps. A well-formed incomplete record can be mechanically consistent while its
+behavior claim remains incomplete. Inspect declared statuses and gaps alongside
+the top-level structural result.
+
+Do not rewrite hashes or historical outcomes to obtain a clean report. Create a
+new run/candidate after a correction and retain the failure. Limit logs to
+relevant public-safe material; use original timestamps and label derived exports.
+The helper limits JSON input to 256 KiB, a referenced file to 8 MiB and total
+unique-file reads to 32 MiB; record lists are bounded. It has no hidden
+model/service dependency.
+For exact accepted fields and limits, consult the reviewed checker of the named
+package edition; changing executable validation requires affected unit tests.
+
+AI-generated text. OpenAI Codex, 2026-11-13; exact model variant unverified.

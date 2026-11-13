@@ -1,0 +1,26 @@
+{
+  "schema": "agent-plugins.security-intake-attestation.v1",
+  "protocol": "security-intake",
+  "protocol_edition": "0.1.0",
+  "protocol_path": "/consumer/reviewed-wb-security-intake/skills/security-intake/SKILL.md",
+  "protocol_sha256": "REPLACE_WITH_ACTUAL_SHA256",
+  "reviewer": "ACTUAL_REVIEWER_AND_EXPOSURE",
+  "review_record": "/consumer/reviews/PRE_REVIEW.org",
+  "review_record_sha256": "REPLACE_WITH_ACTUAL_SHA256",
+  "packages": [
+    {
+      "name": "example-plugin",
+      "version": "0.1.0",
+      "source_tree_sha256": "FROM_INVENTORY",
+      "inspected_paths": [
+        "plugin.json",
+        ".codex-plugin/plugin.json",
+        "skills/example/SKILL.md"
+      ],
+      "disposition": "READY_WITH_LIMITS",
+      "limitations": [
+        "ACTUAL_UNREAD_SURFACES_OR_VERIFICATION_LIMITS"
+      ]
+    }
+  ]
+}

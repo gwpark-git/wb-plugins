@@ -1,0 +1,52 @@
+#+title: Test-design discussion and inspector dispositions
+#+date: 2026-11-13
+#+language: en
+
+* Participants and actual exchange
+The user requested complementary software release/test-design agents and a
+separate strict inspector. AI roles were release-evidence designer, unit-test
+designer and skeptical inspector, coordinated by a source integration writer.
+They share parent context/model lineage. Separate critique/probes are useful,
+but agreement is not an external audit or user release authorization.
+
+First findings were retained locally before the reciprocal discussion. The
+designers and inspector directly exchanged questions/replies; the table records
+substantive dispositions rather than votes or a fabricated consensus.
+
+| Inspector challenge | Designer/coordinator response | Result and limit |
+|---------------------+-------------------------------+------------------|
+| The final stdout after a returning exec mock cannot prove output/flush order | Observe guide and final flush at exec, then raise a dedicated nonreturning sentinel; separate argv preservation | Baseline passes; flush removal and late output fail at intended assertions; late output passes the legacy oracle |
+| Width sweep shares the production width calculation as its oracle | Add hand-fixed ASCII/CJK/combining vectors; retain sweep as a renderer regression check | len-based fault rejected; no universal terminal-width claim |
+| More assertions/tests can add cost without independent contracts | Split independent failure causes, keep rejection plus no-write together | No one-assertion quota or mechanical rewrite of every test |
+| Original source hashes do not identify the executed copy | Compare intended source with actual copy immediately before and after execution | Retained maps/bytes/log metadata; timing remains an attestation requiring review |
+| One native record can be incorrectly pooled across unrelated cases | Require a case/kind pair with matching source, edition and environment for each declared claim | Unrelated/user-report promotion rejected by named cases and inspector probes |
+| Empty requirements or a failed support run could falsely justify PASS | Reject vacuous maps/requirements and unsupported PASS; preserve non-PASS statuses | Duplicate/empty/failure probes rejected |
+| NOT_RUN still accepted execution snapshots and logs | Reject argv/log/snapshot for NOT_RUN/SKIP, use notes for planned commands | Final direct probe and separate suite confirm the correction |
+| Pathological JSON was rejected correctly, but the test required one parser error subtype | Accept the structured type/json rejection contract; keep bounded exception handling | Incorrect oracle corrected; intermediate failure preserved |
+| A syntactically consistent fabricated native story can pass the checker | Retain the counterexample and explicit output/skill/doc limitations | CONSISTENT remains internal consistency, never fact verification or release approval |
+| Exclusion declarations are known only after reading the manifest | Document the bootstrap input boundary; reject self-exclusion contradiction | Referenced artifacts checked before opening; do not claim an unread manifest exclusion |
+
+* Inspector operation retained in the protocol
+Prioritize at most a few high-impact changed contracts per pass. Give a concrete
+wrong implementation, evidence promotion or missing observation and the minimum
+repair. The proposer responds with evidence, oracle repair or narrowed scope.
+Preserve objections, replies, actual checks and dispositions. Use bounded
+reciprocal discussion plus a targeted final check; a round limit cannot approve
+an unresolved material failure. Block only the affected unsupported claim and
+continue unrelated authorized work.
+
+Avoid numeric pass targets, mandatory repository-wide mutation campaigns,
+standing agent panels, repeated whole-suite runs after unchanged code and new
+model/monitoring services. This is the useful skeptical method extracted from
+the actual review, not an installation or professional certification requirement.
+
+* Final recheck
+The separate inspector directly reran typed/hash/status misuse probes and an
+affected checker suite from a retained copy. It separately read the designer's
+mutation source/logs; it did not claim to rerun those mutation scenarios itself.
+The reviewed final source checker/test identities are retained in
+[[file:inspection/checker-suite.result.json][independent execution metadata]]. No material blocker remained for this
+bounded source-package and representative test-refinement scope.
+
+AI-generated review summary. OpenAI Codex, 2026-11-13; exact model variant
+unverified. This public-safe summary omits private project history and raw chat.

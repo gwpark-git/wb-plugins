@@ -1,0 +1,63 @@
+#+title: wb Plugin Installer — explicit installation and bootstrap
+#+language: en
+
+* Initial bootstrap
+Review this package's manifest pair, skill, installation reference and helper
+before the first invocation. Use the installed wb Security Intake skill, or review
+an inert wb Security Intake source as explained in the
+[[file:references/installation.org][procedure]]. Keep actual review/authorization
+evidence outside this distributable. The bootstrap uses reviewed source because
+the installer cannot already be installed before its first installation.
+
+This package has no hooks/MCP server/app or automatic setup script. The helper
+runs only when invoked. It can stage wb Security Intake, wb Plugin Installer and other
+reviewed declarative plugins in one authorized batch, using the inventory,
+edition-bound audit, plan and stage commands in the reference. Then execute the
+printed native argv under the selected CODEX_HOME, verify a fresh runtime and
+exercise the installed entrypoint. Do not claim the helper staged/installed
+itself merely from copying this folder.
+
+Source 0.2.2 clarifies the installation dialogue and completion checks. Prepare
+the concrete combined change list before offering consolidated approval;
+default =No — ask individually=. After 60 seconds without a reply, change to
+individual questions only. No timeout or preselected option supplies consent.
+Preserve prior explicit authority and bind actual replies to the final plans.
+See [[file:references/installation.org][the approval interaction and active-setup checks]].
+
+When installing the collection, the four declarative packages and wb Session
+Protocols have separate plan scopes. Explain their hook selections consistently;
+the declarative plan's empty hooks do not mean the selected active setup has
+none. Complete its emitted native and startup-entrypoint activation commands,
+supported individual hook trust and actual terminal checks. Routine activation
+must not be handed back as a manual launcher command after claiming completion.
+The current environment is Codex CLI inside a Docker sandbox (Linux/POSIX);
+other environments may require different execution/reconnect integration.
+
+* Native collection installation
+After the same source review and actual authorization, a consumer may use its
+existing reviewed catalog directly instead of staging a new one:
+#+begin_src sh :eval never
+codex plugin marketplace add /path/to/wb-plugins --json
+codex plugin add wb-plugin-installer@wb-plugins --json
+#+end_src
+Use the actual catalog identity and explicit CODEX_HOME. Registration and
+enablement are native user-scope effects, not guaranteed project isolation.
+Review/install wb Security Intake as the audit dependency within authorized scope;
+no hook selection is needed for these declarative packages. Keep state/evidence
+separate and perform the same fresh-runtime and installed-entrypoint checks.
+
+* Removal and upgrades
+Removal of this native plugin uses its actual selector, for example:
+#+begin_src sh :eval never
+codex plugin remove wb-plugin-installer@wb-plugins
+#+end_src
+The helper's guarded restore handles staging only, not native removal. Preserve
+consumer records and unrelated plugins/marketplaces. Review a changed edition
+and its migration before updating; do not overwrite a prior snapshot or silently
+expand to hooks, services or unrelated settings.
+
+* Documentation provenance
+AI-generated text.
+Documentation revision tool: OpenAI Codex; exact revision model unverified, 2026-11-12.
+Earlier recorded revision model: OpenAI =gpt-6.1-sol=.
+Original generation model: not recorded per file before this revision.

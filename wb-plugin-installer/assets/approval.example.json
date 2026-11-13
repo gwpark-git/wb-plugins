@@ -1,0 +1,7 @@
+{
+  "schema": "agent-plugins.install-authorization.v1",
+  "approved": false,
+  "plan_sha256": "FROM_FINAL_PLAN",
+  "user_decision": "ACTUAL_USER_WORDS; DO_NOT_SUBMIT_THIS_TEMPLATE",
+  "authorization_source": "ACTUAL_MESSAGE_OR_RECORD_LOCATOR"
+}

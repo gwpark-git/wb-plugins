@@ -1,0 +1,179 @@
+#+title: wb Session Protocols
+#+date: 2026-11-13
+#+language: en
+
+Part of Workbench (=wb=), the project author's independent project.
+Package ID: =wb-session-protocols=.
+
+* Test contract revision 0.4.8
+Source 0.4.8 refines test contracts without changing runtime Python behavior.
+The launcher order test now observes guide write/flush at a nonreturning exec
+boundary, separate from argument preservation. Fixed ASCII/CJK/combining width
+vectors supply an independent oracle. Temporary single-fault experiments retain
+both intended assertion failures and the prior oracle's missed order defect.
+The reusable method is distributed separately as =wb-test-protocols= in the
+collection; that package is not a runtime dependency.
+For a standalone copy, the test method is optional and the package's own tests
+remain usable. Native installations retain their reviewed editions.
+
+Use *Profile* for a named group of work and recovery records. In other languages,
+retain the English name: 프로필(Profile), Profil (Profile). A sandbox connection
+is a *Connection session* and a Codex chat is a *Conversation/Thread*.
+[[file:TERMINOLOGY.org][Canonical terminology and the recorded "session start" communication correction]]
+distinguish these from the Project, Workspace and Docker sandbox.
+
+* Testing stage and planned optimization
+The project's current testing setup is GPT-6.1 Sol with Extra High (=xhigh=)
+reasoning effort. Profile recovery and handoff preparation can require lengthy reasoning and
+consume substantial time and usage allowance. Optimization is planned after
+the package has stabilized, with information preservation and reliable recovery
+taking priority. This describes the project's test setup; the package does not
+change the consumer's selected model or reasoning effort.
+See [[file:OPTIMIZATION.org][the preservation-first optimization plan]] for candidate changes,
+evidence limits and recovery checks required before implementation.
+
+* Connection and Profile behavior
+The current project runs *Codex CLI inside a Docker sandbox (Linux/POSIX)*.
+Other environments may require different execution, terminal and reconnect
+integration. Source 0.4.7 includes normal =codex= entrypoint activation in the
+default =--startup-integration auto= plan when =startup_summary= is selected in
+the recognized Docker sandbox. The installer agent must run the emitted
+=next_entrypoint_commands= and verify the actual =codex= route with a PTY.
+Providing a separate launch command is not completed default startup setup.
+The Connection guide prints curated local information before native startup and
+preserves scrollback using =--no-alt-screen=. A host =sbx run= reconnect remains
+a separate deployment check. See [[file:STARTUP_GUIDE.org][guide content, activation and launch-path checks]].
+
+Source 0.4.3 creates =wb_plugins_management= during initial installation if the
+workspace has no registered profiles. It provides a local owner guide with no
+invented history. Existing profiles/bindings and upgrades are preserved. The
+default is available for selection; creation alone does not bind a conversation.
+
+wb Session Protocols asks an unbound Conversation to choose a Profile or explicitly
+create a new named Profile before work. On a genuine closing request, its agent
+procedure saves the profile's decisions, work, checks and open items, verifies
+the recovery record, presents an English/recent-language notice and then closes the relevant
+task when supported. A confirmed Thread binding is reused without re-asking.
+
+Version 0.4.0 adds a visible Profile recovery summary. After Profile selection, or in the
+first response when resuming a confirmed Thread, the agent reads the owner's
+latest handoff and shows prior work/decisions, open items, next action and a
+recovery link in the user's language. It shows the summary once per conversation.
+The hook supplies context; opening a blank CLI does not start a model turn. The
+Connection guide uses local data rather than a model turn or every Profile's records.
+An installation with empty selected features or no trusted handlers provides
+skills only and must not be reported as active Profile automation.
+
+Source 0.4.2 places the installer-managed Profile entry at the start of
+AGENTS.md on both installation and upgrade, preserving other instructions.
+Unbound hooks supply actual profile names before asking for selection. Bound
+hooks supply the confirmed owner's current recovery paths after receipt/hash
+validation. The first task-related response starts with the Profile entry:
+profile choice when unbound, or the requested summary after confirmation.
+See [[file:STARTUP_FIX.org][startup repair, acceptance checks and UI boundaries]].
+
+Before a new installation, the agent presents a concrete change list and offers
+one consolidated approval. The default is *No — ask individually*. An unanswered
+offer may switch to individual questions after 60 seconds, but elapsed time is
+not consent and activates nothing. Existing actual approvals are retained.
+Native hook trust still uses supported individual-item review.
+
+* Terminal parking notice
+Version 0.3.0 makes plain terminal text the default. A parking sign and car
+appear first, followed by the recovery path and English plus the recent conversation language;
+the safe-close message concludes the output. Use a monospaced code block in
+chat. The drawing stacks on narrow terminals and sits side by side from 54
+columns; prose wraps by Latin/CJK display cells. Widths from 16 to 240 columns
+are accepted, with readable line lengths capped at 96 columns on wide screens.
+The default text renderer uses only the Python standard library.
+
+Preview the layout without declaring this conversation saved or closed:
+#+begin_src sh :eval never
+python3 scripts/render_parking_notice.py --workspace /path/to/workspace \
+  --preview --record-path README.org --format text --columns 32 --language ko
+#+end_src
+The example assumes README.org exists in the selected workspace. Real closure
+requires the checked PARKED receipt; use =--receipt RECEIPT --output NOTICE.txt=
+instead of preview mode. Existing notices cannot be overwritten. The installed
+lifecycle skill owns the complete save/check/display/close procedure.
+
+Source 0.4.1 selects the notice language with =--language TAG=. The agent uses
+the latest substantive user language or explicit preference. English appears
+once, followed by that language when different. English, German and Korean
+(=en=, =de=, =ko=; regional tags use the same presets) are bundled fixed texts.
+The CLI defaults to English when no language is supplied; it does not infer
+conversation language from environment locale or private transcript files.
+
+For any other language the agent provides a faithful local AI translation using
+=--translation-file PATH=. The JSON contains =language= matching TAG and nonempty
+=label=, =heading=, =body=, =safe= and =preview= strings translated from the
+English [[file:assets/notice-text.json][notice asset]]. The output visibly marks that block
+=AI-generated translation= in text, preview, optional PNG and its text companion.
+No extra model/API call is made by the renderer. Missing or mismatched
+translations are rejected without a notice; preset text cannot be overridden.
+Translation files follow the workspace/exclusion rules. Existing installed
+snapshots retain their own edition until separately updated.
+
+* Package and lifecycle
+
+The plugin is the installation/distribution unit. Its bundled skills describe
+the workflow; hooks supply lifecycle context or an optional end-event receipt.
+The package has no embedded personal profile, workspace-specific absolute path,
+transcript, research source, credential or external service. Installation
+settings supply the consumer's registry, bindings, record root and exclusions.
+
+[[file:INSTALLATION.org][Installation and removal]] require a reviewable plan and explicit hook selection.
+The installer stages only the chosen features and records the actual approval.
+Native plugin installation and individual hook trust remain distinct steps.
+Updates use the previous installation receipt, preserve consumer settings and
+retain versioned snapshots. The installed compatibility package can run setup
+without a portable root manifest. Version 0.1.1 also adds checked `park` state
+promotion and rejects a changed handoff when rendering a completion notice.
+Version 0.1.2 includes the package version in the exact planned/staged hook
+definition so updates receive native review even when a client retains an
+older trust label for an unchanged command template.
+Version 0.1.3 defaults to an installer-managed project-hook adapter after the
+actual 0.167.x runtime continued reporting bundled-hook trust as modified even
+after individual UI approval. The plugin remains the distribution/setup unit;
+the adapter references its versioned snapshot and suppresses duplicate bundled
+handlers. Native bundled delivery is an explicit, separately verified option.
+
+| Feature | Event | Effect |
+|---------+-------+--------|
+| profile_gate | SessionStart, UserPromptSubmit | Agent asks for existing/new profile before an unbound chat's work |
+| startup_summary | SessionStart, UserPromptSubmit; reviewed startup entrypoint | Local Connection guide before input; agent reads the confirmed owner's latest handoff for a Profile recovery summary |
+| parking | UserPromptSubmit | Agent saves/checks the confirmed Profile before live Conversation closure |
+| end_receipt | SessionEnd | Optional small event record; no semantic summarization or safe-close inference |
+
+Profile selection and Profile recovery summary share start/prompt handlers; parking uses
+the same prompt handler. Context guides the agent; it is not
+a hard permission boundary. A native end event cannot ask a user and keep a
+thread open. Abrupt termination does not guarantee a final handoff. There is
+no blocking Stop loop, initial model prompt or background monitoring service.
+
+The runtime helper and hooks require Python 3.11+ on a POSIX system (file locks
+use fcntl). Optional legacy PNG rendering additionally needs Pillow, Noto Sans CJK regular/bold
+and DejaVu Sans Mono fonts. The current renderer's font defaults are Linux
+paths; other platforms need font adaptation before claiming image support.
+Keep its text equivalent available when the client cannot display PNG inline.
+
+Portable root plugin.json and a Codex compatibility manifest are included.
+The local installer defaults to a compatibility-only snapshot because the
+tested 0.167.x runtime discovered hooks with that layout; portable-root
+installation showed the plugin but an empty hook list. Source manifests remain
+intact; the exact layout choice is part of the reviewed installation plan.
+Local runtime support is verified by the consumer's installation receipt.
+Official packaging documentation limits lifecycle-hook distribution by surface;
+this package is prepared for reviewed local installation, not public-directory
+submission or a claim of universal client support.
+
+Source 0.2.0 adopts the Workbench namespace and consolidated notices; Profile/Conversation behavior and record formats are preserved. Existing installed 0.1.3 remains a separate edition. Public release
+needs its own authorization/review and a verified runtime/OS support matrix.
+
+License and copyright notice: [[file:LICENSE][LICENSE]].
+
+* Documentation provenance
+AI-generated text.
+Documentation revision tool: OpenAI Codex; exact revision model unverified, 2026-11-13.
+Earlier recorded revision model: OpenAI =gpt-6.1-sol=.
+Original generation model: not recorded per file before this revision.

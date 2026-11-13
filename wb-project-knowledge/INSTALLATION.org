@@ -1,0 +1,33 @@
+#+title: wb Project Knowledge — source use, installation and removal
+#+date: 2026-11-13
+#+language: en
+
+* Package and dependencies
+=wb-project-knowledge= 0.1.0 owns two skills, shared Org contracts, a context
+template, synthetic selection and optional standard-library Python 3.11+/POSIX
+adapter. No mandatory companion-plugin runtime dependency. No hooks, native
+entrypoint changes, external services, background execution or installation
+side effects. The helper's selected file reads and bundle/receiver writes are
+explicit actions described in [[file:references/local-files.org][the local contract]].
+
+* Source use and installation boundary
+Source creation and tests are not native installation. Reviewed source use may
+prepare a private handoff without installation. If native installation is
+requested, apply existing security-intake and plugin-installer procedures to
+the actual candidate, consumer scope/config baselines and current approval.
+Preserve hidden .codex-plugin metadata and LICENSE when copying a package.
+An independent copy needs a destination catalog entry; a collection copy must
+preserve its hidden .agents catalog. Verify native edition/discovered skills
+in a fresh runtime and separately exercise an authorized task. No hook trust
+or new Profile binding is required merely to install this package.
+
+* Update/removal and data retention
+Package installation updates use the installer; knowledge updates use the
+cross-project-update skill and actual destination receipt. Do not conflate them.
+Removing native registration uses the consumer's supported plugin workflow.
+Removing source/native package files does not delete consumer bundles, histories,
+receipts or Profile records. No automatic generation pruning or source cleanup.
+Changing management primary location is not implemented by removal or copy.
+
+AI-generated text. OpenAI Codex, 2026-11-13; exact generation/revision model
+unverified. Project-owned material uses the bundled MIT LICENSE.

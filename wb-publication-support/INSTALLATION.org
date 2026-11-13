@@ -1,0 +1,36 @@
+#+title: wb Publication Support — explicit installation and application
+#+language: en
+
+Review this package through wb Security Intake, then use wb Plugin Installer's actual
+inventory/audit/plan/authorization/stage interface. Bootstrap from reviewed inert
+source when those tools are absent; do not claim an absent plugin was invoked.
+Choose the consumer and native CODEX_HOME scope. This declarative package adds
+no hooks, MCP servers or background services and needs no hook-trust action.
+
+After the concrete plan and actual authorization, run its emitted marketplace
+registration and plugin-add commands. A direct local collection selector is
+=wb-publication-support@wb-plugins=; use the actual catalog identity. Freshly
+inspect version 0.4.1, enabled skill =wb-publication-support:publication-support=,
+and absent hooks/MCP. Execute no candidate-supplied setup callback.
+
+Load its installed Markdown skill entry and explicitly read the required Org
+protocol/source-policy files. Use that procedure on the selected documentation. Verify language
+coverage, author/model evidence, per-file notices, examples, link targets and
+license boundaries; retain actual checks and gaps with the consumer. Keep
+native installation and semantic application separate. Existing current user
+authorization persists; request only genuinely missing consequential scope.
+
+Updates require a changed-edition review and migration that preserves owner
+records. If an installer only adds new entries, prepare a bounded migration for
+the existing entry: preserve the prior snapshot/catalog, stage a new immutable
+version, guard the exact catalog change, run supported native update controls and
+verify the installed edition. Do not create a second identity to bypass that
+limit or claim unsupported helper automation. Remove through native controls using the actual installed selector.
+Removal does not delete authored documents, review evidence, licenses or user
+profiles. Preparing documents or installing this plugin does not authorize a
+Git commit/push, public repository, upload or release.
+
+* Documentation provenance
+AI-generated text.
+Documentation revision model: OpenAI =gpt-6.1-sol= (Codex), 2026-11-12.
+Original generation model: gpt-6.1-sol.

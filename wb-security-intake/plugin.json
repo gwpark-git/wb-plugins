@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "wb-security-intake",
+  "version": "0.2.2",
+  "description": "Review new packages, plugins, skills and prompts before adoption, then recheck the integrated result.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "wb Security Intake",
+        "shortDescription": "Check source, authority, execution and data boundaries before adopting new agent material."
+      }
+    }
+  }
+}

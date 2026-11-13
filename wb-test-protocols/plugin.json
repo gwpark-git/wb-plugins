@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "wb-test-protocols",
+  "version": "0.1.0",
+  "description": "Design behavior-based tests, challenge their oracles and connect scoped claims to reproducible evidence.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "wb Test Protocols",
+        "shortDescription": "Test observable contracts and retain evidence that survives skeptical review."
+      }
+    }
+  }
+}

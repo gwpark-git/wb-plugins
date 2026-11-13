@@ -1,0 +1,37 @@
+#+title: wb Protocol to Plugin
+#+language: en
+
+Part of Workbench (=wb=), the project author's independent project.
+Package ID: =wb-protocol-to-plugin=.
+
+Turn a reusable working protocol into an independently maintained agent plugin,
+then verify its authorized installation and application. The package contains
+one [[file:skills/protocol-to-plugin/SKILL.md][authoring skill]], a focused extraction/packaging procedure, a consumer record
+template and an optional deterministic source scaffold helper. It does not read
+history, discover candidates, install packages or add hooks automatically.
+
+The source package can be copied independently of a workbench or named Profile.
+Its local links/resources are package-relative. Source authoring is manual or
+assisted by Python 3.11+ standard library. The audited install/application
+workflow requires wb Security Intake and wb Plugin Installer; these are workflow
+dependencies, not automatically executed dependencies. Without them, produce an
+inert candidate and report the missing installed workflow instead of claiming it
+ran. There is no required Profile-management dependency; follow consumer policy.
+
+[[file:INSTALLATION.org][Installation and removal]] distinguish native discovery from actual use. Validate
+on the target runtime before claiming support. No network service, hook, watcher,
+model call, telemetry or package manager is included. The scaffold writes only
+the explicit destination from already authored JSON; it cannot approve its text.
+
+This is locally authored protocol synthesis. Consumer source histories,
+authorizations, reviews and profiles remain outside the package. Source 0.2.0 adopts the Workbench namespace and consolidated notices, with unchanged
+helper behavior. Actual publication and
+expanded runtime-support claims still require their own scope and checks.
+
+License and copyright notice: [[file:LICENSE][LICENSE]].
+
+* Documentation provenance
+AI-generated text.
+Documentation revision: OpenAI Codex, 2026-11-12; exact revision model unverified.
+Previously recorded revision model: OpenAI =gpt-6.1-sol= (Codex).
+Original generation model: not recorded per file before this revision.

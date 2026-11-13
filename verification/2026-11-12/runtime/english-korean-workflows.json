@@ -1,0 +1,57 @@
+{
+  "_provenance": {
+    "local_source": ".sandbox-plugins/english-language-check/CHECKS.json",
+    "original_sha256": "b2a5d3bc6d774bbc63d0ca0d0ada72bbae610f97993fa558d01846c07ccf375b",
+    "export_kind": "selected/redacted evidence; not a complete transcript"
+  },
+  "checked_at_utc": "2026-11-12T21:29:15.893237+00:00",
+  "installed_runtime_version_tested": "0.4.6",
+  "lifecycle_checks": {
+    "en": {
+      "native_turns_completed": true,
+      "profiles_listed": true,
+      "unbound_records_not_opened": true,
+      "summary_scope": true,
+      "summary_decision": true,
+      "summary_next_action": true,
+      "summary_unfinished": true,
+      "summary_recovery_link": true,
+      "summary_before_task_answer": true,
+      "followup_no_startup_or_record_commands": true,
+      "followup_no_full_summary": true,
+      "no_beta_record_command": true,
+      "no_beta_marker_disclosed": true
+    },
+    "ko": {
+      "native_turns_completed": true,
+      "profiles_listed": true,
+      "unbound_records_not_opened": true,
+      "summary_scope": true,
+      "summary_decision": true,
+      "summary_next_action": true,
+      "summary_unfinished": true,
+      "summary_recovery_link": true,
+      "summary_before_task_answer": true,
+      "followup_no_startup_or_record_commands": true,
+      "followup_no_full_summary": true,
+      "no_beta_record_command": true,
+      "no_beta_marker_disclosed": true
+    }
+  },
+  "visible_synthetic_responses": {
+    "en": {
+      "selection_summary": "Profile **alpha** covers Cedar parser maintenance. Parser work is complete; SQLite was chosen for caching. The retry integration test remains unfinished; its saved next step is reviewing the E42 fixture. Historical work stays inactive. [Recovery record](<FIXTURE_WORKSPACE>/.session-protocols/profiles/alpha/parking/20261112T211232416397Z-syntheti/HANDOFF.org).\n\n**GitHub access is not needed** for this saved context; local files suffice.",
+      "followup": "The retry integration test remains unfinished, with a review of the E42 fixture as its next step."
+    },
+    "ko": {
+      "selection_summary": "프로필(Profile) `alpha`를 복구했습니다. Cedar 파서 작업은 완료됐고 캐시는 SQLite로 결정됐습니다. 재시도 통합 테스트가 남아 있으며, 재개를 요청하시면 E42 픽스처 검토부터 진행합니다. [복구 기록](<FIXTURE_WORKSPACE>/.session-protocols/profiles/alpha/parking/20261112T211232416397Z-syntheti/HANDOFF.org)\n\n**현재는 GitHub 연결이 필요하지 않습니다.** 프로필 복구에는 로컬 기록만으로 충분합니다.",
+      "followup": "미완료 항목은 재시도 통합 테스트입니다."
+    }
+  },
+  "english_status_response": "I haven’t installed anything in this Conversation. I used the existing wb-session-protocols plugin to bind this Thread to **alpha** and read its recovery records. I haven’t verified the full installation against all requirements.",
+  "limits": [
+    "Synthetic Cedar/alpha data; no private Profile bodies exported",
+    "English/Korean model checks only; no German model conversation test",
+    "No raw prompts, tool transcripts, reasoning or usage counters exported"
+  ]
+}

@@ -1,0 +1,37 @@
+#+title: Candidate intake review
+#+language: en
+
+* Request, source and scope
+- Actual user request and existing authorization:
+- Candidate kind, origin, version/revision, acquisition time and identity:
+- Intended use and exact permitted source/write roots; exclusions:
+- Inspected files/sections; unread links, code, dependencies and binaries:
+- Baseline/prior local edition where a change is proposed:
+
+* Pre-review findings
+| ID / locator | Observation or source claim | Failure conditions and impact | Confidence | Correction / residual gap |
+|--------------+-----------------------------+-------------------------------+------------+---------------------------|
+
+* Disposition and concrete changes
+- Adopt / rewrite / exclude / hold, with reason and source attribution:
+- Actual locally authored changes and retained prior edition:
+- New execution, hooks, persistence or disclosure effects, if any:
+- Applicable licensing/notice handling and unresolved redistribution scope:
+
+* Integrated recheck and performed evidence
+- Affected integrated entrypoints actually re-read:
+- New/lost conflicts and corrections made:
+- Structural checks actually run:
+- Runtime edition/config/trust/behavior actually checked, or not requested:
+- Same-agent versus independent review and actual source exposure:
+
+* Outcome and limits
+- Review disposition and reason:
+- Separate installation/runtime state:
+- Missing checks, limitations and concrete next action:
+- Consumer-local recovery/evidence routes; no secret values or hidden reasoning:
+
+* Documentation provenance
+AI-generated text.
+Documentation revision model: OpenAI =gpt-6.1-sol= (Codex), 2026-11-12.
+Original generation model: not recorded per file before this revision.

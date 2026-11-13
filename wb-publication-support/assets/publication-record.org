@@ -1,0 +1,60 @@
+#+title: Publication preparation and application record
+#+language: en
+
+* Scope and attribution
+Record the selected public root, intended audience/languages, actual human
+author source, current authorization and the distinction between preparation
+and an authorized publication action.
+Record parent-project identity, exact abbreviation/capitalization, selected namespace, package/skill selectors and
+any performed native identity migration with deliberately retained compatibility.
+
+* AI provenance
+Record generated/AI-assisted/human text boundaries, actual generation or revision
+model and its evidence, date, original per-file unknowns and visible notices.
+Keep model provenance separate from a human-review claim. Do not copy transcripts,
+credentials or hidden reasoning into public source.
+
+* License scope
+Record the owner's chosen license, root coverage, explicit subtree/per-file
+exceptions, third-party notices and license copies needed by independent children.
+
+* Documentation and examples
+Record a short plain-text Org introduction and notation examples when relevant.
+Record the Markdown discovery entry, scoped authoritative Org/other sources,
+actual required-file read coverage and missing/truncated-source gaps. Identify
+navigation, manually maintained translations and genuinely generated views;
+retain the owner/edition and actual regeneration method where applicable.
+Record produced files/languages, setup/usage examples, command consistency,
+tested prerequisites and limitations. Distinguish native-speaker review from
+agent translation review.
+For each selected README, record its source edition, full-language counterparts,
+topic coverage including shared opening/closing notices, actual semantic reread,
+terminology/command parity and any gaps. Identify partial summaries explicitly;
+record untranslated linked-target languages separately from README completeness.
+
+* Audit, installation and application
+Link actual wb Security Intake coverage, source identity, concrete installation
+plan, actual authorization, stage/native receipts and fresh-runtime evidence
+when applicable. Record use of the installed publication procedure on the
+selected artifact, actual corrections and integrated rechecks.
+
+* Requested multi-perspective discussion
+When applicable, record the frozen candidate identity, role contracts and actual
+source coverage; immutable first findings; peer questions, replies and evidence;
+coordinator dispositions (retain/change/reject/defer) and changes of meaning;
+revised edition identity; targeted final checks and unresolved issues. Record
+actual delegation authorization and shared context/model limits. Human proxies
+cannot consent, technical roles cannot certify unchecked behavior, and AI legal
+issue review cannot supply licensed advice or professional clearance. Ordinary
+documentation work can mark this optional mode not requested.
+
+* Completion and release status
+State local preparation, review, installation, application and public publication
+independently. List unresolved issues and the bounded next action. A completed
+template does not supply user approval or demonstrate a public release.
+
+* Documentation provenance
+AI-generated text.
+Documentation revision: OpenAI Codex, 2026-11-13; exact revision model unverified.
+Previously recorded revision model: OpenAI =gpt-6.1-sol= (Codex).
+Original generation model: gpt-6.1-sol.

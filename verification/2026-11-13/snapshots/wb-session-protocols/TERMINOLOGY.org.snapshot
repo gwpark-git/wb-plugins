@@ -1,0 +1,71 @@
+#+title: wb Session Protocols — terminology and startup boundaries
+#+date: 2026-11-12
+#+language: en
+
+* Canonical names
+Use the English names below consistently. Non-English instructions retain the
+English name alongside the local name. The package's proper name remains
+=wb Session Protocols=; API events, commands, paths and compatibility schemas
+retain their existing identifiers.
+
+| English name | Korean name | German name | Meaning |
+|--------------+-------------+-------------+---------|
+| Project | 프로젝트(Project) | Projekt (Project) | The work being managed; not a running container or one chat. |
+| Workspace | 작업 폴더(Workspace), 프로젝트 폴더(Workspace) | Arbeitsordner (Workspace) | The filesystem path containing the Project's files and configuration. |
+| Docker sandbox | Docker 격리 환경(Docker sandbox) | Docker-Sandbox (Docker sandbox) | The isolated execution environment in which Codex runs. |
+| Connection session | 접속(Connection session) | Verbindung (Connection session) | One connection through =sbx run= or another actual entry route. Reconnecting need not create a new Conversation. |
+| Conversation / Thread | 대화(Conversation/Thread) | Gespräch (Conversation/Thread) | A Codex chat with its runtime thread identity. It may continue across connections. |
+| Profile | 프로필(Profile) | Profil (Profile) | The named grouping of ownership, saved records and recovery routes, such as =management=. It persists across Conversations and connections. |
+| Connection guide | 접속 안내(Connection guide) | Verbindungshinweise (Connection guide) | The local overview displayed before the first chat input on the verified startup route. |
+| Profile recovery summary | 프로필 복원 요약(Profile recovery summary) | Zusammenfassung der Profilwiederherstellung (Profile recovery summary) | The saved-context summary produced after a confirmed Profile is selected or its Conversation resumes. |
+
+In this project's current workflow, each Project is used in its own Docker
+sandbox. That operational pairing does not make the Workspace path and the
+sandbox the same object. Other deployments may have a different arrangement.
+
+* Replace the old shorthand
+The user previously abbreviated the record/work grouping as "session". Use
+*Profile* for that meaning from this revision onward: "management Profile",
+"choose a Profile", "create a Profile" and "recover the Profile's records".
+Do not rename existing Profile IDs or rewrite historical quotations to enforce
+the new wording. Use "Connection session" only when the connection itself is
+meant, and "Conversation/Thread" for a Codex chat.
+
+The technical event =SessionStart= and native field =session_id= keep their API
+names. They do not establish that a host reconnected, a new Profile was selected,
+a model turn started or a guide became visible. State the actual observed
+event, Thread identity and display result instead of treating "session" as an
+interchangeable name for all of them.
+
+* Recorded communication correction — 2026-11-12
+During repeated startup debugging, "session start" was used for both entering
+the Docker sandbox with =sbx run= and restoring saved context after selecting a
+Profile inside Codex. The user identified this ambiguity as a contributing
+communication problem. Earlier positive tests covered Profile selection and
+model responses after input; they did not establish a Connection guide before
+input. A later local-only launcher likewise did not establish that the user's
+ordinary =codex= entry route invoked it.
+
+This is an explicit terminology and acceptance-scope correction. It does not
+prove the cause of every reported hook-discovery or UI problem. Historical
+observations and their limitations remain valid within their recorded scope.
+
+* Two distinct startup checks
+1. *Connection guide*: use the actual installed startup route, normally =codex=
+   in the supported Docker sandbox, with a real PTY and no user/model prompt.
+   Verify guide order, full screen/scrollback retention and ready native input.
+   A host =sbx run= reconnect is a separate check when it has not been observed.
+2. *Profile recovery summary*: after explicit Profile selection or a bound
+   Conversation's resume, check the named owner's verified saved records and the
+   actual model response. Do not read every Profile's private handoff to build
+   the pre-input Connection guide.
+
+Neither result substitutes for native plugin installation, individual hook
+trust, record integrity, parking or actual closure checks. A Profile is not
+deleted or completed merely because a connection or Conversation ends.
+
+See [[file:INSTALLATION.org][installation and approval]], [[file:STARTUP_GUIDE.org][Connection-guide integration]] and
+[[file:STARTUP_FIX.org][historical Profile-recovery repair]].
+
+AI-generated documentation, OpenAI Codex, 2026-11-12. Exact revision model
+unverified. Terminology does not rename stored identities or historical evidence.

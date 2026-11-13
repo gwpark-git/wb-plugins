@@ -1,0 +1,17 @@
+#+title: Workbench Plugins — documentation entry
+#+language: en
+
+The primary GitHub-facing source is [[file:README.md][README.md (English)]], with complete,
+manually maintained AI translations in [[file:README.de.md][README.de.md (Deutsch)]] and
+[[file:README.ko.md][README.ko.md (한국어)]]. Each page includes the opening notices, package
+descriptions, installation, examples, author/AI/model notices, disclaimers and
+collection-wide MIT explanation. Linked detailed sources keep their own scope
+and language. This Org entry preserves existing local links; it is navigation,
+not a second maintained copy of the public text.
+[[file:PACKAGING.org][Packaging conventions and document ownership]] remain maintained separately.
+
+* Documentation provenance
+AI-generated text.
+Documentation revision: OpenAI Codex, 2026-11-13; exact revision model unverified.
+Previously recorded revision model: OpenAI =gpt-6.1-sol= (Codex).
+Original generation model: not recorded per file before this revision.

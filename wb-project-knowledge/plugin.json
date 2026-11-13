@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "wb-project-knowledge",
+  "version": "0.1.0",
+  "description": "Preserve project knowledge in auditable migrations and explicit baseline-aware cross-project updates.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "wb Project Knowledge",
+        "shortDescription": "Inventory, hand off and reconcile project history without moving repositories."
+      }
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "wb-test-protocols/scripts/check_evidence.py",
+    "--root",
+    ".",
+    "--manifest",
+    "verification/2026-11-13/evidence.json"
+  ],
+  "exit_code": 0,
+  "report": {
+    "consistency": "CONSISTENT",
+    "errors": [],
+    "gaps": [],
+    "declared_statuses": {
+      "runs": [
+        {
+          "id": "wb-test-protocols:suite",
+          "status": "PASS"
+        },
+        {
+          "id": "wb-session-protocols:suite",
+          "status": "PASS"
+        }
+      ],
+      "cases": [
+        {
+          "id": "checker-hash-drift",
+          "status": "PASS"
+        },
+        {
+          "id": "checker-typed-scope",
+          "status": "PASS"
+        },
+        {
+          "id": "guide-exec-order",
+          "status": "PASS"
+        },
+        {
+          "id": "fixed-display-width",
+          "status": "PASS"
+        }
+      ],
+      "claims": [
+        {
+          "id": "checker-hash-drift:fixture-claim",
+          "status": "PASS"
+        },
+        {
+          "id": "checker-typed-scope:fixture-claim",
+          "status": "PASS"
+        },
+        {
+          "id": "guide-exec-order:fixture-claim",
+          "status": "PASS"
+        },
+        {
+          "id": "fixed-display-width:fixture-claim",
+          "status": "PASS"
+        }
+      ]
+    },
+    "limits": [
+      "CONSISTENT means only that the declared evidence map is internally consistent and its selected local file hashes match.",
+      "This checker does not execute tests, establish product correctness, decide release readiness or grant action authority.",
+      "Run kinds, commands, environments, source editions, snapshot timing and oracle outcomes are reviewer attestations, not independently observed facts.",
+      "A declared file map may omit relevant code; its completeness and the actual executed snapshot remain the reviewer's responsibility.",
+      "A user_report supports only a user_report requirement; it is not an independently observed native or model check."
+    ],
+    "checked_artifacts": 85
+  }
+}

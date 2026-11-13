@@ -1,0 +1,10 @@
+{
+  "name": "wb-protocol-to-plugin",
+  "version": "0.2.2",
+  "description": "Extract reusable working protocols into independent plugins and verify installation and application.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "wb Protocol to Plugin",
+    "shortDescription": "Package reusable protocols with provenance, consumer boundaries and an applied installation check."
+  }
+}

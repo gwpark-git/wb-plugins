@@ -1,0 +1,161 @@
+#+title: wb Session Protocols — Connection guide before the first CLI input
+#+date: 2026-11-12
+#+language: en
+
+* Terminology and environment
+Read [[file:TERMINOLOGY.org][canonical terminology and the communication correction]]. *Profile* names the
+record/work grouping; *Connection session* names a connection through =sbx run=;
+*Conversation/Thread* names a Codex chat. Non-English names retain their English
+equivalents. "Session start" alone is not an acceptance criterion.
+
+The project's environment is *Codex CLI inside a Docker sandbox*, currently
+Linux/POSIX. The startup implementation and checks target that environment.
+Other environments may need different launch commands, native binary locations,
+terminal handling or reconnect integration. A host terminal, IDE, desktop app,
+remote attachment and recreated container are separate deployment paths; do not
+claim they show this guide without checking their actual entrypoint.
+
+The earlier project obtained pre-input output through a separate launcher that
+printed and flushed a local guide before starting the native CLI in inline mode.
+Source 0.4.4 supplied a portable local launcher when =startup_summary= was selected.
+Its separate command was not connected to normal =codex= startup, so the user's
+ordinary connection route could still omit the guide. Source 0.4.7 adds the
+reviewed sandbox entrypoint activation as the default in the recognized Docker
+environment. It does not copy private Profile content or hardcode the earlier
+Project's sandbox identity.
+
+There are two presentations. The pre-input Connection guide shows registered Profile names,
+owner routes and explicitly curated introduction/record notes without loading
+Profile bodies. After Profile selection, the agent reads only that owner's
+checked recovery records and presents the Profile recovery summary. The
+guide does not claim to be that latest summary or resume any work.
+
+* Default installation: connect the actual codex entrypoint
+The reviewed installer plan includes:
+
+- A local =startup_guide= JSON path, default =.session-protocols/startup-guide.json=.
+- A project entry at =.codex/session-protocols/launch.py= pointing to the versioned
+  package scripts, and its exact =startup_launcher.command= argv.
+- A native executable supplied with =--native-codex /actual/path/to/codex=,
+  or =codex= resolved from PATH at invocation. Inspect existing wrappers before
+  choosing a native target; targeting this same launcher is rejected.
+- The =entrypoint_integration= change list. Default =--startup-integration auto=
+  recognizes the supported Docker sandbox and plans registration of this
+  Workspace in the normal =codex= symlink's dispatcher. The plan names the
+  original executable, dispatcher/runtime storage, existing baselines and
+  restoration data. Unregistered Workspaces pass through to native Codex.
+
+After staging, the installer agent must run the emitted native plugin commands
+and =next_entrypoint_commands=, using only their reviewed scope. Privileged
+activation may be necessary for a sandbox-wide path such as
+=/usr/local/bin/codex=; it is an installation step for the agent to perform,
+not a separate launch instruction to hand back to the user. Keep the native
+executable intact and retain the activation receipt. Review/trust selected hooks
+through supported individual controls, inspect a fresh runtime, then test normal
+=codex= in the installed Workspace through a real PTY with no prompt.
+
+Once this route is activated and verified, normal usage remains:
+#+begin_src sh :eval never
+codex
+codex resume --last
+#+end_src
+
+The supported image's recorded entrypoint is =codex=. Connecting that command
+inside the sandbox is necessary for this route, but an actual host =sbx run=
+reconnect remains a separate observation. Attaching an existing frontend,
+calling the native binary directly or recreating the sandbox may take another
+route. Do not label an unobserved host reconnect as passed.
+
+In an unrecognized environment, automatic integration remains *INCOMPLETE*
+until the real entrypoint is adapted and verified. Do not silently substitute
+local-only instructions and report successful default connection setup.
+
+* Explicit project-only mode and non-TTY checks
+=--startup-integration project= is an explicit choice to leave the normal
+entrypoint unchanged and use only the separate local command:
+#+begin_src sh :eval never
+python3 .codex/session-protocols/launch.py
+#+end_src
+
+This opt-out is not the default installation outcome. Explain its launch-path
+consequence before selection. A chat shell-command runner often lacks a TTY;
+launching an interactive native CLI there can return "stdin is not a terminal".
+For verification the agent must allocate a PTY instead of repeatedly asking the
+user to run the separate command in chat. A plain renderer check, shown below,
+does not require a TTY and must be labelled as a content check rather than an
+interactive startup check.
+
+The wrapper prints only for stdin/stdout terminals, a recognized interactive
+invocation and this configured workspace or its subfolders. Nested independently
+configured workspaces are excluded. It recognizes common flags, =-C=/=--cd= and
+interactive =resume=/=fork= forms; unknown options, remote/worktree routes,
+help/version, noninteractive commands, pipes and unrelated workspaces pass through
+unchanged. New CLI syntax needs its own compatibility check.
+
+Successful rendering is captured completely, printed and flushed before native
+execution. The wrapper then supplies =--no-alt-screen= once so scrollback remains
+available. A five-second renderer timeout, missing/invalid guide or rendering
+failure falls back to native execution with the original arguments. Existing
+SessionStart/profile/parking hooks and their trust remain unchanged. Unlike the
+old project, this package has no warning-based duplicate guide hook to suppress.
+
+* Curated content and freshness
+The renderer lists current registry names, so new profiles appear without
+regenerating the guide. It reads only configuration, registry metadata and the
+named guide JSON, and checks named paths for existence. It does not open owner
+guides, handoffs, receipts, transcripts or research trees before selection.
+
+The default content is deliberately small. Edit the consumer's guide to provide
+objectives, dated saved-record notes and notifications. Example schema:
+#+begin_src json :eval never
+{
+  "schema": "agent-plugins.startup-guide.v1",
+  "title": "Profiles",
+  "intro": "Select a profile in Codex to load its latest saved context.",
+  "profiles": {
+    "alpha": {
+      "objectives": [{"text": "Parser work", "path": "records/alpha"}],
+      "last_records": [{"date": "2026-11-12", "text": "Retry test pending", "path": "records/alpha/INDEX.org"}],
+      "notification": "Check the retry result after selecting this profile."
+    }
+  }
+}
+#+end_src
+
+Only names present in the registry are displayed. Paths must remain inside the
+workspace and respect exclusions; missing routes are visibly marked =[missing]=.
+The guide rejects terminal control characters and oversized content. Color is
+optional and =NO_COLOR= is honored. Plain-text rendering is available without
+launching the native CLI:
+#+begin_src sh :eval never
+python3 PATH_TO_INSTALLED_PACKAGE/scripts/render_startup_guide.py --workspace /path/to/consumer --color never
+#+end_src
+
+Saved-record notes are visibly labelled curated. They may be older than the
+latest handoff; saving a handoff does not rewrite those notes. Existing guides
+are preserved on upgrades, and guide/profile data survive configuration restore.
+Launcher edits require explicit integration rather than silent overwrite.
+
+* Acceptance checks and limits
+Check the installed normal =codex= entry with a real PTY and terminal emulator, without
+user/model prompts: guide precedes the native header, composer becomes ready,
+all guide lines remain in screen/scrollback and no alternate screen is entered.
+Record entrypoint registration/activation, native installation, individual hook
+trust and actual display as separate states. Providing launch.py or discovering
+trusted hooks alone is not a completed Connection-guide installation.
+Check help/version and noninteractive passthrough, unrelated Workspaces, renderer
+failure fallback and retained hooks separately. Profile recovery summary
+tests do not establish pre-input output; Connection-guide tests do not establish
+model recall or hook trust. Record native CLI/OS and the actual path exercised.
+
+In Docker, a recreated sandbox or updated native entrypoint can change launch
+integration. A local PTY test does not establish a host =sbx run= reconnect.
+Verify those paths separately if they are part of the deployment request.
+
+[[https://learn.chatgpt.com/docs/hooks.md][Official OpenAI hooks documentation]] describes additionalContext as model
+context and systemMessage as a warning channel. The native CLI's =--help=
+documents =--no-alt-screen= as inline mode preserving terminal scrollback.
+
+AI-generated documentation, OpenAI Codex, 2026-11-12. Exact revision model
+unverified. Historical source material remains consumer-local; historical tests
+are not claimed as tests rerun by this documentation.

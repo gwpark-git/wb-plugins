@@ -1,0 +1,12 @@
+{
+  "name": "wb-session-protocols",
+  "version": "0.4.8",
+  "description": "Confirm a Profile before work, preserve its records, and park them before Conversation closure.",
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json",
+  "onboardingSkill": "./skills/setup/SKILL.md",
+  "interface": {
+    "displayName": "wb Session Protocols",
+    "shortDescription": "Choose a Profile, save its records, and prepare verified Conversation closure."
+  }
+}

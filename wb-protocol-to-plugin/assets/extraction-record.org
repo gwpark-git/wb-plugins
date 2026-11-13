@@ -1,0 +1,40 @@
+#+title: Protocol extraction and application record
+#+language: en
+
+* Scope and source ownership
+Record the requested outcome, consumer, permitted source paths/editions,
+exclusions, actual user authorization and public-release status.
+
+* Decisions and provenance
+Separate current user decisions, historical requests, assistant proposals and
+performed implementation. Cite consequential source locators and unread gaps.
+
+* Extraction decision
+State trigger, outcome and reusable invariants. Compare existing-plugin update,
+plain skill/local instruction and independent package; preserve explicit user
+choices. List consumer settings/data that stay outside the package.
+
+* Package and dependency contract
+Record identity/version, included resources, runtime/workflow dependencies,
+source ownership, license/notices and optional capabilities actually selected.
+
+* Review and changes
+Link wb Security Intake coverage/disposition and integrated recheck. Record
+adaptations and excluded material, without copying private source history.
+
+* Installation and actual application
+Link concrete plan, actual authorization, stage/native receipts and restore
+limits. State actual enabled version, resource discovery and hook trust/effects
+when applicable. Describe installed-edition use, observed output/failure cases
+and whether each check was synthetic or live.
+
+* Discrepancies, corrections and handoff
+Retain failures and versioned corrections; state what was rechecked, unresolved
+limits, consumer recovery paths and the bounded next step. Keep package/review,
+runtime/application and release states separate. This record is not an approval
+or completion receipt merely because the template exists.
+
+* Documentation provenance
+AI-generated text.
+Documentation revision model: OpenAI =gpt-6.1-sol= (Codex), 2026-11-12.
+Original generation model: not recorded per file before this revision.

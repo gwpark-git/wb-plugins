@@ -1,0 +1,10 @@
+{
+  "name": "wb-security-intake",
+  "version": "0.2.2",
+  "description": "Review new packages, plugins, skills and prompts before adoption and recheck after integration.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "wb Security Intake",
+    "shortDescription": "Check source, authority, execution and data boundaries before adoption."
+  }
+}

@@ -1,0 +1,61 @@
+#+title: wb Publication Support
+#+language: en
+
+Part of Workbench (=wb=), the project author's independent project.
+Package ID: =wb-publication-support=.
+
+Prepare repository documentation with selected languages, author attribution,
+AI-generated text/model provenance, examples, disclaimers and explicit license
+scope. The requested alias publication_support is registered as
+=wb-publication-support= under the collection's hyphenated identifier convention.
+
+Source version 0.4.3 requires a complete README in every selected language,
+including common notices, link captions, examples and provenance/license
+explanations. Keep English proper/technical names, or conventional local terms
+with English in parentheses. Review topic coverage and meaning after source
+changes; label untranslated linked targets and explicitly requested partial
+summaries honestly. Existing installed editions need a separate reviewed update.
+The [[file:references/documentation-sources.org][Markdown-entry/Org-source and ownership policy]] owns translation maintenance,
+plain-text Org notation and exact project abbreviation spelling.
+[[file:skills/publication-support/SKILL.md][SKILL.md]] routes the agent to the required Org procedures; links alone do
+not load them. Internal Org preference does not require duplicate public prose.
+
+The [[file:references/multi-perspective-review.org][bounded multi-perspective review and discussion method]] remains available:
+human-interest, technical and AI legal/licensing perspectives preserve first
+findings, exchange questions/replies, synthesize by evidence and recheck material
+edits. It applies when requested, with authorized delegation. These roles supply
+critical perspectives, not user consent or professional certification.
+
+[[file:skills/publication-support/SKILL.md][The skill]] and [[file:references/protocol.org][procedure]] cover the complete local preparation,
+review, packaging, authorized installation/application and release-state boundary.
+Use [[file:assets/publication-record.org][the consumer record template]] outside the distributable.
+
+Example after installation:
+#+begin_example
+$wb-publication-support:publication-support Prepare English, German and Korean
+README documentation for ./my-package, credit its actual author, record the
+actual AI model or unknown provenance, explain the chosen license throughout
+the subtree, and include setup/usage examples. Do not publish it.
+#+end_example
+
+Dependencies: wb Security Intake for source/disclosure and integrated review;
+wb Plugin Installer for requested installation; wb Protocol to Plugin for requested
+extraction/packaging. Missing tooling is recorded and bootstrapped only within
+actual scope. A manual documentation task does not require native installation
+unless requested. This declarative package itself contains no hooks, scripts,
+services, network/model calls or background extraction. Requested agent review
+uses the invoking agent's available tools within the actual scope. No Profile
+lifecycle plugin is required.
+
+[[file:INSTALLATION.org][Installation and removal]] preserve actual authorization. Source validation and
+runtime discovery do not prove model compliance, native-speaker translation
+review or legal verification. No local source path or private Conversation/Profile
+history is included.
+
+License and copyright notice: [[file:LICENSE][LICENSE]].
+
+* Documentation provenance
+AI-generated text.
+Documentation revision: OpenAI Codex, 2026-11-13; exact revision model unverified.
+Previously recorded revision model: OpenAI =gpt-6.1-sol= (Codex).
+Original generation model: gpt-6.1-sol.

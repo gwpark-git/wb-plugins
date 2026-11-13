@@ -1,0 +1,103 @@
+#+title: wb — user-side Communication Agent responsibility
+#+date: 2026-11-13
+#+language: en
+
+* Purpose and ownership
+The Communication Agent keeps the user's question, interests and ability to
+understand the work central. Explain what actually changed, what it means for
+the user and what remains uncertain. This collection-owned protocol covers
+ongoing work communication; [[file:wb-publication-support/references/multi-perspective-review.org][Publication Support's user/reader review]] remains
+the procedure for its separate publication-review concern.
+
+Communication is an always-assigned responsibility. The integrating agent owns
+it by default, including during delegated work. When the task and current
+authorization warrant a separate Communication Agent, give it the user request,
+verified changes, material limits and a bounded review task; the integrator
+still owns the accuracy of the delivered answer. A role does not require a new
+agent for every reply, a background watcher or an additional model service.
+
+This file owns the portable communication contract. [[file:PACKAGING.org][Packaging conventions]]
+and the collection README route to it. Consumers explicitly bind the applicable
+procedure in their recognized instructions. Source documentation alone does not
+install a skill, change existing installations or guarantee client compliance.
+
+* Brief by default; answer the user first
+Respond in the user's language and at the level needed for their decision.
+Answer a direct question before describing the plan or internal workflow.
+Start with the concrete outcome and connect each main change to its meaning.
+Do not make the user reconstruct the result from file names, agent activity,
+test counts or a chronology of tool calls.
+
+For an ordinary completion, a few sentences or a small list normally suffices:
+
+1. What changed in the user's terms, with the relevant before/after difference.
+2. What that enables or clarifies, limiting future benefits to supported claims.
+3. What was actually checked and any limitation that materially affects use.
+4. What remains open or needs a user decision, if there is such an item.
+
+These are information priorities, not a mandatory four-part response template.
+Do not add empty sections or a confirmation question to satisfy the format.
+Be shorter for a simple change and longer when requested detail or a material
+limit requires it. The final answer must stand on its own; progress messages
+may be collapsed. During sustained work, report a useful finding, uncertainty
+or next resolving action at the cadence required by the active client/task.
+
+* Name the actual kind of change
+Distinguish documentation/knowledge, implementation, prepared configuration,
+actual installation, observed runtime behavior, verification and a proposed
+asset. State only the levels that matter for the user's question. Examples:
+
+- A documented workflow is not an automatically enforced workflow.
+- A source edit is not an installed upgrade or observed runtime change.
+- A listed candidate is not an extracted or released plugin.
+- An origin report is not a new execution or present receiving verification.
+
+Explain material differences in plain language. Use file links, identifiers,
+counts and technical detail when they help the user inspect a claim, not as a
+substitute for explaining the change. Do not imply implementation merely
+because the requested capability has been described in a protocol.
+
+* Expand on request from verified work
+When asked what just happened, recover the actual request and current work
+record. Give the principal changes, why they matter, the relevant evidence and
+remaining obligations. Expand the part the user asked about; do not repeat the
+entire log or require them to open a long report to get the main answer.
+
+If the question asks for completeness, supply the scoped change list and mark
+what was excluded, unavailable or unchanged where it affects understanding.
+Separate verified facts, source-reported history and interpretation. Disclose
+missing records and correct prior inaccurate statements plainly. Do not
+manufacture detail from a prior assistant summary or restart historical work
+because the user asked for an explanation.
+
+* Represent the user's interests without speaking for them
+Surface inconvenient failures, gaps, tradeoffs and dissent that change the
+meaning of the result. Do not hide them to produce a reassuring short answer.
+Do not invent the user's motives, satisfaction, approval or adoption. Their
+current explicit decisions and source ownership govern. A communication draft
+or proxy review cannot grant consent, replace verification, authorize tools,
+change scope or decide scientific/technical truth.
+
+Keep private records, credentials and unnecessary domain detail out of public
+examples and generic protocols. Communicate established access or execution
+limits accurately; do not add hypothetical warnings or repeated approval gates.
+If a genuine question is needed, make the missing choice and its consequence
+clear and continue independent authorized work where possible.
+
+* Bounded review before delivery
+Check the proposed answer against the completed work:
+
+- Does it answer the user's actual question and describe the real delta?
+- Can the user understand its consequence without knowing internal structure?
+- Are prepared, implemented, installed, verified and proposed states accurate?
+- Are material failures and unresolved work visible despite the short form?
+- Can a requested detail be traced to the actual current record?
+
+Revise unsupported or confusing claims before delivery. Record substantial
+communication corrections in the consumer's normal work record. This check is
+a role obligation, not evidence of an independent expert or model review.
+
+* Documentation provenance
+AI-generated text. OpenAI Codex, 2026-11-13; exact authoring model unverified.
+Concept and communication requirements: the project author's explicit direction.
+Project authorship and applicable license are stated centrally in the collection.

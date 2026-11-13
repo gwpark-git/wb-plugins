@@ -1,0 +1,78 @@
+#+title: Profile entry first — historical source 0.4.2 recovery repair
+#+date: 2026-11-12
+#+language: en
+
+* Edition and terminology boundary
+This document records the *0.4.2* Profile-recovery repair. It is not the current
+Connection-guide installation procedure. *Profile* is the persistent record/work
+grouping, *Conversation/Thread* is a Codex chat and *Connection session* is a
+connection such as =sbx run=. See [[file:TERMINOLOGY.org][canonical names and recorded communication ambiguity]].
+In non-English instructions retain English labels, for example
+프로필(Profile) and Profil (Profile).
+
+The earlier phrase "session start" blurred Profile recovery after input with
+Connection-guide output before input. The user identified this as a contributing
+communication problem. The checks below establish only their recorded model
+response scope; they are not evidence of a pre-input guide or host reconnect.
+This clarification does not retrospectively identify every native hook/UI cause.
+
+For current source 0.4.7, follow [[file:INSTALLATION.org][installation]] and [[file:STARTUP_GUIDE.org][normal codex entrypoint activation]].
+Default auto integration in the recognized Docker sandbox requires the agent to
+run next_entrypoint_commands and verify the actual normal codex route with a
+zero-input PTY. A staged local launcher alone does not complete that setup.
+
+* Problem and resulting behavior
+Earlier installation appended Profile instructions after existing Workspace
+guidance. Unbound hooks asked for a profile without supplying actual names;
+bound hooks supplied general instructions without resolved recovery paths.
+Successful registration/trust did not establish that a user saw a summary.
+
+Source 0.4.2 places the exact managed block first on fresh installation and
+upgrade, preserving every byte outside the previous block. Unbound start/prompt
+hooks supply sorted profile names as data without reading profile records.
+The agent presents those choices before GitHub or other task guidance and
+waits for a real selection. One existing profile is not selected automatically.
+
+Bound hooks reuse startup to resolve the latest owner-scoped recovery paths.
+Startup checks the latest receipt's identity/state, saved hash and owner link;
+changed/missing records produce an explicit recovery failure, without silently
+falling back to an older parked packet. Context contains paths and metadata,
+not the full private handoff. The agent reads the named sources and begins
+its first task-related response with scope, previous work/decisions, open
+items, next action and a recovery link, in the user's language. Binding alone
+does not complete this step. New profiles report that no prior handoff exists.
+
+* Historical 0.4.2 client and state boundaries
+These changes prioritize the model's first response; they do not reorder native
+Codex update banners, GitHub links or hook-review UI. A blank CLI still does
+not start a model response. An existing separately authorized launcher remains
+an environment integration; this repair does not install or replace one.
+
+SessionStart/UserPromptSubmit additionalContext is developer context. A hook
+run, startup READY response or successful file read is not an acknowledgement
+of an emitted assistant summary or client rendering. No fake display receipt,
+blocking Stop loop, background model or new hook event is added. Duplicate
+summary suppression still depends on agent context; compact/resume/fork must
+be tested on the actual client. A fork without a confirmed binding shows only
+profile choices. Older unresolved facts omitted from the latest handoff remain
+a cumulative-state limitation, even after receipt/hash validation.
+
+* Acceptance for the 0.4.2 Profile-recovery repair
+Inspect source/staged/native editions, exact selected events and individual
+trust separately. Verify a single first-line managed block and unchanged
+unrelated instructions. Test unbound/empty-registry/no-handoff cases, selected
+and resumed profiles, changed/missing receipts, newer SAVED work, same-chat
+repetition, compact and a new fork. Check the actual assistant body for the
+summary elements and order; a helper fixture alone does not pass the UI check.
+Record client/version and untested cases without treating registration as
+complete semantic automation. Keep existing settings, language-selection
+behavior, receipts and owner evidence during an upgrade.
+
+* References and provenance
+- [[file:INSTALLATION.org][Installation, update and verification procedure]].
+- [[file:skills/session-lifecycle/SKILL.md][Profile selection and Profile recovery-summary procedure]].
+- [[https://learn.chatgpt.com/docs/hooks#sessionstart][Official OpenAI SessionStart output behavior]].
+
+AI-generated text, OpenAI Codex, 2026-11-12. Exact revision model unverified.
+Source code and isolated checks establish only their stated scope; no
+universal model-compliance or client-rendering guarantee is claimed.

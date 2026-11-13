@@ -1,0 +1,45 @@
+#+title: wb Protocol to Plugin — installation and application
+#+language: en
+
+Review this package and its resources through wb Security Intake. Choose the target
+consumer and plugin enablement scope; preserve existing user authorization.
+There are no hooks or optional runtime handlers to select for this package.
+No change to the consumer's Profile/Conversation lifecycle policy, AGENTS files
+or unrelated packages is required.
+
+Use the wb Plugin Installer workflow to review/stage/install the selected source
+edition and retain consumer-local receipts. Its documented command interface
+governs; do not infer flags from this document. When bootstrapping the workflow,
+inspect the inert installer and wb Security Intake source before executing either.
+Native local collection installation, after the review/plan, is:
+#+begin_src sh :eval never
+codex plugin marketplace add /path/to/wb-plugins --json
+codex plugin add wb-protocol-to-plugin@wb-plugins --json
+codex plugin list --json
+#+end_src
+Substitute the actual catalog name. Do not register an unrelated catalog with a
+colliding name. Record where the runtime stores/enables the plugin; a command
+run from a workspace does not by itself establish project-only enablement.
+
+Verify the installed version and =protocol-to-plugin= skill. Exercise the
+installed skill on a permitted protocol candidate in an isolated output folder
+or the requested consumer. Check provenance, consumer separation, dependency and
+installation choices and actual resulting artifacts. A native listing alone
+does not establish semantic compliance. Keep full review evidence outside this
+package and distinguish source helper checks from model workflow observation.
+
+Updates require a delta review and changed-edition verification. Preserve source
+ownership, consumer records and later edits. Remove through the supported native
+command, after inspecting the actual selector:
+#+begin_src sh :eval never
+codex plugin remove wb-protocol-to-plugin@wb-plugins
+#+end_src
+Removal does not delete authored plugins, source history, review records or
+consumer handoffs. Inspect other catalog users before removing a shared
+marketplace. Publication/export requires its own explicit scope and license review.
+
+* Documentation provenance
+AI-generated text.
+Documentation revision: OpenAI Codex, 2026-11-12; exact revision model unverified.
+Previously recorded revision model: OpenAI =gpt-6.1-sol= (Codex).
+Original generation model: not recorded per file before this revision.

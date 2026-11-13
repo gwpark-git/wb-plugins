@@ -1,0 +1,92 @@
+{
+  "name": "wb-plugins",
+  "interface": {
+    "displayName": "Workbench (wb) Plugins"
+  },
+  "plugins": [
+    {
+      "name": "wb-session-protocols",
+      "source": {
+        "source": "local",
+        "path": "./wb-session-protocols"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "wb-security-intake",
+      "source": {
+        "source": "local",
+        "path": "./wb-security-intake"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "wb-plugin-installer",
+      "source": {
+        "source": "local",
+        "path": "./wb-plugin-installer"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "wb-protocol-to-plugin",
+      "source": {
+        "source": "local",
+        "path": "./wb-protocol-to-plugin"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "wb-publication-support",
+      "source": {
+        "source": "local",
+        "path": "./wb-publication-support"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "wb-test-protocols",
+      "source": {
+        "source": "local",
+        "path": "./wb-test-protocols"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "wb-project-knowledge",
+      "source": {
+        "source": "local",
+        "path": "./wb-project-knowledge"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

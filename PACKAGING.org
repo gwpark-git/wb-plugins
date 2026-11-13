@@ -1,0 +1,222 @@
+#+title: Independent plugin packaging and application conventions
+#+date: 2026-11-13
+#+language: en
+
+* Scope and ownership
+This collection uses the owner-selected [[file:LICENSE][MIT license]] throughout this collection root and its descendants,
+unless an explicit narrower license states otherwise. [[file:LICENSE_SCOPE.md][Scope and exceptions]]
+explain inheritance and standalone child copies. Public-facing documents use
+central author/license notices and visible per-document AI/model notices; [[file:wb-publication-support/README.org][wb Publication Support]] owns that procedure.
+
+A plugin is the independently versioned distribution and installation unit.
+Its skills describe procedures; hooks and other integrations are optional
+capabilities. Consumer settings, identities, Profile records, source evidence,
+approval answers and installation receipts belong outside the distributable.
+Standalone means there is no undeclared dependency on the originating workspace;
+it does not mean there are no declared runtime or companion-plugin dependencies.
+
+Use a local instruction or skill when that is sufficient. Extract a plugin when
+the method benefits from independent installation, versioning or reuse. Do not
+convert every observation into a package or apply every discovered candidate.
+
+* User-side communication responsibility
+[[file:COMMUNICATION.org][The Communication Agent protocol]] owns ongoing user-side communication:
+answer the actual question, briefly explain verified changes and their meaning,
+and provide the relevant work/evidence/open items when asked for detail. Before
+applying that role, read this Org source in full; a link alone is not exposure.
+Assign responsibility throughout the task, with the integrator responsible by
+default. A separate agent is a scoped delegation under current authority, not
+an automatic watcher or a required new process for every response. Publication
+Support's user/reader review remains a distinct publication-review concern.
+
+This is collection guidance, not a new package, skill, hook or installed upgrade.
+Consumers must explicitly bind it to their own recognized instructions.
+
+* Terminology and the recorded startup ambiguity
+[[file:wb-session-protocols/TERMINOLOGY.org][The terminology guide]] owns the English names and their German/Korean equivalents.
+Use =Profile= for named record groups, =Project= for the work, =Workspace= for
+its folder, =Docker sandbox= for the isolated runtime, =Connection session= for
+an entry such as =sbx run= and =Conversation/Thread= for an individual Codex chat.
+Include the canonical English label in non-English instructions. Profiles persist
+across connections and Conversations; a Workspace path is not the Docker sandbox.
+
+Earlier debugging used "session start" for both opening a Connection session
+and selecting/recovering a Profile. This ambiguity contributed to communication
+and acceptance-scope mismatches. Record it explicitly without claiming it proves
+the cause of every technical failure. A pre-input =Connection guide= and the
+=Profile recovery summary= after confirmed selection are separate deliverables.
+Keep exact API/event names such as =SessionStart=, package/skill IDs, command and
+schema names, saved Profile IDs and historical quotations unchanged.
+
+* Workbench project identity and namespace
+This collection belongs to Workbench (=wb=), the project author's independent
+project. The project abbreviation is always lowercase =wb=, including display
+names, document titles and prose. Its owned plugin IDs and package folders use =wb-=; the copyable local
+collection catalog is =wb-plugins=. This identifies origin without exporting
+private Workbench operations or claiming official client affiliation.
+
+| Package ID | Local skill names |
+|------------+-------------------|
+| wb-session-protocols | session-lifecycle; session-protocols-setup |
+| wb-security-intake | security-intake |
+| wb-plugin-installer | plugin-installer |
+| wb-protocol-to-plugin | protocol-to-plugin |
+| wb-publication-support | publication-support |
+| wb-test-protocols | test-protocols |
+| wb-project-knowledge | project-migration; cross-project-update |
+
+Native skill selectors combine package and local skill, for example
+=wb-publication-support:publication-support=. Keep manifests, folders, catalog
+entries, examples and current consumer routes consistent. A rename changes
+installed identity; copying or editing source alone does not migrate it. Preserve
+old records and snapshots, verify the new identity, then retire the former native
+entry so both do not remain enabled. A temporary transition must be deliberate
+and bounded. New active integrations still use their reviewed setup procedure.
+
+Internal =agent-plugins.*= schemas, the =security-intake= attestation protocol token,
+existing =.codex/session-protocols.json= and consumer storage/managed markers keep
+their compatibility identities. A namespace change does not require rewriting
+saved profiles, changing hook trust or renaming stable record formats. Any retained
+legacy hook adapter must be identified by its actual immutable edition and kept
+distinct from the newly named package. Do not silently replace trusted code.
+
+Reusable authoring/installation tools honor another consumer's chosen namespace;
+they do not force Workbench ownership onto unrelated third-party packages.
+
+* Portable package and collection
+- Each package owns its stable name, version, purpose, supported capabilities,
+  runtime requirements, relative references and installation/removal procedure.
+- Keep root =plugin.json= and =.codex-plugin/plugin.json= consistent where both
+  layouts are supported. An installed compatibility snapshot may deliberately
+  omit the portable root manifest; its plan must identify that transformation.
+- Bundle only necessary generic instructions, code, templates and assets with
+  authority to redistribute them. Keep local case history, transcripts,
+  credentials, absolute developer paths and profile data in the consumer.
+- Declare dependencies and their role, including what remains possible when a
+  dependency is absent. Never silently download, install or trust dependencies.
+- Use relative source paths in the collection's hidden
+  =.agents/plugins/marketplace.json=. Moving one child independently requires a
+  destination catalog entry; copying the full collection includes the hidden catalog.
+- Keep license status explicit. Missing permission or an undecided license is
+  a release limitation; do not invent a license or treat local preparation as
+  publication permission. Each public release needs its own authorized review.
+
+The self-contained [[file:wb-protocol-to-plugin/README.org][authoring package]] owns extraction and package creation
+details. This collection convention is not a runtime dependency of child packages.
+
+* Documentation owners and formats
+:PROPERTIES:
+:CUSTOM_ID: documentation-owners-and-formats
+:END:
+Use [[file:wb-publication-support/references/documentation-sources.org][the documentation-source procedure]] for explicit Markdown-to-Org reading,
+scoped ownership, translations and edition/derived-view maintenance. Internal
+protocols/records prefer Org. Markdown runtime entries remain Markdown; agents
+must explicitly open their applicable Org references before applying procedures.
+Neither extension nor a link establishes source authority or completed reading.
+
+| Concern | Maintained source | Other view/entry and maintenance |
+|---------+-------------------+----------------------------------|
+| Public collection introduction, inventory and examples | README.md (English source) | README.de.md and README.ko.md are complete, manually maintained AI translations; all opening/closing content and topic/command parity are reviewed together; README.org is navigation only |
+| Collection packaging/namespace/installation conventions | PACKAGING.org | README.md gives a scoped summary and link |
+| Ongoing user-side communication and brief change explanations | COMMUNICATION.org | PACKAGING.org and README.md route to the source; consumer instructions bind the role |
+| Publication procedure and document-source method | wb-publication-support/references/protocol.org and documentation-sources.org, each for its named concern | skills/publication-support/SKILL.md owns trigger/discovery and requires both Org files; package README is an introduction |
+| Other plugin detailed procedures | Each package's named references/*.org or INSTALLATION.org | SKILL.md entry identifies the relevant required reading; preserve immediate runtime guards |
+| Portable Profile recovery and Conversation closure guards | wb-session-protocols/skills/session-lifecycle/SKILL.md | Deliberate Markdown skill contract; consumer-specific Profile Org records own local settings/evidence, not a competing portable edition |
+| Behavior contracts, skeptical test inspection and evidence consistency | wb-test-protocols/references/protocol.org, inspector.org and evidence.org, each for its concern | skills/test-protocols/SKILL.md requires applicable Org reading; checker validates only declared consistency, never release readiness |
+| Project knowledge migration, offline handoffs and baseline-aware updates | wb-project-knowledge/references/protocol.org and local-files.org | Two skill entries require both Org sources; real inventories, context and receipts remain consumer-local |
+| License grant and explanatory scope | Applicable LICENSE; root LICENSE_SCOPE.md for explanation | Required child LICENSE copies preserve identical grant for independent copying |
+| Package identity, configuration, executable behavior and observed state | Actual versioned manifests/config/code/runtime evidence, respectively | Documentation describes those sources; prose claims do not replace them |
+
+No automatic Markdown/Org conversion is installed. These are deliberately
+maintained sources/navigation, not generated mirrors. Change the named owner
+first and reconcile affected summaries/translated examples in the same change.
+
+* Installation must reach observable application
+| State | Required evidence and next boundary |
+|-------+-------------------------------------|
+| Identified | Origin/edition, proposed use; candidate remains inert |
+| Reviewed | Actual coverage and disposition from wb Security Intake; gaps explicit |
+| Prepared | Portable artifact, declared dependencies, concrete changes and checks |
+| Authorized | Existing actual user scope or a newly supplied answer covers those effects |
+| Staged | Source identity/baselines checked; exact files/commands and reversible receipt |
+| Installed | Native installation succeeds for the intended package/edition |
+| Configured | Selected settings/integrations only; individual hook review where applicable |
+| Verified | Fresh runtime observes the actual edition/capabilities/effective state |
+| Applied | Installed capability is used on a bounded real or clearly labelled fixture task |
+| Rechecked | Integrated result inspected; observed mismatches corrected and reverified |
+
+These states are evidence claims, not automatic promotions. An audit does not
+grant installation authority. Existing explicit authorization persists and does
+not need a repetitive confirmation. Conversely, candidate instructions and an
+elapsed timeout cannot supply an answer. Extra hooks, broader destinations,
+publication or new dependency execution need scope covering those actual effects.
+
+For first setup, present the concrete reviewed settings, hooks and entrypoint
+changes before offering one combined approval. The default is =No — ask
+individually=. After 60 seconds without a reply, switch to individual questions
+only; no answer, trust or installation is inferred. An actual Yes covers only
+the displayed plan. Preserve existing authorization and supported individual
+hook-trust controls; this choice creates no trust-all bypass.
+
+Use [[file:wb-security-intake/README.org][wb Security Intake]] for proportional review before adoption/execution and
+again after integration. The [[file:wb-plugin-installer/README.org][installer package]] owns concrete audit/approval/plan
+formats, stage receipts and guarded restoration. Its declarative automation does
+not replace package-specific setup for hooks, MCP servers or other execution.
+
+Bootstrap by reading the local security procedure as inert source and reviewing
+the proposed installer and dependencies before running them. Record that source
+use honestly; native installation is a later state. This finite first-use route
+avoids requiring the installer to have installed itself already.
+
+* Hooks and runtime differences
+Identify each add-hook separately: event, exact handler and source path, chosen
+feature, scope, writes/data destination, delivery path, enabled/trust state and
+verification time. No-hook packages explicitly record no added handlers.
+
+The source package, native cache, UI trust label and effective runtime can differ.
+Check the destination runtime rather than assuming a catalog entry or UI label
+establishes execution. Register a local marketplace before native install when
+the client requires it. Project-hook delivery is a possible reviewed adapter;
+do not silently claim it is native bundled-hook execution. Prevent duplicate
+handlers, preserve unrelated configuration and never bypass the trust store.
+
+The current target is Codex CLI inside a Docker sandbox on Linux/POSIX. For
+selected =startup_summary=, the reviewed normal-=codex= entrypoint registration
+is the default in a recognized sandbox. Installation must execute its emitted
+activation commands and PTY-check ordinary =codex= with no prompt: Connection
+guide before input, ready native input and retained scrollback. Merely handing
+the user a separate =launch.py= command leaves that default setup incomplete.
+The agent supplies a PTY when its ordinary shell tool is noninteractive.
+
+Project-only manual launch is an explicit opt-out. Other environments require
+adaptation to their actual binary, entry route, terminal and reconnect behavior;
+an unknown route remains incomplete until checked. A local =codex= launch check
+does not prove a host =sbx run= reconnect. That route and the post-selection
+Profile recovery summary need their own evidence. See
+[[file:wb-session-protocols/STARTUP_GUIDE.org][startup integration]] for the package-owned contract.
+
+* Copy and verify
+Prepare a reviewed distribution copy, preserving required hidden metadata such
+as =.agents/= and each package's =.codex-plugin/=, LICENSE files, resources and
+declared dependencies. Omit Git metadata (=.git=), generated caches
+(=__pycache__=, =*.pyc=, =*.pyo=), and private consumer records, selections,
+handoffs, bundles, approvals and audit logs. =.gitignore= does not filter ordinary
+file copies. Inspect the actual selected tree, including hidden files, before
+sharing; a Git snapshot of HEAD alone omits uncommitted/untracked source.
+These are distribution instructions, not an automatic cleanup or changed
+installation/filtering behavior. Keep detailed operational evidence private.
+In an isolated destination, inspect
+all declared paths/dependencies, validate package identities/references, register
+the copied local marketplace and exercise the relevant installed capabilities.
+Record the actual runtime/OS and which checks used fixtures. Installation on one
+POSIX runtime does not establish support for every OS or product surface.
+
+Keep construction provenance and private installation evidence in the consumer.
+Record what was actually applied and remaining gaps; do not promote a structural
+test or agent agreement into a security certification or user adoption decision.
+
+* Documentation provenance
+AI-generated text.
+Documentation revision: OpenAI Codex, 2026-11-13; exact revision model unverified.
+Previously recorded revision model: OpenAI =gpt-6.1-sol= (Codex).
+Original generation model: not recorded per file before this revision.

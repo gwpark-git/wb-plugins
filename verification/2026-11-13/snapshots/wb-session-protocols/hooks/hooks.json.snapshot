@@ -1,0 +1,40 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${PLUGIN_ROOT}/scripts/session_protocols.py\" hook",
+            "timeout": 3,
+            "statusMessage": "Profile selection and recovery context"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${PLUGIN_ROOT}/scripts/session_protocols.py\" hook",
+            "timeout": 3,
+            "statusMessage": "Profile selection and wrap-up context"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${PLUGIN_ROOT}/scripts/session_protocols.py\" hook",
+            "timeout": 3,
+            "statusMessage": "Record native SessionEnd event"
+          }
+        ]
+      }
+    ]
+  }
+}

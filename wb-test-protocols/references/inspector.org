@@ -1,0 +1,68 @@
+#+title: Bounded skeptical test inspector
+#+date: 2026-11-13
+#+language: en
+
+* Role and evidence limits
+The inspector challenges whether proposed tests detect consequential wrong
+behavior and whether reports claim more than evidence establishes. This is an
+AI review role, not a professional certification, user proxy with consent power,
+security enforcement service or automatic release authority.
+
+For requested multi-agent work, keep the inspector separate from the writer of
+the examined contract where possible. Record shared context/model and prior peer
+exposure; a separate role is not an independent external experiment. Without
+authorized delegation, label a same-agent skeptical pass honestly.
+
+* First pass: highest-impact counterexamples
+Usually choose up to three changed/high-impact contracts. Add more only when a
+specific unresolved risk warrants it. Read the current behavior requirement,
+test/oracle, production boundary, relevant historical failure and actual log.
+Preserve first findings before peer conclusions where feasible.
+
+Ask concrete questions:
+1. Which plausible wrong implementation would still pass? Give changed behavior
+   or a small fault, not a general impression that coverage is insufficient.
+2. Does the oracle observe the promised boundary, or has a mock removed it?
+   Does it reuse the production calculation as its own expected result?
+3. Can a passing baseline and the same oracle reject the proposed narrow fault
+   for the intended reason? Are syntax/import/harness failures separated?
+4. Were the actual executed bytes and later drift captured? Do edition,
+   environment, case identity and raw log match the claim?
+5. Did fixture/preview/schema/user-report evidence become a native/model/live
+   completion claim? Is the missing dimension explicitly incomplete?
+6. Does rejection also preserve required records and prevent forbidden effects?
+   Does the test check the intended no-write boundary rather than only an error?
+
+* Actual exchange and disposition
+Record each material objection with claim/case and source locator, counterexample,
+impact, minimum repair, proposer's reply, observed check and disposition.
+The proposer responds with evidence, an oracle repair or a narrower claim.
+Do not resolve technical disagreement by majority vote or repeated assertions.
+Preserve valid dissent and failed observations without hidden reasoning.
+
+Normally use one first pass, one reciprocal discussion and one targeted revision
+check. Two focused rounds are a cost bound for discussion, not permission to
+accept an unresolved critical failure. At the bound, mark the affected claim
+blocked/incomplete and give a concrete resumption condition; continue independent
+authorized work. Do not restart full review for an editorial typo.
+
+* When to block, limit or accept a bounded result
+Block the affected claim when its required contract fails, required evidence
+kind/environment/edition/snapshot/log is missing or inconsistent, a fault passes
+without explanation, or execution exceeds authorization/exclusions.
+Treat optional platform absence, representative sampling and native installation
+not requested as scope limits where they do not contradict the declared claim.
+Use the smallest check that resolves the material doubt. Test count, number of
+review rounds and percentage targets do not substitute for that evidence.
+
+A passing structural checker is only consistency evidence. Checksum integrity
+cannot prove that a log is truthful, tests are meaningful or a user approved a
+release. Do not invent a release-ready state from reviewer agreement.
+
+* Efficient record
+Use [[file:../assets/inspection-record.org][the inspection record]] or a consumer equivalent. Retain unresolved items,
+accepted/rejected changes with reasons and the exact revised scope. Stop when
+material objections are resolved or explicitly bounded; do not create standing
+agents, repeated whole-suite runs or mandatory model calls for ordinary edits.
+
+AI-generated text. OpenAI Codex, 2026-11-13; exact model variant unverified.

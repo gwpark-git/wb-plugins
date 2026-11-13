@@ -1,0 +1,150 @@
+#+title: Profile recovery and closure — preservation-first optimization plan
+#+date: 2026-11-12
+#+language: en
+
+Use [[file:TERMINOLOGY.org][canonical names]]: *Profile* owns durable work/recovery records;
+*Conversation/Thread* is a Codex chat; *Connection session* is a connection such
+as =sbx run=. Non-English instructions retain the English name. Earlier
+"session startup" wording could mean either pre-input Connection-guide display
+or post-selection Profile recovery; the two must be measured separately.
+
+* Status and scope
+The package is still being tested. The project's current test setup uses
+GPT-6.1 Sol with Extra High (=xhigh=) reasoning effort. Profile recovery and closure can
+require lengthy reasoning and consume time and usage allowance. Actual amounts
+vary with the task, context and client. Optimization is planned after a stable,
+repeatable Profile/Conversation lifecycle has been established. The Connection
+guide uses bounded local rendering and does not require an initial model turn;
+its launch/terminal cost is separate from reasoning-heavy Profile recovery.
+This document records
+candidate work and acceptance gates; it does not change runtime behavior,
+installed hooks or the consumer's model configuration.
+
+The current assessment used source inspection, three AI review perspectives
+(information preservation, runtime performance, user-facing claims/evaluation)
+and bounded model-free synthetic fixtures. Shared-model reviews supply different
+perspectives, not independent external validation. These checks do not measure
+end-to-end model latency, billed usage or achieved optimization savings.
+
+* Preservation contract
+Optimize repeated work while preserving the information needed to resume
+correctly. Keep three separately tested layers:
+
+1. Authoritative records: original permitted handoffs, consequential original-
+   language corrections, source editions, check evidence, identity and ownership.
+   Preserve their bytes and links; a shorter view must not replace them.
+2. Recoverable active state: current scope/constraints and decisions, superseded
+   decisions, unresolved tasks, blockers, actual verification limits, outputs,
+   next actions and source references. An omitted task must not silently become
+   complete; historical tasks must not restart merely because they are recalled.
+3. User-visible Profile recovery summary: a concise account of scope, material current
+   decisions, open work/blockers, next action and recovery path. Full historical
+   detail may remain in named sources; test that relevant detail can actually be
+   retrieved. A link alone does not prove that active obligations were recovered.
+
+Use only records already within the consumer's authorized scope. Preservation
+does not require collecting unrelated transcripts or hidden model reasoning.
+There is no universal claim of lossless recall.
+
+* Observed boundaries before optimization
+The [[file:scripts/session_protocols.py::def startup][startup resolver]] selects the last indexed handoff and checks its
+owner/path/backlink. Earlier packets remain in the index, but unresolved facts
+omitted from the newest handoff are not mechanically carried forward. An
+isolated two-handoff fixture reproduced this difference between retained bytes
+and recovered current state; the older source was not deleted.
+
+The original 0.4.0 assessment found that startup did not compare the selected
+handoff with its saved receipt hash, while [[file:scripts/session_protocols.py::def checked_record][checked_record]] did so for
+parking/notice validation. Source 0.4.2 closes that gap by checking the latest
+receipt identity/state and reusing checked_record before publishing recovery
+paths. It still does not mechanically carry older open obligations into a new
+handoff. Reusing a cache or latest pointer must not promote an older verified
+record into evidence that no newer head exists.
+
+The [[file:scripts/session_protocols.py::def hook][prompt hook]] repeats lifecycle context, and the [[file:skills/session-lifecycle/SKILL.md][lifecycle skill]] relies
+on the agent to show the summary once per confirmed Profile activation, including
+an explicit same-Thread transition in source 0.5.0. Existing structural
+tests do not demonstrate semantic completeness or a future model's visible
+summary. Deterministic helper timings and context byte counts are separate
+from model reasoning time, tokens and subscription/account usage.
+
+* Candidate sequence
+The [[file:RESOURCE_RECORDING.org][opt-in resource-recording and incremental-checkpoint proposal]] specifies
+the future installation question, official hook roles, lightweight accounting,
+hybrid trigger policy, minimum real-conversation rounds, bounded automatic
+spacing and final-delta recovery contract. It is a design for later
+implementation, not an available 0.4.x installer feature.
+
+| Priority | Candidate | Preservation condition |
+|----------+-----------+------------------------|
+| First | Establish a labelled recovery corpus and source-integrity baseline | Verify receipt hashes/owner links, current facts and visible summaries separately before changing behavior. |
+| Next | Batch deterministic closure preparation/validation | Keep exact hash/owner/backlink/exclusion, receipt/index and job-accounting checks; preserve semantic attestations and SAVED/PARKED/actual-close distinctions. |
+| Next | Maintain a compact active-state inventory linked to original packets | Use stable item/source identities, carry unresolved obligations/corrections forward, retain full permitted evidence and bound any delta chain with checkpoints. |
+| Later | Avoid redundant guidance and re-reading unchanged sources | Acknowledge only after the summary has actually been displayed; invalidate on relevant owner/record/configuration/workflow changes and rehydrate after context loss. |
+| Later | Use a derived latest pointer or compact index | Validate against authoritative identity/hash/owner and support rebuild/fallback; never discard the historical index to obtain a faster lookup. |
+| Last | Evaluate reduced reasoning effort or alternate model routing | Compare against the stable corpus with no critical-recovery or safe-close regressions; retain an escalation path and explicit consumer configuration choices. |
+
+Batching reduces orchestration only when the same checks still occur against
+the final bytes. Per-file atomic writes do not make a multi-file transaction:
+test partial writes, concurrent edits and interrupted retries before offering
+a shorter completion path. Retain granular failure evidence and safe recovery.
+
+Any cached/derived view must identify its source packet/digest, confirmed owner,
+the current authoritative manifest head/generation, relevant configuration/schema/
+workflow edition and context availability. A still-valid hash for an older
+packet does not establish that no newer record exists. Never
+set a successful-display marker merely because a hook ran. A resumed, forked,
+compacted or interrupted context needs explicit rehydration rules; the marker
+cannot authorize another profile or suppress a necessary summary/check.
+Keep newer SAVED work visible as unfinished when appropriate; do not silently
+fall back to an older PARKED packet and lose the newer decisions. A recovered
+partial save is not evidence of completed parking or observed UI closure.
+
+* Evaluation and acceptance gates
+First establish repeatable fresh installation, activated actual Codex entrypoint,
+zero-input Connection-guide display in a PTY, explicit Profile selection,
+visible Profile recovery summary, resume, save/park and supported-close behavior (or an
+accurate report that the close control is unavailable). Retain existing
+ownership, exclusion, hash and false-safe-close refusal tests.
+
+Use a fixed, labelled corpus including:
+- A new profile with no handoff; a retained request across profile selection.
+- Several Conversations within a Profile, unrelated intervening work, a reconnect
+  that resumes the same Thread, and an older unresolved item.
+- Consequential corrections, superseded/cancelled decisions, multilingual exact
+  quotations, source editions and accurately recorded verification limits.
+- Repeated prompts, interruption before summary display, resume, fork and
+  compaction/context loss, changed records/configuration and growing history.
+- Wrong-owner/excluded paths, stale or changed hashes, broken links/receipts,
+  concurrent edits, partial writes and incomplete/unsafe owned jobs.
+
+Record source retention/integrity, critical active-fact recovery, visible-summary
+coverage, targeted source-retrieval success, stale/invented facts, wrong-owner
+access and false completion/closure claims separately. The proposed acceptance
+criterion is zero critical omissions, invented authorization or boundary/state
+regressions in that corpus. This is a test criterion, not a guarantee for all
+conversations. A compact summary may omit noncritical historical detail when
+the complete source remains accurately retrievable.
+
+Measure Connection-guide startup, Profile recovery and closure separately:
+elapsed time, model/tool invocation
+counts, repeated context and available aggregate input/output/reasoning usage
+metadata. Byte counts are not token counts; token counts are not account usage
+or price. Record corpus size, model/effort/client, run count and timing scope;
+compare repeated runs and report tail behavior alongside recovery failures.
+Do not infer model bottlenecks from a filesystem-only benchmark or claim a
+savings percentage before end-to-end measurements support it.
+
+Implement one bounded candidate at a time after stability, recheck the above
+corpus and preserve a rollback path. The current test-stage work prepares this
+plan; actual runtime optimization and model changes remain future work.
+
+* References and documentation provenance
+- [[file:README.org][Package scope and testing-stage note]].
+- [[file:INSTALLATION.org][Installation and observed-state boundaries]].
+- [[https://learn.chatgpt.com/docs/config-file/config-reference][Official OpenAI configuration reference]]: model reasoning-effort availability depends on the selected model and client.
+- [[https://learn.chatgpt.com/docs/models][Official OpenAI model guidance]].
+
+AI-generated text, OpenAI Codex, 2026-11-13. Exact revision model unverified.
+Original generation model is not recorded; the project's stated test model
+does not establish this document's generation model.

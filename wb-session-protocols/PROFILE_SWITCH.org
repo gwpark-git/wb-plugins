@@ -1,0 +1,107 @@
+#+title: Explicit same-Thread Profile switching
+#+date: 2026-11-13
+#+language: en
+
+* Scope and authority
+This file owns the switching contract and helper/recovery details for source
+0.5.0. [[file:skills/session-lifecycle/SKILL.md][The lifecycle skill]] owns the agent's immediate selection,
+summary and closing responsibilities. Read this whole file before an explicit
+same-Conversation/Thread transition. Org is plain text; asterisks mark headings.
+
+Switch only on the user's explicit request naming the destination Profile.
+Topic changes, handoff to another owner and ordinary task completion are not
+switch requests. Reuse a clear existing request without asking again; never
+invent confirmation or infer consent from elapsed time. A repeated selection of
+the current Profile is unchanged and needs no extra Parking.
+
+A Profile is a persistent record grouping, not an OS permission. Target must
+already be registered. This helper does not provide create-unbound or cancel-
+switch commands. Handle a requested new Profile through a separately supported
+creation workflow; never invent a Thread or edit bindings to bypass this limit.
+Keep consumer identities, exact replies and transition receipts private.
+
+* Required order
+1. Resolve the actual Thread and current binding. Confirm destination
+   registration/path without reading its records. Account for owned jobs and
+   safe handoff; do not terminate unrelated/shared processes.
+2. Run =prepare-switch= with the existing user reply and expected source Profile.
+   Retain the returned intent ID. It binds the destination and current source
+   activation to the request; it does not itself grant another action's authority.
+3. Write a substantive current-source handoff using the normal =save= command.
+   Read it back and check owner links, hashes, jobs and recovery using the
+   lifecycle procedure. The save must follow this intent, not reuse an old one.
+4. Run normal =park= with performed check evidence and
+   =ui_closure_requested=false=. Require a fresh =PARKED= receipt. Explain
+   “source Profile parked for transition; Conversation continues” and give the
+   recovery path. Do not render the closing safe-close notice or archive UI.
+5. Run =switch= with that intent and source receipt. It checks source Parking,
+   latest index, frozen history and destination recovery before atomically
+   recording the binding/history together. A save after Parking makes that
+   Parking stale. Ordinary =bind= continues to reject other-Profile reassignment.
+6. Inspect returned recovery, run =startup --thread ID= on the target and read
+   only its named owner/latest handoff. Give a concise target recovery summary
+   (scope, earlier decisions, open work, next action and recovery path) in the
+   user's language. Show once per confirmed activation, including within the
+   same Thread. Missing history is a limit; old tasks do not resume automatically.
+
+* CLI shape — examples only
+These are placeholders, not real requests or completed evidence. Use the actual
+Thread and exact user reply as separate argv values, never interpolated shell
+code. Resolve the installed package script and configured Workspace explicitly.
+
+#+begin_src text
+session_protocols.py --workspace ROOT prepare-switch --thread THREAD_ID --expected-profile SOURCE --profile TARGET --confirmation EXACT_USER_REPLY
+session_protocols.py --workspace ROOT save --thread THREAD_ID --body-file SOURCE_BODY.org --title TITLE
+session_protocols.py --workspace ROOT park --thread THREAD_ID --receipt FRESH_RECEIPT --checks-file PERFORMED_CHECKS.json
+session_protocols.py --workspace ROOT switch --thread THREAD_ID --profile TARGET --intent-id RETURNED_INTENT_ID --receipt FRESH_RECEIPT
+session_protocols.py --workspace ROOT startup --thread THREAD_ID
+#+end_src
+
+=save= returns the receipt path; =prepare-switch= returns =intent_id=. Preserve
+the actual response/state and inspect errors rather than substituting success.
+Use [[file:INSTALLATION.org][installation's performed-check format]]; checks are attestations of work
+actually done, not an automatic authorization or proof of semantic completeness.
+
+* Failure, retries and history
+- Before binding/history publication, a validation/write failure keeps the
+  source binding. Preserve its packet and pending intent; do not rebind manually.
+- A target startup failure after publication attempts verified source restoration
+  with a failed-attempt record. Claim restoration only from its verified result.
+- An interruption/error immediately after atomic publication can leave the
+  target active. Inspect actual =startup= state and retry the same intent/receipt
+  idempotently; do not infer source ownership from a failed command report.
+- A conflicting pending intent is rejected. Preserve and inspect it; this version
+  has no automatic cancellation/replanning operation.
+- Old source packets can remain readable through validated transition history.
+  Their receipt/handoff identities stay frozen across returns to a Profile and
+  claimed Thread changes. Historical read validation never grants write authority.
+  Owner documents may gain normal links without rewriting old receipt bytes.
+
+The ordinary close renderer additionally requires the current Profile. It does
+not rerender an old source closing notice after a switch. Transition Parking
+uses the distinct continuing-Conversation explanation above.
+
+* Limits, effects and upgrades
+Switching adds local intent/record/binding/history writes, not network calls,
+subprocesses, hooks, installation, a background service or new permissions.
+The package's separate launcher can execute a local renderer and native Codex.
+No claim of zero native-client networking or universal model compliance follows.
+
+Cooperating writers use a POSIX lock; binding and history share one atomic JSON
+replacement. Handoff, owner and index files are not one all-or-nothing transaction.
+Inspect partial records after failure. Path checks reject tested unsafe aliases
+but do not certify every filesystem race, hostile writer or power-loss case.
+Hashes compare bytes; they do not authenticate a person with full workspace access.
+
+Legacy pre-transition bindings/receipts remain readable without rewriting their
+IDs/schema. Source preparation does not upgrade an installed edition. After
+using transitions, do not blindly restore a pre-switch helper or old bindings
+file: a reviewed rollback must preserve current ownership, continuous history,
+frozen packets and later records. Native installation/model/host reconnection
+effects require their own checks in the consumer.
+
+License and copyright notice: [[file:LICENSE][MIT LICENSE]]; provided AS IS.
+
+* Documentation provenance
+AI-generated text. OpenAI Codex, 2026-11-13; exact generation/revision model
+unverified. Project direction and license are stated centrally in the collection.

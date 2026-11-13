@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "wb-plugin-installer",
+  "version": "0.2.3",
+  "description": "Audit, plan, stage and verify explicitly authorized standalone plugin installations.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "wb Plugin Installer",
+        "shortDescription": "Install reviewed standalone plugins with explicit scope and evidence."
+      }
+    }
+  }
+}

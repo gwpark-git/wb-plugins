@@ -1,0 +1,108 @@
+#+title: Protocol extraction, independent packaging and applied installation
+#+language: en
+
+* Decide what should travel
+An independent package must contain enough method/code to work in a new
+consumer, while leaving that consumer in control of its data, scope and local
+policy. Copying a directory is a transport operation; installation includes the
+reviewed registration/configuration and runtime checks required by the target.
+A collection and each plugin are distinct boundaries. A copied collection needs
+its hidden marketplace directory and relative local-source entries; a single
+package can be copied alone but needs a target catalog or supported direct
+installation method. Neither operation confers a redistribution license.
+
+Choose granularity by responsibility and maintenance, not by a one-rule/one-plugin
+quota. A skill fits a self-contained procedure. A plugin fits a separately
+versioned installation/distribution unit that may bundle related skills and
+optional runtime capabilities. Local bindings, user judgments and historical
+evidence usually belong to the consumer. Share references when useful; avoid
+both a giant compulsory plugin and chains of meta-plugins required for every
+ordinary task. This workflow can also be performed manually when its supporting
+plugins are unavailable; do not claim the audited installed workflow completed.
+
+* Establish provenance without exporting context
+Use only relevant permitted sources. For each consequential rule record, in the
+consumer record, its source/edition and whether it is a current user decision,
+a historical request, an assistant interpretation or a performed implementation.
+Resolve meaningful conflicts against current authority and source ownership.
+Separate evidence that motivated a design from rules the user actually adopted.
+Unknown history or unread sources remain gaps; do not infer agreement.
+
+Extract the trigger, outcome, invariant, inputs/outputs and failure limits.
+Parameterize consumer paths, named profiles, exclusions and runtime choices.
+Keep transcripts, private quotations, credentials, profile registries, review
+receipts and installed trust/config out of the distributable. Preserve necessary
+attribution/notices for reused code or substantial text. Do not copy separately
+owned shared skills or private exports merely because they informed a discussion.
+
+* Package contract
+Use the consumer/collection's explicit package convention when available.
+A minimal independent package has:
+- A stable lowercase hyphenated identifier and version; supported manifests
+  agree on identity/version and discover the intended resources.
+- A focused skill with a real trigger, outcome and essential invariants.
+  Detailed procedures and output templates are linked rather than duplicated.
+- Only needed code, assets and references, with package-relative internal links.
+- A README describing capability, dependencies, supported/tested environments
+  and limits; setup/removal instructions describing actual effects.
+- Clear source ownership and license status. An unresolved release license
+  blocks a claim that the package is ready for public redistribution.
+
+The optional stdlib helper creates a no-hook source package from explicit JSON:
+#+begin_src sh :eval never
+python3 scripts/scaffold.py --spec /path/to/authored-spec.json --destination /path/to/new-package
+#+end_src
+Its required fields are name, version, description, skill_body, protocol_body,
+source_summary and license_status. Optional dependencies is a list of strings.
+These are already authored public-safe package text, not raw history. It refuses
+an existing destination and does not produce a marketplace, install receipt or
+claim of approval. Review the generated skill description and setup text for the
+actual task; a deterministic skeleton does not decide scope or correctness.
+
+* Audited installation and application
+1. Run wb Security Intake on the complete candidate, including its referenced
+   resources, setup, hooks and dependencies. Retain actual coverage and disposition.
+2. Validate manifests/skills, package links and required executables/assets.
+   Copy the package or collection to an isolated destination without the source
+   workbench and verify its local references/resources still resolve. Declare
+   runtime dependencies; do not equate independence with zero dependencies.
+3. Use wb Plugin Installer to prepare exact consumer paths, edition/digest,
+   managed-file baselines, native commands, selected optional effects and restore
+   limits. Reuse actual authorization that covers this action. Missing choice or
+   changed scope requires a real answer after the plan is concrete.
+4. Stage and natively install the reviewed edition. Verify actual version,
+   resource discovery and effective configuration. For hooks, individually review
+   only selected handlers through supported controls and verify fresh runtime
+   state. Do not edit trust storage or treat UI labels as effective execution.
+5. Apply the installed procedure to a representative authorized task. Record
+   exact installed resource/source identity, input/result, observed boundary
+   behavior and checks. An inert or synthetic task can bound side effects;
+   distinguish it from live user workflow observation.
+6. Recheck the integrated result through wb Security Intake. If a mismatch appears,
+   preserve evidence, correct the package/version and re-run only affected
+   review/installation/application checks. Preserve consumer records and later
+   edits during update/removal. Stop at completion or a documented blocker.
+
+Native packaging, hook support and configuration scope vary by runtime. Keep
+observed client/version support alongside claims; do not universalize a local
+compatibility workaround. Installation receipts belong to the consumer and
+record what happened, not what the source documentation promised.
+
+* Evidence and completion
+Use parallel evidence dimensions rather than one ambiguous success flag:
+- Package: authored / validated / portable-copy checked.
+- Review: actual inspected coverage, disposition and integrated recheck.
+- Authority: source of user scope and any still-missing choice.
+- Runtime: not requested / planned / staged / installed / verified / failed.
+- Application: not exercised / isolated fixture / target-consumer use, with limits.
+- Release: local-only / reviewed for redistribution / explicitly published.
+
+No dimension implies the next. A package may be complete while installation was
+not requested; report that accurately. When the task includes installation and
+application, missing runtime/use evidence is unfinished work or a concrete limit,
+not permission to relabel source preparation as completion.
+
+* Documentation provenance
+AI-generated text.
+Documentation revision model: OpenAI =gpt-6.1-sol= (Codex), 2026-11-12.
+Original generation model: not recorded per file before this revision.

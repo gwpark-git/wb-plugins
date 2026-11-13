@@ -1,0 +1,21 @@
+PREVIEW
+
+                             .-------.
+                             |   P   |
+                             '---+---'
+                                 |               ______________
+                                 |          ____/_____|________\____
+                                 |         /  _       |         _  \
+                             ____|____     '=(O)===============(O)='
+
+Preview only — preview
+
+Read:
+.session-protocols/profiles/alpha/INDEX.org
+
+English
+Layout preview only. This preview does not save/check Profile records or close the conversation.
+
+Deutsch
+Nur eine Layoutvorschau. Diese Vorschau speichert oder prüft keine Profilaufzeichnungen
+(Profile) und schließt kein Gespräch (Conversation/Thread).

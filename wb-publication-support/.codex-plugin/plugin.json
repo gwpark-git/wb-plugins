@@ -1,0 +1,10 @@
+{
+  "name": "wb-publication-support",
+  "version": "0.4.3",
+  "description": "Prepare complete multilingual publication documentation, provenance and licensing; reconcile human-interest, technical and legal/licensing review when requested.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "wb Publication Support",
+    "shortDescription": "Prepare multilingual docs with author, AI/model provenance and explicit licensing."
+  }
+}

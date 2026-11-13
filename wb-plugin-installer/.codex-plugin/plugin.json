@@ -1,0 +1,10 @@
+{
+  "name": "wb-plugin-installer",
+  "version": "0.2.3",
+  "description": "Audit, plan, stage and verify explicitly authorized standalone plugin installations.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "wb Plugin Installer",
+    "shortDescription": "Install reviewed standalone plugins with explicit scope and evidence."
+  }
+}

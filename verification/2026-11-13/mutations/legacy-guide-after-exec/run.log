@@ -1,0 +1,6 @@
+test_successful_guide_precedes_exec_and_keeps_native_context_options (test_startup_guide.StartupGuideTests.test_successful_guide_precedes_exec_and_keeps_native_context_options) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.056s
+
+OK
