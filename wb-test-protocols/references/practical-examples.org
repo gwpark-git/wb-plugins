@@ -1,0 +1,88 @@
+#+title: Practical examples and test worksheets
+#+date: 2026-11-24
+#+language: en
+
+* Prepare the worksheet
+Use this procedure when a reader needs to try a workflow and record what
+happened. The Communication Agent owns the reader-facing steps, examples and
+language. The relevant technical owner checks actual entry points, source
+edition, environment, access scope and observable results. Record the worksheet
+and actual outcomes in the consumer's existing evidence location.
+
+1. Start with the reader's task and available setup. If the workflow uses
+   Profiles and Agents, show where the reader selects their Session Profile,
+   names needed roles or Agent Profiles, and supplies the example request.
+   Preserve a real request verbatim when authorized. Label invented inputs and
+   reference outputs as fixtures. Use named role and Profile examples only where
+   useful. Record actual selection and invocation only when observed.
+2. Give each independent case a stable identity, prerequisites, one action,
+   the concrete input or prompt and a checkable observation. Use a fixed example
+   or a source-backed criterion instead of having the system under test decide
+   what counts as success. For generated code, give observable constraints like
+   an exact color code and specific plotted values. Keep private Profile data
+   and credentials out of portable manifests and screenshots.
+3. Use the mode for the proposed action and state the corresponding boundary.
+   A worksheet may include cases across modes. If the next action crosses into
+   another mode, give it a separate case and carry over only the needed inputs.
+
+| Mode | Proposed action |
+|------+-----------------|
+| =offline= | Inspect local reference material, calculate locally or compare a fixture without a live runtime. |
+| =sandbox-local= | Carry out the action in the selected Sandbox with effects limited to that Sandbox. |
+| =host-read= | Use a named read-only Host path within its existing access scope. State the path and prerequisites. |
+| =live-approved= | Use a live action that requires scoped approval. Spell out the target, action and applicable authority. |
+
+4. Select the evidence kind for the observation using
+   [[file:protocol.org::*Choose the correct test boundary][the test boundary table]].
+   A synthetic prompt or output can support a fixture check. Claim model
+   behavior only from an observed model turn. Record a user's observation as
+   a user report. Use separate cases when distinct evidence is needed.
+5. State the expected safe refusal or practical recovery for each case. Keep
+   current user authorization, ordinary Profile entry and tool access rules in
+   force. Existing scoped approval remains valid where applicable. Both
+   worksheet mode and approval text describe what to check before acting.
+
+* Render from a local manifest
+From the source package directory, use Python 3.11+ with no extra packages.
+
+#+begin_src sh
+python3 scripts/make_practice_sheet.py --manifest assets/practice.example.json > practice-sheet.md
+#+end_src
+
+The renderer reads the selected regular UTF-8 JSON file (up to 256 KiB) and
+writes Markdown to stdout. Fields are displayed as text. The generated Markdown
+has blank outcome fields. Command, prompt and file references in the manifest
+stay as content. Keep the manifest with its consumer, alongside any required
+execution evidence. Shell redirection in the example creates the output file.
+
+The required top-level fields are =schema= (the literal
+=wb-test-protocols.practice.v1=), =title= and a nonempty =cases= array.
+Optional =language= selects =en= (default) or =ko= for worksheet labels.
+The supplied case text stays in its original language.
+
+| Case field | Format |
+|------------+--------|
+| =id= | Unique ASCII identifier, 1–64 characters. Start with a letter or digit. Dots, underscores and hyphens may follow. |
+| =title= | Nonempty single-line text. The worksheet title has the same format. |
+| =mode= | One of the four modes listed above. |
+| =evidence_kind= | =unit=, =fixture=, =native=, =model= or =user_report=. Offline supports =unit=, =fixture= and =user_report=. |
+| =prerequisites= | Nonempty array of nonempty strings. |
+| =action= | Nonempty text describing what the reader does. |
+| =reference= | Nonempty input, example or prompt shown verbatim as text. |
+| =oracle= | Nonempty text with the expected observation and criteria. |
+| =refusal_recovery= | Nonempty text with the refusal criterion or recovery steps. |
+| =approval= | Nonempty text, required only in =live-approved= mode. |
+
+Unexpected fields, duplicate JSON keys and invalid cases cause a diagnostic and
+exit status 2 before worksheet output. The renderer checks the declared form
+and mode/evidence constraints. The author checks case wording, what the action
+would do, actual permissions and the adequacy of the oracle.
+
+* Carry out and record a case
+Follow the case at the named boundary after confirming its prerequisites. Fill
+in status, tester and time, runtime and source edition, observed result, and
+evidence location. The observation and criteria should make a failure diagnosable.
+Use =NOT_RUN= for a case awaiting execution and preserve =FAIL=, =ERROR=,
+=TIMEOUT=, =INCOMPLETE= and =SKIP= where they apply. Preserve a failed result when
+repeating a case. For verification claims, use the actual source/execution
+snapshots and evidence procedure in [[file:protocol.org][Behavior-based testing and scoped verification evidence]].

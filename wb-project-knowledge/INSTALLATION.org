@@ -29,5 +29,4 @@ Removing source/native package files does not delete consumer bundles, histories
 receipts or Profile records. No automatic generation pruning or source cleanup.
 Changing management primary location is not implemented by removal or copy.
 
-AI-generated text. OpenAI Codex, 2026-11-13; exact generation/revision model
-unverified. Project-owned material uses the bundled MIT LICENSE.
+Project-owned material uses the bundled MIT LICENSE.

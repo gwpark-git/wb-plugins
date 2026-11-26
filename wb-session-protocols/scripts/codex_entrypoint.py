@@ -14,7 +14,8 @@ import tempfile
 from session_protocols import atomic, now, write_json
 
 
-RUNTIME_FILES = ("codex_entrypoint.py", "launch_codex.py", "render_startup_guide.py", "session_protocols.py")
+RUNTIME_FILES = ("codex_entrypoint.py", "launch_codex.py", "render_startup_guide.py", "session_protocols.py",
+                 "profile_activity.py", "codex_loaded_threads.py")
 SCHEMA = "agent-plugins.codex-entrypoint.v1"
 
 
@@ -26,6 +27,7 @@ def bytes_hash(path):
     return sha(path.read_bytes()) if path.is_file() else None
 
 
+# Choose the explicit project launcher or inspect a selected command route before preparing any changes.
 def plan_integration(workspace, mode="auto", entry=None, storage=None, native=None):
     if mode == "project":
         return {"mode": "project", "status": "EXPLICIT_PROJECT_LAUNCHER_ONLY"}
@@ -76,6 +78,7 @@ def plan_integration(workspace, mode="auto", entry=None, storage=None, native=No
             "scope": "Register this workspace for normal codex startup in this sandbox; other workspaces pass through."}
 
 
+# Stage an integration link in the same directory before replacing the approved entry.
 def replace_link(path, target):
     descriptor, temporary = tempfile.mkstemp(prefix=".wb-codex-", dir=path.parent)
     os.close(descriptor)
@@ -87,6 +90,7 @@ def replace_link(path, target):
         Path(temporary).unlink(missing_ok=True)
 
 
+# Reconcile approved plan and entrypoint identity before changing the selected command route.
 def activate(plan_path, approval_path):
     data = json.loads(plan_path.read_text())
     approval = json.loads(approval_path.read_text())
@@ -144,6 +148,7 @@ def activate(plan_path, approval_path):
     return {"state": "ACTIVATED", "entrypoint": str(entry), "receipt": str(receipt_path)}
 
 
+# Check the actual installed integration against its receipt before preserving or restoring it.
 def restore(receipt_path):
     receipt = json.loads(receipt_path.read_text())
     integration = receipt["integration"]
@@ -168,6 +173,7 @@ def restore(receipt_path):
     return {"state": "WORKSPACE_DEREGISTERED", "original_entry_restored": not state["workspaces"], "runtime_copies_retained": True}
 
 
+# Pass the recognized interactive workspace to the reviewed native launcher and preserve other command forms.
 def dispatch(state_path, arguments):
     from launch_codex import interactive_target
     state = json.loads(Path(state_path).read_text())

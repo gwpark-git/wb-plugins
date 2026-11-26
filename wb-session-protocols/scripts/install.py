@@ -28,6 +28,7 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+# Inventory the selected installable package files and hash their exact source bytes.
 def files():
     result = {}
     for path in sorted(SOURCE.rglob("*")):
@@ -49,6 +50,7 @@ def package_manifest():
     raise ValueError("Package has no supported manifest")
 
 
+# Select the declared features from the hook template; hook preparation and activation have separate evidence.
 def selected_hooks(features):
     template = SOURCE / "hooks/setup-hooks.json"
     if not template.is_file():
@@ -68,6 +70,7 @@ def selected_hooks(features):
     return hooks
 
 
+# Retain both prior and intended bytes for each selected installation change.
 def changed(root, path, new):
     target = root / path
     before = target.read_bytes() if target.exists() else None
@@ -110,6 +113,7 @@ def initial_profile_changes(root, settings):
             "thread_binding_created": False}, changes
 
 
+# Prepare human-readable startup routing when its feature is explicitly enabled.
 def startup_display_changes(root, settings, destination, previous, initial_profile, native_command):
     if "startup_summary" not in settings["enabled_features"]:
         return None, []
@@ -153,6 +157,7 @@ def startup_display_changes(root, settings, destination, previous, initial_profi
             "guide_path": settings["startup_guide"], "changes_global_entrypoint": False}, changes
 
 
+# Build the requested workspace and package plan, protecting existing installation state and prior selections.
 def plan(args):
     root = args.workspace.resolve()
     selected = sorted(set(args.features.split(",")))
@@ -318,6 +323,7 @@ def plan(args):
     return result
 
 
+# Require approval for the exact plan hash and recheck the recorded receiving baseline before installation.
 def apply(plan_path, approval_path):
     data = json.loads(plan_path.read_text()); approval = json.loads(approval_path.read_text())
     expected = data.pop("plan_sha256")
@@ -404,6 +410,7 @@ def apply(plan_path, approval_path):
             "connection_session_setup": "PENDING_ENTRYPOINT_AND_PTY_VERIFICATION" if integration else "NOT_SELECTED"}
 
 
+# Use the saved receipt to restore owned configuration while preserving records declared persistent.
 def restore(receipt_path):
     receipt = json.loads(receipt_path.read_text()); root = Path(receipt["workspace"])
     configuration_changes = [item for item in receipt["changes"] if not item.get("preserve_on_restore")]

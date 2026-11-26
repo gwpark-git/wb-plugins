@@ -61,8 +61,8 @@ reasons and remaining dissent. Reconcile human contribution, AI provenance,
 technical evidence, legal rights and publication authorization as separate
 questions. Preserve the user's language/license choices and avoid silently
 strengthening guarantees. Place author credit and scope explanations centrally;
-retain actual grants/notices for independent copies and per-document AI/model
-provenance. A repeated footer is not a substitute for an accompanying license.
+retain actual grants and notices for independent copies and verify the central
+documentation-provenance reference.
 
 Create the concrete candidate and give reviewers its version/file identities.
 Ask for a bounded check of their affected findings and integration changes.
@@ -77,8 +77,3 @@ checks, source/legal/translation gaps and authorized completion state. Use
 Follow [[file:protocol.org][the publication procedure]] for any authorized
 packaging, installation and real application. Review completion alone changes
 none of the native-installation or public-publication states.
-
-* Documentation provenance
-AI-generated text.
-Documentation revision model: OpenAI =gpt-6.1-sol= (Codex), 2026-11-12.
-Original generation model: gpt-6.1-sol.

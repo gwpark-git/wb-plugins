@@ -1,0 +1,117 @@
+{
+  "schema": "wb.active-development.config.v1",
+  "workspace": "/absolute/consumer-workspace",
+  "project": "authorized-project",
+  "parent_thread": "REPLACE_WITH_ACTUAL_CONFIRMED_THREAD",
+  "profile": "REPLACE_WITH_ACTUAL_CONFIRMED_PROFILE",
+  "agent_store": "session_log/agent_profiles",
+  "agent_helper": "/absolute/installed/wb-agent-profiles/scripts/agent_profiles.py",
+  "session_helper": "/absolute/installed/wb-session-protocols/scripts/session_protocols.py",
+  "codex": "/absolute/reviewed/native-codex-executable",
+  "excluded_paths": [
+    "private-excluded-source"
+  ],
+  "write_paths": [
+    "src",
+    "tests"
+  ],
+  "protected_paths": [
+    "requirements.org",
+    "independent-oracles"
+  ],
+  "authorization_source": "REPLACE_WITH_ACTUAL_TARGET_AUTHORIZATION_REFERENCE",
+  "objective": "REPLACE_WITH_AUTHORIZED_DEVELOPMENT_OBJECTIVE_AND_ACCEPTANCE",
+  "max_run_seconds": 1200,
+  "native_turn_seconds": 600,
+  "bootstrap_seconds": 120,
+  "check_seconds": 120,
+  "max_tasks": 4,
+  "max_delegations": 20,
+  "max_continuations": 2,
+  "check_executables": [
+    "python3",
+    "node",
+    "npm"
+  ],
+  "roles": {
+    "manager": "P-ActiveManager-resource",
+    "qa": "P-ContinuousQA-resource",
+    "development": "P-ActiveDeveloper-resource",
+    "ci": "P-ActiveCI-resource"
+  },
+  "allow_custom_profiles": false,
+  "conversation_language": "English",
+  "artifact_language": "English",
+  "resources": {
+    "enabled": true,
+    "unknown_policy": "defer",
+    "samples": 1,
+    "max_concurrency": 3,
+    "costs": {
+      "manager": {
+        "memory_bytes": 268435456,
+        "disk_bytes": 10485760,
+        "observation_overhead_bytes": 1048576,
+        "estimated_seconds": 120,
+        "basis": "Example estimate only; replace with task-specific measured expectation before use",
+        "storage": {
+          "root_id": "owned-artifacts",
+          "temporary_bytes": 1048576,
+          "output_bytes": 1048576,
+          "reserve_bytes": 8388608,
+          "owned_growth_budget_bytes": 2097152
+        }
+      },
+      "qa": {
+        "memory_bytes": 268435456,
+        "disk_bytes": 10485760,
+        "observation_overhead_bytes": 1048576,
+        "estimated_seconds": 120,
+        "basis": "Example estimate only; replace with task-specific measured expectation before use",
+        "storage": {
+          "root_id": "owned-artifacts",
+          "temporary_bytes": 1048576,
+          "output_bytes": 1048576,
+          "reserve_bytes": 8388608,
+          "owned_growth_budget_bytes": 2097152
+        }
+      },
+      "development": {
+        "memory_bytes": 268435456,
+        "disk_bytes": 10485760,
+        "observation_overhead_bytes": 1048576,
+        "estimated_seconds": 120,
+        "basis": "Example estimate only; replace with task-specific measured expectation before use",
+        "storage": {
+          "root_id": "owned-artifacts",
+          "temporary_bytes": 1048576,
+          "output_bytes": 1048576,
+          "reserve_bytes": 8388608,
+          "owned_growth_budget_bytes": 2097152
+        }
+      },
+      "ci": {
+        "memory_bytes": 268435456,
+        "disk_bytes": 10485760,
+        "observation_overhead_bytes": 1048576,
+        "estimated_seconds": 120,
+        "basis": "Example estimate only; replace with task-specific measured expectation before use",
+        "storage": {
+          "root_id": "owned-artifacts",
+          "temporary_bytes": 1048576,
+          "output_bytes": 1048576,
+          "reserve_bytes": 8388608,
+          "owned_growth_budget_bytes": 2097152
+        }
+      }
+    },
+    "storage": {
+      "roots": {
+        "owned-artifacts": "/absolute/consumer-workspace/authorized-project/.work/artifacts"
+      },
+      "max_files": 512,
+      "max_depth": 16,
+      "max_seconds": 5
+    }
+  }
+}

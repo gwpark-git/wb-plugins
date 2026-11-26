@@ -1,0 +1,163 @@
+#+title: Level 3 Modernization — Aggressive, code-level redesign
+#+language: en
+
+[[file:protocol.org::#ai-generation-details][AI-generated text]]
+
+* Objective
+:PROPERTIES:
+:CUSTOM_ID: scientific-composability
+:END:
+Use *Scientific Composability for Multiscale Simulation* to scope Level 3.
+Start from a research workflow where a validated result from one model can
+supply an input or closure for another model, potentially with different
+physics, numerical methods or scales. Redesign the selected components
+and interfaces to enable that connection. Preserve a reference route.
+Choose a small independently runnable slice that exercises the scientific
+handoff with a real consumer.
+
+* Scope
+Redesign selected scientific components and exchange interfaces for
+independent use, real cross-package composition, qualified offline property
+evaluation and applicable framework-neutral state/observation interfaces.
+Choose a runnable slice in the intended multiscale workflow.
+
+* Scientific and architectural constraints
+The scientific interface and the capability supplied through it have distinct
+evidence. Exposing an equivalent existing law through a replaceable interface
+can modernize the solver. Introducing a new cross-scale closure or coupling
+is additional development with a separate scientific benchmark.
+
+* Prerequisites
+Identify the intended producer, consumer, shared quantity, supported domain,
+researcher-defined Verification Scope and independent references. Carry
+forward applicable [[file:modernization-level-1.org::*Handoff contract][Level 1]] and
+[[file:modernization-level-2.org::*Handoff contract][Level 2]] handoffs with the original and verified predecessor references.
+Existing prototypes may establish applicable earlier evidence retrospectively
+by component.
+
+* Modernization procedure
+Define the exchanged quantity by physical meaning, state coordinates,
+units, normalization, estimator, averaging assumptions, domain and
+provenance. Qualify alternative simulation sources on this contract.
+Validate the upstream calculation separately from the coupling. When
+runtime coupling would make the target workflow expensive, precompute
+validated data for the required domain and interpolate within it by
+default. Test held-out states, coverage boundaries and propagation of
+property error to the downstream observables. Report uncovered states.
+An explicitly selected simultaneous coupling has its own scientific and
+cost justification.
+
+Evaluate usability by following the documented first workflow. Evaluate
+readability and extensibility through a concrete change that uses an intended
+interface and preserves unrelated behavior. Evaluate reproducibility through a
+fresh build or replay with identified inputs, actual runtime/import origins and
+compared outputs. Verify selected interfaces from real client entrypoints.
+Measure performance only under matched workload, settings and environment
+when claiming speed or resource improvements. Report unsupported devices,
+unverified boundaries and changed physical assumptions with their own evidence.
+
+Design for later machine-learning (ML) framework integration. A surrogate
+may provide constitutive properties through the same scientific contract
+after validation against independent or held-out data and the accepted
+interpolator. For the intended use, expose state or observation data through a framework-neutral interface.
+Declare axes, shapes, units, timing, provenance, model, integrator, seed, and run,
+condition and continuation identities where relevant. The solver can be built
+and used independently of any future ML adapter.
+Reading an observation must preserve simulation evolution where this is promised.
+Define what can be replayed from full state and what a snapshot omits. When
+dataset or training functionality is selected, separate related runs and
+continuations across splits, fit preprocessing on training data only, and
+verify exported inference with an independent baseline. An interface ready to
+connect to ML supports a different acceptance claim from useful trained
+predictions or an altered scientific transition kernel. Choose an actual
+framework or scientific target within its own scope.
+
+* Level-specific verification requirements
+** Unit Verification
+Retain applicable checks for the preserved core. Exercise redesigned
+components, boundary and invalid/out-of-domain inputs, quantity identity,
+state coordinates, units, normalization, ordering, conversion, interpolation
+and state/observation behavior. Where promised, verify that observation
+reads preserve scientific state and evolution.
+
+** Result Verification
+The computation path may change in a redesign. Record which methods,
+discretizations, updates or branches change and which scientific observables
+and invariants must carry forward. Set acceptance criteria from the intended
+scientific use, and compare with independent analytical, manufactured or
+cross-implementation reference cases as appropriate. Check convergence when
+discretization changes and conservation or other invariants where applicable.
+Keep the legacy benchmark as a comparison and retain tighter regression
+checks for components whose computation is preserved.
+
+Use the redesigned entrypoint with an equivalent provider for the common
+contract. Preserve justified pathwise comparisons where applicable. For a
+justifiably different numerical path, use explicitly selected convergence,
+invariant or statistical criteria and preserve the observed differences.
+Report original and predecessor comparisons separately when they support
+different claims.
+
+** Physical Quantity Verification
+Carry forward applicable earlier checks. Record the producer's quantity
+validity, fidelity at exchange, the actual consumer's use of it, and the
+independently supported coupled physical response. Bound the propagation of
+estimation or interpolation error to downstream observables within the
+qualified domain.
+
+** Practical cross-package test for Level 3
+Level 3 adds an end-to-end composition test to the three evidence routes.
+Use one independently runnable producer and one consumer through their normal
+entrypoints. Pin both package editions, the actual interface, and the data
+artifact or messages passed across it.
+
+1. Run a matched consumer case with its verified Level 2 law. Have the producer
+   emit an equivalent quantity through the new interface, then compare the
+   consumer's outputs with the baseline at predeclared tolerances.
+2. Choose a case where the consumer is sensitive to the exchanged quantity.
+   Change only the supplied quantity in a controlled test. Verify that the
+   consumer uses it and that a selected downstream observable changes by the
+   expected amount or within an independently justified bound.
+3. Exercise at least one meaningful boundary, such as a wrong physical
+   quantity, incompatible units, or an out-of-domain state. Assert the
+   documented treatment and check for silent fallback or unintended state
+   changes. For a table, test nodes, held-out states and coverage limits and
+   bound the propagated error in the intended downstream observables.
+
+For example, a particle-scale package produces an identified transport table
+and a continuum solver reads it in a concentration range both support. Start
+with a tabulation of the retained law for the compatibility comparison. When
+switching to a particle-derived closure, assess estimator, uncertainty and
+downstream response against independent references as additional development.
+Record the producer and consumer commands, observed values, units, provenance,
+and the limits of each claim.
+
+* Required documentation
+Record the redesigned entrypoints, component contracts, quantity meaning and
+provenance, accepted domains, normalizations, units, state/clock and continuation
+identities. Describe replay and failure behavior, precision and interface
+semantics in their actual code or schema. Apply the
+[[file:protocol.org::*Explain code at the unit of work][source documentation contract]].
+
+* Handoff contract
+The handoff is a usable, documented architecture, a reproducible example,
+evidence for each claimed interface and scientific behavior, and explicit
+remaining limits. Keep original model definitions and data with their owners.
+
+Include a runnable slice, verified component and exchange contracts, actual
+producer/consumer logs and quantities, qualified domain, error propagation,
+coupled evidence, applicable earlier results, and the separate evidence for
+added scientific capabilities.
+
+* Completion criteria
+Applicable earlier obligations and the redesigned entrypoint's selected Unit,
+Result and Physical Quantity requirements are supported. The real composition
+case establishes equivalent exchange, a controlled sensitivity and a boundary
+response. Record separate scientific evidence for the coupled claim. Document
+the component's actual verified scope and any missing prerequisite.
+
+* Limitations and unresolved issues
+ML readiness is conditional. Implement or train an ML system only within its
+separate scientific scope and authorization. Report omitted regimes, error
+bounds, unverified hardware and pending coupling/model interpretations. A
+mock, declared interface or inherited solver result cannot establish
+independent validation.

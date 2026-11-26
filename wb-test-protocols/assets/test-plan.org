@@ -17,5 +17,3 @@ status/logs; invalid experiments; reruns and remaining gaps.
 * Claim and evidence summary
 Claim ID; supporting cases/kinds/environment/edition; required missing evidence;
 checked behavior; detailed log links; brief summary and incomplete scope.
-
-AI-generated template. OpenAI Codex, 2026-11-13; exact model variant unverified.

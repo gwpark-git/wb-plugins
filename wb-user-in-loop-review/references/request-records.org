@@ -1,0 +1,165 @@
+#+title: Live-request records — exact originals and explicit disposition
+#+date: 2026-11-20
+#+language: en
+
+* Scope and operating rule
+Apply the parent review procedure to every live user request in every selected
+project, not only annotations or one application. Explicitly state receipt,
+processing order/dependencies and current status. Preserve the exact original
+before interpreting it; keep treatment, outcome, evidence, incomplete reason
+and same-language response separately. Existing authority, privacy/exclusions
+and Profile/Conversation rules remain. A request record is not execution approval.
+
+Use one consumer-owned record owner. Reuse an existing exact capture and stable
+source locator where available; do not make a competing transcript or database.
+The optional helper's default root is =USER_REQUESTS/live_requests= relative to
+the chosen project. A consumer can choose another explicit root. Studio or
+another UI may monitor this projection across explicitly registered projects,
+independent of a display Profile filter. Monitoring does not discover arbitrary
+private projects, start work or require a new background service.
+
+* Preserve actual source, not reconstructed prompts
+The caller supplies an explicitly authorized UTF8 original and source metadata.
+For a native log, use only the selected current Thread's approved source path and
+actual role:user entries; do not crawl history or collect reasoning/other roles.
+This helper reads no native log automatically. It copies supplied UTF8 bytes
+exactly, preserving whitespace/line endings/Unicode and their SHA256. A hash
+identifies copied bytes; caller provenance must establish that they are the
+actual user source, not an assistant reconstruction or summary.
+
+Source key is the caller's canonical event identity. Use a different key for
+another real message even if text repeats; repeated handling of the same source
+key and bytes deduplicates. Changed original or immutable provenance under that
+key refuses. Source timestamp/order can be explicit null if unavailable; never
+replace them with receipt time/order. Attachments/annotated originals keep their
+existing authorized capture/locators; do not invent missing content. Missing
+originals create an explicit blocked record/reason, not fabricated text. A later
+recovered original uses a new clearly linked capture; old missing records/IDs
+remain unchanged. Historical imports start deferred and never resume themselves.
+
+* Files and exact helper interface
+Python3.11+, standard library and POSIX are required only for the optional helper.
+The procedure itself works with permitted file tools. =scripts/request_records.py=
+has no installer callback, subprocess, provider/network, hook, MCP or watcher.
+All caller data stays under the selected consumer root; no requests ship here.
+
+| Command after =--root ROOT= | Effect |
+|----------------------------+--------|
+| capture --metadata SOURCE.json --source-file EXACT_UTF8 | Create one exact source record or deduplicate it; no task starts |
+| capture --metadata SOURCE.json --missing-original-reason TEXT | Record missing provenance explicitly; never synthesize original text |
+| event --id R-ID --event EVENT.json | Append a separate actor/status/treatment/result event; preserve originals/history |
+| verify | Check originals, immutable metadata, event chain, dependencies and current projection; no rebuild |
+| rebuild | Verify authoritative files and atomically recreate manifest only |
+| list | Return the verified current manifest; no processing/execution |
+
+Repeated =--excluded-root PATH= applies lexical exclusions before input probes.
+Use the same exclusions for root, metadata, raw and event inputs. Explicit input
+files must be bounded, regular, single-link and reached without symlinks. Roots
+must be new/empty or carry the helper's =ledger.json= identity. Interrupted
+creation can leave a retained partial record; stop/report/reconcile rather than
+delete it or silently reuse its identity. The helper never cleans owner data.
+
+Layout: =ledger.json=, =requests/R-ID/{record.json,original.txt,history.jsonl}=
+and =manifest.json=. Missing originals have no original.txt. Metadata/originals
+are create-only; events append under a nonblocking file lock. A busy ledger
+refuses immediately; wait for the actual writer to finish before a bounded retry.
+Manifest is an atomic
+current projection, not a second maintained authority. Rebuild cannot bless a
+changed original or rewrite prior events. A same-user filesystem owner can
+still change files; this is traceability/refusal logic, not an OS ACL/signature.
+
+* Manifest and event contract
+=manifest.json= uses =wb.user-requests.v1= with =generated_at=, =revision= and
+=records=. Each row has stable =id=, =captured_at=, =received_order=, =queue_order=,
+=status=, =language=, derived =title=, immutable =source=, =original= descriptor,
+=historical=, =provenance_note=, =depends_on=, =latest= event, and exact relative
+=record_path/record_sha256/history_path=. Original path/hash/bytes refer to the
+ledger root, not arbitrary filesystem routes. The title is a derivative label,
+not a replacement original. UI reads only; verify the expected hash before
+opening an original. A failed/missing source or stale projection stays explicit.
+
+Capture metadata contains =source:{key,kind,role:"user",thread_id,timestamp,order,
+locator}=, =language=, =historical= and =provenance_note=. The inert examples in
+assets specify field shape only. Null source provenance is unknown, not inferred.
+Receipt order is assigned under the owner lock and does not alter source order.
+
+** Canonical record and history verification
+The immutable =record.json= has exactly =schema,id,captured_at,received_order,
+source,language,historical,provenance_note,original,title=. Its schema is
+=wb.user-request-record.v1=. The projection adds =record_path,record_sha256,
+queue_order,depends_on,status,latest,history_path=; it does not store a whole-file
+history hash. =record_sha256= hashes the exact record.json bytes, including its
+final newline. The stable ID is =R-= plus the first20hex digits of SHA256 of the
+UTF8 =source.key=. Exact =original= has =state,path,sha256,bytes,reason= with
+=state:exact= and =reason:null=; missing originals use =state:missing= with a
+nonempty reason and null path/hash/bytes.
+
+Each history JSON line contains the normalized public event fields below plus
+=seq,at,previous_sha256,record_sha256,event_sha256=. Sequence starts at1;
+the first previous hash is null. To verify =event_sha256=, remove only that field,
+encode JSON with Python-equivalent =ensure_ascii=False,sort_keys=True,
+separators=(',', ':'),allow_nan=False=, UTF8 encode and SHA256 the result without
+a newline. Every next =previous_sha256= must equal the prior event hash; every
+event =record_sha256= must equal the immutable record's exact hash. Verify each
+event's field/status/language contract as well as the chain. Hashes alone cannot
+establish semantic validity or resist a complete same-owner rewrite.
+
+=latest= must equal the complete last event including its own hash;
+=status= equals that event's status. Start =queue_order= from =received_order=
+and =depends_on= from an empty list, then replay each event's nonnull values.
+Projection =revision= is SHA256 of the canonical UTF8 JSON list of complete rows
+sorted by =received_order=, using the same encoding rules. =generated_at= is
+projection generation time, not source time or process liveness. A read-only UI
+may add an observed history-file hash to its own response, but must not invent
+that field in the authoritative manifest. Report incomplete lines, path/hash/
+chain mismatches and stale projections without rewriting owner records.
+
+An event contains =actor,status,treatment,outcome,incomplete_reason,evidence,
+response:{language,text},notification:{delivered,locator}= and optional
+=queue_order,depends_on,verification_scope=. Evidence has its actual kind and
+locator; supplied hashes are labelled caller data and are not computed by
+reading linked evidence. The helper never executes or dereferences evidence.
+Do not claim notification delivery without its actual locator; recorded feedback
+and delivered/seen feedback differ. The helper does not send a notice itself.
+
+A separate visible review notice uses the existing consumer record and
+[[file:protocol.org::#visible-review-notice][feedback procedure]]. The response names the real open items and links to
+their source editions and the comment route. Populate notification data when
+the channel actually delivered it. A saved draft or generated list only
+establishes the existence of that draft or list.
+
+States: =received,queued,in_progress,implemented,verified,blocked,deferred,
+completed,cancelled=. Queued is not running; in_progress is an explicit actor
+record, not a process probe. Implemented is not behavioral verification. Verified
+requires a named verification scope and evidence; a build is artifact evidence,
+not proof of a product workflow or scientific truth. Completed needs an actual
+outcome/evidence/same-language response and no remaining requested work reason.
+Blocked/deferred need their actual incomplete reason. Missing-source records
+cannot claim implemented/verified/completed through this helper.
+
+Queue order/dependencies describe the actual plan and can change with an explicit
+event. They do not imply strict serial execution or start a worker. Preserve
+independent/concurrent work truthfully; unknown/self/cyclic dependencies refuse.
+No status change or historical capture automatically restarts an old request.
+
+* Finite checks and limits
+Bounds are eight million bytes per UTF8 original, ten thousand records, sixteen
+million bytes per history and thirty-two million bytes per projection. Inputs
+and individual fields also have explicit size bounds. A capacity/IO failure can
+follow a durable append and leave the previous projection stale; retain the
+event and report/reconcile it. Capacity does not authorize truncation, eviction
+or deletion. A separately reviewed consumer split can be needed for large ledgers.
+
+Run the synthetic behavior suite and a detached copy for a changed helper.
+Check same-source dedup, changed-input/original refusal, append-only status,
+source/receipt order, language, missing/historical states, dependencies, path/
+exclusion refusal and projection rebuilding. Preserve a failing observation and
+an affected correction. No live-user import or native install follows from tests.
+Keep actual results, source pins and unresolved limits with the consumer.
+
+The helper cannot prove interpretation, actual work, source authenticity, user
+understanding or evidence correctness. It is not an interceptor, scheduler,
+continuous monitor, new database or universal installation guarantee. The caller
+must capture every live request and communicate its actual receipt/order/status.
+
+Project direction and MIT scope follow the package README and LICENSE.

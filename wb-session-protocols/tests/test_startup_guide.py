@@ -1,12 +1,16 @@
 """Local guide/launcher behavior; native model requests are never submitted."""
 
+import base64
+import hashlib
 import io
 import json
 import os
 from pathlib import Path
+import socket
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 from unittest import mock
 
@@ -15,7 +19,9 @@ PACKAGE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PACKAGE / "scripts"))
 import session_protocols as core
 import launch_codex as launcher
+import profile_activity
 import render_startup_guide as guide
+from codex_loaded_threads import loaded_threads
 
 
 class Tty(io.StringIO):
@@ -25,6 +31,7 @@ class Tty(io.StringIO):
 
 class StartupGuideTests(unittest.TestCase):
     def setUp(self):
+        self.enterContext(mock.patch.object(guide, "loaded_threads", return_value=set()))
         self.temporary = tempfile.TemporaryDirectory(prefix="startup-guide-test-")
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
@@ -42,22 +49,177 @@ class StartupGuideTests(unittest.TestCase):
                          "unregistered_private_profile": {"notification": "MUST NOT DISPLAY"}}}
         core.write_json(self.root / "overview.json", self.data)
 
-    def test_guide_lists_live_registry_and_curated_notes_without_reading_owner_records(self):
+    def test_guide_reads_metadata_and_curated_notes_without_opening_owner_or_handoff(self):
         for item in core.profiles(self.root, self.config).values():
             owner = self.root / item["entry"]
             owner.write_text("Private handoff contents MUST NOT DISPLAY")
             (owner.parent / "SESSION_RECORDS.json").write_text("Invalid JSON; must not be opened")
-        allowed = {self.root / core.CONFIG, self.root / self.config["registry"], self.root / "overview.json"}
-        original = Path.read_text
-        def restricted(path, *args, **kwargs):
-            self.assertIn(path, allowed)
-            return original(path, *args, **kwargs)
-        with mock.patch.object(Path, "read_text", restricted):
+        with mock.patch.object(Path, "read_text", autospec=True, side_effect=Path.read_text) as reads, \
+             mock.patch.object(profile_activity.os, "open", wraps=os.open) as opens, \
+             mock.patch.object(guide, "process_scope", return_value="scope"):
             result = guide.render(self.root)
+        self.assertEqual({self.root / core.CONFIG, self.root / self.config["registry"], self.root / "overview.json"},
+                         {call.args[0] for call in reads.call_args_list})
+        allowed_metadata = {"SESSION_RECORDS.json", "bindings.json", "startup-activity.json"}
+        self.assertEqual(allowed_metadata, {call.args[0].name for call in opens.call_args_list})
         self.assertLess(result.index("alpha —"), result.index("beta —"))
         self.assertIn("Parser work", result)
         self.assertIn("2026-11-11: Curated decision", result)
+        self.assertIn("Latest indexed checkpoint: metadata unavailable.", result)
         self.assertNotIn("MUST NOT DISPLAY", result)
+
+    def test_newer_save_updates_guide_and_recovery_without_parking(self):
+        def save(title):
+            return core.save(self.root, self.config, "alpha-thread", "body.org", title)
+
+        (self.root / "body.org").write_text("* Next actions\nPrivate decision body")
+        first = save("A private title")
+        checks = self.root / "checks.json"
+        core.write_json(checks, {
+            "verification": {"owner_links_checked": True, "task_jobs_accounted_for": True,
+                             "startup_guide_available": True},
+            "blocking_issues": [], "evidence_paths": ["body.org"], "ui_closure_requested": False,
+        })
+        core.park(self.root, self.config, "alpha-thread", first["receipt"], checks.name)
+        parked = guide.render(self.root)
+        self.assertRegex(parked, r"Latest indexed checkpoint: .* UTC \(PARKED\)")
+        saved = save("Another private title")
+        visible = guide.render(self.root)
+        self.assertRegex(visible, r"Latest indexed checkpoint: .* UTC \(SAVED\)")
+        self.assertNotIn("(PARKED)", visible)
+        self.assertNotIn("private title", visible)
+        self.assertNotIn("Private decision body", visible)
+        self.assertEqual(saved["handoff_path"], core.startup(self.root, self.config, "alpha-thread")["handoff_path"])
+        self.assertEqual("SAVED", core.startup(self.root, self.config, "alpha-thread")["record_state"])
+
+    def test_recent_and_active_sections_deduplicate_and_drop_ended_views(self):
+        for thread in ("alpha-second", "alpha-ended"):
+            core.bind(self.root, self.config, thread, "alpha", "Explicit synthetic selection")
+        bind_path = self.root / self.config["bindings"]
+        bindings = core.bindings(self.root, self.config)
+        for binding in bindings["bindings"].values():
+            binding["confirmed_at_utc"] = "2026-11-24T17:40:00+00:00"
+        core.write_json(bind_path, bindings)
+        activity_file = profile_activity.activity_path(self.root, self.config)
+        core.write_json(activity_file, {"schema": profile_activity.SCHEMA,
+                        "sessions": {"open-1": {"thread_id": "alpha-thread", "observed_at_utc": "2026-11-25T16:30:00Z"},
+                                     "open-2": {"thread_id": "alpha-second", "observed_at_utc": "2026-11-25T16:40:00Z"},
+                                     "closed": {"thread_id": "alpha-ended", "observed_at_utc": "2026-11-25T17:30:00Z"}},
+                        "last_used": {"alpha": "2026-11-25T17:30:00Z"}})
+        with mock.patch.object(guide, "process_scope", return_value="scope"), \
+             mock.patch.object(guide, "live_pid", side_effect=lambda identity, _: identity.startswith("open")):
+            all_rows, rest = guide.render(self.root).split("Recently used Profiles")
+        recent, active = rest.split("Active Profiles")
+        self.assertIn("alpha —", all_rows)
+        self.assertIn("beta — 2026-11-24 17:40:00 UTC", recent)
+        self.assertNotIn("alpha", recent)
+        self.assertEqual(1, active.count("alpha"))
+        self.assertIn("alpha — last observed 2026-11-25 16:40:00 UTC", active)
+        with mock.patch.object(guide, "process_scope", return_value="scope"), \
+             mock.patch.object(guide, "live_pid", return_value=None):
+            visible = guide.render(self.root)
+        self.assertIn("alpha — 2026-11-25 17:30:00 UTC", visible)
+        self.assertIn("No observed open Profiles.", visible)
+
+    def test_local_server_activity_is_filtered_by_confirmed_binding(self):
+        core.bind(self.root, self.config, "alpha-second", "alpha", "Explicit synthetic selection")
+        bindings = core.bindings(self.root, self.config)
+        bindings["schema"] = "consumer.custom-bindings.v1"
+        core.write_json(self.root / self.config["bindings"], bindings)
+        with mock.patch.object(guide, "loaded_threads", return_value={"alpha-thread", "alpha-second", "unrelated"}):
+            _, rest = guide.render(self.root).split("Recently used Profiles")
+        recent, active = rest.split("Active Profiles")
+        self.assertIn("beta —", recent)
+        self.assertNotIn("alpha", recent)
+        self.assertEqual(1, active.count("alpha — loaded by local Codex"))
+        self.assertNotIn("unrelated", active)
+        with mock.patch.object(guide, "loaded_threads", side_effect=TimeoutError):
+            visible = guide.render(self.root)
+        self.assertIn("Activity status incomplete.", visible)
+        self.assertNotIn("loaded by local Codex", visible)
+
+    def test_local_server_query_uses_only_loaded_ids_and_paginates(self):
+        home = self.root / "codex"
+        endpoint = home / "app-server-control" / "app-server-control.sock"
+        endpoint.parent.mkdir(parents=True)
+        seen = []
+        errors = []
+
+        def serve(listener):
+            try:
+                with listener.accept()[0] as connection, connection.makefile("rb") as incoming:
+                    connection.settimeout(2)
+                    headers = {}
+                    incoming.readline()
+                    while (line := incoming.readline()) != b"\r\n":
+                        name, value = line.split(b":", 1)
+                        headers[name.lower()] = value.strip()
+                    accept = base64.b64encode(hashlib.sha1(
+                        headers[b"sec-websocket-key"] + b"258EAFA5-E914-47DA-95CA-C5AB0DC85B11").digest())
+                    connection.sendall(b"HTTP/1.1 101 Switching Protocols\r\nSec-WebSocket-Accept: "
+                                       + accept + b"\r\n\r\n")
+                    replies = (
+                        ("initialize", {}),
+                        ("initialized", None),
+                        ("thread/loaded/list", {"data": ["alpha-thread"], "nextCursor": "page-two"}),
+                        ("thread/loaded/list", {"data": ["beta-thread"], "nextCursor": None}),
+                    )
+                    for method, data in replies:
+                        opcode, length = incoming.read(2)
+                        self.assertEqual(0x81, opcode)
+                        self.assertTrue(length & 0x80)
+                        length &= 0x7f
+                        if length == 126:
+                            length = int.from_bytes(incoming.read(2), "big")
+                        mask = incoming.read(4)
+                        payload = incoming.read(length)
+                        message = json.loads(bytes(value ^ mask[i % 4] for i, value in enumerate(payload)))
+                        self.assertEqual(method, message["method"])
+                        seen.append(message)
+                        if data is not None:
+                            response = json.dumps({"id": message["id"], "result": data}).encode()
+                            connection.sendall(bytes((0x81, len(response))) + response)
+            except Exception as error:
+                errors.append(error)
+
+        with socket.socket(socket.AF_UNIX) as listener:
+            listener.bind(str(endpoint))
+            listener.listen(1)
+            listener.settimeout(2)
+            worker = threading.Thread(target=serve, args=(listener,))
+            worker.start()
+            try:
+                with mock.patch.dict(os.environ, {"CODEX_HOME": str(home)}):
+                    self.assertEqual({"alpha-thread", "beta-thread"}, loaded_threads())
+            finally:
+                worker.join(timeout=3)
+        self.assertFalse(errors)
+        self.assertEqual({"limit": 256}, seen[2]["params"])
+        self.assertEqual({"limit": 256, "cursor": "page-two"}, seen[3]["params"])
+
+    @unittest.skipUnless(sys.platform.startswith("linux"), "Requires Linux process identity")
+    def test_hook_activity_requires_live_launcher_ancestry_and_expires_on_exit(self):
+        script = """
+import os, subprocess, sys
+from profile_activity import LAUNCH_PROCESS, launch_identity
+env = dict(os.environ, **{LAUNCH_PROCESS: launch_identity()})
+subprocess.run([sys.executable, sys.argv[1], "hook"], input=sys.argv[2], text=True,
+               env=env, check=True, capture_output=True)
+print("ready", flush=True)
+sys.stdin.read()
+"""
+        hook = {"cwd": str(self.root), "hook_event_name": "SessionStart", "session_id": "alpha-thread"}
+        environment = dict(os.environ, PYTHONPATH=str(PACKAGE / "scripts"))
+        with subprocess.Popen([sys.executable, "-c", script, str(PACKAGE / "scripts/session_protocols.py"),
+                               json.dumps(hook)], env=environment, stdout=subprocess.PIPE, stdin=subprocess.PIPE,
+                              text=True) as process:
+            try:
+                self.assertEqual("ready\n", process.stdout.readline())
+                self.assertRegex(guide.render(self.root), r"alpha — last observed .* UTC")
+            finally:
+                process.communicate(timeout=5)
+        self.assertEqual(0, process.returncode)
+        self.assertIn("No observed open Profiles.", guide.render(self.root))
 
     def test_new_profile_is_listed_without_regenerating_curated_data(self):
         original = (self.root / "overview.json").read_bytes()
@@ -97,7 +259,7 @@ class StartupGuideTests(unittest.TestCase):
              mock.patch.object(launcher.sys, "stdin", Tty() if tty else io.StringIO()), \
              mock.patch.object(launcher.sys, "stdout", output), \
              mock.patch.object(launcher.sys, "stderr", errors), \
-             mock.patch.object(launcher.os, "execv", side_effect=exec_side_effect) as execute:
+             mock.patch.object(launcher.os, "execve", side_effect=exec_side_effect) as execute:
             if renderer:
                 with mock.patch.object(launcher.subprocess, "run", side_effect=renderer):
                     launcher.launch(self.root, args, target)
@@ -131,7 +293,7 @@ class StartupGuideTests(unittest.TestCase):
 
         output = BufferedTty()
 
-        def enter_native(_native, _argv):
+        def enter_native(_native, _argv, _environment):
             output.events.append("exec")
             self.assertEqual(output.write_revision, output.flush_revision,
                              "The last guide write must be flushed before native execution")

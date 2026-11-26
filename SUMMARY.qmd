@@ -1,0 +1,47 @@
+---
+title: "Workbench Plugins"
+subtitle: "Resume a project, assign a specialist, and check the result"
+lang: en
+author: Gunwoo Park
+date: 2026-11-26
+---
+
+## Two Profiles, one project {#profiles}
+
+- **Session Profile** keeps saved decisions and next steps for a workstream.
+- **Agent Profile** gives a recurring specialist a method, limits and a separate assignment record.
+- **Flow study** is the workstream. **P-DataReview** checks whether two of its plots use consistent units.
+
+[Session Profile examples](USAGE_GUIDE.html#wb-session-protocols), [Agent Profile examples](USAGE_GUIDE.html#wb-agent-profiles)
+
+## Pick up where you stopped {#resume}
+
+- Open a new chat and choose the **Flow study** Session Profile.
+- Read the recovery summary. Find the chosen fit, the remaining comparison, and the verified handoff.
+- For a follow-up on the unit check, have the original caller resume the specialist’s assignment.
+
+[Resume or switch a workstream](USAGE_GUIDE.html#wb-session-protocols)
+
+## Check before moving on {#check}
+
+- When a plugin is new, inspect its inputs, dependencies and effects before choosing an installation.
+- For a calculation, use a small known case that catches the wrong result.
+- For draft feedback, keep each original comment and link it to its recorded outcome.
+
+[Review a new plugin](USAGE_GUIDE.html#wb-security-intake), [Design a test](USAGE_GUIDE.html#wb-test-protocols), [Track feedback](USAGE_GUIDE.html#wb-user-in-loop-review)
+
+## Modernize scientific code {#modernization}
+
+- **Level 1** records a runnable baseline and its interfaces.
+- **Level 2** verifies affected operations and their order against that baseline.
+- **Level 3** tests a defined property exchange between independent packages. Record evidence for the scientific mapping separately.
+
+[Scientific Modernization examples](USAGE_GUIDE.html#wb-scientific-modernization)
+
+## Share work people can use {#share}
+
+- Review every selected source unit, script, setting and data contract. Give readers examples and a guide to the source.
+- If you request two formats, check each delivered file against the same source edition.
+- For example, keep a validated Reveal.js deck when the requested PowerPoint is still unverified and mark the delivery incomplete.
+
+[Prepare reader documentation](USAGE_GUIDE.html#wb-publication-support), [Full package guide](USAGE_GUIDE.html)

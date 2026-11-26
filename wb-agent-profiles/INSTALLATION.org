@@ -1,0 +1,14 @@
+#+title: wb Agent Profiles — source use, installation and removal
+#+language: en
+
+* Source use and portability
+Copy this package with its hidden .codex-plugin manifest, skill, references, scripts and LICENSE. The local helper requires Python 3.11+ with standard-library SQLite on a POSIX filesystem. No originating Workspace is required. Consumer profile records and review receipts belong outside the package. Source validation and helper use do not install or enable the native skill.
+
+* Native installation
+Use the receiving runtime's supported plugin installation after its actual Security Intake and Installer review when installation is requested. The expected selector is =wb-agent-profiles:agent-profiles=. This package requests no hooks, model endpoint, network access, dependency downloads, service, shell initialization or trust-store changes. A caller may use its reviewed helper without native installation; report that actual level.
+
+* Session and discretion integration
+The skill supplies an explicit Parking checklist but does not alter installed Session Profile code. An optional consumer Session Profile user-state policy supplies global discretion limits; persona-specific limits can narrow them. Basic Agent Profile lifecycle does not require that optional utility, and no helper note or learned lesson enlarges execution authority. Changes to native hooks or default entrypoints remain a separate reviewed installation action.
+
+* Removal
+Disable or uninstall the native skill using the supported runtime manager. Remove only the managed plugin edition if requested. Preserve the consumer store, immutable master editions, invocation snapshots, evidence and any unfinished job associations. This package does not own research data or those records.

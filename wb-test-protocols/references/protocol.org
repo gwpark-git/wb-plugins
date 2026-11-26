@@ -122,4 +122,5 @@ inspection. Release readiness and user publication authorization are separate
 decisions. Package authored/portable, installed, applied and published states
 must not promote one another automatically.
 
-AI-generated text. OpenAI Codex, 2026-11-13; exact model variant unverified.
+Use [[file:practical-examples.org][practical examples and test worksheets]] when a reader needs hands-on cases
+with explicit execution boundaries, reference prompts, criteria and result fields.

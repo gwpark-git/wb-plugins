@@ -1,0 +1,131 @@
+#+title: wb Research Audit — shared citation and rights procedure
+#+language: en
+
+* Scope and interfaces
+This procedure supports scientific modernization, template generation, external
+code intake, FEM reconstruction and release preparation. Citation and rights are
+different assessments over one inventory, not competing compliance frameworks.
+Inputs: current task/operation authority, named read-only sources, exact selected
+versions/methods, evidence files, existing inventory and prior result if present.
+Outputs: updated machine-readable inventory/result and one integrated
+CITATION_LICENSE_REVIEW.org in the consumer's record directory. Source integrity,
+scientific validation and publication documentation retain their existing owners.
+
+Keep generic method/code here; consumer paths, papers, models, private decisions,
+receipts and real inventories stay outside the distribution. Never traverse an
+excluded tree, upload private inputs, install dependencies or execute original
+code just to perform an audit. This package requires no network, hooks, model
+calls or background agent. Current user authority supplies all action scope.
+
+* Collect the minimum meaningful evidence
+Read the relevant source code, build/requirements metadata, project notices and
+scientific paper directly. Record a path and bounded locator, SHA256 of the
+actual local evidence, origin/authority and observation versus source claim.
+Use authoritative public metadata only where needed and authorized; do not send
+private excerpts to a lookup service. A checksum identifies bytes, not truth.
+
+For each dependency or scientific asset record:
+- Stable ID and kind; selected source, exact version/commit or explicit unknown,
+  and scientific method identity. Include relevant source content digests in
+  identity when changes may affect attribution/rights.
+- Role and actual project paths; implemented relation/equation/algorithm →
+  reference → evidence. Do not invent an equation number, DOI or version.
+- Citation metadata when established: authors, title, persistent identifier and
+  official source. Preserve uncertainty instead of filling plausible values.
+- Rights evidence, actual license edition/text, notices, obligations, known
+  compatibility/restrictions and operation-specific assessment.
+
+Inspect the installed distribution's actual license metadata/text or pinned
+upstream edition. SPDX is a useful label, not the permission analysis. Include
+copied code/data/model assets; do not treat a paper's license as licensing its
+unpublished source, all accompanying data or proprietary software. Note bundled
+and transitive components outside the checked surface before redistributing a
+binary/environment. A publicly accessible repository can have no reuse grant.
+
+* Citation assessment (citation-audit)
+Use these distinct statuses without silently promoting them:
+| Status | Meaning |
+|--------+---------|
+| author_cited | Original researcher/source explicitly cites it; code ancestry is not thereby independently authenticated |
+| independently_verified | Auditor inspected the named authoritative evidence for the stated relation/metadata and exact identity |
+| ai_candidate | Plausible AI suggestion awaiting verification; never established provenance |
+| unverified | A claim exists but the required evidence cannot be verified |
+| original_or_missing | Original/researcher work or external attribution not yet established; state which in notes |
+
+Author-reported historical validation remains author-reported evidence; missing
+surviving logs do not erase the researcher's explicit established verification.
+A formula looking familiar is insufficient to claim copied implementation.
+Centralize references; add direct source-level pointers only when useful.
+
+* Rights assessment (license-audit)
+Assess the intended operation, not one global traffic-light for the asset:
+| Operation | Typical evidence and question |
+|-----------+-------------------------------|
+| internal_execution | Actual software-use grant or researcher authority; is this internal calculation covered? |
+| internal_modification | Modification grant and source ownership; which notices/constraints persist? |
+| public_redistribution | Source/binary/data/model redistribution scope, compatible terms, notices/source obligations and explicit later user authority |
+| service_deployment | Actual service/deployment terms, source obligations where applicable, privacy and explicit action scope |
+
+AUTO: the named internal operation can proceed on its recorded evidence and
+obligations. REVIEW: automatic action is withheld pending the named review; any
+independently permitted internal operations continue. BLOCK: stop this operation
+because permission cannot be established or a concrete restriction applies.
+Unknown rights never become AUTO. A grant to inspect metadata does not grant a
+proprietary runtime license. Stop only the affected operation.
+
+No audit, checklist, SPDX match, cache or AI-generated user-decision field grants
+human approval. Record real human decisions with date, scope/edition, comments
+and actual communication evidence outside the checker. Future public release
+requires its own explicit authorization even for permissively licensed assets.
+This procedure provides decision support, not a definitive legal determination.
+
+* Incremental identity and invalidation
+Record verified_identity as the complete identity object inspected for both
+citation and rights claims. Source, version, scientific method or relevant
+content-digest changes invalidate the affected attestation. Changed license or
+source evidence bytes invalidate dependent findings. Changed operation rights
+claims are recomputed. Unrelated assets need no repeated full review.
+
+The stdlib helper reads only explicitly listed local evidence paths. It compares
+expected and actual SHA256, verified_identity and prior per-asset assessment
+fingerprints. It never searches for evidence or verifies that the text really
+proves the auditor's claim. Reused means unchanged declared evidence/assessment;
+it does not mean independently re-audited or legally certified. No evidence,
+changed evidence or stale rights identity produces BLOCK for that operation.
+Public redistribution/service AUTO claims are downgraded to REVIEW. A result
+always reports NOT_APPROVED_BY_CHECKER, even if input says approved=true.
+
+* Inventory and helper use
+The small fixture [[file:../examples/inventory.json][inventory.json]] shows the schema. Evidence paths are relative
+to the inventory directory unless absolute; their existence is not authority.
+Each asset has id, name, kind, identity, use, citation and rights. Every AUTO or
+REVIEW operation requires a nonempty basis, evidence IDs and matching
+rights.verified_identity. Citation author_cited/independently_verified requires
+matching citation.verified_identity and valid evidence IDs. Identity must be an object with nonblank string source, version and method values; malformed or whitespace-only values are rejected before results can be accepted. Unknown versions remain explicit nonblank strings and limit reproducibility; do not guess them or interpret the label as independent edition authentication.
+
+After inspecting scripts/audit.py in the installed/source edition, run only on
+permitted evidence with explicit new output paths (Python 3.10+, stdlib only):
+#+begin_src sh :eval never
+python3 scripts/audit.py /local/case/inventory.json --result /local/case/result-001.json --review /local/case/CITATION_LICENSE_REVIEW.org
+python3 scripts/audit.py /local/case/inventory.json --previous /local/case/result-001.json --result /local/case/result-002.json
+python3 -B -m unittest discover -s tests -v
+#+end_src
+These examples are not automatic execution requests. The helper refuses existing
+outputs and aliases between any output and the inventory, previous result or every declared evidence path, including a currently missing evidence file, to preserve hand-edited decisions/evidence. Outputs use exclusive creation so a file appearing after preflight is not overwritten. Result and review are separate writes rather than a crash-atomic transaction; retain any partial fresh output if a later write fails and select new output paths for the next attempt.
+Use result-only mode for incremental reruns, then revise the single maintained
+review deliberately. Do not generate competing user-facing review documents.
+
+* Single integrated review and completion
+The generator supplies inventory, references, provenance, per-operation rights,
+evidence/obligations, pending decisions, publication readiness and empty real-user
+decision fields. Add concise task-specific conclusions and unresolved scientific
+limits to this same document. Keep raw result JSON/logs as evidence, not second
+user-facing reviews. Link existing scientific validation rather than repeating it.
+
+Report separately: internal testing suitability, additional scientific review,
+license/citation review readiness, and actual public-redistribution approval.
+State source-only/fixture/native-installed application accurately. Companion
+Publication Support owns publication documents; Security Intake owns candidate
+instruction/execution review; Test Protocols owns behavior/evidence methodology;
+Installer owns authorized installation. None is a mandatory runtime dependency
+of the local checker, and no functionality is silently installed or invoked.

@@ -1,7 +1,0 @@
-{
-  "README.org": "b6a243731956668f9a5420bd062da020af902f8ff8e04ec0d6fee887a1cf2fb9",
-  "run.json": "069e5f1f0e51e9f72a5514f77b4d959efbb97af3cea0d8c19064a5558eb49b31",
-  "snapshots/scripts__project_knowledge.py.snapshot": "9a0a9ef4ec8fa713b7184ae7f889a71b3df2f67c0b2bd94362b3e08c5314a33a",
-  "snapshots/tests__test_project_knowledge.py.snapshot": "194b656ecf8b69b9b06dfe0a888ec428aae8a5d1eebce38d1775f23429fda51c",
-  "suite.log": "015d9997a84e862c4592ab1ad06330718630635b0c193850179ef3275793c525"
-}

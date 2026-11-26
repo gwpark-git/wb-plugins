@@ -15,6 +15,43 @@ documented compatibility adapter rather than implying it is newly named code.
 
 For a collection, decide which documentation is shared and which child packages must work independently. Keep private consumer records and current installation/trust state outside generic source. A copied collection includes hidden local-marketplace metadata; a README must explain that copying is not installation.
 
+* Source coverage before publication
+Apply the [[file:documentation-system.org::#source-unit-documentation-review][source-unit documentation review]]
+to the selected source edition before refreshing a public copy. Check
+in-place comments for code, scripts and comment-capable configuration,
+companion field contracts for other formats, and maintained documentation
+for every meaningful unit. Keep unresolved owner questions in the
+consumer review summary. A documented public selection requires an
+accounted source review as well as publication QA.
+
+* Separate deliverables from producer review records
+Keep an actual pending researcher decision in the consumer's separate visible
+review notice, using the User-in-Loop Review procedure. Explicitly notify
+the researcher and provide exact comment targets. Publication QA checks
+visible and derived formats for buried questions, placeholders and producer
+review notes. Factual scope, use prerequisites, attribution and known
+implementation limitations belong with the deliverable.
+
+* Documentation assignment and review
+:PROPERTIES:
+:CUSTOM_ID: documentation-agent-review
+:END:
+Follow the project's documentation assignments from intake to delivery. The
+assigned Communication Agent oversees the reader's needs, language, formats,
+attribution and handoff. Where project instructions establish the Workbench
+default, a separate Publication Support Agent reviews the documentation. The
+Project Director may expressly exclude either role. The moderator reconciles
+the findings and reports each actual review outcome. A moderator's own checks cannot
+substitute for the assigned Publication Support Agent's review.
+
+Keep the review proportionate to the scope. Check changed author and source
+attribution, language and translation parity, reader routes, and the applicable
+format, evidence and license claims. Record the reviewer and disposition in the
+project's review evidence, including an explicit exclusion or a pending review
+when applicable. Use the project's authorized agent lifecycle. The plugin
+provides the procedure. Agent execution, product testing and publication follow
+their respective project instructions.
+
 * Write the landing document and examples
 Apply [[file:documentation-sources.org][the documentation-source policy]] in full: identify the Markdown entry,
 the scoped authoritative source and maintenance/parity method. Prefer Org for
@@ -26,8 +63,9 @@ For every README selected for multilingual publication, provide the complete
 document in each selected language, using stable language anchors or linked
 full-language pages. Cover all reader-facing content, including shared opening
 notices, navigation/link captions, verification context, package inventory,
-prerequisites, installation, examples, limits, author/AI/model provenance,
-disclaimer and license explanations. A translated introduction or selected
+prerequisites, installation, examples, limits, the opening AI disclosure,
+closing author and project information, AI generation details, disclaimer and
+license explanations. A translated introduction or selected
 sections do not constitute a complete translated README. Provide a partial
 summary only when explicitly requested and label it as partial. The current
 collection selects English, German and Korean; other consumers choose their
@@ -54,31 +92,132 @@ and metadata notation. Keep examples literal, match explanations across selected
 languages and distinguish code/example text from an execution request. Use the
 source-policy reference for the detailed reading convention.
 
+* Public package introductions and practical examples
+:PROPERTIES:
+:CUSTOM_ID: public-package-introductions
+:END:
+When a documentation request covers a public package or collection, include a
+reader introduction by default. For each package in the selected catalog, use
+one or two short paragraphs to explain what problem it solves, who would use it
+and what result they can expect. Name about three concepts that help readers
+make a choice. Define unfamiliar terms in plain language before using their
+identifiers. Include several realistic examples (normally at least two), each
+with a starting situation, the action the reader takes, and an observable
+result or decision. Give a requirement or limit where it changes the next step.
+Use synthetic or explicitly authorized examples with no private record data.
+
+Choose examples for someone encountering the package without prior project
+context. Lead with the supported task that offers the most practical value to
+the intended reader. Once the task is selected, simplify its setup, inputs and
+presentation while retaining the actual package operation and the outcome the
+reader can use. Give enough context for the reader to recognize when this
+workflow fits their own work.
+
+Link the detailed installed-use or source procedure for readers who need it.
+Catalog inventories, skill text and prompts support the introduction. For any
+selected summary, distill the same reader decisions, core concepts and at least
+one representative use case. Link the summary back to the matching full detail.
+During the Communication Agent's read-through, check whether a new reader can
+choose a package and recognize the expected result from the published artifacts.
+Keep illustrative behavior, actual test evidence and human review distinct.
+
 * Author and AI provenance
-Credit the human author for the project/conceptual direction, and identify AI-generated documentation text separately. Record the actual generating tool/provider/model and date when known. Obtain model identity from current runtime metadata or a reliable generation record, not a default configuration or the model's guess. An unavailable identifier is unknown, not a fabricated precise version.
+When the selected artifact documents application functions or contextual help,
+read [[file:feature-help.org][the feature-help procedure]] before authoring. Preserve its three layers,
+original-source authority, explicit incomplete states and finite full-inventory
+audit. These checks remain separate from the selected behavior evidence mode.
 
-Every documentation file needs a visible notice appropriate to Markdown, Org or its format. Keep skill frontmatter valid. Historical documents may have unrecorded original model provenance; identify the current revision model and retain that uncertainty rather than rewriting attribution. A per-file inventory can include path, original/current model status, timestamp, source of model identity and file digest. Do not collect raw conversations, credentials or hidden reasoning to fill it.
+Credit the human author for the project concept and direction in the normal
+author metadata and the closing author and project information. Include
+applicable author information, evidenced roles and verified project pages.
+For each edition that contains AI-generated prose, place a short, visible
+=AI-generated text= link immediately after the title. The link leads to AI
+generation details after the author and project information. The details can
+link to one maintained provenance reference shared by related outputs. Apply the
+[[file:publication-navigation.org::#edition-and-credit-placement][edition and credit placement rules]] to the landing document and each independently used output.
 
-Separate project authorship, AI generation, human review and validation. Credit the author's evidenced concept/direction in the representative entry; keep names and license boilerplate out of repetitive document footers. Central author metadata can cover the file inventory. Keep per-document AI/model notices, the actual grant and portable copyright/permission notices. A name in the author field does not establish line-by-line human review. Attribution and generation provenance do not determine copyrightability or ownership. Disclaimers should say what can fail, point to actual license terms and respect mandatory applicable law; they must not introduce additional use restrictions incompatible with an open-source license.
+Use the AI generation details to explain what the tool helped prepare. Record
+the verified authoring tool and model where available. Keep an unknown model
+unstated. Record the observed render tool and version when useful to reproduce
+a build. Use product or runtime names in technical instructions and evidence
+when the name identifies the actual interface, dependency or checked environment.
+Inspect source and outputs for the opening label, the closing details and
+their link. Keep AI tool credit in the details and preserve factual citations,
+third-party notices and required license text.
+
+Keep project authorship, preparation, review and validation distinct. Public
+evidence identifies the actual review or validation performed and its scope.
+Apply the actual license grant and portable copyright/permission notices.
+Disclaimers describe what can fail and point to the applicable license and
+mandatory law.
+
+** Documentation work provenance
+:PROPERTIES:
+:CUSTOM_ID: work-provenance
+:END:
+Use the same central provenance reference for a delivered manual, its summary and
+its static export. Keep the project direction, edition and links consistent across
+formats. Apply the [[file:publication-navigation.org::#edition-and-credit-placement][edition and credit placement rules]] for the masthead, cover and running edition line.
+Record these fields where applicable:
+
+- The human project administrator or owner responsible for documentation
+  scope and release decisions. Use Project Director when that is the evidenced
+  role and the selected presentation credit. Identify any separate documentation Manager,
+  reviewer or operator only if actually assigned. Preserve review/approval
+  status independently of these credits.
+- The Communication Agent responsible for user-facing documentation and the
+  actual role holder. Use the collection's communication responsibility where
+  the project binds it. Follow the [[#documentation-agent-review][documentation assignment and review procedure]]
+  and record the actual reviewer and review disposition where appropriate.
+  Record a separate Manager or Agent Profile when used.
+- The confirmed Session Profile when the consumer uses one. Distinguish that
+  persistent work grouping from an Agent Profile, Connection session and
+  Conversation/Thread. A working folder or an assumed display title is
+  insufficient evidence.
+- The workflow and document edition. When secondary environment metadata is
+  useful in the central reference, identify the observed environment. Keep
+  task-time observations, separately queried installations, historical startup
+  metadata and render tools distinct.
+
+Use explicit status for an unassigned role or unverified datum. Keep exact
+Thread IDs, runtime/log locators, detailed source proof and approval records
+in the consumer-owned evidence. Include names and Profile labels in circulating
+artifacts only within the intended audience's disclosure scope. Generic
+plugins and public examples carry no consumer-specific identities or internal
+settings. A local handoff and review for publication are different scopes.
 
 * License scope and independent copies
 Use the owner's explicit license. Keep its standard text in LICENSE. State that it covers project-owned documentation, code, skills, scripts, templates, assets, tests and hidden metadata throughout the chosen root, unless an explicit license file declares a narrower different scope. A child LICENSE repeating the same grant preserves it for standalone copying and is not a different-license exception.
+
+For a collection with a shared grant, use the root =LICENSE= and central
+=LICENSE_SCOPE.md=. Give each package a direct route to the root scope. Use
+this inventory when reviewing the selected distribution:
+
+| Material or path | Applicable grant and attribution | Exception or third-party notice | Standalone copy or build |
+|------------------+---------------------------------+---------------------------------+---------------------------|
+| Selected package, example, data or artifact | Root grant or exact distinct license | Link the actual scope and required notices | State which texts the build or export carries and where |
+
+Compare the actual texts and scopes before consolidating shared copies.
+Keep a local copy where an installable package, source archive or independent
+kit needs it, or have the exporter supply the exact grant. Verify the root
+links and inspect a detached copy or built package for the required texts.
 
 Honor explicit third-party/per-file notices and rights boundaries. Do not imply that a project author can relicense imported content, dependencies, trademarks or services. Record actual exceptions and unresolved rights. Check each independent child carries the required license/notices; a link to a missing parent after copying is insufficient. License selection does not authorize publication or override privacy boundaries.
 Different terms must identify their material and edition; do not describe them as withdrawing earlier MIT permissions. Preserve historical and third-party notices. Separately distributed files or substantial extracts must carry the applicable copyright/permission notice. Put scope explanations centrally and a local license pointer in each independent package entry; repeated prose in every file is unnecessary.
 
 * Review, installation and actual application
-Run wb Security Intake proportionately on new guidance, setup/actions, dependencies and public-facing material. Review translation parity, actual author/model evidence, misleading badges/promises, consumer paths/private data, license exceptions and any new execution. Keep findings with the consumer.
+For reusable document/presentation templates and optional behavioral evidence,
+use [[file:documentation-system.org][the documentation-system procedure]]. Its exact modes are
+=documentation-only= (default), =evidence-review= and
+=executable-verification=. Keep publication QA independent of claim evidence;
+mode selection supplies no execution permission. This publication protocol
+continues to own attribution, languages, licensing and publication boundaries.
+
+Run wb Security Intake proportionately on new guidance, setup/actions, dependencies and public-facing material. Review translation parity, project direction, central disclosure placement and relevant environment evidence, misleading badges/promises, consumer paths/private data, license exceptions and any new execution. Keep findings with the consumer.
 
 For requested multiple perspectives or reciprocal discussion, use [[file:multi-perspective-review.org][the bounded review/discussion procedure]]. Preserve first findings before peer exposure, exchange substantive questions/replies, reconcile by evidence and check material edits once. Keep role limits, source gaps and unresolved dissent visible. Ordinary edits do not start this cycle automatically.
 
 If packaging as a plugin, create a standalone versioned package and validate its skill/manifests/resources. When installation/application is within current authorization, prepare an exact plan, reuse that authorization, stage, natively install and inspect a fresh runtime through wb Plugin Installer. Existing-entry upgrades need a reviewed migration when the generic helper does not support them; do not claim it performed an unsupported upgrade. Review/trust individually selected hooks only if present. Use the installed publication-support procedure on the selected artifact and recheck the result. If installation is outside scope, report source preparation with installation/application not performed. Do not claim native discovery proves semantic compliance.
 
 * Completion record
-Record produced languages/files, entry/authoritative-source roles, actual required Org read coverage, translation/derived-view maintenance, attribution/model provenance and unknowns, actual license grant/exception scope, source versions, review disposition, performed link/content/native/application checks, unresolved issues and public status. Use the consumer's Profile record-preservation policy where installed. Distinguish LOCALLY_PREPARED, REVIEWED, INSTALLED, APPLIED and PUBLISHED. Do not change a publication state without the actual authorized action and evidence.
-
-* Documentation provenance
-AI-generated text.
-Documentation revision: OpenAI Codex, 2026-11-13; exact revision model unverified.
-Previously recorded revision model: OpenAI =gpt-6.1-sol= (Codex).
-Original generation model: gpt-6.1-sol.
+Record produced languages/files, entry/authoritative-source roles, actual required Org read coverage, translation/derived-view maintenance, authorship, central documentation provenance and relevant verified environment details, actual license grant/exception scope, source versions, review disposition, performed link/content/native/application checks, unresolved issues and public status. Use the consumer's Profile record-preservation policy where installed. Distinguish LOCALLY_PREPARED, REVIEWED, INSTALLED, APPLIED and PUBLISHED. Do not change a publication state without the actual authorized action and evidence.

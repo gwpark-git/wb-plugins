@@ -1,0 +1,14 @@
+#+title: wb Scientific Plotting — dependencies, source use and native installation
+#+date: 2026-11-15
+#+language: en
+
+* Source and template dependencies
+Copy this package with its hidden .codex-plugin manifest, skill, Python module, references and LICENSE. The Agent-side module needs Python 3.11+, NumPy, Matplotlib and independently importable wb_plot_styles and wb_scientific_io.csv_table templates. Their own dependencies remain explicit: the common personal style uses authentic cmcrameri data. Version0.2.0 retires author/year selectors; choose personal with color/monochrome mode, without a wb_jcp_plot dependency. No originating Workspace path is required and no dependency is downloaded by this package. Add the copied package/template roots to the receiving Python environment or use their declared installation mechanism. Test Pillow is used only for raster evidence in the test suite.
+
+* Native installation and effects
+Use the receiving runtime's supported plugin installation after its actual Security Intake and Installer procedure when requested. The expected skill selector is =wb-scientific-plotting:scientific-plotting=. Source discovery and source-helper application do not prove installed/enabled state. This package requests no hooks, MCP server, network/model service, global configuration, agent scheduler or trust-store changes. Natural-language interpretation is performed by the actual Agent applying the skill.
+
+* Output and removal scope
+The helper writes only explicitly chosen project-relative generated code and optional requested internal spec; execution separately writes requested figures and temporary siblings. Consumer outputs, data, Agent Profile records and citation/license receipts are outside the distributable. Disable/uninstall the native skill using supported runtime controls, preserving those consumer artifacts. Never remove original data or a consumer's style templates as plugin cleanup. Public release requires its own explicit approval.
+
+Runtime source and package manifests remain at 0.2.0.

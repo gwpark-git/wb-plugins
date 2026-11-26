@@ -5,6 +5,21 @@
 Part of Workbench (=wb=), the project author's independent project.
 Package ID: =wb-session-protocols=.
 
+* Start here
+Use a Session Profile when a workstream will outlive one chat. It groups the
+saved decisions, checks and next steps that the agent needs to resume. A
+Conversation/Thread is one chat, and a Connection session is one connection.
+
+- Choose a registered Profile for the work you want to continue.
+- Read its recovery summary and open the verified handoff when you need detail.
+- On a configured close or explicit switch, check which Profile's record was saved.
+
+For example, open a new chat for a fictional flow study and choose its existing
+Profile. Look for the fitting method already chosen and the remaining comparison.
+Or, explicitly switch the same chat to a teaching workstream. Check the old
+workstream's saved checkpoint and read the new workstream's own recovery summary.
+An absent or invalid handoff leaves a visible gap.
+
 * Explicit Profile switching — source 0.5.0
 An explicit user request can switch the same Conversation/Thread to an existing
 registered Profile. Record the intent, save/read back/check/park the source,
@@ -21,6 +36,16 @@ failure, retry, history and cooperating-process cases. They do not establish
 universal crash safety, hostile-writer resistance or native/model compliance.
 Existing installations retain their reviewed edition until separately updated;
 source preparation alone does not replace a consumer's installed helper/cache.
+
+* User-state decision support — source 0.6.0
+[[file:USER_STATE.org][Profile input recency and bounded test discretion]] adds a local stdlib helper and discoverable user-state skill. It distinguishes ready/responsive/inactive and an explicitly uncertain 20–60 minute interval, evaluates role caps and preserves real approval requirements. It reads explicit metadata rather than monitoring conversations. No new lifecycle handler or global policy is installed. Existing installed 0.5.0 remains the effective lifecycle until a separately reviewed update; source-only tests do not establish automatic model compliance.
+
+* Startup Profile overview — source 0.6.1
+The Connection guide shows the latest indexed save time and state for each
+registered Profile, followed by separate recent and active lists. An ordinary
+=save= updates the checkpoint shown next time. Active status comes from the
+local Codex runtime, so multiple loaded Conversations for one Profile have a
+single active row. See [[file:STARTUP_GUIDE.org][the metadata sources and runtime coverage]].
 
 * Test contract revision 0.4.8
 Source 0.4.8 refines test contracts without changing runtime Python behavior.
@@ -57,7 +82,7 @@ default =--startup-integration auto= plan when =startup_summary= is selected in
 the recognized Docker sandbox. The installer agent must run the emitted
 =next_entrypoint_commands= and verify the actual =codex= route with a PTY.
 Providing a separate launch command is not completed default startup setup.
-The Connection guide prints curated local information before native startup and
+The Connection guide prints local Profile metadata and curated notes before native startup and
 preserves scrollback using =--no-alt-screen=. A host =sbx run= reconnect remains
 a separate deployment check. See [[file:STARTUP_GUIDE.org][guide content, activation and launch-path checks]].
 
@@ -190,8 +215,20 @@ needs its own authorization/review and a verified runtime/OS support matrix.
 
 License and copyright notice: [[file:LICENSE][LICENSE]].
 
-* Documentation provenance
-AI-generated text.
-Documentation revision tool: OpenAI Codex; exact revision model unverified, 2026-11-13.
-Earlier recorded revision model: OpenAI =gpt-6.1-sol=.
-Original generation model: not recorded per file before this revision.
+* Implementation and verification routes
+[[file:scripts/session_protocols.py][The lifecycle helper]] owns workspace
+configuration, bindings, saved receipts and Profile transitions.
+[[file:scripts/install.py][The installer]] prepares and reconciles the enabled
+hook plan. [[file:scripts/codex_entrypoint.py][The entrypoint integrator]]
+checks the actual launcher identity and link before activation or restoration.
+[[file:scripts/user_state.py][User-state assessment]] evaluates supplied
+recency metadata. [[file:scripts/render_startup_guide.py][The startup renderer]]
+and [[file:scripts/render_parking_notice.py][the Parking renderer]] turn
+verified local records into display output. Tests cover
+[[file:tests/test_profile_switch.py][transition and receipt boundaries]] and
+[[file:tests/test_codex_entrypoint.py][launcher integration]].
+
+* Practical start
+Read the Profile and Conversation terms. List registered names with the installed helper in its configured workspace, then ask the user to select or create a Profile.
+Verify the confirmed binding and recovery path before task work. Use the closing procedure only for a closing request.
+[[file:TERMINOLOGY.org][Maintained protocol]]

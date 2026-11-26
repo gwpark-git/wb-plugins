@@ -1,0 +1,78 @@
+#+title: wb User-in-Loop Review — installation, verification and removal
+#+language: en
+
+* Concrete effects and scope
+Review both manifests, skill, full referenced procedures, optional helper/tests,
+assets and license before enabling this package. Source 0.2.1 supplies one skill,
+an optional Python3.11+/POSIX stdlib helper and synthetic tests. It adds no hooks,
+installer callback, MCP/app/server, service, provider/network call or automatic
+request capture. The helper reads only explicit local inputs and writes only
+within the selected consumer ledger; it does not discover native history or run work.
+
+Native installation adds a plugin entry/cache and skill discovery in the actual
+client's selected scope. This may be shared across workspaces. Applying the
+procedure or manually invoking the helper can create captures, append-only
+events and a current manifest within authorized paths. Merely installing the
+package creates no request ledger. No companion plugin is needed to apply the
+method; installation uses the consumer's reviewed Security Intake/Installer
+workflow where available.
+
+Explain the actual client, candidate edition/digest, registered catalog, native
+configuration/cache destinations, dependencies and removal limits. Reuse actual
+authorization covering these effects. Do not change startup files, Profile
+bindings, AGENTS instructions, other plugins or trust storage merely to install.
+Current review, scope/exclusions and installation decisions remain consumer-owned.
+
+* Native registration and check
+A standalone copy needs a destination catalog entry; it is not itself a
+marketplace. For an existing reviewed wb collection whose catalog includes the
+entry, the established supporting Codex interface is:
+
+#+begin_src sh :eval never
+codex plugin marketplace add /path/to/wb-plugins --json
+codex plugin add wb-user-in-loop-review@wb-plugins --json
+codex plugin list --json
+#+end_src
+
+Use the actual destination marketplace name and supported client/version. These
+are illustrative commands, not an installation request. Package source alone
+does not update an installed edition. Verify actual installed identity/version,
+discovered =user-in-loop-review= skill and package-relative resources, and absence
+of added hooks. Keep receipts outside the package. Native discovery is distinct
+from semantic application and from Studio integration.
+
+Exercise one bounded authorized review/request or a labelled synthetic fixture
+through the installed edition. Check preserved raw bytes/order, distinct
+source/receipt provenance, individual statuses and same-language responses,
+actual evidence scope, dependencies and relevant refusal boundary. The optional
+suite can run manually from the package root:
+
+#+begin_src sh :eval never
+python3 -B -m unittest discover -s tests -v
+#+end_src
+
+Its temporary synthetic data, subprocesses and cleanup belong only to those
+fixtures. The maintained helper itself creates no subprocess or cleanup action.
+Tests and portable copies do not prove live capture completeness, user
+understanding, deployment security or long-term stability.
+
+* Update and removal
+Version0.2.0 extends0.1.0's original annotation/feedback behavior with universal
+live-request records. Preserve previous source/receipts and actual consumer
+captures. Review the changed code, dependencies, guidance and native baseline.
+An existing catalog entry needs the reviewed consumer migration route; do not
+claim a generic add-only installer performed an overwrite/update.
+
+Use the actual supported native removal command; on the interface above:
+
+#+begin_src sh :eval never
+codex plugin remove wb-user-in-loop-review@wb-plugins
+#+end_src
+
+Removal changes native plugin discovery according to the client. It does not
+delete original requests, ledgers, comments, feedback, reports or evidence.
+There are no package-owned hooks/services to stop. Remove a shared catalog only
+after checking its other entries. Preserve later edits and owner records.
+
+Author and license scope follow the [[file:README.md][English landing document]]
+and [[file:LICENSE][LICENSE]].

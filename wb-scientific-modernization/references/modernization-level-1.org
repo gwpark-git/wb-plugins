@@ -1,0 +1,115 @@
+#+title: Level 1 Modernization — Conservative
+#+language: en
+
+[[file:protocol.org::#ai-generation-details][AI-generated text]]
+
+* Objective
+Establish a working baseline and explicit scientific contract while porting
+the existing computation. Preserve scientific meaning and the basic design.
+
+* Scope
+Preserve the scientific computation and its basic implementation structure.
+Address portable builds/dependencies, data ownership and lifetimes, input/output
+compatibility, missing diagnostics and recoverable failures within the selected
+scope. State any deliberate change in invalid-input behavior, return status or
+recoverable partial output. Keep successful behavior and its interface contract
+testable. Classify any discovered numerical difference before adapting it.
+
+* Scientific and architectural constraints
+Preserve the scientific model, numerical method, admitted conditions and
+observation semantics. Keep originals and an original replay route with
+their owners. Route changes to governing physics, estimator or numerical
+method through the named scientific decision and separate scope.
+
+* Prerequisites
+Read the [[file:protocol.org][main protocol]], [[file:code-modernization.org][level selection]] and
+[[file:verification.org::#verification-scope][researcher-defined Verification Scope]]. Pin the original source and
+executable or trusted retained output, active cases, existing validation
+and accepted conditions. Record unavailable original build settings and the
+claims they limit before selecting a comparison.
+
+* Modernization procedure
+Analyze the interface and design architecture alongside the conservative work.
+Record entrypoints and real callers, data and units, component responsibilities,
+state ownership, solver stages, external dependencies and observation timing.
+Trace a representative input from admission through the computation to its
+outputs. Preserve a small reference case, including an active threshold or
+branch when one matters. Pin flags, compiler, library, architecture, seed and
+effective settings where relevant. An equivalent result at printed precision
+supports that named measurement; distinguish storage resolution from analysis
+tolerances or model accuracy.
+
+* Level-specific verification requirements
+** Unit Verification
+Exercise representative mathematical or numerical operations on the active
+path. Include changed interfaces, effective inputs/defaults, meaningful
+branches and relevant failure/compatibility boundaries. Check ownership,
+lifetime and state consistency when affected.
+
+** Result Verification
+:PROPERTIES:
+:CUSTOM_ID: paired-benchmark
+:END:
+Use paired numerical benchmarks against the preserved executable. For a
+deterministic run with a matched numerical environment and a stable computation
+path, expect agreement within justified floating-point round-off at the chosen
+observables, and exact agreement for discrete decisions where applicable.
+Declare the comparison rule before the run. Use full-precision results where
+available and choose absolute and relative allowances suited to the scale,
+conditioning and accumulated error of each observable.
+
+A changed interface can affect effective inputs or defaults, and a library,
+compiler or floating-point policy can change arithmetic or ordering. In a
+history-dependent calculation, even deterministic round-off can change a
+threshold decision and propagate through subsequent states. If the output
+diverges, first match effective inputs, then locate the earliest observable
+divergence with intermediate states, branch decisions, residuals or stopping
+records. Retain the original comparison and assess whether the changed path
+still satisfies the scientific contract with a reference or independent check.
+A comparison under an additional common environment supports that environment.
+Report the original divergence separately and justify any new acceptance rule
+with numerical evidence.
+
+Bound diagnostic attempts and vary one controllable condition at a time
+where practical. For a persistent mismatch preserve the inputs, first
+observed divergence, branch history and uncertainty. Ask the researcher
+for interpretation before a changed scientific decision or acceptance rule.
+
+** Physical Quantity Verification
+Compare the researcher's primary physical quantities against the original
+contract with matched estimators, normalizations and conditions. Record the
+independent physical reference and its applicability. Evaluate a suitable
+independent limit, invariant or benchmark, or link valid existing independent
+evidence in that scope. Formal Level 1 includes the scoped physical quantities.
+Unresolved or unavailable independent evidence remains explicitly open.
+
+* Required documentation
+Document actual entrypoints, units, defaults, real callers, solver stages,
+state ownership, ordering, observation times and active failure boundaries.
+Apply the [[file:protocol.org::*Explain code at the unit of work][source documentation contract]] across code, scripts, configuration,
+tests and data. Record original/candidate source and executable identities,
+matched settings, output precision, criteria and residuals.
+
+* Handoff contract
+The handoff is a reproducible preserved baseline and a source-linked map of the
+current interface and architecture, identifying supported and unresolved cases.
+Check compilation or import, matched successful behavior and relevant failure or
+compatibility behavior with independent evidence at their claim boundaries.
+
+Deliver the working implementation, protected baseline and replay route,
+interface/architecture map, scientific contract, Verification Scope and
+mapped Unit, Result and Physical Quantity evidence. Include references,
+limitations and unresolved differences.
+
+* Completion criteria
+Within the named scope the preserved route is buildable or importable,
+selected unit/compatibility checks run, matched benchmark evidence exists,
+and physical quantities and applicable independent checks meet their
+criteria. Link reusable evidence where justified. Record partial or blocked
+coverage explicitly. A successful build alone supports the build claim.
+
+* Limitations and unresolved issues
+Bound every claim by the effective conditions, observed precision and
+known archive gaps. Keep a documentation-only change in that scope. The
+worksheet and unchanged Level 1 records can guide such a change without
+claiming a new formal completion or running unrelated numerical tests.

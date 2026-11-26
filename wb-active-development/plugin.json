@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "wb-active-development",
+  "version": "0.2.5",
+  "description": "Active AI-managed development using existing Agent Profiles, native execution, independent QA and recoverable run controls.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "wb Active Development",
+        "shortDescription": "Active Manager, independent QA, development and controlled integration."
+      }
+    }
+  }
+}

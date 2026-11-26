@@ -24,11 +24,10 @@ reviewed sandbox entrypoint activation as the default in the recognized Docker
 environment. It does not copy private Profile content or hardcode the earlier
 Project's sandbox identity.
 
-There are two presentations. The pre-input Connection guide shows registered Profile names,
-owner routes and explicitly curated introduction/record notes without loading
-Profile bodies. After Profile selection, the agent reads only that owner's
-checked recovery records and presents the Profile recovery summary. The
-guide does not claim to be that latest summary or resume any work.
+The pre-input Connection guide shows registered Profiles, curated notes and
+current save/use metadata without reading Profile bodies. After selection, the
+agent reads the selected Profile's checked recovery records and presents the
+Profile recovery summary. The pre-input guide does not resume any work.
 
 * Default installation: connect the actual codex entrypoint
 The reviewed installer plan includes:
@@ -101,9 +100,32 @@ old project, this package has no warning-based duplicate guide hook to suppress.
 
 * Curated content and freshness
 The renderer lists current registry names, so new profiles appear without
-regenerating the guide. It reads only configuration, registry metadata and the
-named guide JSON, and checks named paths for existence. It does not open owner
-guides, handoffs, receipts, transcripts or research trees before selection.
+regenerating the guide. It reads the configuration, registry, named guide,
+local bindings and bounded startup activity and checkpoint indexes. It checks
+the latest packet's named paths for existence without opening owner guides,
+handoffs, receipt bodies, transcripts or research trees.
+
+The *All Profiles* section marks the latest indexed checkpoint's save time in
+UTC and its =SAVED= or =PARKED= state. The timestamp comes from the canonical
+packet name and represents when the record was saved, even after Parking.
+Unavailable metadata is visible. After selection, =startup --thread ID= checks
+the latest handoff and receipt before the agent relies on their contents.
+An ordinary =save= is enough for both views to pick up the new checkpoint on
+their next invocation. An automatic or periodic writer can use the same =save=
+path. There is no built-in periodic semantic save in this edition.
+
+*Recently used Profiles* lists the five most recent registered Profiles outside
+the active section, by latest checkpoint, confirmed selection or observed
+startup/prompt time. Existing startup and prompt hooks record only local activity
+metadata under the configured state root. The final *Active Profiles* section
+uses the already-running local Codex app server's loaded Thread IDs and
+Linux process identity for supported standalone CLI launches observed by a hook.
+It joins these observations with current confirmed bindings, lists each Profile
+once, and identifies the observation source. Loaded or observed open includes
+idle Conversations. A saved binding, a recent checkpoint or the absence of
+Parking does not establish activity. Missing or failed observations can leave
+activity incomplete. A managed launch can see only the local app-server socket
+and locally observable CLI processes. It does not query remote clients.
 
 The default content is deliberately small. Edit the consumer's guide to provide
 objectives, dated saved-record notes and notifications. Example schema:
@@ -132,7 +154,7 @@ python3 PATH_TO_INSTALLED_PACKAGE/scripts/render_startup_guide.py --workspace /p
 #+end_src
 
 Saved-record notes are visibly labelled curated. They may be older than the
-latest handoff; saving a handoff does not rewrite those notes. Existing guides
+dynamic checkpoint line. Existing guides
 are preserved on upgrades, and guide/profile data survive configuration restore.
 Launcher edits require explicit integration rather than silent overwrite.
 
@@ -147,6 +169,10 @@ Check help/version and noninteractive passthrough, unrelated Workspaces, rendere
 failure fallback and retained hooks separately. Profile recovery summary
 tests do not establish pre-input output; Connection-guide tests do not establish
 model recall or hook trust. Record native CLI/OS and the actual path exercised.
+Check a save newer than an existing Parking record, duplicate open Threads for
+one Profile, a closed standalone CLI, and an unavailable local app-server
+query. Profiles with confirmed live observations must appear only once in the
+active section and stay out of the recent section.
 
 In Docker, a recreated sandbox or updated native entrypoint can change launch
 integration. A local PTY test does not establish a host =sbx run= reconnect.
@@ -156,6 +182,4 @@ Verify those paths separately if they are part of the deployment request.
 context and systemMessage as a warning channel. The native CLI's =--help=
 documents =--no-alt-screen= as inline mode preserving terminal scrollback.
 
-AI-generated documentation, OpenAI Codex, 2026-11-12. Exact revision model
-unverified. Historical source material remains consumer-local; historical tests
-are not claimed as tests rerun by this documentation.
+Historical source material remains consumer-local. The record identifies earlier tests.

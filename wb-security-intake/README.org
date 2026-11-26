@@ -27,7 +27,7 @@ publication and candidate adoption remain separate acts.
 
 License and copyright notice: [[file:LICENSE][LICENSE]].
 
-* Documentation provenance
-AI-generated text.
-Documentation revision model: OpenAI =gpt-6.1-sol= (Codex), 2026-11-12.
-Original generation model: not recorded per file before this revision.
+* Practical start
+Review a local candidate's entry points, dependencies, data/tools and external effects. Record the evidence and material limits before adoption.
+Verify the selected source and scoped effects. Installation and effective runtime use need separate evidence.
+[[file:references/protocol.org][Maintained protocol]]

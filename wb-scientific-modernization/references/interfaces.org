@@ -1,0 +1,34 @@
+#+title: Inspect a scientific file format and recover its data contract
+#+language: en
+
+[[file:protocol.org::#ai-generation-details][AI-generated text]]
+
+* Conditional use
+Use this extension only when a real input/output interface is being recovered
+or changed. Do not implement adapters for hypothetical formats. Reuse the
+modernization protocol's source, rights and testing boundaries.
+
+1. Identify the actual writer, reader and small representative files before
+   inferring semantics from names or extensions. Read only authorized files.
+2. Trace each column/key to its recorder expression, physical quantity, units,
+   normalization, coordinate convention, array order and observation phase.
+   Keep raw values distinct from explicit conversions. Mark uncertain inference.
+3. Record delimiter/header/comments, encoding, dtype/shape, optional fields,
+   missing values, naming/companion relationships and source version.
+4. Prefer a dictionary and explicit schema when adequate. Do not put model
+   fitting, interpolation or derived physics into generic file loading.
+5. Preserve a synthetic example and one permitted retained-data check. Test
+   malformed/missing/ambiguous inputs and the schema distinction most likely
+   to silently change results. Explain what remains unchecked.
+6. Describe consumption by another program, literal parameter handling and
+   configurable paths. Implement writers/round trips only for real needs;
+   never evaluate input text as code.
+7. Keep the concrete format contract in the template. This discovery procedure
+   remains here; implementations, data and exact units remain with that artifact.
+
+A filename, matching shape or common extension does not establish common
+scientific meaning. Preserve legacy raw storage with a labeled conversion
+when a silent correction would misrepresent the existing dataset.
+
+* Planner code and data
+Use [[file:planner.org][the separate optional planner contract]].

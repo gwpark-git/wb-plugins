@@ -330,9 +330,3 @@ closing notice. Preserve historical transition compatibility during any rollback
 - [[https://developers.openai.com/codex/hooks][Hook events, trust and output semantics]].
 - Installed =codex plugin add --help= establishes native command availability;
   runtime version and observed support must accompany actual installation claims.
-
-* Documentation provenance
-AI-generated text.
-Documentation revision tool: OpenAI Codex; exact revision model unverified, 2026-11-13.
-Earlier recorded revision model: OpenAI =gpt-6.1-sol=.
-Original generation model: not recorded per file before this revision.

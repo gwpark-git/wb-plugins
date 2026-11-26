@@ -20,6 +20,7 @@ VERSION = re.compile(r"(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)"
                      r"(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?\Z")
 
 
+# Accept the bounded, explicitly selected scaffold description as data.
 def read_spec(path: Path) -> dict:
     spec = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(spec, dict):
@@ -45,6 +46,7 @@ def read_spec(path: Path) -> dict:
     return spec
 
 
+# Build the expected portable package payload from the selected specification.
 def package_files(spec: dict) -> dict[str, str]:
     name, version, description = (spec[key] for key in ("name", "version", "description"))
     portable = {
@@ -105,6 +107,7 @@ def package_files(spec: dict) -> dict[str, str]:
     }
 
 
+# Write a fresh scaffold directory; installation and use remain separate operations.
 def create(spec: dict, destination: Path) -> dict:
     if ".." in destination.parts:
         raise ValueError("destination must not contain parent traversal")

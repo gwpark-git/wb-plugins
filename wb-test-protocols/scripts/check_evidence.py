@@ -34,6 +34,7 @@ def problem(code, message, location):
     raise EvidenceError(code, message, location)
 
 
+# Check allowed keys and bounded values before interpreting evidence identity or state.
 def shape(value, required, optional=(), location="manifest"):
     if not isinstance(value, dict):
         problem("type", "Expected an object", location)
@@ -72,6 +73,7 @@ def environment(value, location):
     return value
 
 
+# Keep each source locator relative to the selected root before opening evidence files.
 def relative(value, location):
     text(value, location, 1024)
     if value.startswith("/") or "\\" in value or any(ord(c) < 32 or ord(c) == 127 for c in value):
@@ -156,6 +158,7 @@ def reject_duplicate_keys(pairs):
     return result
 
 
+# Build unique record indexes and validate status and cross-reference names from that declared set.
 def indexed(value, label):
     result = {}
     for i, item in enumerate(array(value, label)):
@@ -182,6 +185,7 @@ def ref(value, records, location):
     return records[key]
 
 
+# Compare both snapshots against the selected evidence sources without rerunning an experiment.
 def snapshot(value, source, files, location):
     shape(value, ("before", "after"), location=location)
     for phase in ("before", "after"):
@@ -200,6 +204,7 @@ def snapshot(value, source, files, location):
             problem("snapshot", "Executed snapshot file map differs from the selected source map", location + "." + phase)
 
 
+# Check actual source, run, case and claim relationships against the selected manifest.
 def validate(data, files, report, manifest_path):
     shape(data, ("schema", "sources", "runs", "cases", "claims"), ("exclusions",), "manifest")
     if data["schema"] != SCHEMA:
@@ -291,6 +296,7 @@ def validate(data, files, report, manifest_path):
                     problem("unsupported_pass", "PASS claim lacks its required typed evidence", key)
 
 
+# Return the observed consistency, errors and missing evidence along with the scope limits.
 def check(root, manifest):
     report = {"consistency": "INCONSISTENT", "errors": [], "gaps": [], "declared_statuses": {}, "limits": LIMITS}
     files = None

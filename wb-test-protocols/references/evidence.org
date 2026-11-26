@@ -78,5 +78,3 @@ unique-file reads to 32 MiB; record lists are bounded. It has no hidden
 model/service dependency.
 For exact accepted fields and limits, consult the reviewed checker of the named
 package edition; changing executable validation requires affected unit tests.
-
-AI-generated text. OpenAI Codex, 2026-11-13; exact model variant unverified.

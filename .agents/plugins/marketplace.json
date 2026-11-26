@@ -87,6 +87,90 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Productivity"
+    },
+    {
+      "name": "wb-scientific-modernization",
+      "source": {
+        "source": "local",
+        "path": "./wb-scientific-modernization"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "wb-research-audit",
+      "source": {
+        "source": "local",
+        "path": "./wb-research-audit"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "wb-fem-model-extraction",
+      "source": {
+        "source": "local",
+        "path": "./wb-fem-model-extraction"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "wb-agent-profiles",
+      "source": {
+        "source": "local",
+        "path": "./wb-agent-profiles"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "wb-user-in-loop-review",
+      "source": {
+        "source": "local",
+        "path": "./wb-user-in-loop-review"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "wb-scientific-plotting",
+      "source": {
+        "source": "local",
+        "path": "./wb-scientific-plotting"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "wb-active-development",
+      "source": {
+        "source": "local",
+        "path": "./wb-active-development"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
     }
   ]
 }

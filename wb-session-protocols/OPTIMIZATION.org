@@ -144,7 +144,3 @@ plan; actual runtime optimization and model changes remain future work.
 - [[file:INSTALLATION.org][Installation and observed-state boundaries]].
 - [[https://learn.chatgpt.com/docs/config-file/config-reference][Official OpenAI configuration reference]]: model reasoning-effort availability depends on the selected model and client.
 - [[https://learn.chatgpt.com/docs/models][Official OpenAI model guidance]].
-
-AI-generated text, OpenAI Codex, 2026-11-13. Exact revision model unverified.
-Original generation model is not recorded; the project's stated test model
-does not establish this document's generation model.

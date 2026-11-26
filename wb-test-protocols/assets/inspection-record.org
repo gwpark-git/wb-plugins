@@ -17,5 +17,3 @@ implementation; consequence; minimum repair; unknown evidence.
 What changed; exact edition; affected checks; intended assertion vs harness
 error; resolved findings; remaining blockers/limits; bounded next action.
 Review agreement is neither release approval nor professional certification.
-
-AI-generated template. OpenAI Codex, 2026-11-13; exact model variant unverified.

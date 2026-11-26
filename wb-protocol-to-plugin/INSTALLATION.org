@@ -37,9 +37,3 @@ codex plugin remove wb-protocol-to-plugin@wb-plugins
 Removal does not delete authored plugins, source history, review records or
 consumer handoffs. Inspect other catalog users before removing a shared
 marketplace. Publication/export requires its own explicit scope and license review.
-
-* Documentation provenance
-AI-generated text.
-Documentation revision: OpenAI Codex, 2026-11-12; exact revision model unverified.
-Previously recorded revision model: OpenAI =gpt-6.1-sol= (Codex).
-Original generation model: not recorded per file before this revision.

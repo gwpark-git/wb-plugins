@@ -1,0 +1,28 @@
+{
+  "schema": "wb.documentation.report.v1",
+  "description": "INERT EXAMPLE ONLY; not a completed task, evidence or execution recipe.",
+  "task_id": "example-guide",
+  "mode": "documentation-only",
+  "source_pins": [],
+  "claims": [
+    {
+      "id": "C-EXAMPLE-1",
+      "status": "not-evaluated",
+      "evidence": [],
+      "reason": "Inert documentation-only example; no product behavior evaluated."
+    }
+  ],
+  "publication_qa": {
+    "status": "not-evaluated"
+  },
+  "execution": {
+    "status": "not-requested",
+    "limitations": [
+      "No executable recipe, authorization or result is supplied."
+    ]
+  },
+  "limitations": [
+    "Illustrative structure only. Empty source pins and evidence are intentionally incomplete, not a verification receipt.",
+    "Use the selected canonical companion schema/catalog edition; replace example paths with explicit permitted sources."
+  ]
+}

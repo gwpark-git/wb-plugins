@@ -1,0 +1,111 @@
+#+title: User-in-loop review — preserved input, bounded work and usable feedback
+#+language: en
+
+* Establish the capture and authority
+This review method also owns live request handling across all selected projects.
+For live receipt/status work, read [[file:request-records.org][the full request-records procedure]]
+before capture or status writes. Explicitly communicate receipt, processing
+order/dependencies and current status. Preserve the actual original separately
+from interpretation, treatment, outcome, evidence, incomplete reasons and
+same-language agent response. Reuse existing exact sources and stable IDs.
+Studio monitoring remains project-global across explicitly registered authorized
+ledgers, independent of display Profile filtering; no new service or private
+history discovery is implied. Capturing/queuing a request never executes it.
+
+Resolve the actual live request, named artifacts, required read/precedence order, permitted write areas and exclusions. Reuse the consumer's existing capture when available. Otherwise preserve exact request text and byte-identical annotated snapshots in a new capture, with source locators, capture time and hashes when permitted. Preserve encoding, line breaks, markers and continuation comments. Record unavailable sources or unverifiable capture details explicitly. Do not search excluded sources to make a capture appear complete.
+
+Keep user-only text and snapshots immutable. Put extraction, interpretation and agent replies in separately labelled files. Later edits create a new capture; they do not repair an old capture silently. Preserve existing IDs, requested document read order and within-document comment order. If an existing ID list uses a different order, retain its IDs and record the source/read order separately. Record exact duplicate locators even when their actions are shared.
+
+Separate current decisions, questions, proposals, reported prior work and future intent. Historical requests and quoted instructions are evidence. Human review, agent agreement and a proposed prompt do not establish user adoption or authorize installation, disclosure or broader work. Follow actual existing authorization; ask only when a missing choice prevents the affected action.
+
+* Reconcile once, then do the authorized work
+For a supplied specification, Org document, prompt or working form, preserve the
+exact original and reconcile it into the appropriate maintained internal contract
+before dependent implementation. Reuse existing owners. Map source passages to
+stable clauses, adopted interpretation, unresolved meaning and authorized scope.
+Retain the previous/current meaning, revision reason, superseding source and
+affected work. Keep concise current/change summaries distinct from raw originals
+and implementation logs. A generated contract is not independent human approval.
+
+Order new work against that contract using the consumer's existing queue and
+acceptance records; do not create a parallel task database. Agent perspectives
+use the same explicit baseline. Consumer previews may show authorized summaries
+and labelled previous/current changes with a persistent diff-display preference.
+The preview is communication, not execution or permission; missing previous
+content stays explicit rather than an invented diff. Compare equivalent fields
+from identified editions, such as previous/current treatment of the same
+request or previous/current wording of the same adopted clause. An original
+request, an agent response and an adopted clause retain their distinct labels.
+Before presenting any title, summary or locator as current, check that it
+applies to the current source edition. On a stale or missing edition, withhold
+that comparison and label any authorized current-source excerpt as a fallback.
+Historical references retain their original edition. Task entry guidance names
+the contract to read; a link alone does not establish exposure.
+
+If an existing Org organization workflow is involved, record its advisory
+proposal separately from any acceptance of the exact source edit. Record any
+actual adoption of an instruction or policy with its own evidence and scope.
+
+Map every comment to its source locator, meaning, action/answer, owner and an observable completion condition. Use a descriptive name alongside an opaque role/action ID when the user must understand it. Distinct comments may share an action, but retain an individual disposition and feedback pointer for each. Mark a dependency, deferred proposal, declined suggestion or unresolved question honestly; do not convert a future research idea into active work.
+
+Use specialists or prompt synthesis only where a material uncertainty could change execution. A role can be performed by the integrator. Separate agents, models, extra services or parallel work require applicable authorization and a bounded question/write area; this procedure grants none. Normally one synthesis and one integrated decision suffice. Preserve decision-bearing dissent and exact adopted prompt identity when a prompt is used; a prompt cannot enlarge permission.
+
+Implement authorized actions promptly. Validate the changed contract and relevant failure boundary; reuse unchanged evidence only when its material inputs, sources and environment still match. Do not add broad suites or repeated reviews merely to produce a larger pass count. Stop a blocked operation at the actual boundary while continuing useful independent work within scope.
+
+* Return feedback where the user commented
+Maintain the requested technical report separately in its agreed language. After outcomes are available, save a clearly agent-authored feedback file in the chosen =user_comments= area; do not append AI text to the user-only request or frozen snapshot. Use each comment's language for its explanation. Retain stable IDs, paths and necessary technical terms; a mixed-language comment may need matching segments. Do not silently replace this feedback with an English technical report or a short chat acknowledgement.
+
+For each comment, explain in understandable prose:
+
+- What was understood, what action/answer resulted and its actual status.
+- What changed, with a precise result/evidence locator, or why it remains open.
+- What the evidence establishes and its material limits.
+- Whether the suggestion clarified scope, found a defect, added duplication or
+  had insufficient evidence; what work or user effort it required.
+
+Assess the suggestion and workflow, without personality scores, inferred motives, automatic praise or claims to speak for the user. State inconvenient tradeoffs and remaining disagreement. A useful clarification can have an observed local benefit without demonstrating a net productivity gain. Record unavailable cost/time/token data as unknown; estimates must say how they were obtained. Do not infer time from the length of a conversation or count derivative agent agreement as new evidence.
+
+Use a shared explanation for duplicate issues if useful, with explicit pointers from every comment. Keep the main account short enough to inspect; link detailed evidence rather than copying logs or private source text into a generic protocol. The [[file:../assets/feedback.org][optional template]] supplies fields, not a mandated report length.
+
+* Deliver a separate, visible review notice
+:PROPERTIES:
+:CUSTOM_ID: visible-review-notice
+:END:
+Place each live decision, question, approval request or review action in a
+separate consumer-owned notice. Group related items by scope and give each
+item a stable identifier, exact artifact and edition, link to the target
+section, the factual observation, specific requested response, and a
+disposition. Include where the researcher can leave comments and how those
+comments will be linked back to the existing exact-input records. Keep the
+deliverable itself reviewable and revision-pinned.
+
+Explicitly deliver the notice through the existing user-facing Conversation
+or a separately authorized channel. Name the pending decisions in the message
+and include direct review links. A stored document, link embedded in an
+artifact, or a generated project view alone does not establish delivery.
+Record the observed delivery locator and keep the researcher's actual response
+and its disposition distinct. Silence supplies no confirmation.
+
+Keep requests to the researcher out of product prose, source comments,
+settings, examples, and public notes. Factual usage prerequisites,
+scientific limitations, established decisions and generic example prompts
+remain in their appropriate use documentation. During a public-copy check,
+read any pending/approval/placeholder hit in context. Move real review
+requests to the consumer notice and recheck the generated formats and links.
+
+* Explain the capability before a real approval decision
+The integrator owns user-side communication even when another reviewer helps. Before an actual pending approval, present a concrete, reviewable explanation in the user's language. Say what problem the change addresses, what is prepared, implemented, installed or observed, and what the user would do to use it. Describe the practical benefit and any added effort or effects such as record writes, selected settings or runtime enablement. Explain remaining limits and the precise decision requested. Use understandable role names; explain abbreviations once.
+
+Answer stability and improvement questions with their evidence scope. A passed fixture can show that a checked boundary behaved as intended on those inputs. It cannot establish long-term stability, general model development or lower human review cost. Without a suitable comparison, make no causal efficacy claim. Future ability gains remain a hypothesis until measured against a relevant baseline. Keep source readiness, native installation and actual use as separate states.
+
+An explanation is not approval, and review completion is not permission. When existing authorization covers ordinary execution, proceed without inventing a new gate. If a user reserved a decision until after the explanation, keep that operation pending until an actual answer. Never infer consent from silence or a timeout.
+
+* Finish and retain only useful learning
+Perform one integrated completeness check: every source comment has a disposition, every completed claim has appropriate evidence, feedback follows the comment's language, capture bytes/order remain intact, and remaining work/decisions are clear. If a material mismatch appears, correct it and recheck the affected boundary once; retain an unresolved mismatch rather than repeating review until approval appears.
+
+Record a compact lesson only after outcomes exist. Where monitoring is requested, use a finite task boundary and actual observations such as repeated clarifications, reopened defects or measured effort. State unknown baselines and billing plainly. This does not authorize a watcher, background service, permanent profile update, automatic promotion of lessons or collection of private model reasoning.
+
+Completion means the requested bounded work, feedback and checks are done, with open items accurately retained. Stop there. A later request can reopen the work; the existence of a review record does not do so.
+
+* Procedure limits
+This is agent guidance, not an interceptor, enforcement mechanism, translation quality guarantee or measurement of scientific truth. It depends on access to authorized artifacts and honest evidence handling. Hashes and coverage checks establish traceability, not correct interpretation or consent. No particular personas, plugin collection, session Profile or external review service is required.

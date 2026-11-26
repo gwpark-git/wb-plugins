@@ -1,13 +1,13 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "wb-publication-support",
-  "version": "0.4.3",
-  "description": "Prepare complete multilingual publication documentation, provenance and licensing; reconcile human-interest, technical and legal/licensing review when requested.",
+  "version": "0.5.5",
+  "description": "Prepare multilingual publication documentation and practical application manuals with minimal runnable examples, feature help, provenance, licensing and separate bounded evidence review.",
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "wb Publication Support",
-        "shortDescription": "Prepare multilingual docs with author, AI/model provenance and explicit licensing."
+        "shortDescription": "Prepare docs with provenance and separate optional behavior verification."
       }
     }
   }

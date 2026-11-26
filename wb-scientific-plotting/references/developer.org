@@ -1,0 +1,49 @@
+#+title: Scientific plotting — Agent-internal computational contract
+#+date: 2026-11-15
+#+language: en
+
+* Interface and dependency boundary
+The Python module =wb_scientific_plotting= exports =Dataset=, =Panel=, =PlotSpec=, =coerce_spec=, =validate_spec=, =generate_code=, =write_code= and =execute_script=. Add this package root to the Agent's Python path or import it with the receiving environment's normal Python tooling. This is a small code-generation library, not a user configuration language or NLP engine. A capable Agent interprets the user's request and constructs these plain dataclasses or equivalent strict mappings in memory. Unknown fields are rejected.
+
+The implementation depends on Python 3.11+, NumPy, Matplotlib and the separately reusable =wb_plot_styles= and =wb_scientific_io.csv_table= modules. The common style uses authentic cmcrameri package data for its color cycle and needs no plotting companion. No style definitions or CSV parsers are copied here. Install/configure the selected template dependencies through the consumer's authorized workflow. No download or installation is performed by this module.
+
+* Minimal specification
+=PlotSpec(datasets, output)= requires a nonempty list of Dataset objects and a project-root-relative PNG/PDF/SVG output. Defaults are =script='plot.py'=, =style='personal'=, one linear panel, template figure dimensions/DPI/bounding box, =overwrite=False=, =mode='code-only'= and no missing-input deferral. =schema='wb.scientific-plot.v1'= identifies saved contracts. These fields are internal Agent inputs; the user can simply ask for a figure.
+
+=Dataset(path,x,y)= requires a CSV path and exact header names. Optional fields: label, kind (line/scatter/errorbar), zero-based panel, xerr/yerr named error columns, delimiter, encoding, missing='error', marker, color, linestyle, linewidth, markersize and units metadata. One file with multiple Y variables is represented by several Dataset mappings; each may retain its own X samples. No alignment or interpolation occurs. Error columns require kind='errorbar'; errorbar requires at least one explicit error column. Scatter marker size is specified as a diameter in points and emitted as Matplotlib's area =s= by squaring only that presentation value. Scatter has no line style and rejects one. Units metadata records known source/user statements without conversion or inference.
+
+=Panel= supports xlabel, ylabel, title, xscale, yscale and legend. Scales are linear/log. =nrows= and =ncols= must match the panel count. Unused panels are allowed; datasets select their panel index. Axis ranges, annotations, reference lines, selectors, transformations and additional plot kinds are outside the initial implementation and must be explicitly reported as unsupported rather than fabricated.
+
+=PlotSpec= additionally accepts figsize (inches), dpi, bbox_inches ('tight', 'standard', or template default), overrides, style_version, defer_missing and mode. The style is personal; =color_mode= accepts color (default) or monochrome. Author/year selections are retired in version 0.2.0. Appearance overrides are validated and applied by the style template. Explicit PlotSpec figsize/dpi/bbox fields take precedence over that template's effective defaults. A provided style_version pins the template version at validation and standalone execution; otherwise the generated source records the observed version as a comment without claiming an exact environment lock.
+
+* Validation and path contract
+=validate_spec(spec, project_root)= normalizes the internal value and returns a plan with resolved paths, tables, defaults, style version and deferred-input names. It writes no script, figure or spec. It checks supported fields/types, finite plain literal values, layout/style availability, color/marker/line presentation values, CSV delimiter/encoding/missing policy, exact selected columns, finite nonempty equal-shaped arrays, nonnegative error values and positive log data/error intervals. Every selected dataset is checked before generated artifacts are written. Unknown units remain unknown; validating numbers does not authenticate scientific labels.
+
+All paths are relative to the explicitly selected existing project root, with no absolute path or parent traversal. Resolved paths must remain inside it. Outputs reject symlink routes, directories, input/output aliases and existing file hard-link aliases. Generated scripts repeat their input/alias/log/error checks before creating a figure or output directory. The default generated project root is relative to the script's own location; =--project-root PATH= explicitly relocates it. This is portable project layout support, not an adversarial filesystem sandbox against a hostile owner racing directory changes.
+
+Code-only can set defer_missing=True for an explicitly absent input; it still validates available data and structure and reports deferred names. Execution rejects deferral. Existing generated code requires explicit overwrite. Existing figures require overwrite for execute mode; code-only can safely generate a script whose later default run refuses an existing figure. The generated script always requires an explicit =--overwrite= flag to replace a figure. Successful generation never implies execution.
+
+* Generation and execution
+=generate_code(spec, root)= returns deterministic Python text after validation and does not write artifacts. =write_code(spec, root)= validates all inputs/destinations and writes that source with an exclusive-by-default temporary-sibling publication. It returns script/output/root/mode/overwrite/deferred names/style version and executed=False. A requested optional =persist_spec='evidence/plot.json'= saves an Agent-managed schema/implementation/style-version record after the same alias/overwrite checks; it is never a mandatory user file. Source output is normal Python with direct =ax.plot=, =ax.scatter=, =ax.errorbar= and =fig.savefig= calls, not a runtime import of this plugin.
+
+=execute_script(result, timeout=60, env=None)= accepts only an execute-mode fully validated generation result, launches the generated script in a subprocess and returns exact argv, process status, stdout/stderr and observed output existence. The caller supplies an isolated MPLCONFIGDIR and the actual authorized environment when needed. Nonzero exit remains failure even if an old output exists. A timeout raises the standard TimeoutExpired rather than inventing successful execution. Use the existing user-state/resource policy for genuinely expensive work; normal tiny figures do not need a new approval ritual.
+
+Generated code validates every selected input again, creates a figure only afterward, renders to a temporary sibling and then publishes exclusively by default or atomically replaces with --overwrite. Rendering failure preserves a preexisting final file. Temporary siblings are the only files the code removes. Neither the generator nor the script modifies input data. Plain literal validation plus repr and AST syntax parsing prevent internal values from becoming arbitrary source expressions; no eval/expression execution is used.
+
+* Minimal Agent-side example
+This is a developer example, not an instruction for the researcher to write a configuration.
+
+#+begin_src python :eval never
+from wb_scientific_plotting import Dataset, Panel, PlotSpec, write_code, execute_script
+spec = PlotSpec(
+    datasets=[Dataset('data/A.csv', 'time', 'pressure', label='A')],
+    output='figures/A.png', script='scripts/plot_A.py', dpi=300,
+    panels=[Panel(xlabel='time', ylabel='pressure')], mode='execute')
+result = write_code(spec, project_root)
+receipt = execute_script(result, env=isolated_environment)
+#+end_src
+
+The Agent obtains the actual column meanings/units and execution intent from the real request/context. It does not copy this example's labels into unrelated science. For code-only it selects mode='code-only' and does not call execute_script.
+
+* Extension and evidence
+Add a format adapter in the I/O template only when an actual new format is needed; add the format contract here without embedding another parser. New plotting features need one real request and affected validation/source-generation tests. Preserve schema identity for compatible optional additions; deliberately version incompatible saved-spec changes. A saved spec is only one link in a requested reproducible chain: retain actual natural-language request, template editions, generated source, runtime and figure identities in the consumer's evidence record when justified. This module does not create that pile for one-off plots or authenticate its scientific content.

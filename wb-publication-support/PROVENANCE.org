@@ -1,15 +1,25 @@
 #+title: Source ownership and license status
+#+author: Gunwoo Park
+#+options: author:nil
 #+language: en
 
+[[#ai-generation-details][AI-generated text]]
+
 * Author-supplied source summary
-Newly authored synthesis of owner-directed multilingual publication preparation,
-attribution, scoped licensing and the existing reviewed plugin workflow. Version
-0.4.1 clarifies lowercase project abbreviation and a plain-text Org introduction,
-retaining explicit Markdown-to-Org reading and scoped documentation ownership;
-it retains the Workbench namespace and requested human-interest, technical and AI legal/licensing critique,
-actual reciprocal discussion, evidence-based synthesis and a bounded final check.
-It also centralizes author/license explanations while retaining AI/model notices
-and standalone grants. No private source history or case reports are bundled.
+Owner-directed synthesis of multilingual publication preparation, attribution,
+scoped licensing and the reviewed plugin workflow. The 0.5.0 source edition added a focused
+documentation-system procedure alongside the existing publication-support skill:
+explicit sources/templates, three modes, separate publication QA, traceable
+behavior evidence and bounded authorized verification. Generic engine/schema
+ownership remains with the optional wb-templates companion; application content
+remains consumer/application-owned. The package is declarative and adds no runtime.
+
+The publication method retains lowercase =wb=, explicit Markdown-to-Org reading,
+scoped ownership, complete selected-language READMEs, actual reciprocal discussion
+when requested, bounded review, author/AI provenance and standalone MIT grants.
+No private task/Profile history, source snapshots or review receipts are bundled.
+The public method does not grant installation, publication, execution or delegation
+authority. This source edition is separate from existing installed editions.
 
 * Author-supplied license status
 The standalone [[file:LICENSE][LICENSE]] contains the grant and copyright notice.
@@ -18,7 +28,65 @@ Explicit narrower notices retain their stated material/edition scope.
 This summary is not an audit or license grant. Keep private source
 history, user authorization and review receipts in the consumer.
 
-* Documentation provenance
-AI-generated text.
-Documentation revision model: OpenAI =gpt-6.1-sol= (Codex), 2026-11-12.
-Original generation model: gpt-6.1-sol.
+* Navigation and consumer integration revision0.5.1
+Generic page/section versus slide navigation, meaningful references and actual consumer discovery/delivery were added under explicit researcher direction. Original policies, MIT license and mode boundaries remain. Consumer records and installation evidence remain with their owners.
+
+* Feature-help revision 0.5.2
+Explicit researcher direction adds three distinct help layers, short code-help
+mapping, exact feature/source anchors, honest scaffolds and a finite post-change
+all-feature audit. Comprehensive owner documents retain their named concerns.
+The package remains declarative and retains its existing identity, modes and
+MIT grant. No private application content, task receipts, hooks or providers
+are included. Source0.5.2 and a receiving runtime's installed edition remain
+separate facts.
+
+* Short-request routing revision0.5.3
+Explicit researcher direction adds portable shorthand documentation routing and
+clarifies existing plugin/template/application ownership, including Quarto,
+Reveal.js and PPTX delivery. Defaults and permissions are unchanged. No renderer,
+hook, script, service or private task content is added.
+
+* Practical application manuals revision0.5.4
+Explicit researcher direction adds a single practical-manual owner criterion:
+connected first useful outcome, complete basic-operation examples/expected outputs,
+clear execution/data placement and conceptual versus current-implementation roles.
+Pointers reuse that owner. Modes, source ownership, evidence limits and MIT remain
+unchanged; no renderer, runtime, new registry, hook, service or private task content.
+
+* Detailed browser manuals and work provenance — source revision
+Researcher direction specifies that a full rendered manual accompanies its
+requested summary views. The navigation and publication procedures govern
+project direction credit, review facts and the central provenance reference.
+This entry records the source revision.
+
+* Reader-facing edition and credit placement — source revision
+An earlier source revision placed the project direction credit on the summary
+cover. The current [[file:references/publication-navigation.org::#edition-and-credit-placement][navigation rule]] places the short AI disclosure first
+after the title and the author and project information before the closing AI
+generation details. The running line identifies the document edition.
+
+* Local document command examples — working-source revision
+On 2026-11-25 the researcher requested short stand-alone recipes for making
+and using document artifacts. [[file:references/document-utility-examples.org][Local document commands]]
+covers a plain Markdown Reveal.js render, loopback HTML preview, browser PDF
+export and copy-integrity checks using the user’s existing tools.
+
+* Documentation assignment and language — working-source revision
+Gunwoo Park directed the documentation assignment and review update. The
+source routes Workbench documentation through the assigned Communication Agent
+and a separate Publication Support Agent by default. The English examples and
+the separate language editions use their own language for request examples.
+
+* Author and project information
+Gunwoo Park is the Workbench project author and Project Director. He directed
+the Workbench publication procedure and the current credit and disclosure order.
+[[https://github.com/gwpark-git/agentic-workbench#readme][Workbench project page and introductory letter]]
+
+* AI generation details
+:PROPERTIES:
+:CUSTOM_ID: ai-generation-details
+:END:
+AI assisted in drafting and revising this package's procedures and documentation
+under Gunwoo Park's direction. The recorded authoring environment for the
+2026-11-26 placement revision is OpenAI Codex. Edition-specific review evidence
+remains with the consumer.

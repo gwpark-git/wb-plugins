@@ -1,720 +1,493 @@
 {
   "schema": "agent-plugins.documentation-provenance.v1",
   "project_author": "Gunwoo Park",
-  "revision_model": null,
-  "revision_date": "2026-11-13",
-  "scope": "All .md and .org documentation beneath this collection root",
-  "historical_limit": "Older original per-file generation models were not recorded; revision model is not retroactive original attribution.",
-  "license_text": "LICENSE files reproduce standard MIT grant; attribution notices are kept outside the unmodified legal text.",
+  "project_role": "Project Director",
+  "disclosure": "AI assisted with drafting and editing this collection documentation under the direction of Gunwoo Park.",
+  "scope": "Maintained Markdown and Org documentation, Quarto sources, and current HTML and PDF views in this collection edition.",
   "documents": [
     {
       "path": "COMMUNICATION.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "exact authoring model unverified",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Current tool recorded; exact authoring model unverified. No private consumer transcript exported.",
-      "sha256": "b9fcee0946e33312dad0c27f74d42c64ad393a78edce50069076ff610a9a0d14"
+      "sha256": "6f717efd667d9fdd98183b5c107f4661a5a3d271d2dac4d4a15d6e1577755323"
     },
     {
       "path": "DISCLAIMER.md",
-      "text_origin": "AI-generated",
-      "original_generation_model": "gpt-6.1-sol",
-      "original_generation_status": "recorded for this creation",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-12",
-      "model_evidence": "Exact model variant was not independently verified for this revision.",
-      "sha256": "380996443f39ebd78243fd63d7e740a870335be1e6e68925a3c714a26dc46f3d",
-      "previous_revision_model": "gpt-6.1-sol",
-      "revision_model_status": "exact runtime variant unverified"
+      "sha256": "4494afda980b9a75e4f5248b92f994793d968d795aae605a20f9a2bb749092d3"
     },
     {
       "path": "LICENSE_SCOPE.md",
-      "text_origin": "AI-generated",
-      "original_generation_model": "gpt-6.1-sol",
-      "original_generation_status": "recorded for this creation",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact authoring model unverified for this Profile-switch and publication documentation revision.",
-      "sha256": "cd27a00af6f3d2c35e6da57dad46c591e08d6e1f4e07c6258152c46eb131d0cc",
-      "previous_revision_model": "gpt-6.1-sol",
-      "revision_model_status": "exact runtime variant unverified"
+      "sha256": "8f7eb65d6d00442d8f15ec3dd314fc913ca9e75074fecb76d9f8ea4ef8de8a73"
     },
     {
       "path": "PACKAGING.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "unrecorded per file",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact revision model unverified for full-README translation and Publication Support completeness/terminology update.",
-      "sha256": "5ec44a15b3e8b3de61119564efcfbd14531f897bdacb03203df3fee8b66ab4b0",
-      "previous_revision_model": "gpt-6.1-sol",
-      "revision_model_status": "exact runtime variant unverified"
+      "sha256": "4e61c68f1dc749d60fd80dbcbd45697178d9280b8c5d2df6b7794cf3241f8a59"
     },
     {
-      "path": "README.md",
-      "text_origin": "AI-generated",
-      "original_generation_model": "gpt-6.1-sol",
-      "original_generation_status": "recorded for this creation",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact revision model unverified for full-README translation and Publication Support completeness/terminology update.",
-      "sha256": "79ef0b2cbd78c0d55d617407c8bf0e32063328cddb570635ccff47ada26a5a29",
-      "previous_revision_model": "gpt-6.1-sol",
-      "revision_model_status": "exact runtime variant unverified"
-    },
-    {
-      "path": "README.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "unrecorded per file",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact revision model unverified for full-README translation and Publication Support completeness/terminology update.",
-      "sha256": "64724c08085d64b6354bdf22321aa3dab32662968720618fe53e94f2f36c41b1",
-      "revision_model_status": "exact runtime variant unverified"
-    },
-    {
-      "path": "verification/2026-11-12/README.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "exact runtime variant unverified",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-12",
-      "model_evidence": "Exact model variant was not independently verified; process output is distinguished from authored interpretation.",
-      "sha256": "5ecfd3be359df3b1df88c396a488ed2f9b86a1a89024c7061a1492f0865e0283"
-    },
-    {
-      "path": "verification/2026-11-13/README.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "exact runtime variant unverified",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact model variant was not independently verified. Process outputs and derived evidence are distinguished in the verification records.",
-      "sha256": "2512ca2be6e822e81cd173fe8bba1d74c9e842ee493733fd04654c7d79e60740"
-    },
-    {
-      "path": "verification/2026-11-13/REVIEW.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "exact runtime variant unverified",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact model variant was not independently verified. Process outputs and derived evidence are distinguished in the verification records.",
-      "sha256": "10862e5655d83445f973f3513f863979a0102aafd3ebb270a4f9dd1cb92f67fb"
-    },
-    {
-      "path": "verification/project-knowledge-v1/README.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "exact model variant unverified at creation",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact authoring model unverified for public evidence scope clarification; only final reproducible synthetic test artifacts retained.",
-      "sha256": "b6a243731956668f9a5420bd062da020af902f8ff8e04ec0d6fee887a1cf2fb9"
-    },
-    {
-      "path": "wb-plugin-installer/INSTALLATION.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "unrecorded per file",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-12",
-      "model_evidence": "Exact model variant was not independently verified for this revision.",
-      "sha256": "3534de58e538c64d65570cabea32bf4fd84cce60124943b86e13ccf52c793c58",
-      "previous_revision_model": "gpt-6.1-sol",
-      "revision_model_status": "exact runtime variant unverified"
-    },
-    {
-      "path": "wb-plugin-installer/README.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "unrecorded per file",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact authoring model unverified for this Profile-switch and publication documentation revision.",
-      "sha256": "4be32f697433c6791225413d4161c3914fced1a095aea8d18601fe0bac4515a5",
-      "previous_revision_model": "gpt-6.1-sol",
-      "revision_model_status": "exact runtime variant unverified"
-    },
-    {
-      "path": "wb-plugin-installer/references/installation.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "unrecorded per file",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact authoring model unverified for this Profile-switch and publication documentation revision.",
-      "sha256": "a4d666af8139c0e60b4c5fdb876fd446ba73d97d3cd7d04c4f8d9577c3953127",
-      "previous_revision_model": "gpt-6.1-sol",
-      "revision_model_status": "exact runtime variant unverified"
-    },
-    {
-      "path": "wb-plugin-installer/skills/plugin-installer/SKILL.md",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "unrecorded per file",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact authoring model unverified for this Profile-switch and publication documentation revision.",
-      "sha256": "3fd65778d8900882515b63d56a6bf95e988c4ebaf08c8bd832a11f005fa5f1ce",
-      "previous_revision_model": "gpt-6.1-sol",
-      "revision_model_status": "exact runtime variant unverified"
-    },
-    {
-      "path": "wb-project-knowledge/INSTALLATION.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "exact model variant unverified at creation",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact model variant was not independently verified for this revision.",
-      "sha256": "049bae62e991b0dfe4c3294dff97bf5c0bab754ab5610a96c93c08d7a6d328cc"
-    },
-    {
-      "path": "wb-project-knowledge/README.md",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "exact model variant unverified at creation",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact model variant was not independently verified for this revision.",
-      "sha256": "eb3edf8dfbb5e68befd8fea125d335cff890180200ffaf9cba7dd12e46f1891d"
-    },
-    {
-      "path": "wb-project-knowledge/assets/context-template.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "exact model variant unverified at creation",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact model variant was not independently verified for this revision.",
-      "sha256": "4a14e1c3c239c27f3ccff64cc959e4c0f841e0a763b97532055d21823cde239c"
-    },
-    {
-      "path": "wb-project-knowledge/references/local-files.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "exact model variant unverified at creation",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact model variant was not independently verified for this revision.",
-      "sha256": "c0d06a5c25f01c90851481dda3b6b453d99f49752b907a280b8b1a6e00add235"
-    },
-    {
-      "path": "wb-project-knowledge/references/protocol.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "exact model variant unverified at creation",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact model variant was not independently verified for this revision.",
-      "sha256": "7496420a8e8a2eaf906bdaf2c541f811d2c5ddef281d16b0d2a955f3827ede25"
-    },
-    {
-      "path": "wb-project-knowledge/skills/cross-project-update/SKILL.md",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "exact model variant unverified at creation",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact model variant was not independently verified for this revision.",
-      "sha256": "18fbb3ef3fde71b745d1beb19f9c8a40fec559563dcf74b39b8300261600c50c"
-    },
-    {
-      "path": "wb-project-knowledge/skills/project-migration/SKILL.md",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "exact model variant unverified at creation",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact model variant was not independently verified for this revision.",
-      "sha256": "3e76665ba5cea36d5c4458488036680105b22720e80ab9290f196e7d6c6a3c6a"
-    },
-    {
-      "path": "wb-protocol-to-plugin/INSTALLATION.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "unrecorded per file",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-12",
-      "model_evidence": "Exact model variant was not independently verified for this revision.",
-      "sha256": "9ed0539a755d59a8854e51626c7905d9d14ed74af9f79d578c4d64d106f61fa8",
-      "previous_revision_model": "gpt-6.1-sol",
-      "revision_model_status": "exact runtime variant unverified"
-    },
-    {
-      "path": "wb-protocol-to-plugin/README.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "unrecorded per file",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-12",
-      "model_evidence": "Exact model variant was not independently verified for this revision.",
-      "sha256": "7d00f3bf01133cb45ca58fdf4832b5c48b03ef642baa432bc0cd023428fb4e0b",
-      "previous_revision_model": "gpt-6.1-sol",
-      "revision_model_status": "exact runtime variant unverified"
-    },
-    {
-      "path": "wb-protocol-to-plugin/assets/extraction-record.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "unrecorded per file",
-      "revision_model": "gpt-6.1-sol",
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-12",
-      "model_evidence": "current conversation runtime turn_context model field; no transcript/reasoning exported",
-      "sha256": "4a6d2272de868b83c22ff94de1d6fba141a962cd90cf507c882c03d52734ffa0"
-    },
-    {
-      "path": "wb-protocol-to-plugin/references/extraction.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "unrecorded per file",
-      "revision_model": "gpt-6.1-sol",
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-12",
-      "model_evidence": "current conversation runtime turn_context model field; no transcript/reasoning exported",
-      "sha256": "79a55feb28678d95482c493e15f5eeb73504dcf2be02ce79f3e679c7dd8ba10b"
-    },
-    {
-      "path": "wb-protocol-to-plugin/skills/protocol-to-plugin/SKILL.md",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "unrecorded per file",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-12",
-      "model_evidence": "Exact model variant was not independently verified for this revision.",
-      "sha256": "3c9fa360666d33b1ab7a446fd7d99560d473d93bde68d4a3c7963bfa3341abd2",
-      "previous_revision_model": "gpt-6.1-sol",
-      "revision_model_status": "exact runtime variant unverified"
-    },
-    {
-      "path": "wb-publication-support/INSTALLATION.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": "gpt-6.1-sol",
-      "original_generation_status": "recorded for this creation",
-      "revision_model": "gpt-6.1-sol",
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-12",
-      "model_evidence": "current conversation runtime turn_context model field; no transcript/reasoning exported",
-      "sha256": "f4f5d01a515c266e8c22db7d62b20d5c436793b7dbfdb1d80c0cffb488aa2cb7"
-    },
-    {
-      "path": "wb-publication-support/PROVENANCE.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": "gpt-6.1-sol",
-      "original_generation_status": "recorded for this creation",
-      "revision_model": "gpt-6.1-sol",
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-12",
-      "model_evidence": "current conversation runtime turn_context model field; no transcript/reasoning exported",
-      "sha256": "a71e3c06dab33806138945a2c9fb49a37a305c2c2c5da6e7050c9eaa28492bf4"
-    },
-    {
-      "path": "wb-publication-support/README.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": "gpt-6.1-sol",
-      "original_generation_status": "recorded for this creation",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact revision model unverified for full-README translation and Publication Support completeness/terminology update.",
-      "sha256": "4fb475bf614921738b26948cf4967d5ab03c130efcfd4ce8df85f8d3a44ab183",
-      "previous_revision_model": "gpt-6.1-sol",
-      "revision_model_status": "exact runtime variant unverified"
-    },
-    {
-      "path": "wb-publication-support/assets/publication-record.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": "gpt-6.1-sol",
-      "original_generation_status": "recorded for this creation",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact revision model unverified for full-README translation and Publication Support completeness/terminology update.",
-      "sha256": "7099accb3f8227530a6b0bdf0fa4824cf08a95093b22fd4f4d9e5b198d329ce5",
-      "revision_model_status": "exact runtime variant unverified"
-    },
-    {
-      "path": "wb-publication-support/references/documentation-sources.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": "gpt-6.1-sol",
-      "original_generation_status": "recorded for this creation",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact revision model unverified for full-README translation and Publication Support completeness/terminology update.",
-      "sha256": "df2d712df7d027cad00537c2b409533229f4aa85310c38aa68b31733ddb121c7",
-      "revision_model_status": "exact runtime variant unverified"
-    },
-    {
-      "path": "wb-publication-support/references/multi-perspective-review.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": "gpt-6.1-sol",
-      "original_generation_status": "recorded for this creation",
-      "revision_model": "gpt-6.1-sol",
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-12",
-      "model_evidence": "current conversation runtime turn_context model field; no transcript/reasoning exported",
-      "sha256": "cd65d65aa7ff07a751e45ce34dbb76e19119de0fd963a5d7b8237d56fec3e433"
-    },
-    {
-      "path": "wb-publication-support/references/protocol.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": "gpt-6.1-sol",
-      "original_generation_status": "recorded for this creation",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact revision model unverified for full-README translation and Publication Support completeness/terminology update.",
-      "sha256": "d19504a03e80c5cfd490f3a12110979c3b273feee9d8f17b199cac7ca7840b68",
-      "previous_revision_model": "gpt-6.1-sol",
-      "revision_model_status": "exact runtime variant unverified"
-    },
-    {
-      "path": "wb-publication-support/skills/publication-support/SKILL.md",
-      "text_origin": "AI-generated",
-      "original_generation_model": "gpt-6.1-sol",
-      "original_generation_status": "recorded for this creation",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact revision model unverified for full-README translation and Publication Support completeness/terminology update.",
-      "sha256": "245fd74b0ecb9bb8e46964ef1b08582600d4c49047746534daf8f38b6d7cd979",
-      "revision_model_status": "exact runtime variant unverified"
-    },
-    {
-      "path": "wb-security-intake/INSTALLATION.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "unrecorded per file",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-12",
-      "model_evidence": "Exact model variant was not independently verified for this revision.",
-      "sha256": "ead7aad6ff2de809561f1da4712fc25c57778cf364b2f8581c7324d6e21ec39a",
-      "previous_revision_model": "gpt-6.1-sol",
-      "revision_model_status": "exact runtime variant unverified"
-    },
-    {
-      "path": "wb-security-intake/README.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "unrecorded per file",
-      "revision_model": "gpt-6.1-sol",
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-12",
-      "model_evidence": "current conversation runtime turn_context model field; no transcript/reasoning exported",
-      "sha256": "b007b1923cf3523a0b273fa1b1806dcbb78422f243fa67ff8c769d8a394da2bd"
-    },
-    {
-      "path": "wb-security-intake/assets/intake-review.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "unrecorded per file",
-      "revision_model": "gpt-6.1-sol",
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-12",
-      "model_evidence": "current conversation runtime turn_context model field; no transcript/reasoning exported",
-      "sha256": "fd159779f283d7f747a1db82435a4a6ebdfe0603a0c7bb84e06aee66eb348552"
-    },
-    {
-      "path": "wb-security-intake/references/protocol.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "unrecorded per file",
-      "revision_model": "gpt-6.1-sol",
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-12",
-      "model_evidence": "current conversation runtime turn_context model field; no transcript/reasoning exported",
-      "sha256": "ab2ac87986c3e180c7c10c87b2771b04c8dc24abcd9a9fe7802ba8da6196ca07"
-    },
-    {
-      "path": "wb-security-intake/skills/security-intake/SKILL.md",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "unrecorded per file",
-      "revision_model": "gpt-6.1-sol",
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-12",
-      "model_evidence": "current conversation runtime turn_context model field; no transcript/reasoning exported",
-      "sha256": "f7e1b179f29d4d2b8d4421f14e7a8d7b3a0cc042ea7c1a2a1d48d4bb0a848ed2"
-    },
-    {
-      "path": "wb-session-protocols/INSTALLATION.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "unrecorded per file",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact authoring model unverified for this Profile-switch and publication documentation revision.",
-      "sha256": "5318381ad4436444f2be04d55817c00eb471e35279c95d932c6b3c216c9b2d05",
-      "previous_revision_model": "gpt-6.1-sol",
-      "revision_model_status": "exact runtime variant unverified"
-    },
-    {
-      "path": "wb-session-protocols/OPTIMIZATION.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "exact runtime variant unverified for this creation",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "revision_model_status": "exact runtime variant unverified",
-      "model_evidence": "Exact authoring model unverified for this Profile-switch activation terminology reconciliation.",
-      "sha256": "26f2aab62653943db89aa8a1297955077c0271b1d754e0251e379cc2cf0e28a1"
-    },
-    {
-      "path": "wb-session-protocols/PROFILE_SWITCH.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "exact runtime variant unverified",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "revision_model_status": "exact runtime variant unverified",
-      "model_evidence": "Exact generation/revision model was not independently verified; no private records exported.",
-      "sha256": "86fb93c8e5dfce4c54195758b37b7f3cbdc1698cdebc8116a618154c14af7fb7"
-    },
-    {
-      "path": "wb-session-protocols/README.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "unrecorded per file",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact authoring model unverified for this Profile-switch activation terminology reconciliation.",
-      "sha256": "65f2befd4f5b6c6043d7b2336d5d3516450e3c7b4c200b39f70736e7f5a559bb",
-      "previous_revision_model": "gpt-6.1-sol",
-      "revision_model_status": "exact runtime variant unverified"
-    },
-    {
-      "path": "wb-session-protocols/RESOURCE_RECORDING.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "exact runtime variant unverified for this creation",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-12",
-      "revision_model_status": "exact runtime variant unverified",
-      "model_evidence": "Exact model variant was not independently verified for this revision.",
-      "sha256": "d82f443c0c2681b264aad83138a9a43992b5aa27c5de64b1387ad926c6c4ae48"
-    },
-    {
-      "path": "wb-session-protocols/STARTUP_FIX.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "exact runtime variant unverified for this creation",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-12",
-      "revision_model_status": "exact runtime variant unverified",
-      "model_evidence": "Exact model variant was not independently verified for this revision.",
-      "sha256": "c236f28b63961321652e54d18987c777500d9a468c65d38a065b5864f22f211a"
-    },
-    {
-      "path": "wb-session-protocols/STARTUP_GUIDE.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "exact runtime variant unverified",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-12",
-      "model_evidence": "Exact model variant was not independently verified for this revision.",
-      "revision_model_status": "exact runtime variant unverified",
-      "sha256": "1ce531e21a9a3d8700dcf845e67cad04d9bcb0d5502115f739d241d2a1dce42d"
-    },
-    {
-      "path": "wb-session-protocols/TERMINOLOGY.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "exact runtime variant unverified",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-12",
-      "model_evidence": "Exact model variant was not independently verified for this revision.",
-      "revision_model_status": "exact runtime variant unverified",
-      "sha256": "b42681ddee3b436ef9dd0d6b52627d7d87c4e7f30ec8c5e040b091498aff461b"
-    },
-    {
-      "path": "wb-session-protocols/skills/session-lifecycle/SKILL.md",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "unrecorded per file",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact authoring model unverified for this Profile-switch and publication documentation revision.",
-      "sha256": "4228d0f5a6b972b1fff23cabcfb1d933f0087384e18cb140243602eb7d8546eb",
-      "previous_revision_model": "gpt-6.1-sol",
-      "revision_model_status": "exact runtime variant unverified"
-    },
-    {
-      "path": "wb-session-protocols/skills/setup/SKILL.md",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "unrecorded per file",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact authoring model unverified for this Profile-switch and publication documentation revision.",
-      "sha256": "c278cd49cb25c90d093ba2dd2c982aeee2eb7fbc640617386e3257e3eb18f006",
-      "previous_revision_model": "gpt-6.1-sol",
-      "revision_model_status": "exact runtime variant unverified"
-    },
-    {
-      "path": "wb-test-protocols/INSTALLATION.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "exact runtime variant unverified",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact model variant was not independently verified. Process outputs and derived evidence are distinguished in the verification records.",
-      "sha256": "67f4c67275d1b3dddd641356bd2a98726e5ce974d63fbee011678381f59e9289"
-    },
-    {
-      "path": "wb-test-protocols/README.md",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "exact runtime variant unverified",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact model variant was not independently verified. Process outputs and derived evidence are distinguished in the verification records.",
-      "sha256": "4e611edea5c87d562f8f4b7206901aba362c56adb5695b8589213d39e3b6d301"
-    },
-    {
-      "path": "wb-test-protocols/assets/inspection-record.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "exact runtime variant unverified",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact model variant was not independently verified. Process outputs and derived evidence are distinguished in the verification records.",
-      "sha256": "e192ede7e5afcd2b2f176a4c8beaa43c111c76323b3d1c3e7b3238433d8226f5"
-    },
-    {
-      "path": "wb-test-protocols/assets/test-plan.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "exact runtime variant unverified",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact model variant was not independently verified. Process outputs and derived evidence are distinguished in the verification records.",
-      "sha256": "b8e36b9b440c4121465a984488b7103c634a03492e60502a653fdf3ea4c98aa0"
-    },
-    {
-      "path": "wb-test-protocols/references/evidence.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "exact runtime variant unverified",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact model variant was not independently verified. Process outputs and derived evidence are distinguished in the verification records.",
-      "sha256": "320371ed14d24b067fd192bc69f9f50a233dc7487622d84cfa84b7afd4bd2d51"
-    },
-    {
-      "path": "wb-test-protocols/references/inspector.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "exact runtime variant unverified",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact model variant was not independently verified. Process outputs and derived evidence are distinguished in the verification records.",
-      "sha256": "c5095785e464d4f7257bd45ac95b24dd1b211a4f4240a7502ff2ec3602f74b29"
-    },
-    {
-      "path": "wb-test-protocols/references/protocol.org",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "exact runtime variant unverified",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact model variant was not independently verified. Process outputs and derived evidence are distinguished in the verification records.",
-      "sha256": "6c06f658c33f1f990b6527b6d9c562c91ddc0a3472d36bd54c1357ca8cbe19a3"
-    },
-    {
-      "path": "wb-test-protocols/skills/test-protocols/SKILL.md",
-      "text_origin": "AI-generated",
-      "original_generation_model": null,
-      "original_generation_status": "exact runtime variant unverified",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact model variant was not independently verified. Process outputs and derived evidence are distinguished in the verification records.",
-      "sha256": "a7f1a4a2b409f066d8bc1e70585247f380241f37369828647401e9aca86509d5"
+      "path": "PUBLIC_CHECKS.org",
+      "sha256": "f45e90bf06b3dcf2c64d2957c15cdf7e610b7a9b2e24f78f5aa761316a52710b"
     },
     {
       "path": "README.de.md",
-      "text_origin": "AI-translated from English README.md; manually maintained",
-      "language": "de",
-      "original_generation_model": null,
-      "original_generation_status": "exact translation model unverified",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact translation/revision model unverified; no native-speaker certification or private transcript exported.",
-      "translation_source": {
-        "path": "README.md",
-        "sha256": "79ef0b2cbd78c0d55d617407c8bf0e32063328cddb570635ccff47ada26a5a29"
-      },
-      "sha256": "a44cb8ee415d506f9b00478d1f75f0ba961277a71955262dfdae0c500c9b51c8"
+      "sha256": "616e0512eabc8f922f75ab34341fa227e75ec4bc825cb8a6de87069cced2fdc3"
     },
     {
       "path": "README.ko.md",
-      "text_origin": "AI-translated from English README.md; manually maintained",
-      "language": "ko",
-      "original_generation_model": null,
-      "original_generation_status": "exact translation model unverified",
-      "revision_model": null,
-      "revision_tool": "OpenAI Codex",
-      "revision_date": "2026-11-13",
-      "model_evidence": "Exact translation/revision model unverified; no native-speaker certification or private transcript exported.",
-      "translation_source": {
-        "path": "README.md",
-        "sha256": "79ef0b2cbd78c0d55d617407c8bf0e32063328cddb570635ccff47ada26a5a29"
-      },
-      "sha256": "2db77ad5f8e51f9fbe9f20e817354c7c9d20faf0381f28c17ddcc350ce2d6bb7"
+      "sha256": "1e23d4e8e76cca16416d602130a05eb8a0ce75cd493c15f99d9307c231e4f02b"
+    },
+    {
+      "path": "README.md",
+      "sha256": "dc518ff2231b7e4c2f1c294227795767b97f5120e81e55ac6c6d96c43d4ba48c"
+    },
+    {
+      "path": "README.org",
+      "sha256": "bc14c2ec21d00ed700bc52c9199d4285d63a1a36e16a766e8b9d6fabe033a97d"
+    },
+    {
+      "path": "SUMMARY.html",
+      "sha256": "cf0344d0cd39ff097cd031f9a2b2e34c4859dafb0a81470f21c9147fdcc50637"
+    },
+    {
+      "path": "SUMMARY.pdf",
+      "sha256": "095273f662b477321c475cffa33820fc3b8991c0b5790bbff60fb485eee27fee"
+    },
+    {
+      "path": "SUMMARY.qmd",
+      "sha256": "4121f68bc8e899c00f56b1675161fb4a7f66eabb2d553a4d5c1cfcbb945d09d1"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "18d204605bcb51b41dc7cbf50c0cd5d7cbc664a2ea9c6a6590751304494f2615"
+    },
+    {
+      "path": "USAGE_GUIDE.html",
+      "sha256": "0d38cafae3fd2719e6b29d333d3225edd3ffc5048b921e9a063dbdc17b1025af"
+    },
+    {
+      "path": "USAGE_GUIDE.md",
+      "sha256": "ad62311c0c7cd635d9074186ff2d90f86092dd16f1dbd8e6f07f1397af583e20"
+    },
+    {
+      "path": "wb-active-development/INSTALLATION.org",
+      "sha256": "ee17675628a11fcd102d8f77a75931a7b94b47b3a358b2da8fa61b3f9448909a"
+    },
+    {
+      "path": "wb-active-development/README.org",
+      "sha256": "c018dfc0aa0d3e4ef04a4245f72d97dd3d7afe723d768837a0729818bc4f4526"
+    },
+    {
+      "path": "wb-active-development/RESOURCE_CONTRACT.org",
+      "sha256": "615b8f27b4af4ab0c18a02f90a489f86253bd0f43c54c71f93ed7a8e5bfbe733"
+    },
+    {
+      "path": "wb-active-development/references/protocol.org",
+      "sha256": "76f2a6c54642f57ef1fa332858ee2769047543f328fdffaf73e696fcf4165255"
+    },
+    {
+      "path": "wb-active-development/skills/active-development/SKILL.md",
+      "sha256": "3fd3d491387bb5f2e8c315d4bd8a083fa11781c68f9c87bbcfa311e1fceff307"
+    },
+    {
+      "path": "wb-agent-profiles/INSTALLATION.org",
+      "sha256": "e376e75e4013f5c69a92b2ad4a2860c901fcc227589111b1c4f90bc916e816b8"
+    },
+    {
+      "path": "wb-agent-profiles/README.md",
+      "sha256": "5a0189e6f93ea3cc6c640dfcac7673b69221b696538f39e16da27ad9c586272a"
+    },
+    {
+      "path": "wb-agent-profiles/references/feedback-to-execution.org",
+      "sha256": "ad71ec42e08262fb26f34a82c91461a1adeab0162d6327a1ebf497a469de4a84"
+    },
+    {
+      "path": "wb-agent-profiles/references/protocol.org",
+      "sha256": "d6b3140bf87852ac4fc3a3f53cb9ab1185e25f08d86a00bff0158484bfdd23ee"
+    },
+    {
+      "path": "wb-agent-profiles/skills/agent-profiles/SKILL.md",
+      "sha256": "23275f2499a90af0bc5f87562e831b05ee82efbfe671eb241c7895559690d12a"
+    },
+    {
+      "path": "wb-fem-model-extraction/NOTICE.md",
+      "sha256": "bbe90537ccdc2484703d1f1f8e17674952d42233cd9ce5082e42930c5d9038d6"
+    },
+    {
+      "path": "wb-fem-model-extraction/README.md",
+      "sha256": "e5a02a5f0a418ae488aaecf229afe2fe6ae9475e10c9d7c5dbe14cfbdccbd3c0"
+    },
+    {
+      "path": "wb-fem-model-extraction/references/protocol.org",
+      "sha256": "3e390a82d2fc6b7323c9f84aa30f57dac5cf8131d2dfdc39b2381ebaea49293e"
+    },
+    {
+      "path": "wb-fem-model-extraction/skills/fem-model-extraction/SKILL.md",
+      "sha256": "265d41eb1ce7ee22f0ba9c25dd9d06a984f7ef9476d8f83c8678b80ef1c0bb2a"
+    },
+    {
+      "path": "wb-plugin-installer/INSTALLATION.org",
+      "sha256": "c9cd4040094fed13abbcdd14f42852f98bd82c31da3af201112e46e17ac2a976"
+    },
+    {
+      "path": "wb-plugin-installer/README.org",
+      "sha256": "1167c45d0606163a5d73d9aa3ae13761642b737847bb2bcd6d6a115b13d8d54d"
+    },
+    {
+      "path": "wb-plugin-installer/references/installation.org",
+      "sha256": "73a60a06d9bdcbe66a61c679c25255a3f89a088dbe5fc6e8dd2477d25eb03040"
+    },
+    {
+      "path": "wb-plugin-installer/skills/plugin-installer/SKILL.md",
+      "sha256": "d2ec60795ad25428146d2821e19eb9909c732b2becf4b546dfe4720fea7bbb82"
+    },
+    {
+      "path": "wb-project-knowledge/INSTALLATION.org",
+      "sha256": "b741b1bef9f294d2f0006ec9439b6997ae8d43259c88e9717a76fc5b95a4f605"
+    },
+    {
+      "path": "wb-project-knowledge/README.md",
+      "sha256": "feee52f049ecf1b4516944ec55bcfa10c907791352413558ad50b60995cb016f"
+    },
+    {
+      "path": "wb-project-knowledge/assets/context-template.org",
+      "sha256": "ebbc9e50eb1e8df3a4fe0cc92a48ab84de1324f7c7c51b9bfcf8b0348fd51aca"
+    },
+    {
+      "path": "wb-project-knowledge/references/local-files.org",
+      "sha256": "f87734ff07fdd8c0fb6883a23d3aa5df5112c4f611f1654e5191d27966333df0"
+    },
+    {
+      "path": "wb-project-knowledge/references/protocol.org",
+      "sha256": "ef0b6651adc5b3240755c90f689843114fb77a54fb6eddb903eb287a7452f1f6"
+    },
+    {
+      "path": "wb-project-knowledge/skills/cross-project-update/SKILL.md",
+      "sha256": "aa1659ae02d1e060d919df1b05b78e0b75a34c6afdf5544f08d8355b697908c7"
+    },
+    {
+      "path": "wb-project-knowledge/skills/project-migration/SKILL.md",
+      "sha256": "41efeda932f4c2239fd1b8641a9f8064d334496b12d83b3c3c54c362e7cadeab"
+    },
+    {
+      "path": "wb-protocol-to-plugin/INSTALLATION.org",
+      "sha256": "1950529c6a1b25981a69a65eaa18f1d70ba0f278d6bddbc1220542d3acdcd609"
+    },
+    {
+      "path": "wb-protocol-to-plugin/README.org",
+      "sha256": "39a316a56915883ac2365beece3e037a007dde31bf5137e73963e2620ac7c953"
+    },
+    {
+      "path": "wb-protocol-to-plugin/assets/extraction-record.org",
+      "sha256": "fe8421a6e19435eab5d8e3d2eb53c8525d472949bef519054f74b29d314b235f"
+    },
+    {
+      "path": "wb-protocol-to-plugin/references/extraction.org",
+      "sha256": "bb0bf8766bc439c2d01339649de4216f77b708045408afd15f3c4f4e12ac0eee"
+    },
+    {
+      "path": "wb-protocol-to-plugin/skills/protocol-to-plugin/SKILL.md",
+      "sha256": "a54a8b44142200973c5ea752065bd1e81c65f2d9e982a107e788d701cdd2fc03"
+    },
+    {
+      "path": "wb-publication-support/INSTALLATION.org",
+      "sha256": "a00570a3c4cb13386d767f8c196038ad1c482d7f2ab300459b7e4b2f12dc06c6"
+    },
+    {
+      "path": "wb-publication-support/PROVENANCE.org",
+      "sha256": "d74274632482a0a9aae2a054c0d7b4cdf6c7cc6297bdbe3df4e00677fad7394c"
+    },
+    {
+      "path": "wb-publication-support/README.de.md",
+      "sha256": "eca4b0e459a1a0b8a97a06d7186b62fce30d9f7c5c1e8411e54ca7e92f7dd45a"
+    },
+    {
+      "path": "wb-publication-support/README.ko.md",
+      "sha256": "90dd241d95822e4c1325a35670791fb6131eb8a8294ed0d5ef574fa5fb61aa27"
+    },
+    {
+      "path": "wb-publication-support/README.md",
+      "sha256": "805f3f73856325f2dde2b3454366a42aacab6e2cbb599c7b41ba1ccbd142120b"
+    },
+    {
+      "path": "wb-publication-support/README.org",
+      "sha256": "c060cb5b9b666c1924b6237973a54f3c64a3d033626f9a41e4624accc5ea34cb"
+    },
+    {
+      "path": "wb-publication-support/assets/publication-record.org",
+      "sha256": "cc770d6e6cfdcdb7c4d63f9e62f63bfb712a86a84fb879f1f3085e7f66747fbc"
+    },
+    {
+      "path": "wb-publication-support/references/document-utility-examples.org",
+      "sha256": "b9c108ca32f102b62ecad38ce0a3b2e77080b71df2f3bc215551fe4a9829bdff"
+    },
+    {
+      "path": "wb-publication-support/references/documentation-request.org",
+      "sha256": "0cc7b222c2c897d04147e1f88d3639e934d1ed5f4cdfa1661bfe9d3c65d45e37"
+    },
+    {
+      "path": "wb-publication-support/references/documentation-sources.org",
+      "sha256": "ceb8f9b869d84cf896d81550e1480b41f30e2efe1cf3c6c5576141c99ed4c43f"
+    },
+    {
+      "path": "wb-publication-support/references/documentation-system.org",
+      "sha256": "d955a6fcf5dbe94a8746753b16f078f73f3e7ad236685a5f72b550a9d676fa81"
+    },
+    {
+      "path": "wb-publication-support/references/feature-help.org",
+      "sha256": "6b3ed37ee6a34f364ba46e5f9d4dfce00b828e8a59ce6abe88919c4df55899a8"
+    },
+    {
+      "path": "wb-publication-support/references/multi-perspective-review.org",
+      "sha256": "a0d1a06de9dff972938cdc673a16e2f36405a911c8487f8c2b97d05a1101c721"
+    },
+    {
+      "path": "wb-publication-support/references/protocol.org",
+      "sha256": "6ad6131cb16bf3f7e5014e079632be72180ed84ae2e2f5be738147f4b3af3693"
+    },
+    {
+      "path": "wb-publication-support/references/publication-navigation.org",
+      "sha256": "22703588857198455d6aabbb73ab964cb89c08a1a96ba29aa853ee072b9b744c"
+    },
+    {
+      "path": "wb-publication-support/skills/documentation-system/SKILL.md",
+      "sha256": "be09d74dbc0a621311c2ba745305e89581adbbc88cf9467c754287167234ec4a"
+    },
+    {
+      "path": "wb-publication-support/skills/publication-support/SKILL.md",
+      "sha256": "d6e3cf617ac5008ded9b65d4c0c5610fc886f3b049ebba52fd2c3280db8e4abf"
+    },
+    {
+      "path": "wb-research-audit/NOTICE.md",
+      "sha256": "b51654477aadc05a6650ce8600e392212ed791fcef56bac31c81ba890b55b7f9"
+    },
+    {
+      "path": "wb-research-audit/README.md",
+      "sha256": "ccf5945fc76c226636fc779f55a2f86a8bf3c3c7f4ee673c1100764ffd6b1498"
+    },
+    {
+      "path": "wb-research-audit/examples/README.org",
+      "sha256": "1bd91e92c62a53ecb5c3aa6875878b8fd37201b90b19b7d531fe0f831f942061"
+    },
+    {
+      "path": "wb-research-audit/references/protocol.org",
+      "sha256": "fe85c6b9d44ad963dfac08c76c1f1f92511266f1470c632b31b429d8d9260837"
+    },
+    {
+      "path": "wb-research-audit/skills/citation-audit/SKILL.md",
+      "sha256": "a1553a373d42837fd5b897591c68d8daf0d14cdee3fc332a2c549ed14dc88b53"
+    },
+    {
+      "path": "wb-research-audit/skills/license-audit/SKILL.md",
+      "sha256": "8da3cd83c24c13efa9be7a3f18f36008d4243edd1ef9663e828e5a826e5d6363"
+    },
+    {
+      "path": "wb-scientific-modernization/INSTALLATION.org",
+      "sha256": "b99c3e556eeea9ce177a1327fcceca7fae0760e4e692683cbfd383cec4384a8b"
+    },
+    {
+      "path": "wb-scientific-modernization/README.md",
+      "sha256": "9dcd7e0578a754afefa4df11cbf48ae830f201d52f52473fa8ac23b5091e7485"
+    },
+    {
+      "path": "wb-scientific-modernization/assets/code-modernization-evaluation.org",
+      "sha256": "fdbad3fd9847db917a47caf0b6c8dbc62fbe73b3b87be2850e7aed572744b129"
+    },
+    {
+      "path": "wb-scientific-modernization/references/code-modernization.org",
+      "sha256": "5a8ab3cb7dbf1e186f1fc3f984a36f7c987bf5a0f561a70c8e1614d01707a92b"
+    },
+    {
+      "path": "wb-scientific-modernization/references/interfaces.org",
+      "sha256": "0a9b3061b74f3b238eef714acc820abe83abe0bd86f8455ca99ea401dac7c4ca"
+    },
+    {
+      "path": "wb-scientific-modernization/references/modernization-level-1.org",
+      "sha256": "b1b92fa12b9e006217b94d60619eb19d68ddc81c6a632121893bd8737d29a301"
+    },
+    {
+      "path": "wb-scientific-modernization/references/modernization-level-2.org",
+      "sha256": "ba609d5532779da6e81080a257ffd370f3e88b407e2a538a633f36fe31c05f6c"
+    },
+    {
+      "path": "wb-scientific-modernization/references/modernization-level-3.org",
+      "sha256": "e0ae8e70e114ce0af4f5739b8e7cb98aaf4e0c1e53e52884fde53678939b1e49"
+    },
+    {
+      "path": "wb-scientific-modernization/references/planner.org",
+      "sha256": "02c18549515479779a833a3d92e510ede9e7739e137602441aa2690f8f5ed3d1"
+    },
+    {
+      "path": "wb-scientific-modernization/references/protocol.org",
+      "sha256": "19a5cabf3207c682bc38a93d3c839fb747cdd7b13aa98b01144a9cbabae3d995"
+    },
+    {
+      "path": "wb-scientific-modernization/references/verification.org",
+      "sha256": "96281fe84a4ad94bb2255aa73e17cee31ee1efe02774a5a60397f56febec6814"
+    },
+    {
+      "path": "wb-scientific-modernization/skills/scientific-modernization/SKILL.md",
+      "sha256": "fdbf4bae0f21a5bd4602060aaefb86156c5f52458ffa02185b8350a6dcd0942f"
+    },
+    {
+      "path": "wb-scientific-plotting/INSTALLATION.org",
+      "sha256": "a9e296080febd6d47314bc4fdf6979e7d4c70150822069e19f1b5a2a5c000591"
+    },
+    {
+      "path": "wb-scientific-plotting/README.md",
+      "sha256": "37b7f515c8431128def838db30f0f36c69ccaa952f59eb306c19ad07ed3d1eb4"
+    },
+    {
+      "path": "wb-scientific-plotting/references/developer.org",
+      "sha256": "414c6a10817c7e196b57570b13135b560322c78e7c622b1e7cd12048d8049c63"
+    },
+    {
+      "path": "wb-scientific-plotting/references/protocol.org",
+      "sha256": "a19ef59fec4e8cdc4a4e15e7094561b00e8ba9775c1fd85f0e48f052eeb61bef"
+    },
+    {
+      "path": "wb-scientific-plotting/skills/scientific-plotting/SKILL.md",
+      "sha256": "2349e2668261f21460c51731005085a24d875139bea93c7cc89959b98d37ab9f"
+    },
+    {
+      "path": "wb-security-intake/INSTALLATION.org",
+      "sha256": "0a85993f4410745ce607444aea8e6029c3a8a9ee13726ee7ffcd4f90f5b9296d"
+    },
+    {
+      "path": "wb-security-intake/README.org",
+      "sha256": "70458b6cfbec702e1266bb4bffc22998d6ca5d841e3106dc522948d06c565b2c"
+    },
+    {
+      "path": "wb-security-intake/assets/intake-review.org",
+      "sha256": "9a8bd5f51a088c71e9359bbe6325e3414a0377f10541cb4bd38a91dde8a13b26"
+    },
+    {
+      "path": "wb-security-intake/references/protocol.org",
+      "sha256": "ed520d17eaace869c22002150bbde8b3ef0bddbfc60367754d7dc685bdf9ee6e"
+    },
+    {
+      "path": "wb-security-intake/skills/security-intake/SKILL.md",
+      "sha256": "a2692e8d6c323e71fa557ad5751cbd3be65d1bc283fca416dbf73f671a9b8280"
+    },
+    {
+      "path": "wb-session-protocols/INSTALLATION.org",
+      "sha256": "b3f816fdbeaaf4e52e7aa58484e57be6bd4bd4054c77bfdf34a376c3e72637a6"
+    },
+    {
+      "path": "wb-session-protocols/OPTIMIZATION.org",
+      "sha256": "e0c47a996352769f9005ade684279818fb53281cc2eb74ad0d4a97a732719329"
+    },
+    {
+      "path": "wb-session-protocols/PROFILE_SWITCH.org",
+      "sha256": "7eab96ab1a403298f4876eaa9640ca2c789815fca978ecb31e4f90d43d296594"
+    },
+    {
+      "path": "wb-session-protocols/README.org",
+      "sha256": "a900350828d5862a221129c6ec9fe547cf86855a8fe7ac2446782d6ab6d26c41"
+    },
+    {
+      "path": "wb-session-protocols/RESOURCE_RECORDING.org",
+      "sha256": "33e58e41a2683c2293ad8bbf11a0e5f9ba3e3dee64fcb17063f1dc3ac8d010a9"
+    },
+    {
+      "path": "wb-session-protocols/STARTUP_FIX.org",
+      "sha256": "c6310671bb23fccdacdd073b26464afbe4f11aec1272b5cbb3241f05a9ac092b"
+    },
+    {
+      "path": "wb-session-protocols/STARTUP_GUIDE.org",
+      "sha256": "e6b5e267e76d98c9e23598e7309c8332342580e30bbe83282fb3057a214c3fc9"
+    },
+    {
+      "path": "wb-session-protocols/TERMINOLOGY.org",
+      "sha256": "c6d2f66b30d6e76643933f1b0848c5b953f85f913ff78b856d8f8228f90d013a"
+    },
+    {
+      "path": "wb-session-protocols/USER_STATE.org",
+      "sha256": "f561431f08b412d50b8b58361b4d6400ee408485ffa8ce1cc328d3f89ec25d68"
+    },
+    {
+      "path": "wb-session-protocols/skills/session-lifecycle/SKILL.md",
+      "sha256": "af3e376a9dbc3ac9d77a8a2f7ef10de202df1d28fa153779947c440df8a9bc5d"
+    },
+    {
+      "path": "wb-session-protocols/skills/setup/SKILL.md",
+      "sha256": "4c5d96c0387f96005a1f806f902b1d4f4f2c3cad6b70909d6fa949e79456d3d5"
+    },
+    {
+      "path": "wb-session-protocols/skills/user-state/SKILL.md",
+      "sha256": "61b909f7816881c1801b3d7338dcb173ddee46c3aa760634d3c9383e0614e150"
+    },
+    {
+      "path": "wb-test-protocols/INSTALLATION.org",
+      "sha256": "9865d03362fae7408db0c173b51d115f0591cf7388ebc147db1b99d91b1cdd4e"
+    },
+    {
+      "path": "wb-test-protocols/README.md",
+      "sha256": "ba7c028bbbac1fd607a0abfe7bf3532bd0271077adfe1f09f2ad507cfc4b90b2"
+    },
+    {
+      "path": "wb-test-protocols/assets/inspection-record.org",
+      "sha256": "5bf02753e3773265cc45e055e28f8a4bd2bdf54396a408d0109649c732e27d14"
+    },
+    {
+      "path": "wb-test-protocols/assets/test-plan.org",
+      "sha256": "96eb13f568d0f8546cf33191fd497073ef73c94552c4b205d295b490cae5323f"
+    },
+    {
+      "path": "wb-test-protocols/references/evidence.org",
+      "sha256": "0f02f652b4b28748d12858dd357f460ddddce1542d68dde2c56ba7f277e96df9"
+    },
+    {
+      "path": "wb-test-protocols/references/inspector.org",
+      "sha256": "ee7a677ea92253e0e3f253869bf9fc38c9ebe2767ea6ef58e0ffad8cf22ebed7"
+    },
+    {
+      "path": "wb-test-protocols/references/practical-examples.org",
+      "sha256": "b456a06ecbcf39d2e6685d6afbb002cdb59cd7ba3dd72383af5e2d67c9043c45"
+    },
+    {
+      "path": "wb-test-protocols/references/protocol.org",
+      "sha256": "2b94a1e4a70787f24118573cad13e832819ad6d9d46940ba9cb70df64280a4c8"
+    },
+    {
+      "path": "wb-test-protocols/skills/test-protocols/SKILL.md",
+      "sha256": "d979f308a71dec24386435f3a0639f1557bbbc9675cd1501d18bdd4446e1960e"
+    },
+    {
+      "path": "wb-user-in-loop-review/INSTALLATION.org",
+      "sha256": "08fb085f40ae8625a74c8dd2893321ec56747d2af90dcc17df4b53831bd89131"
+    },
+    {
+      "path": "wb-user-in-loop-review/README.de.md",
+      "sha256": "ab954362ee5d17b44f7431d75d2900845dd9a6c0fba32cabb70360507ef039ee"
+    },
+    {
+      "path": "wb-user-in-loop-review/README.ko.md",
+      "sha256": "7b5b8316de7a7a135ee57103bcd35be36d423fec84e727aaf91fba25124d2dd0"
+    },
+    {
+      "path": "wb-user-in-loop-review/README.md",
+      "sha256": "310d0fd721717f988e57ce5773d16fad55a5fd0c16419ca5fe5d1c7b96f05845"
+    },
+    {
+      "path": "wb-user-in-loop-review/README.org",
+      "sha256": "0e5cb585a251262b768d9b5446c5d28315cc9bfbd1be3113f623b911070b9239"
+    },
+    {
+      "path": "wb-user-in-loop-review/assets/README.org",
+      "sha256": "d2cb4c74ece6e92e8d38ae6383fc58be159788487e2b532fdba940d38ad81085"
+    },
+    {
+      "path": "wb-user-in-loop-review/assets/feedback.org",
+      "sha256": "681fcaf4de9521c0b994f32069157ad1ee3fc8d139ea46c8769a22fecefc04dd"
+    },
+    {
+      "path": "wb-user-in-loop-review/references/protocol.org",
+      "sha256": "0293e83c6079f8cf10692239676d2bb379d696ac649f40f1197e03cd74bd56fe"
+    },
+    {
+      "path": "wb-user-in-loop-review/references/request-records.org",
+      "sha256": "456d3b7fb13fc8affe8d697328c30e688ea05d33d1a33b7bd61c906f17ea6de9"
+    },
+    {
+      "path": "wb-user-in-loop-review/skills/user-in-loop-review/SKILL.md",
+      "sha256": "d18c439f4d6e1846868a607a67d813c5156ac928830c687d19c1dcddb1b336ef"
     }
-  ],
-  "author_inheritance": "The top-level project_author applies to every inventory entry; per-file repetition is intentionally omitted.",
-  "project": "Workbench (wb)",
-  "collection": "Workbench Plugins",
-  "revision_model_status": "Mixed editions; exact model attribution and verification status are recorded per file."
+  ]
 }

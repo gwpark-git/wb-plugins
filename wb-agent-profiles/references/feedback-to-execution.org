@@ -1,0 +1,15 @@
+#+title: Agent Profile integration with user-in-loop review
+#+date: 2026-11-14
+#+language: en
+
+* Ownership and compatibility route
+The complete annotation-to-execution and same-language feedback procedure now belongs to the independent companion wb-user-in-loop-review, skill =wb-user-in-loop-review:user-in-loop-review=. It is optional: core Agent Profile state, memory and learning do not depend on installing another plugin. This compatibility reference remains so earlier links and copied packages have a meaningful route; no source-workspace path or external sibling file is needed at runtime.
+
+When the review capability is available, use its procedure under the actual user request. Otherwise the consumer can perform the bounded review manually: preserve exact requests and annotated snapshots, map every comment, carry out authorized changes, then explain each disposition in the comment's language with evidence and unresolved limits. A short clarification needs no separate P-Prompt invocation. Delegate a prompt synthesis only when consequential ambiguities or independent write zones make it useful.
+
+* Persona responsibilities within a review
+P-Communication explains the capability and practical use before a requested adoption/installation approval, distinguishing observed lifecycle reliability from unmeasured judgment gains. P-Monitor reviews actual repeated clarification, permission/resource gray areas and changed claims at material task/review/completion events; it proposes small evidence-linked corrections. Monitoring is finite and event-driven, without polling, a daemon, extra automatic agent calls or authority to change the scientific model or permissions.
+
+Only completed outcomes may inform learning. Save instance memory and use the existing all-DONE/version/receipt gates; user annotations and agent lessons never grant consent. Private requests and per-comment replies stay in the consumer rather than the distributed package. Session Profile recovery/Parking remains owned by its installed lifecycle.
+
+Source 0.1.1 changes instruction routing and responsibility. Helper and database behavior are unchanged.

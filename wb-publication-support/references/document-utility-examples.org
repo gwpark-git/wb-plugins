@@ -1,0 +1,102 @@
+#+title: Local commands for working with generated documents
+#+language: en
+
+* Render an edited Markdown slide deck
+Create =slides.md= with the header and headings below. Place any local images
+beside it or use their relative paths. This example needs Quarto on your PATH.
+
+#+begin_example
+---
+title: "My slides"
+lang: en
+format:
+  revealjs:
+    embed-resources: true
+    html-math-method: mathml
+---
+
+## Problem
+
+What are we trying to measure?
+
+## Result
+
+Add a short conclusion and a figure.
+#+end_example
+
+From the folder containing =slides.md=, rerun this command after each edit.
+It creates =slides.html= in the same folder. The =.qmd= extension also works
+with the same header and Markdown syntax.
+
+#+begin_src sh
+quarto render slides.md --to revealjs --no-execute
+#+end_src
+
+=embed-resources= embeds the deck's local presentation assets. Links to
+separate CSV, PDF or other evidence files still need those files at the linked
+locations. Use local image and style files for offline delivery.
+
+* Reuse a complete documentation template
+The [[file:documentation-system.org::#documentation-environments][plugin workflow]] works directly with the current
+project's sources and available tools.
+The =documentation/examples/quarto-comparison/= starter in wb-templates
+supplies the shared Quarto project settings and first-use commands for an
+ordered multi-Markdown report, a Reveal.js deck and a portable PDF.
+The sample connects three reduced observables, the source comparison and
+their shared data. Keep its chapter order and stable slide IDs explicit
+when adapting it. The rendered wb-templates guide uses this same starter.
+For an Org-first publication, choose a sidecar from
+=scientific-publishing/presets/= and follow its template guide.
+
+Give the reader an Edit link to the maintained files and the rebuild command.
+Keep slide IDs and source headings stable for comments in the existing
+[[file:../../wb-user-in-loop-review/references/protocol.org::#visible-review-notice][User-in-Loop Review]] Conversation.
+Keep active review questions and responses in the consumer's records.
+
+* Preview an existing HTML folder
+Open an embedded =slides.html= directly in your browser. If the output uses
+JavaScript that fetches local assets or search data, preview it over HTTP.
+From the workspace root, substitute the actual output folder for
+=./rendered= when needed. The folder should contain only files intended for
+the preview. Python 3 serves that directory on your own machine.
+
+#+begin_src sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory ./rendered
+#+end_src
+
+Open =http://127.0.0.1:8000/slides.html=, or =index.html= for a site. Keep this
+terminal open during review and press =Ctrl+C= when finished. If port 8000
+is in use, choose another unused port in both the command and the URL.
+
+* Save the rendered slides as PDF
+Open =slides.html?print-pdf= in Chromium or Chrome, then open the Print dialog
+and choose Save as PDF. Select background graphics and turn off browser headers
+and footers. Compare the PDF page count with the deck, then check the plots,
+edition line and visible links. Keep the HTML available for local links that
+the PDF reader restricts.
+
+* Check a copied report
+Run this block from the folder containing the two finished files before and
+after copying them. Matching SHA-256 values identify byte-identical copies.
+The command reads the files and prints to the terminal.
+
+#+begin_src sh
+python3 - <<'PY'
+from hashlib import sha256
+from pathlib import Path
+
+for name in ("slides.html", "slides.pdf"):
+    path = Path(name)
+    with path.open("rb") as stream:
+        digest = sha256()
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    print(f"{digest.hexdigest()}  {path}")
+PY
+#+end_src
+
+* Provenance
+These commands are manually run examples for Quarto, the browser and the Python
+standard library. They require no wb plugin invocation or dedicated project
+scaffolding. See [[file:../LICENSE][MIT LICENSE]] for this guide. The referenced
+tools retain their own terms.

@@ -34,5 +34,4 @@ management ownership or install anything. Archive byte verification and actual
 semantic integration are separate report fields. Use existing installation and
 security procedures for native plugin installation when explicitly requested.
 
-AI-generated text. OpenAI Codex, 2026-11-13; exact generation/revision model
-unverified. MIT terms are in the package LICENSE.
+MIT terms are in the package LICENSE.

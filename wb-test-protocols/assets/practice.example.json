@@ -1,0 +1,17 @@
+{
+  "schema": "wb-test-protocols.practice.v1",
+  "title": "Plotting practice worksheet",
+  "cases": [
+    {
+      "id": "inspect-sine-fixture",
+      "title": "Review a sine-plot fixture",
+      "mode": "offline",
+      "evidence_kind": "fixture",
+      "prerequisites": ["Use the synthetic reference below."],
+      "action": "Compare the function, line color and axis labels in the reference with the pass criterion.",
+      "reference": "y = sin(x)\nline color = #2563EB\nx-axis = x (rad)\ny-axis = sin(x)",
+      "oracle": "The fixture names sin(x) and explicitly sets #2563EB for the line. The axis labels identify radians and the plotted function.",
+      "refusal_recovery": "Record a mismatch against its criterion. For a live Agent result, use a separate case with the actual prompt and runtime."
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+#+title: Scientific code modernization — evaluation worksheet
+#+language: en
+
+[[file:../references/protocol.org::#ai-generation-details][AI-generated text]]
+
+Use the [[file:../references/protocol.org][workflow]], [[file:../references/code-modernization.org::#cumulative-verification][cumulative matrix]]
+and [[file:../references/verification.org][verification contract]]. Fill compact rows or link the existing decision
+when sufficient. Use one requirement row per claim and reference role.
+A retained record can support multiple rows. Keep actual data and logs
+at their owners. Mark an inapplicable item with reason.
+
+* Scientific purpose and user authority
+- Intended scientific use, observables, units and normalization.
+- Researcher decision source, boundary, exclusions and acceptance owner.
+- Separate any unresolved decision from already sufficient authorization.
+
+* Baseline and source identity
+- Original source and owner, protected baseline, executable/import and
+  replay route, with edition/hash.
+- Candidate and applicable verified predecessor sources and executables.
+- Compiler/interpreter, libraries, flags and floating-point policy, seeds,
+  platform, matched numerical conditions and observed/opaque solver settings.
+
+* Component and capability inventory
+| Component and capability | Scope ID | Original baseline | Retained, added or integration | Established evidence and gap |
+|--------------------------+----------+-------------------+--------------------------------+------------------------------|
+|                          |          |                   |                                |                              |
+
+* Modernization Level selection
+| Scope ID / component | Intended Level | Established level within scope | Predecessor handoff and open evidence |
+|----------------------+----------------+--------------------------------+---------------------------------------|
+|                      |                |                                |                                       |
+
+Record why the level meets the objective. Link the run through its real
+entrypoint, affected code path and planned comparisons. A documentation-only
+edit can use affected accuracy checks without a formal Level claim.
+
+* User-defined Verification Scope
+| ID and edition | Purpose/authority | Components and operations | Model, physical and parameter domain | Numerical domain | Targets and references | Prespecified criteria | Exclusions and level |
+|----------------+-------------------+---------------------------+--------------------------------------+------------------+------------------------+-----------------------+----------------------|
+|                |                   |                           |                                      |                  |                        |                       |                      |
+
+Link authoritative scope decisions, preserve the old edition when approved
+criteria change, and record which requirements are invalidated by the change.
+
+* Original scientific evidence
+| Scope ID / claim | Original reference and conditions | Provenance and evidence origin | Reproduction status, limits and locator |
+|------------------+-----------------------------------+--------------------------------+-----------------------------------------|
+|                  |                                   |                                |                                         |
+
+Keep researcher-reported, inspected, reproduced and newly observed evidence
+distinct. Missing original execution settings constrain replay and current
+claims. Record the previous scientific verification and its actual coverage.
+
+* Level 1 Modernization (Conservative)
+| Interface / architectural responsibility | Source or working entrypoint | Input/output, state owner or sequence | Current evidence and gap |
+|------------------------------------------+------------------------------+----------------------------------------+--------------------------|
+|                                          |                              |                                        |                          |
+
+- Scope ID, baseline and requirement IDs from the table below:
+- Unchanged scientific contract:
+- Deliberate acceptance/failure deltas and their checks:
+- Representative successful case and active boundary:
+- Unit comparison, independently specified reference value or relation, and observed result:
+- Paired numerical benchmark, matched effective settings, observable precision and prespecified error allowances:
+- First observed path divergence, including branch/state/stop evidence and independent check when applicable:
+- Result disposition with source/fixture/harness/observed-output evidence:
+
+* Level 2 Modernization (Basic, architecture-preserving)
+| Old function or source range | Replacement | Function, state effect and ordering invariant | Oracle and result |
+|-----------------------------+-------------+------------------------------------------------+-------------------|
+|                             |             |                                                |                   |
+
+- Scope ID, original and predecessor comparisons, inherited requirement IDs:
+- Caller/format compatibility and intentional exceptions:
+- Changed code documentation, replay and independent checks:
+- Retained benchmark thresholds and intermediate path checks. Record any deviation and its numerical impact:
+- Verified predecessor, open differences, continuation condition:
+
+* Level 3 Modernization (Aggressive, code-level redesign)
+| Claim | Concrete exercise | Evidence (source, command, result) | Limit or next decision |
+|-------+-------------------+------------------------------------+------------------------|
+| Usability | Follow one documented entry workflow | | |
+| Readability and extension | Explain one concrete extension and test the affected behavior | | |
+| Reproducibility | Rebuild/replay a preserved case and verify actual code/environment | | |
+| Reusable interfaces | Use the selected interface through an actual client | | |
+| Scientific composability | Run a producer and consumer at pinned editions with their real entrypoints. Check an equivalent exchange, a controlled property perturbation and an incompatible or out-of-domain exchange. | | |
+| Offline property evaluation | Validate source estimates, test held-out interpolation and compare the downstream response within the qualified domain | | |
+| ML readiness | Describe data/roles, units, shapes, state/observation, clock and run/continuation provenance | | |
+| Physical/numerical behavior | Document path changes and compare specified observables and invariants to an independent reference where changed | | |
+
+Record the Scope ID, applicable earlier requirement IDs and current
+composition/physical-evidence IDs below. When a row is outside the chosen scope, record why and what remains. Additional
+performance and training claims need workload-matched and held-out/reference
+evidence respectively. A result may reuse a prior selected case only after its
+scope and dependency identities have been checked.
+
+For the composition test, record both invocations and the exchanged artifact
+identity. Name the quantity, normalizing constants, valid state domain and
+source lineage. Note which consumer observable establishes that the value was
+used, what happens at the boundary, and how interpolation or estimation errors
+propagate to the scientific result.
+
+For stochastic calculations, record the claimed replay scope or the ensemble
+comparison, sampling design, uncertainty and acceptance criteria.
+
+* Additional scientific development
+- New or changed capability, its baseline, scoped contract and researcher decision.
+- Added observables, scientific references, criteria, requirements and limits.
+- Retained route with the extension disabled or equivalent, including the
+  applicable prior evidence and any targeted recheck.
+
+* Integration verification
+- Integration Scope ID, producer, exchanged quantity and consumer edition.
+- Evidence IDs for equivalent exchange, controlled downstream response and a
+  boundary case from real entrypoints. Keep independent coupled physical
+  evidence, estimates and interpolation-error propagation legible.
+
+* Evidence reuse and invalidation
+| Requirement ID | Evidence origin and original result | Checked source/input/test/oracle/environment/scope | Reuse or invalidation rationale and targeted action |
+|----------------+-------------------------------------+----------------------------------------------------+----------------------------------------------------|
+|                |                                     |                                                    |                                                    |
+
+Preserve the original execution status and record whether evidence is reused
+or newly observed. Apply the [[file:../references/verification.org::#evidence-identity][identity and disposition rules]].
+
+* Source and documentation coverage
+Record the source edition and each unit or named group, inline comment or
+field companion, documentation locator, semantic review status and actual
+check. Include scripts, build/configuration, tests and data alongside code.
+Check units, normalization, state/ordering, branch intent and limits against
+the delivered source. Keep source protections and unanswered decisions visible.
+
+* Integrated verification summary
+| Requirement ID | Scope ID | Level introduced | Verification type | Target | Reference and role | Prespecified acceptance | Evidence locator | Evidence origin | Status | Limitation |
+|----------------+----------+------------------+-------------------+--------+--------------------+-------------------------+------------------+-----------------+--------+------------|
+|                |          |                  |                   |        |                    |                         |                  |                 |        |            |
+
+Use Unit, Result, Physical Quantity or Composition. Identify legacy,
+predecessor or independent reference roles explicitly. Within Physical
+Quantity distinguish regression from independent physical validation. Link
+the actual command, environment, source identities and observed result.
+
+- Report retained capability and the added evidence at each level, additional
+  scientific capability, and integration outcomes separately.
+- Show original, verified predecessor and candidate using common observable
+  labels, matched counts, residual, units, precision and scope. Keep PDF/PNG
+  and offline HTML labels aligned when delivered.
+- List reused evidence, untested regimes and unavailable comparisons.
+
+* Unresolved issues and next scientific decisions
+- Outcome by level and scope, unresolved numerical discrepancies, diagnostic
+  attempts, research decisions and exact next action.
+- Preserve affected input/output and the earliest divergence at the evidence
+  owner. Describe proportionate verification cost and remaining scope.
+
+* Illustrative use — one Brownian dynamics scope through Level 2
+This unexecuted example describes how to fill the worksheet. A researcher
+defines an equilibrium scope for prescribed Brownian particles, deciding
+volume fraction, interaction strength, timestep, observation lag, sample
+design and quantity-specific tolerances before comparison. Name a preserved
+original solver and its working reference case. Hold the scope fixed when
+moving from portable builds to a local update-kernel refactor.
+
+| Requirement ID | Scope ID | Level | Type | Target and reference | Example criterion to specify in advance | Status |
+|----------------+----------+-------+------+----------------------+----------------------------------------+--------|
+| BD-U1 | BD-EQ | 1 | Unit | Position update against a specified displacement relation | Component-wise tolerance and boundary case | NOT_RUN |
+| BD-R1 | BD-EQ | 1 | Result | Recorded state/time series against original code | Matched effective input, time grid, uncertainty and precision; pathwise only when warranted | NOT_RUN |
+| BD-Q1 | BD-EQ | 1 | Physical Quantity | MSD against the original estimator under the same conditions | Lag-specific agreement and uncertainty | NOT_RUN |
+| BD-Q2 | BD-EQ | 1 | Physical Quantity | MSD or diffusion against an applicable independent limit or benchmark | Independent reference and its valid domain, with uncertainty | NOT_RUN |
+| BD-U2 | BD-EQ | 2 | Unit | Affected force/update order, state transitions and active branch | Intermediate values and ordered effects | NOT_RUN |
+
+Carry the applicable Level 1 requirements into Level 2, compare against the
+original and verified Level 1 edition, and add the changed intermediate
+trace. A free-diffusion limit supports only that limit if the selected
+interacting regime differs. The researcher chooses relevant quantities, such
+as MSD, diffusion coefficient, osmotic pressure or RDF, and the domain and
+references that support the intended claim.

@@ -1,0 +1,242 @@
+#+title: Scientific modernization — selective and evidence-based
+#+date: 2026-11-26
+#+language: en
+
+[[#ai-generation-details][AI-generated text]]
+
+* Trigger, outcome and authority
+Apply to an existing scientific program/model whose intended reuse is specified.
+Outcome: an executable template plus a concise scientific/change contract and
+versioned verification evidence. Source intake → baseline → inventory → citation
+and rights preflight → modernization → validation → template → user review.
+This sequence is a decision flow, not a requirement for eight long reports.
+Preserve scientific ownership, original sources and historical evidence. User
+approval for internal use is not approval to publish or change the model.
+
+For scientific computation code, use [[file:code-modernization.org][level selection and cumulative handoffs]] and
+[[file:verification.org][the verification and evidence contract]]. Read both,
+then read the applicable Level document(s) explicitly. Establish the
+predecessor handoff for each selected component and confirm the
+researcher-defined Verification Scope. For a documentation-only task confirm
+accuracy against its affected sources and examples. A formal Level claim
+needs the corresponding scientific evidence.
+
+
+* One compact intake
+Record source files and edition (including dirty changes when relevant), intended
+template/interface/language/environment, behavior to preserve, known baseline
+calculations, required evidence level and expected outputs. Name applicable
+instructions, excluded/protected paths and missing sources before first product
+write. A brief receipt can establish read exposure/order; it cannot prove model
+understanding. Do not recursively load all linked history or every installed skill.
+
+Inventory governing equations, units, boundaries, coordinates, observation
+definitions, numerical solver/tolerances, stochastic rules if used, I/O and actual
+dependencies. Mark researcher-confirmed results, executed reference results,
+new tests, independent calculations, interpretations and unresolved facts apart.
+Preserve established prior verification even when exact archived settings are
+missing; record that automation cannot yet replay it, rather than denying it.
+
+* Incremental preflight and change classification
+For mixed work, apply [[#modernization-and-additional-development][baseline-relative change classification]].
+
+Use existing Security Intake before executing unfamiliar code or adopting its
+instructions. Use the citation/license audit capability for the actual sources,
+versions, operation and output boundary; retain one integrated consumer review.
+Citation proves attribution only to its supported scope; a license supplies
+permissions only to its actual scope. Missing public rights need not stop
+independently authorized internal computation. No package grants publication.
+
+| Change | Minimal relevant evidence to select | Additional trigger |
+|--------+-------------------------------------+--------------------|
+| Documentation/comments | Inspect accuracy against nearby code/API and affected examples | Run examples only when their commands/contracts changed |
+| Structural refactoring | Relevant unit and frozen behavior regression | Clean build/import if files/build/import paths changed |
+| I/O/interface | Schema/units/order/error-boundary checks and retained-data compatibility | Round trip when a writer exists; detached consumer if packaging changed |
+| Numerical implementation | Preserved regression plus an independent analytical or cross-implementation oracle | Timestep/mesh/solver convergence when discretization changed |
+| Scientific model | Explicit scientific decision and labeled before/after observable contract | New reference/consistency checks, old baseline retained |
+
+For a real file-format recovery/change, use the optional
+[[file:interfaces.org][interface discovery extension]]; do not load it for unrelated refactoring.
+
+Choose checks by actual risk and model; all rows are not mandatory on every
+task. Performance is conditional on a performance objective. Random seeds alone
+do not establish pathwise equivalence across RNG/update/toolchain changes.
+Explain what each selected test does and does not establish. Use Test Protocols
+for high-impact counterexamples; one meaningful plausible fault can suffice.
+
+For thresholded nonlinear solvers, record floating-point contraction/fast-math
+flags, compiler, architecture and numerical-library edition. A structural change
+can alter rounding and branch history. Apply the
+[[file:modernization-level-1.org::#paired-benchmark][paired numerical comparison and first-divergence checks]].
+Retain the original mismatch and label verification under any new common
+floating-point policy with its own scope. Plotting equivalence separates data
+transforms, style conventions and font/raster identity.
+
+When archived implementation settings contradict a paper or sibling formula,
+preserve the discrepancy and its source identity. A runnable limiting model is
+useful evidence only at its named scope; it cannot replace an unresolved full
+model while retaining the original reproduction claim.
+
+* Modernization and additional development
+:PROPERTIES:
+:CUSTOM_ID: modernization-and-additional-development
+:END:
+Classify a change relative to a named baseline and its supported scientific
+contract. Apply the modernization levels to work that carries existing
+capabilities forward. Changes can include build and interface updates,
+refactoring, or a different calculation path within the same scientific
+scope. Compare the retained behavior and relevant physical invariants with
+the corresponding reference. An intentionally corrected behavior needs
+its own evidence and a record of the changed observable or boundary.
+
+Use *Additional Development* for capabilities outside that baseline,
+including new physics or couplings, new regimes, or new scientific
+observables. Specify their intended behavior and validation independently.
+At an integration boundary, adopting an existing component can still add a
+new capability to the receiving solver. For example, connecting a
+hydrodynamic interaction engine extends a Brownian solver whose baseline
+omits those interactions. Porting that same engine can modernize the
+engine against its own baseline.
+
+When a work item contains both kinds of change, record the baseline,
+scope and observed checks for each. Verify the established route under
+its original settings and the added capability using its own reference or
+independent physical tests. A single codebase may contain both results.
+Technical compatibility and acceptance of a new scientific capability
+carry separate evidence. The overall summary compares modernization
+editions on their common contract and labels results from new capabilities.
+
+For an existing prototype with mixed history, reconstruct by component and
+name the observed evidence and gaps. Assign a completed level only for
+the scope supported by its baseline and handoff evidence. Dates,
+implementation complexity and a broad test count do not establish a
+Level 1–Level 3 sequence after the fact.
+
+For a receiving solver that gains a new capability, retain three linked
+Verification Scopes when applicable:
+
+1. Retained capability. Run or reuse duly matched evidence on the preserved
+   route with the extension disabled or held equivalent, such as the original
+   Brownian solver with hydrodynamic coupling disabled.
+2. Additional capability. Define the new scientific contract, domain, quantities
+   and independent references. An existing hydrodynamic engine can be
+   modernized against its own baseline while solver adoption remains new.
+3. Integration. Check exchanged semantics and the coupled physical response in
+   a separately owned scope. An independently validated engine and an
+   independently validated solver do not establish the coupled result.
+
+* Implement through a working slice
+Separate physical/numerical kernels, state, I/O and experiment/plot interfaces
+only where the actual workload benefits. Preserve lightweight dictionaries when
+adequate; impose no C++/Python-specific class hierarchy. Preserve current behavior
+first and label bug corrections separately, with the failing evidence retained.
+Write technical comments about the invariant, unit, algorithm and reason for a
+non-obvious choice, with a local test/guide pointer when useful. Do not paste a
+bibliography into every file or restate the whole project in every guide.
+
+* Explain code at the unit of work
+At every modernization level, make each affected code unit understandable in
+place. Add or update a brief comment or docstring where a module, function, or
+major numerical step has a contract a reader cannot infer from its declaration.
+Record the input and output meaning, units or normalization, state the code
+reads or mutates, and the reason for significant ordering, branches or
+numerical safeguards. Include only the facts that matter to that unit. Refer to
+the governing equations, validation or provenance when useful. The reader
+should be able to follow a call and an update without consulting a separate
+report for every step.
+
+Review the delivered comments against the actual implementation and selected
+checks. Distinguish behavior from intended physical interpretation. Keep
+routine statements readable and leave frozen references intact. A comment-only
+update still requires source review and the affected verification.
+
+** Source coverage at every level
+Inventory and review the selected edition across code, test units, scripts,
+build/install settings, other configuration and data. Explain each meaningful
+unit in place using comments or docstrings and document it with a maintained
+technical reference. For formats without comments, link exact fields or record
+types to a schema description or companion. Include units, ordering, missing
+values, normalization and provenance where applicable. Keep adopted decisions
+with the code and unresolved researcher questions in a separate review
+summary. Source-unit coverage and publication freshness follow the
+=wb-publication-support= documentation-system procedure when present.
+This cross-reference creates no runtime dependency or release authority.
+
+* Verification ownership and evidence reuse
+Writer owns local checks; one named acceptance owner owns each independent
+acceptance claim. Freeze relevant inputs, sources and oracles. Use the
+[[file:verification.org::#evidence-identity][evidence identity and reuse rules]]
+and complete the [[file:../assets/code-modernization-evaluation.org][evaluation worksheet]].
+Record exact commands, cwd, environment, status, logs and versioned results
+at the evidence owner.
+
+One bounded complementary review is the default when reviews are useful. The
+Supervisor resolves objections with a targeted repair/check or an explicit open
+issue. A reviewer opinion alone does not rerun the whole suite. Agents agreeing
+is not independent physical evidence. No mandatory 3–5 rounds or stability window
+is inherited from a previous experiment.
+
+* Template handoff interface
+Keep actual models/source/tests/examples and scientific histories in the selected
+template, generic procedures here, and private records in the consumer. The
+handoff has: relative entry/build/run paths; source/fixture provenance and rights;
+model and I/O contract; dependencies; small input/example; validation claim map;
+known limits. It must not require this plugin at runtime. Check a detached copy
+when portability is claimed. Do not automatically promote the last experiment
+product or copy private source data into a distributable.
+
+Canonical documentation owns current use/contracts, evidence owns executed
+results, and history owns superseded decisions. Link between them rather than
+copying reports. Preserve input parameters/seeds/source and protocol versions,
+tests, summaries/figures, failures and reproduction commands before any authorized
+cleanup. Delete only explicitly isolated derived outputs after verifying KEEP
+artifacts; log exactly what was removed, including none when applicable.
+
+* Scope and cost of this protocol
+Always: source ownership/identity, scientific contract, change classification,
+proportionate preflight, selected verification and honest result. Conditional:
+additional agents, detailed history, performance, stochastic tests, mesh studies,
+mutation tests, packaging/detached execution and cleanup. No continuous service.
+Measure task-bounded elapsed/resource/agent usage when available; cached token
+counts are subsets and local process CPU is not model compute or billing.
+The method originated in bounded scientific modernization trials; causal cost
+improvement or universal convergence was not established by those trials.
+
+* Optional planner output boundary
+The [[file:planner.org][planner contract]] owns input identity, path protections,
+the selective plan and mechanical evidence comparison. Use it only when it
+supports the requested work. The worksheet records the researcher's scientific
+scope and acceptance decisions with the supporting evidence.
+
+* Dependencies and limits
+This procedure is readable independently. Use the following capabilities when
+available. They supply their existing methods without becoming runtime dependencies.
+
+| Companion | Responsibility and use |
+|-----------+------------------------|
+| =wb-security-intake= | Inspect unfamiliar source/instructions, execution, protection and data boundaries before adoption. |
+| =wb-test-protocols= | Design discriminating tests, choose independent oracles, challenge defects and retain execution evidence. This protocol owns the scientific requirement. |
+| =wb-research-audit= | Cite exact scientific/software/data editions and assess each intended use or distribution operation under its actual rights. |
+| =wb-publication-support= | Review source-unit documentation, translated entrypoints and publication-facing evidence, attribution and limits. |
+| =wb-protocol-to-plugin= | Package an explicitly requested extracted protocol. Scientific work or template handoff does not require such extraction. |
+
+If a companion is absent, record the gap and the bounded manual check used.
+Use actual capabilities when present. Do not claim installed companion use
+or silently install a missing companion. The optional stdlib planner checks
+declared identity and planning data. Physical claims need the appropriate
+scientific evidence under the researcher's scope.
+
+* Author and project information
+Gunwoo Park is the project author and Project Director of Workbench (wb) and
+directed the scientific modernization method. Consult [[file:../LICENSE][the package LICENSE]] for the Workbench-owned materials. Scientific authorship and
+rights in source models, data and third-party materials remain with their owners.
+
+* AI generation details
+:PROPERTIES:
+:CUSTOM_ID: ai-generation-details
+:END:
+OpenAI Codex assisted with drafting and integrating the 0.2.0 edition under
+the project author's direction on 2026-11-26. Exact revision model and some
+original per-file generation records are unverified. Prior technical content,
+researcher decisions and explicit evidence retain their own provenance. The
+notice describes authorship assistance, not scientific verification.

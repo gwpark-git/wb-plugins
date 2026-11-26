@@ -102,6 +102,4 @@ effects require their own checks in the consumer.
 
 License and copyright notice: [[file:LICENSE][MIT LICENSE]]; provided AS IS.
 
-* Documentation provenance
-AI-generated text. OpenAI Codex, 2026-11-13; exact generation/revision model
-unverified. Project direction and license are stated centrally in the collection.
+Project direction and license are stated centrally in the collection.

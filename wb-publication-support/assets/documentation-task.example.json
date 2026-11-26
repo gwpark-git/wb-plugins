@@ -1,0 +1,35 @@
+{
+  "schema": "wb.documentation.task.v1",
+  "description": "INERT EXAMPLE ONLY; not a completed task, evidence or execution recipe.",
+  "id": "example-guide",
+  "title": "Example user guide",
+  "template": "user-guide",
+  "template_version": "1.0.0",
+  "document_version": "0.1.0-example",
+  "language": "en",
+  "mode": "documentation-only",
+  "source_root": ".",
+  "entry": "index.md",
+  "sources": [
+    "index.md"
+  ],
+  "assets": [],
+  "evidence": [],
+  "claims": [
+    {
+      "id": "C-EXAMPLE-1",
+      "text": "Example product behavior to document; no behavior has been evaluated.",
+      "source_version": "0.1.0-example",
+      "status": "not-evaluated",
+      "evidence": []
+    }
+  ],
+  "exclusions": [
+    "private/**"
+  ],
+  "publication": {
+    "outputs": [
+      "html"
+    ]
+  }
+}

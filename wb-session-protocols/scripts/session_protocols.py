@@ -45,6 +45,7 @@ def write_json(path, value):
     atomic(path, json.dumps(value, ensure_ascii=False, indent=2) + "\n")
 
 
+# Find the nearest configured workspace. Resolve declared record paths under that exact owner before access.
 def configuration(directory):
     start = Path(directory).resolve()
     for root in (start, *start.parents):
@@ -79,12 +80,13 @@ def local(root, value, config, exists=False):
     return resolved
 
 
+# Serialize binding and owner index updates with a workspace-local lock. Profile discovery reads registration, not semantic records.
 @contextmanager
-def locked(root, config):
+def locked(root, config, *, blocking=True):
     path = local(root, config["bindings"], config).with_suffix(".lock")
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a") as handle:
-        fcntl.flock(handle, fcntl.LOCK_EX)
+        fcntl.flock(handle, fcntl.LOCK_EX if blocking else fcntl.LOCK_EX | fcntl.LOCK_NB)
         yield
 
 
@@ -106,6 +108,7 @@ def profiles(root, config):
     return data.get("profiles", {})
 
 
+# Read the current projection and validate the explicit native Thread at the bound lookup boundary.
 def bindings(root, config):
     path = local(root, config["bindings"], config)
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {
@@ -138,6 +141,7 @@ def startup(root, config, thread):
     return result
 
 
+# Require explicit confirmation and preserve an existing Thread binding during ordinary selection.
 def bind(root, config, thread, name, confirmation, create=False):
     if not THREAD.fullmatch(thread) or not NAME.fullmatch(name) or not confirmation.strip():
         raise ValueError("A thread, explicit profile name and user confirmation are required")
@@ -189,6 +193,7 @@ def bind(root, config, thread, name, confirmation, create=False):
     return result
 
 
+# Write the new handoff body and atomically register the owner record and its receipt.
 def save(root, config, thread, body_file, title):
     with locked(root, config):
         binding = bound(root, config, thread)
@@ -229,6 +234,7 @@ def save(root, config, thread, body_file, title):
                 "handoff_path": relative, "next": "Read the handoff, verify owner links/jobs, then run park with saved check evidence; SAVED is not safe-close certification."}
 
 
+# Match the saved receipt to the active binding, record paths and source hash before permitting a state change.
 def checked_record(root, config, data):
     binding = bound(root, config, data.get("thread_id", ""))
     if not binding:
@@ -253,6 +259,7 @@ def checked_record(root, config, data):
     return owner, handoff
 
 
+# Require checked saved evidence. Parking records the lifecycle disposition separately from any UI closure.
 def park(root, config, thread, receipt_file, checks_file):
     with locked(root, config):
         receipt = local(root, receipt_file, config, exists=True)
@@ -293,6 +300,7 @@ def park(root, config, thread, receipt_file, checks_file):
                 "ui_closure_observed": False, "next": "Render the checked notice, then use the supported close control if requested."}
 
 
+# Route only selected lifecycle hooks. Produce an instruction or context result for the declared runtime event.
 def hook(payload):
     root, config = configuration(payload["cwd"])
     event, thread = payload.get("hook_event_name"), payload.get("session_id", "")
@@ -326,6 +334,9 @@ def hook(payload):
         return {}
     if event == "SessionStart" and not {"profile_gate", "startup_summary"}.intersection(enabled):
         return {}
+    if "startup_summary" in enabled:
+        from profile_activity import observe
+        observe(root, config, thread, binding["profile"] if binding else None)
     lines = []
     if "profile_gate" in enabled:
         if binding:
@@ -400,6 +411,7 @@ def owned_path(root, config, owner, suffix, exists=False):
     return path
 
 
+# Resolve the record index beside the selected Profile owner; recovery validates the applicable latest packet.
 def owner_record_index(root, config, owner, exists=False):
     return owned_path(root, config, owner, "SESSION_RECORDS.json", exists=exists)
 
@@ -443,6 +455,7 @@ def profile_recovery(root, config, name):
     return result
 
 
+# Use a prepared transition intent only while its source activation still matches the current binding.
 def active_intent(root, config, thread, binding):
     pending = bindings(root, config).get("pending_profile_transitions", {}).get(thread, {})
     return pending.get("id") if pending.get("from_binding") == binding else None
@@ -466,6 +479,7 @@ def frozen_receipt(root, config, record):
     return False
 
 
+# Resolve earlier owner identity from checked transition provenance and the frozen receipt.
 def historical_owner(root, config, record):
     thread, name = record.get("thread_id", ""), record.get("profile")
     current, known = bindings(root, config), profiles(root, config)
@@ -493,6 +507,7 @@ def historical_owner(root, config, record):
     raise ValueError("No verified transition authorizes this historical receipt")
 
 
+# Record the explicit target selection and verified recovery route before parking the current activation.
 def prepare_switch(root, config, thread, name, confirmation, expected_profile):
     if not NAME.fullmatch(name) or not confirmation.strip():
         raise ValueError("Explicit target Profile and user confirmation are required")
@@ -526,6 +541,7 @@ def prepare_switch(root, config, thread, name, confirmation, expected_profile):
                 "next": "Save and verify a fresh source handoff, park without UI closure, then switch with this intent and receipt."}
 
 
+# Recheck the pending intent, source parking receipt and target recovery before switching the active binding.
 def switch_profile(root, config, thread, name, intent_id, receipt_file):
     with locked(root, config):
         active = bound(root, config, thread)

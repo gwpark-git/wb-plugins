@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "wb-scientific-plotting",
+  "version": "0.2.0",
+  "description": "Interpret natural-language scientific plotting requests and generate validated portable Matplotlib code with reusable style and I/O templates.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "wb Scientific Plotting",
+        "shortDescription": "Natural-language plot requests to validated readable Python."
+      }
+    }
+  }
+}

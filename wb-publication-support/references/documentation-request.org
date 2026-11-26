@@ -1,0 +1,90 @@
+#+title: Short documentation requests — reader-first routing
+#+language: en
+#+date: 2026-11-24
+
+* Recognize the request and preserve context
+Requests such as "documentation" or "Please document the current project" select
+the documentation-system skill for the current confirmed project. Recognize
+equivalent requests in the user's language. A short request can use ordinary
+language without a plugin selector, template name or renderer command.
+Reuse the selected Profile/task, intended reader, language, source ownership,
+existing documentation standard and explicit exclusions. Resolve an ambiguous
+project or consequential output choice; avoid routine format questionnaires.
+Keep historical tasks and other Profiles outside the scope. Use existing project
+assignments and authority for agent review, publication, product execution,
+cleanup and dependency installation.
+
+* Prepare a bounded readable delivery
+Read the skill's required procedures, then record an explicit finite source/task
+manifest. Default to documentation-only; use evidence-review only for selected
+existing evidence and executable-verification only with separate actual scope.
+A short request does not upgrade behavior claims or authorize product tests.
+
+For a collection refresh, reconcile the existing catalog and every in-scope
+package entry before reporting coverage. Give the reader a clear start page: purpose, available behavior, first steps,
+important limitations and routes to detailed feature help and authoritative
+technical owners. Preserve maintained Org sources and concise entry summaries.
+Reuse stable feature IDs and audit the full declared current inventory according
+to feature-help.org. A coverage label is not proof of product correctness.
+
+Reuse the project's established delivery standard when available. Otherwise
+give sustained reading a continuous manual or website. For a detailed browser
+manual with a summary, use the
+[[file:publication-navigation.org::#detailed-browser-manual][detailed manual and summary standard]].
+Provide the full rendered HTML and the separately requested summary formats.
+When an overview calls for both Reveal.js and PDF, deliver both. Include an
+editable PPTX when requested or established by the selected project standard.
+Do not force a slide deck onto every documentation-only request. Select the
+language from the reader/context. Label a partial reader translation as a reader
+guide. English technical owners may remain authoritative.
+
+Route reader-facing scope, formats and handoff through the project's assigned
+Communication Agent. Apply the [[file:protocol.org::#documentation-agent-review][documentation assignment and review procedure]]
+and use the [[file:protocol.org::#work-provenance][work provenance procedure]] to record actual role holders, review
+disposition and the environment where relevant to the intended audience.
+
+For executable application manuals, apply the single [[file:documentation-system.org#practical-application-manuals][practical-manual owner]]
+before authoring: first-use path, basic supported operations mapped to complete
+minimal examples and expected outputs, and environment diagrams where relevant.
+Keep conditional setup and actual verification status explicit; no execution
+authority follows from the example.
+
+* Review source units
+Apply the [[file:documentation-system.org::#source-unit-documentation-review][source-unit documentation review]]
+to the selected edition. A short request keeps the existing audience and
+format choices. It still requires coverage of implementation, scripts,
+configuration and data that the documentation presents.
+
+* Choose the documentation entry and any reusable template
+| Owner | Responsibility |
+|-------+----------------|
+| wb-plugins / wb-publication-support | Direct workflow in the current environment, authoring, feature help, artifact QA and handoff |
+| wb-templates | Optional document structures, presets, examples, and shared composition and Quarto/Pandoc tooling |
+| Owning project | Its documentation sources and any distinct UI or product integration |
+| Consumer-local knowledge | Private source selection, decisions, test evidence and receipts |
+
+Use the [[file:documentation-system.org::#documentation-environments][environment workflow]] directly. Select an
+optional template for Quarto, Reveal.js or editable PPTX when it helps the
+chosen delivery. This plugin remains declarative: it contains no renderer,
+installer, scripts, service, hook, MCP endpoint, index/database or model call.
+Inspect the actual catalog and selected tool edition. Missing tools are reported;
+necessary new dependencies require their own proportionate review and actual
+scope. Use explicit nonexecuting rendering; never execute source code fences.
+
+* Check and hand off
+Inspect actual rendered outputs: meaningful headings, code, local links/assets,
+feature anchors, website page navigation, continuous-document sections and native
+slides. Check Reveal and PPTX separately. State unverified presentation-software
+layout honestly. Keep publication QA, existing behavior evidence and any actual
+new authorized runtime checks separate. Preserve third-party license/provenance.
+
+Give direct opening links and a short reading order. Where application delivery
+was requested, use its existing entry/catalog route and report actual scope.
+Do not restart an unrelated application simply to deliver static documents.
+Record source edition, installed plugin edition and semantic use separately;
+editing source alone does not update an installed plugin. Stop when the bounded
+reader delivery and affected checks are complete.
+
+* Provenance
+Project direction Gunwoo Park; package README and MIT LICENSE govern ownership.
+No consumer task history, Profile identifiers or private source content is bundled.

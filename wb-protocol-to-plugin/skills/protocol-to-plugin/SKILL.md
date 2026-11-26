@@ -21,7 +21,7 @@ package. Public release needs its own review and authorization.
 
 When public-facing documentation is requested, use an available
 `wb-publication-support:publication-support` procedure for author attribution,
-AI/model provenance, selected languages, disclaimers and explicit license scope.
+the central documentation-provenance reference, selected languages, disclaimers and explicit license scope.
 It is optional authoring support, not a required runtime dependency of every
 extracted protocol. Preserve the owner's actual license choice.
 
@@ -70,10 +70,3 @@ This package itself adds no hooks, automatic extraction, watcher, network call,
 model call or publishing action. Profile selection, record preservation and
 Conversation closure policies remain consumer-owned; use the consumer's installed
 lifecycle plugin when required.
-
----
-
-**AI-generated text**.  
-Documentation revision: OpenAI Codex, 2026-11-12; exact revision model unverified.\
-Previously recorded revision model: OpenAI **`gpt-6.1-sol`** (Codex).\
-Original generation model: not recorded per file before this revision.

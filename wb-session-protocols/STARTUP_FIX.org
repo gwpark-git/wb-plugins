@@ -73,6 +73,4 @@ behavior, receipts and owner evidence during an upgrade.
 - [[file:skills/session-lifecycle/SKILL.md][Profile selection and Profile recovery-summary procedure]].
 - [[https://learn.chatgpt.com/docs/hooks#sessionstart][Official OpenAI SessionStart output behavior]].
 
-AI-generated text, OpenAI Codex, 2026-11-12. Exact revision model unverified.
-Source code and isolated checks establish only their stated scope; no
-universal model-compliance or client-rendering guarantee is claimed.
+Source code and isolated checks establish only their stated scope.

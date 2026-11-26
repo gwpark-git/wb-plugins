@@ -1,0 +1,146 @@
+#+title: Feature help — three layers, source authority and coverage
+#+date: 2026-11-20
+#+language: en
+#+version: 1.0.0
+
+* Scope and owners
+Use this procedure when documenting an application's functions, controls or
+context-sensitive help. Read it before the dependent feature-help task, along
+with documentation-system.org and documentation-sources.org. It governs
+authoring/navigation and finite coverage review; it supplies no help service,
+renderer, retrieval index, code generator, runtime enforcement or new permission.
+Applications own their feature inventory, code, content and registration.
+Optional templates own reusable structures/contracts. Scientific sources and
+owner judgments retain their authority.
+
+* Keep three help layers distinct
+| Layer | Reader question | Maintained content |
+|-------+-----------------+--------------------|
+| Concise layout guidance | What is this region/control for, and what is its current target? | Short code help string or layout_summary; a stable feature ID links outward. |
+| Documentation summary | How does this feature fit my task, and where do I start? | A readable task-level explanation, normal route, important boundary and links to detail/full documentation. |
+| Detailed feature help | How do I use the feature, what changes, and why can it be unavailable? | Scoped procedure, inputs/selection, result, failure/unavailable states, limits and exact original sources. |
+
+The existing comprehensive user, architecture, API, configuration and scientific
+documents own their named wider concerns; they are not a fourth duplicated help
+manual. Preserve an explicit reading path:
+=code help string -> detailed feature help -> documentation summary ->
+comprehensive owner documentation=. Readers may enter at any layer. The path
+describes discoverability, not an instruction to repeat all prose at every step.
+Give detail/summary reciprocal links and direct original-source routes where
+useful. A concise tooltip or layout paragraph is not a complete procedure.
+
+Code keeps a stable feature ID, short label/purpose and resolution metadata.
+Do not embed a second complete manual in help strings or copy all detailed text
+into a component. A longer unavailable reason can name the actual current
+precondition; it must not claim a capability that the selected source lacks.
+
+Application manuals/tutorials also apply the [[file:documentation-system.org#practical-application-manuals][practical-manual criterion]]: connect
+the first useful outcome to complete minimal examples and expected checkpoints.
+The three help layers remain distinct; mapping coverage alone is not practical
+execution or human-usability evidence.
+
+* Select the bounded feature universe
+Record the application/source edition, permitted source roots and explicit
+inventory owners before reading. Inspect actual navigation routes, view types,
+command descriptors and independently usable regions, panels, editors and
+significant controls. Include indirect routes and controls hidden behind menus,
+tabs, filters or editing modes. Group related controls under a useful feature
+without dropping their individual surface mappings. Record the finite scope
+and exclusions; do not crawl unrelated repositories or private data.
+
+A menu label or previous guide can guide reading but cannot establish present
+behavior alone. Read the applicable actual source/owner before describing a
+consequential action, data destination, permission, scientific choice or failure
+condition. Record actual exposure and unread linked sources. Basic operations
+can be documented without claiming solver validity, current process liveness,
+provider availability, scientific correctness or human approval.
+
+* Stable identity and exact source links
+Choose stable feature IDs independent of translated labels and current screen
+position. Map each current surface to a feature ID: navigation, view, command,
+panel, editor and significant control as appropriate. Use the consumer's
+existing registry/reference contract rather than inventing another backend.
+
+Each feature records its title, short layout guidance, summary/detail document
+identity and exact anchor, completeness state, surface mappings and original
+source routes. Document identities are separate from filenames and output URLs.
+Use explicit Org CUSTOM_ID or supported Markdown heading anchors. Record exact
+source versions and meaningful locators/excerpts through the existing reference
+contract when the application opens or captures a section.
+
+Resolve the requested feature anchor exactly. A missing or duplicate anchor is
+an explicit gap; never substitute the first heading, another feature or an
+unrelated current selection. A changed source is stale, and an unavailable
+source remains unavailable. Retain saved excerpts/versions under the existing
+consumer policy rather than silently replacing them. A readable local link is
+not evidence of registration, authorized access or a successful UI navigation.
+
+* Write useful detail and honest missing states
+Detailed help names the feature's purpose, opening route, relevant inputs or
+selection, steps, resulting changes, save/submission boundary, unavailable/error
+conditions, source/version context and links to original owners. Describe
+separate actions separately: selecting/preparing, saving, submitting, queuing,
+executing and validating are not interchangeable. Explain draft/conflict
+recovery where the feature provides it; do not invent recovery mechanisms.
+
+Use explicit =documented= and =scaffold= completeness states, or the consumer's
+equivalent named states. A scaffold still gives a useful title/route, what is
+known, the exact missing description/source and a concrete next reading task.
+Unknown or unregistered features produce a visible missing-help state. Do not
+invent completeness, permissions, defaults, validation evidence or a working
+capability to fill a row. =documented= means the bounded description exists;
+it is not a behavior-verification status.
+
+The documentation summary is a maintained adaptation of the selected detail
+edition, not a second procedural authority. Keep identifiers, important
+conditions, unavailable states and source links consistent. Name the owner and
+whether adaptation/translation is manual or generated. Change the detailed
+owner first, then reconcile the summary and code metadata in the same change.
+Complete selected language editions follow the publication protocol; a partial
+translation remains labelled partial.
+
+* Audit all features after a change
+At a relevant feature/help/UI change, perform one finite audit of the entire
+declared current feature universe, not only the edited feature or a sample.
+Compare actual source inventories against mappings. Check every navigation
+node/route, view, command and declared independently usable region; reconcile
+significant controls, editing modes and indirect entry routes. Keep an explicit
+inventory when the UI cannot be mechanically enumerated. Report gaps rather
+than declaring a regex or matching counts exhaustive proof.
+
+For every current feature check mapping uniqueness, layer distinction, useful
+description or explicit scaffold, summary/detail IDs and exact anchors,
+original-source routes, edition/translation consistency and a discoverable
+opening path. Record additions, removals and changed owners. Preserve historical
+IDs/receipts; intentional aliases or retirement need an explicit disposition,
+not silent redirection. Repair changed descriptions and mark unresolved gaps.
+Bound the audit to this named edition; no watcher or repeated full reread per
+message is required.
+
+* Separate artifact, delivery and behavior evidence
+Apply the selected documentation mode without changing it implicitly.
+- Artifact QA checks all scoped mappings, descriptions/scaffolds, local links,
+  exact anchors, selected-language parity, provenance/license and disclosure.
+- Delivery records actual document IDs, registration, search terms, filters and
+  summary/detail/source opening routes for the consumer.
+- Behavior evidence checks authorized actual interactions, visible target
+  heading/content, correct source reference, focus/selection, stale/missing
+  handling and reload where in scope. A changed URL/title alone is insufficient.
+
+In =documentation-only=, perform source/artifact QA and leave product behavior
+=not-evaluated=. In =evidence-review=, inspect selected existing version-matching
+receipts without launching a runtime. Only separately authorized
+=executable-verification= runs a bounded recipe; missing prerequisites block
+before launch. A coverage count or a successful render cannot upgrade behavior
+status. A scaffold can coexist with verified basic controls while scientific
+interpretation remains unverified. AI agreement is not independent proof.
+
+Retain the finite source inventory/pins, coverage matrix, missing/scaffold
+dispositions, exact-output identity, actual checks, mode, separate results and
+remaining gaps with the consumer. Source preparation, installed Plugin edition,
+actual use and publication remain separate states. Stop at the authorized
+boundary; this procedure starts no additional agent, model, service or test.
+
+* Provenance
+Project direction and license follow the package README and LICENSE. Consumer
+requests, configuration, Profile records and review receipts are not bundled.

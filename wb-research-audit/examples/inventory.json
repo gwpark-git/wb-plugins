@@ -1,0 +1,81 @@
+{
+  "schema": "wb-research-audit/1",
+  "scope": "Synthetic fixture only; no real scientific or legal claims.",
+  "evidence": [
+    {
+      "id": "fixture",
+      "path": "README.org",
+      "sha256": "288f7ac6540ffabb97864730897185baeef9f5a8f7a8c788c34f2e1b8b1f13bd",
+      "locator": "Purpose",
+      "note": "Synthetic example; not a real license grant."
+    }
+  ],
+  "assets": [
+    {
+      "id": "fixture",
+      "name": "Synthetic method",
+      "kind": "fixture",
+      "identity": {
+        "source": "synthetic fixture only",
+        "version": "1",
+        "method": "demonstration"
+      },
+      "use": {
+        "role": "Demonstrates schema only"
+      },
+      "citation": {
+        "status": "original_or_missing",
+        "metadata": {
+          "note": "Synthetic; no bibliography invented"
+        },
+        "evidence": [
+          "fixture"
+        ]
+      },
+      "rights": {
+        "license": "Fixture declaration; no real grant",
+        "verified_identity": {
+          "source": "synthetic fixture only",
+          "version": "1",
+          "method": "demonstration"
+        },
+        "obligations": [
+          "Use real evidence for actual work."
+        ],
+        "operations": {
+          "internal_execution": {
+            "decision": "AUTO",
+            "basis": "Synthetic allowed operation for testing only",
+            "evidence": [
+              "fixture"
+            ]
+          },
+          "internal_modification": {
+            "decision": "AUTO",
+            "basis": "Synthetic allowed operation for testing only",
+            "evidence": [
+              "fixture"
+            ]
+          },
+          "public_redistribution": {
+            "decision": "REVIEW",
+            "basis": "Real user release approval absent",
+            "evidence": [
+              "fixture"
+            ]
+          },
+          "service_deployment": {
+            "decision": "BLOCK",
+            "basis": "No deployment scope",
+            "evidence": [
+              "fixture"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "pending_decisions": [
+    "No real approval sought from this synthetic fixture."
+  ]
+}

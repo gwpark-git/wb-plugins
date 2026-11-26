@@ -1,0 +1,156 @@
+#+title: Scientific code modernization — level selection and cumulative evaluation
+#+language: en
+
+[[file:protocol.org::#ai-generation-details][AI-generated text]]
+
+* Choose the scope and scientific contract
+Before changing code, name the scientific question and the smallest working
+scope: a parser, solver, estimator, interface, or selected program. Identify
+the original source edition, executable or imported module, environment,
+admitted inputs, expected outputs, and existing verification. Respect the
+researcher's established results and retain the original replay route. Note
+which claims are historical, directly rerun, or still lack evidence. Use the
+[[file:protocol.org][main procedure for intake, change classification and template handoff]].
+
+For new modernization work, select Level 1, Level 2 or Level 3. Proceed in
+that order through the selected level. Establish each predecessor's handoff
+using applicable existing evidence or scoped verification. Stop at the level that
+meets the objective. Record scope per component so a redesigned engine can
+coexist with a preserved controller. Apply the [[#cumulative-verification][cumulative verification requirements]].
+
+At each level classify actual deltas in build, ownership, structure, interface,
+failure behavior, numerics and science. The level describes the intended
+engineering scope. The actual deltas determine validation. A memory or compiler
+change can alter floating-point operations, exception paths, update order or
+branch history. Check those effects explicitly. Introducing a physical law,
+numerical method, stochastic process or estimator convention requires a
+separately authorized, documented change with its own reference and acceptance
+criteria.
+
+Use the [[file:verification.org::#verification-scope][Verification Scope contract]] separately from the selected level and
+observed evidence. Read the selected Level document(s) in full and verify the
+applicable predecessor handoffs. A small documentation-only edit follows the
+main protocol's selective checks without asserting a new formal level.
+
+* Modernization and additional development
+:PROPERTIES:
+:CUSTOM_ID: modernization-and-additional-development
+:END:
+The [[file:protocol.org::#modernization-and-additional-development][main protocol owns baseline-relative classification and the three evidence boundaries]].
+
+* Verification claims in publication material
+:PROPERTIES:
+:CUSTOM_ID: publication-evidence-scope
+:END:
+Use the [[file:verification.org::#publication-evidence-scope][publication evidence policy]] for scoped claims, partial ports and post-processing.
+
+* Explain code at the unit of work
+Use the [[file:protocol.org::*Explain code at the unit of work][main protocol]] for implementation-linked documentation.
+
+** Source coverage at every level
+Use the [[file:protocol.org::*Source coverage at every level][source-unit coverage procedure]].
+
+* Compare successive levels in the validation summary
+:PROPERTIES:
+:CUSTOM_ID: summary-comparison
+:END:
+At each level handoff, the overall summary shows the verified predecessor
+and the current candidate side by side under the same input and observable
+contract. Show the reference data too when applicable. Use the same labels
+in the summary, plots and interactive result list. For coincident curves,
+use identifiable markers or line styles and report the observed residual
+and count of matched cases or samples. State the units, precision and
+scope. Mark missing or unmatched comparisons explicitly.
+
+Keep the PDF and PNG summary pair aligned with the overview in the offline
+HTML when these formats are delivered. Keep archived editions and pinned
+reference receipts. Separate a full-solver comparison from a backend or
+kernel timing or value check, and identify the workload covered by each.
+The summary uses existing verified evidence and any targeted checks needed
+to substantiate its comparison.
+
+* Level 1 Modernization (Conservative)
+[[file:modernization-level-1.org][Level 1 methodology and handoff]] establishes the preserved baseline and working scientific implementation.
+
+* Level 2 Modernization (Basic, architecture-preserving)
+[[file:modernization-level-2.org][Level 2 methodology and handoff]] verifies architectural preservation and internal operation correspondence.
+
+* Level 3 Modernization (Aggressive, code-level redesign)
+:PROPERTIES:
+:CUSTOM_ID: scientific-composability
+:END:
+[[file:modernization-level-3.org::#scientific-composability][Level 3 methodology and handoff]] owns Scientific Composability for Multiscale Simulation.
+
+* Stochastic calculations
+Follow [[file:verification.org::#stochastic-calculations][pathwise and ensemble comparison guidance]].
+
+* Plan from the research workflow and from the code
+** Top-down — select the claim and workflow
+Start with the intended use, supported physical and numerical regime, and the
+researcher's observable, units and required accuracy. Define one repeatable
+workflow from input through the actual interface to the result and its
+provenance. Use it to decide which interfaces and model responsibilities the
+modernization needs. Choose the reference and acceptance criteria before
+changing the implementation. Record the supported and unresolved uses.
+
+** Bottom-up — characterize the active computation
+Start from the executable, effective input and relevant code path. Compare
+changed functions or numerical kernels with independent values, then check
+state updates, interfaces and the end-to-end result in an active case.
+Record dependency or compiler changes with the measured precision, defaults
+and branch behavior. Keep an original executable or frozen result available
+while introducing a replacement.
+
+Match the numerical conditions that the comparison can control. Record the
+mesh and grid coordinates, discretization, boundary conditions, initial and
+continuation data, closure, tolerances, stopping rule and effective numerical
+environment. For an external solver with opaque internals, record the settings
+that can be controlled or observed and the implications of any unknowns.
+
+** Connect the evidence
+Map each selected research claim to the entrypoint and data it uses, the
+code paths that can alter it, and the unit and result comparisons that can
+detect those changes. One compact map and an independently runnable example
+can suffice for small research software. The top-down criteria determine
+whether the result is useful for the intended investigation. The bottom-up
+checks show where any deviation enters the implementation.
+
+* Cumulative verification by modernization level
+:PROPERTIES:
+:CUSTOM_ID: cumulative-verification
+:END:
+Use the table to select obligations. Establish Level 1 evidence, then carry
+its applicable obligations into Level 2 and add Level 2 evidence. Level 3
+inherits applicable Level 1 and 2 obligations and adds redesigned-boundary
+and composition evidence. Established or retrospectively recovered predecessor
+evidence can cover a requirement if its baseline, scope and dependencies are
+valid. A missing prerequisite remains a visible gap for the component. Use
+the corresponding Level document for the full method and completion criteria.
+
+| Verification category | Level 1 | Added at Level 2 | Added at Level 3 |
+|-----------------------+---------+------------------+------------------|
+| Unit | Representative active operation, changed interface, effective input, ownership or compatibility | Affected functions, intermediate inputs/outputs, state, branches, order and stopping | Redesigned components, quantity semantics, units, conversions, interpolation, invalid inputs and observation/state |
+| Result | Original and candidate on matched representative cases, full precision where available, branch, schema and timing where affected | Preserve the original comparison and add verified predecessor and intermediate trace coverage | Redesigned entrypoint with equivalent provider, coupled workflow and justified criteria for changed paths |
+| Physical Quantity Regression | Match the scoped original observables, estimators and conditions | Preserve observables and isolate affected estimates, normalization, numerical accuracy and invariants | Retain earlier comparisons and verify exchanged quantities and coupled observations |
+| Independent Physical Validation | Check the scoped observable or invariant with an applicable independent reference or valid existing evidence | Extend where changed operations affect the physical claim; separately check new claims | Validate the producer quantity and consumer/coupled response within the claimed domain |
+| Composition | Outside Level 1 responsibility | Check affected architecture-preserving interfaces when applicable | Actual producer and consumer, equivalent exchange, controlled change and boundary case |
+
+Cumulative requirements do not imply rerunning every old test. Use the
+[[file:verification.org::#evidence-identity][reuse and invalidation contract]]
+per claim. The same quantities, domain and representative case may serve
+several levels. One matched execution can support multiple requirements with
+distinct cited oracles and claim limits. Record the original and predecessor
+references, earlier evidence used, new evidence and unresolved comparisons.
+
+Level 2 supplies the documented operations, state boundaries and validated
+baseline for composing the selected core at Level 3. A single repository can
+contain components at different intended and evidenced levels. Record a
+component's intended level, established evidence and remaining decision in the
+[[file:../assets/code-modernization-evaluation.org][evaluation worksheet]].
+Follow the [[file:interfaces.org][interface discovery extension]] for a format
+change. Reuse Test Protocols for discriminating oracles and Publication Support
+for the reviewable manual. Keep independent science, artifact quality, package
+integration and publication findings distinct.
+
+** Practical cross-package test for Level 3
+The [[file:modernization-level-3.org::*Practical cross-package test for Level 3][Level 3 methodology owns the actual producer-consumer test]].

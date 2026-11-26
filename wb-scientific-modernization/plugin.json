@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "wb-scientific-modernization",
+  "version": "0.2.0",
+  "description": "Preserve scientific contracts while modernizing code and models with selective validation and reusable template handoffs.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "wb Scientific Modernization",
+        "shortDescription": "Scientific contracts, selective validation and portable templates."
+      }
+    }
+  }
+}

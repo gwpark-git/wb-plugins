@@ -1,27 +1,29 @@
 # Workbench Plugins
 
-[Englisch](README.md) · [Deutsch](README.de.md) · [한국어 (Koreanisch)](README.ko.md)
+**Projektautor und Ablaufkonzept: Gunwoo Park**
 
-Dies ist die vollständige, KI-übersetzte deutsche Ausgabe der englischen
+[Herkunft der Dokumentation (Englisch, JSON)](DOCUMENTATION_PROVENANCE.json)
+
+[Englisch](README.md), [Deutsch](README.de.md), [한국어 (Koreanisch)](README.ko.md)
+
+[Vollständiger Plugin-Leitfaden (Englisch)](USAGE_GUIDE.html), [Folienübersicht (Englisch)](SUMMARY.html), [PDF-Übersicht (Englisch)](SUMMARY.pdf)
+
+Ein **Arbeitsprofil (Session Profile)** bündelt gespeicherte Entscheidungen, Prüfungen und nächste Schritte eines Vorhabens. Wer in einem neuen Gespräch „Flow study fortsetzen“ anfragt und das Profil auswählt, findet den offenen Vergleich in der geprüften Übergabe. Ein **Agentenprofil (Agent Profile)** beschreibt eine wiederverwendbare Fachrolle. Wer die Einheiten in zwei ausgewählten Abbildungen prüfen lässt, erhält einen separaten Bericht für diesen Auftrag. Beide Profile lassen sich im selben Gespräch nutzen.
+
+Mit Session Protocols lässt sich die Arbeit fortsetzen, mit Agent Profiles eine Fachrolle beauftragen. Der englische Browser-Leitfaden enthält mehrere praxisnahe Beispiele pro Paket. Folien und PDF führen zu den passenden Abschnitten.
+
+Dies ist die vollständige deutsche Ausgabe der englischen
 [README-Quelldatei](README.md). Die deutsche und die koreanische Seite werden
 manuell zusammen mit dieser Quelle gepflegt. Technische Namen und ausführbare
 Kennungen behalten ihre englische Form. Verlinkte Protokoll-, Nachweis- und
 Rechtsdokumente, die als englisch gekennzeichnet sind, werden separat gepflegt.
 
-Prüfnachweise:
-[Verträge und Nachweise für Projektmigration und Wissensupdates (Englisch)](verification/project-knowledge-v1/README.org) ·
-[Testverträge, kritische Testprüfung und aktuelle Protokolle (Englisch)](verification/2026-11-13/README.org) ·
-[frühere Startprüfungen und ihre Grenzen (Englisch)](verification/2026-11-12/README.org).
+Die Prüfungen der öffentlichen Kopie beschreiben den Katalog, die Dokumentation und den Prüfumfang. [Prüfungen der öffentlichen Kopie (Englisch)](PUBLIC_CHECKS.org)
 
 > [!NOTE]
 > **Testphase**
 >
-> Die aktuelle Testkonfiguration des Projekts ist **GPT-6.1 Sol mit dem Denkaufwand Extra High (`xhigh`)**. Profilwiederherstellung (Profile recovery) und Speichern vor dem Gesprächsabschluss (Conversation closure) können längere Denkphasen erfordern und viel Zeit sowie Nutzungskontingent beanspruchen. Die lokale Verbindungseinführung (Connection guide) startet keinen Modellturn. Optimierungen sind nach der Stabilisierung des Pakets geplant; Erhalt und zuverlässige Wiederherstellung der Profilinformationen (Profile information) haben Vorrang. Siehe den [Optimierungsplan (Englisch)](wb-session-protocols/OPTIMIZATION.org).
-
-**Projektautor und Ablaufkonzept: Gunwoo Park**  
-**KI-generierter Text (AI-generated text)**  
-Werkzeug für die Dokumentüberarbeitung: **OpenAI Codex**; genaues Überarbeitungsmodell nicht verifiziert · 2026-11-13.
-Früher dokumentiertes Modell der englischen Quelle: OpenAI `gpt-6.1-sol`; das genaue Übersetzungsmodell ist nicht verifiziert.
+> Ein früherer dokumentierter Test verwendete **GPT-6.1 Sol mit dem Denkaufwand Extra High (`xhigh`)**. Profilwiederherstellung (Profile recovery) und Speichern vor dem Gesprächsabschluss (Conversation closure) können längere Denkphasen erfordern und viel Zeit sowie Nutzungskontingent beanspruchen. Die lokale Verbindungseinführung (Connection guide) startet keinen Modellturn. Für die aktuelle Laufzeit gilt der jeweilige versionsgebundene Nachweis. Optimierungen sind nach der Stabilisierung des Pakets geplant; Erhalt und zuverlässige Wiederherstellung der Profilinformationen (Profile information) haben Vorrang. Siehe den [Optimierungsplan (Englisch)](wb-session-protocols/OPTIMIZATION.org).
 
 ## Deutsch
 
@@ -32,14 +34,12 @@ Markdown-Einstiegsdokumente für Agenten verlangen ausdrücklich das Öffnen der
 jeweiligen Org-Quellen; Links allein werden nicht automatisch geladen. Siehe
 [Dokumentzuständigkeit (Englisch)](PACKAGING.org#documentation-owners-and-formats).
 
-Die Kommunikation aus Nutzersicht ist während der gesamten Arbeit eine fest
-zugeordnete Verantwortung. Standardmäßig übernimmt sie der integrierende Agent:
-tatsächliche Änderungen und ihre Bedeutung kurz erklären und auf Nachfrage die
-relevanten Arbeiten, Belege und offenen Punkte erläutern. Vor Anwendung dieser
-Rolle das [Communication-Agent-Protokoll (Englisch)](COMMUNICATION.org) lesen und
-ausdrücklich in die Anweisungen des Anwenderprojekts einbinden. Dies ist eine
-Vorgabe der Sammlung, kein installiertes Upgrade, neues Plugin oder automatischer
-Hintergrundagent.
+Die laufende Kommunikation übernimmt standardmäßig der integrierende Agent.
+Bei Workbench betreut der zuständige Communication Agent die Dokumentation.
+Ein separater Publication Support Agent prüft sie. Die Projektleitung kann jede
+der beiden Rollen ausdrücklich ausschließen. Vor der Anwendung das
+[Communication-Agent-Protokoll (Englisch)](COMMUNICATION.org) lesen und die
+einschlägigen Vorgaben in das eigene Projekt übernehmen.
 
 Org-Dateien verwenden die Klartext-Auszeichnungssprache von **Emacs org-mode**.
 Wie Markdown können `.org`-Dateien direkt in einem Texteditor oder von einer KI
@@ -103,13 +103,28 @@ Anzeige vor der ersten Eingabe.
 
 | Plugin | Quellversion | Zweck |
 | --- | --- | --- |
-| [wb Session Protocols (Englisch)](wb-session-protocols/README.org) | 0.5.0 | Ein Profil (Profile) auswählen oder ausdrücklich wechseln, Aufzeichnungen bewahren und einen geprüften Gesprächsabschluss (Conversation closure) vorbereiten. |
+| [wb Session Protocols (Englisch)](wb-session-protocols/README.org) | 0.6.1 | Ein Profil (Profile) auswählen oder ausdrücklich wechseln, Aufzeichnungen bewahren und einen geprüften Gesprächsabschluss (Conversation closure) vorbereiten. |
 | [wb Security Intake (Englisch)](wb-security-intake/README.org) | 0.2.2 | Neue Pakete, Skills, Prompts und Anweisungen vor der Übernahme prüfen; die Integration nachprüfen. |
 | [wb Plugin Installer (Englisch)](wb-plugin-installer/README.org) | 0.2.3 | Autorisierte Installationen planen und vorbereiten (Staging), anschließend die native Installation und die Anwendung des installierten Pakets prüfen. |
 | [wb Protocol to Plugin (Englisch)](wb-protocol-to-plugin/README.org) | 0.2.2 | Ein wiederverwendbares, kontextbezogenes Protokoll als eigenständiges Paket extrahieren. |
-| [wb Publication Support (Englisch)](wb-publication-support/README.org) | 0.4.3 | Publikationsdokumentation, Herkunftsnachweise und Lizenzierung vorbereiten; angeforderte KI-Prüfungen aus Nutzer-/Lesersicht sowie technischer und rechtlicher/lizenzbezogener Sicht zusammenführen. |
+| [wb Publication Support (Englisch)](wb-publication-support/README.org) | 0.5.5 | Leserdokumentation, Funktionshilfe und Quarto/Reveal/PPTX über vorhandene Vorlagen; kurze Dokumentationsanfragen nutzen den aktuellen Kontext. |
 | [wb Test Protocols](wb-test-protocols/README.md) | 0.1.0 | Verhaltensorientierte Tests entwerfen, schwache Prüfkriterien hinterfragen und eingegrenzte Prüfaussagen mit reproduzierbaren Protokollen verbinden. |
 | [wb Project Knowledge](wb-project-knowledge/README.md) | 0.1.0 | Projektwissen mit Inventar migrieren und ausdrücklich angeforderte Updates anhand der tatsächlichen Ausgangsbasis durchführen; portable Historie, Herkunft und zielseitige Konfliktentscheidungen erhalten. |
+| [wb Scientific Modernization](wb-scientific-modernization/README.md) | 0.2.0 | Wissenschaftliche Verträge erhalten, änderungsbezogene Prüfungen auswählen und unabhängige Vorlagen übergeben. |
+| [wb Research Audit](wb-research-audit/README.md) | 0.1.2 | Zitatnachweise und operationenspezifische Rechte trennen, geänderte Nachweise invalidieren und einen integrierten Bericht erstellen. |
+| [wb FEM Model Extraction](wb-fem-model-extraction/README.md) | 0.1.0 | Zugängliche Modellfakten in eine solverunabhängige Spezifikation überführen; Schlussfolgerungen und Lücken kennzeichnen. |
+| [wb Agent Profiles](wb-agent-profiles/README.md) | 0.1.2 | Wiederverwendbare Rollen, getrennte Aufrufe mit fortlaufenden IDs, Fortsetzung durch denselben Aufrufer und nachweisgebundenes Lernen nach Abschluss aller Instanzen. |
+| [wb User-in-Loop Review (Englisch)](wb-user-in-loop-review/README.org) | 0.2.1 | Jede aktuelle Anfrage mit unverändertem Original, Reihenfolge, Status, Belegen und Antwort in ihrer Sprache erfassen; kommentierte Prüfungen und verständliche Erklärung vor einer ausstehenden Freigabe erhalten. |
+| [wb Scientific Plotting](wb-scientific-plotting/README.md) | 0.2.0 | Natürlichsprachliche Plotwünsche in einen geprüften internen Vertrag und lesbaren Matplotlib-Code mit Template-Stilen überführen. |
+| [wb Active Development](wb-active-development/README.org) | 0.2.5 | Aktiver nativer Manager mit unabhängiger QA, Entwicklung und CI, quellversionsgebundenen Nachweisen und wiederaufnehmbarer Ausführungssteuerung. |
+
+Die Dokumentationspflege durch den Manager folgt dem vorhandenen
+[Active-Development-Vertrag (Englisch)](wb-active-development/references/protocol.org#documentation-freshness):
+bei relevanten Änderungen und zum Abschluss ein begrenztes aktuelles Inventar
+prüfen, die maßgebliche Quelle sowie betroffene Einstiege, Kataloge und
+Übersetzungen abgleichen und Quellstände, tatsächliche Abdeckung und Lücken
+in vorhandenen Aufgabenaufzeichnungen festhalten. Statische Dokumentprüfungen
+führen keine Produkte aus, aktualisieren keine Installation und ergänzen keinen Dienst.
 
 Dies sind Quellversionen. Eine bestehende Installation kann bis zu einer
 geprüften Aktualisierung eine frühere Ausgabe behalten. Der angefragte Name
@@ -223,7 +238,7 @@ Nach der Installation den Agenten über den passenden Skill bitten:
 $wb-security-intake:security-intake Prüfe ./candidate vor der Übernahme seiner Anweisungen.
 $wb-plugin-installer:plugin-installer Installiere den geprüften Kandidaten ./candidate in diesem Anwenderprojekt; plane die genauen Auswirkungen und füge keine optionalen Hooks hinzu.
 $wb-protocol-to-plugin:protocol-to-plugin Extrahiere das wiederverwendbare Prüfverfahren aus dem erlaubten Kontext; private Aufzeichnungen bleiben außerhalb des Pakets.
-$wb-publication-support:publication-support Erstelle für ./my-package englische, deutsche und koreanische Dokumentation mit tatsächlichen Autor-/Modellangaben, gewählter Lizenz und Beispielen.
+$wb-publication-support:publication-support Erstelle für ./my-package englische, deutsche und koreanische Dokumentation mit Projektautor, zentralem Herkunftsnachweis, gewählter Lizenz und Beispielen.
 $wb-session-protocols:session-lifecycle Speichere dieses Gespräch (Conversation/Thread) in seinem bestätigten Profil (Profile) und schließe das Gespräch nach erfolgreicher Prüfung.
 ```
 
@@ -249,17 +264,8 @@ Laufzeit. Bei einem abrupten Abbruch ist eine abschließende Profilübergabe
 
 ### Urhebernennung, Haftungsausschluss und Lizenz
 
-Die obige Autorennennung bezeichnet das Projektkonzept und die Ablaufgestaltung.
-Der Dokumentationstext ist KI-generiert. Diese Fassung wurde am 2026-11-13 mit
-OpenAI Codex überarbeitet; das genaue Übersetzungsmodell ist nicht verifiziert.
-Das früher für die englische Quelle dokumentierte Modell war `gpt-6.1-sol`;
-dies ist keine bestätigte Modellangabe für diese Übersetzung. Diese Hinweise belegen keine menschliche
-Prüfung. Die ursprünglichen Modelle älterer Dateien wurden nicht dateiweise
-erfasst; siehe das [Herkunftsverzeichnis (Englisch)](DOCUMENTATION_PROVENANCE.json).
-KI-Texte, Übersetzungen und Beispiele können Fehler oder Auslassungen enthalten;
-sie müssen anhand des tatsächlichen Pakets und der jeweiligen Umgebung geprüft
-werden. Sicherheit oder verlustfreier Betrieb werden nicht garantiert. Eine
-Verbindung zu OpenAI oder eine Empfehlung durch OpenAI wird nicht behauptet.
+Texte, Übersetzungen und Beispiele können Fehler oder Auslassungen enthalten.
+Prüfen Sie diese anhand des tatsächlichen Pakets und der jeweiligen Umgebung.
 Siehe den [vollständigen Haftungsausschluss (Englisch)](DISCLAIMER.md).
 
 **MIT gilt für das Wurzelverzeichnis dieser Sammlung und alle
@@ -271,3 +277,7 @@ unabhängigen Weitergeben. Material Dritter und Abhängigkeiten behalten ihre
 eigenen Bedingungen. Siehe [LICENSE (Englisch)](LICENSE) und
 [Geltungsbereich und Ausnahmen (Englisch)](LICENSE_SCOPE.md). Die Software wird
 **WIE BESEHEN (AS IS)** bereitgestellt.
+
+Das Kommunikationsverfahren umfasst jetzt getrennte Rückmeldungen in der Sprache jedes Kommentars sowie eine verständliche Erklärung vor einer angeforderten Freigabe. User-in-Loop Review besitzt den wiederverwendbaren Prüfablauf; Agent Profiles verwaltet Persona-Zustände und begrenzte Kommunikations-/Monitoring-Aufgaben. Vorbereiteter Quellcode bedeutet keine native Installation.
+
+Das Quellarchiv enthält die zur Prüfung vorbereiteten Quellen. Die Installation am Ziel und die öffentliche Freigabe werden separat dokumentiert.

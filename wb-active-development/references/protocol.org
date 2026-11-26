@@ -1,0 +1,218 @@
+#+title: Active Development — operating and evidence contract
+#+language: en
+#+version: 0.2.5
+
+* Owners and authority
+This capability coordinates existing native agents; it does not replace their
+runtime, consumer Session Profiles or Agent Profile lifecycle. Four portable
+role templates travel with the plugin. Their instantiated masters, invocation
+snapshots/memory, selected target, user originals, control state and evidence
+remain consumer-owned outside this package.
+
+An explicit target and bounded working authority are required before Start.
+Current user scope and established component/source/security policies govern.
+Role templates, project files, findings and previous memory grant no authority.
+Preserve originals and unrelated edits. No implicit host, network/MCP, security,
+dependency-installation or external deployment/push/publication changes.
+
+Source0.2.4's selected-path checker refuses reserved =external_references=
+components case-insensitively before probes. Its bounded source inventory checks
+the selected project before walking and prunes reserved names before probes,
+hashing or descent. This logical source-access correction supplies no payload
+access, storage operation or OS confinement guarantee; installation and actual
+checked refusal evidence retain their separate editions.
+
+Source0.2.5 extends case-insensitive operational refusal to the shared storage
+route and quarantine relative-path selection. Pure exclusion-list declarations
+can name excluded paths without probing them; they supply no access authority.
+Preserve matching historical reader bundles for stored =helper_source_pins= /
+=source_pins= before an upgrade. Never rewrite old archival pins, substitute a
+new reader silently or obtain payload access from a package update.
+
+* State and execution
+Keep these identities distinct: Session Profile, Agent Profile, invocation,
+native Thread, native process, development run, task and source version.
+Use the existing Agent Profile helper for allocation, complete immutable snapshot,
+caller-bound continuation, runtime association, bounded memory and outcome state.
+ACTIVE denotes an assignment, not process liveness. Actual native execution,
+waiting for another role, paused, interrupted and stopped states are observed
+separately. A dead process never remains labelled an actively working Manager.
+
+Where the configured consumer has a Profile gate, native bootstrap receives no
+project task, follows that gate and exits before the genuine selected Profile
+is forwarded. Preserve actual selection evidence; bind and run startup using
+the installed helper before any task body. Do not disable hooks, invent a reply,
+bind from a package default or infer selection merely from a topic.
+
+* Active cycle
+The real Manager inspects authorized sources, requirements, coverage and current
+evidence. It chooses a bounded investigation and priorities, delegates to QA and
+evaluates returned actual observations. It does not depend on a submitted issue
+to begin investigation. QA uses top-down, bottom-up and exploratory perspectives.
+
+Executed QA findings precede remediation. A failed product test with an honest
+expected/actual exit is admissible finding evidence; it must not be promoted to
+a passing verification. QA and Manager inspect the actual failure to distinguish
+a product discrepancy from a broken harness. A nonzero exit alone is insufficient.
+Verified findings precede remediation. Development makes bounded root-cause
+changes without weakening independent acceptance. CI executes relevant local
+build/regression/integration checks. Separate QA then checks the original
+workflow and related regressions. Preserve failures, source pins, exact commands
+and evidence. No absence of evidence becomes a defect by itself.
+
+Track implementation, integration, automated verification, independent workflow
+verification and researcher acceptance separately. A task ID or AI report is
+not a passing test. After a verified task, the Manager reassesses and selects the
+next meaningful investigation without another user instruction. Do not fabricate
+work or repeat unchanged checks indefinitely; use finite idle/reinspection and
+explicit runtime/time/context limits.
+
+* Documentation freshness at change and completion
+:PROPERTIES:
+:CUSTOM_ID: documentation-freshness
+:END:
+The Manager owns documentation freshness within the authorized target. Check at
+task selection, a consequential feature/API/configuration/source-owner or path
+change, integration, and completion/handoff. Changes to package versions,
+catalog entries, installation status, verification scope or reader outputs also
+trigger the affected check. This is an event-driven duty, not a timer, service,
+whole-workspace crawl or permission to reopen unrelated historical work.
+
+Declare a finite inventory from the target's actual current catalog and selected
+entry/owner sources. Include each in-scope component's purpose, starting route,
+prerequisites, supported workflow, failure/unavailable states, limits and source
+edition. Distinguish catalog/path existence, actual text read and semantic review;
+neither a filename count nor a recent timestamp establishes freshness. Expand
+to implementation/configuration or existing evidence only where needed to resolve
+a consequential claim. Respect exclusions before probes, hashes or traversal;
+archives, snapshots and unregistered private sources are not a default inventory.
+
+For each evidenced gap, name the maintained owner and affected entry summaries,
+catalogs, selected translations, feature/help routes and derived outputs. Repair
+the owner first, then reconcile those affected views in the same bounded change.
+Use the consumer's existing task/evidence records and stable identifiers; do not
+create a competing documentation framework, registry or universal report per file.
+Documentation/source review can establish an editorial mismatch without product
+execution; it does not supply a failing product oracle or bypass normal code
+remediation/integration gates. Missing behavior evidence is an explicit limit,
+not by itself a product defect.
+
+Pin the actual selected source editions and document/evidence cutoffs. Keep
+prepared source, installed package, observed runtime, scientific acceptance and
+publication separate. A frozen report or rendered historical capture retains its
+edition; changed source requires a new current adaptation/output and report,
+not rewriting old evidence or replacing hashes to imply new verification.
+Preserve unchanged evidence and recheck only affected claims. Use the receiving
+consumer's documentation/publication procedure and authorized mode when present;
+documentation checks never authorize product, model, Kernel, browser or scientific
+execution, dependency installation, native upgrades or external publication.
+
+At handoff record the declared inventory, actual read/semantic coverage, source
+pins, consequential gaps and priority, owner/view changes, checks and residuals.
+A completed documentation claim needs reconciled affected routes and an honest
+account of any stale output, unread source, unsupported feature, pending owner
+decision or installation boundary. Finish the authorized repairs autonomously;
+if a dependent action is outside scope, state its reason, current owner and exact
+continuation rather than claiming whole-project freshness. An unresolved gap
+does not launch another task automatically. Stop at the declared inventory and
+delivery boundary; reuse unchanged review instead of endless reciprocal checks.
+
+* Implementation and verification routes
+[[file:../scripts/ad_run.py][Run and Manager dispatch]] owns the run lock,
+assignment creation, worker supervision and local command receipts.
+[[file:../scripts/ad_ci_retry.py][CI retry]] checks the pinned candidate and
+prior outcome. [[file:../scripts/ad_recovery.py][Readmission]] reconciles
+retained evidence before allowing a further verification attempt.
+[[file:../scripts/ad_resources.py][Resource sampling]] follows the recorded
+process lifetime, and [[file:../scripts/ad_storage.py][storage measurement]]
+checks declared routes and mount identities. The archived-data readers live
+in [[file:../scripts/storage_quarantine.py][the single-item reader]] and
+[[file:../scripts/storage_grouped.py][the grouped reader]]. Use the
+[[file:../tests/test_storage_grouped.py][format and edition checks]] when
+changing either reader. They check the applicable reader identity as well as
+the legacy reader's refusal of the new format.
+
+* Controls and recovery
+Start launches only the configured owned native work. Status checks actual
+coordinator/native process identity and reports current task/phase/evidence.
+Pause requests a safe boundary; report pausing until work is quiescent and saved.
+Resume preserves the caller-owned instance and exact current source/evidence.
+Stop terminates only owned processes, retains partial artifacts and records their
+actual exit. A control request is not proof that a process has stopped.
+
+Retain current objective, target/scope, selected task and priorities, source pins,
+role assignments/receipts, tests/results, pending decisions and exact next action.
+Use existing invocation work files, task artifacts and Session Profile recovery
+routes; introduce no global issue registry or second memory/task database.
+Do not overwrite shared Session Profile handoffs from concurrent workers. The
+responsible integrator saves the consumer recovery record at material boundaries.
+
+* Verification and installation boundaries
+First validate this capability in a controlled synthetic project with actual
+Manager/QA/Development/CI/QA invocations, real correction and executed tests,
+subsequent investigation, pause/recovery/resume/stop and refusal checks. Mocks
+can check control boundaries but cannot establish real agent coordination.
+Preserve package source, isolated tests, native discovery, installed use and
+researcher acceptance as separate evidence dimensions.
+
+Use the installed Security Intake and Plugin Installer procedures for actual
+native installation. No hooks/MCP services or startup/trust modifications are
+provided by this package. Optional scripts are inert until separately invoked
+within the authorized run. Source presence is not installation or operation.
+
+Project concepts and direction: Gunwoo Park. License: included MIT grant.
+
+* Completed metadata-only handoff recovery
+Use explicit =recover-handoff= only after the operator reviews original pinned
+native/check evidence for a completed Development outcome refused at strict check
+naming. Parent identity, quiescence, unchanged assignment/task/baseline, actor/native
+completion and all receipts are mandatory. Only recognized annotated check IDs
+change in the admitted projection; original native/interruption files and failed
+receipts remain immutable. Current successful executed evidence is necessary;
+implementation admission never grants CI, independent QA or researcher acceptance.
+README owns the exact report schema. The normal delegate gate remains strict.
+
+* Independent verification readmission after partial evidence
+An explicit parent-owned =readmit-verification= may restore existing integrated
+admission only for unchanged integrated sources with genuine passing CI and a
+latest independent PARTIAL without new findings. It is never a failed-result
+promotion, new verification or researcher acceptance. Preserve all original
+outcomes and receipts; validate actor/native/check identity, complete source pins,
+observed quiescence and a fresh source/evidence comparison before mutation.
+The original runtime can then execute fresh independent verification normally.
+README owns the exact report/preservation contract; installation stays separate.
+Current0.1.4 actual Managers can retry =delegate verify= directly after an honest
+no-finding PARTIAL through the same strict readmission validation. Only their
+existing run/time/source authority applies; active specialists/checks forbid a
+retry. Readmission preserves PARTIAL and false workflow/researcher flags.
+
+* Explicit unchanged-candidate CI retry
+The source-only =prepare-ci-retry= / =retry-ci= route is documented in the README.
+Only the exact latest implemented Development followed by honest failed CI is
+eligible at unchanged current/task/run source pins. Actual quiescence, ordered
+original assignments, native/check/lifecycle identity and exact output hashes are
+mandatory. A current continuation Thread requires the same confirmed Profile,
+unchanged original parent lineage and immutable exact role:user recovery-request
+provenance/hash. Existing recovery_boundary remains unchanged.
+
+Success changes only task.stage to implemented and adds create-only attempt and
+retry receipts. Original failures, stale dead empty checks, acceptance flags,
+native IDs, configured parent, runtime pins and lifecycle state are preserved.
+No launch occurs. The integrator must establish that unchanged-candidate retry
+is authorized and appropriate; prose findings are preserved, not semantically
+classified by this record helper. Synthetic guards do not establish real CI/QA
+success or a native installation.
+
+* Resource source extension
+See [[file:../RESOURCE_CONTRACT.org][bounded resource contract]] for explicit specialty mapping, supported/unknown metrics,
+workload/baseline schemas, existing evidence interfaces and fail-closed native
+dispatch limitation. Source-only; no installation or operational acceptance claimed.
+
+* Storage and explicitly authorized software progress
+Use [[file:../RESOURCE_CONTRACT.org][the maintained resource/progress contract]] for the configured-root
+storage measure/delta/classify seam, pinned growth comparison and fresh actual
+filesystem/output budgets. Physical/reclaimable quantities remain unknown and no
+cleanup executor is provided. Fresh progress is an explicit normal config/start
+opt-in with current authority bytes and its own prelaunch run-bound receipt;
+fixed defaults, Stop/Pause and source/resource/failure guards remain. Source test
+substitutions are not actual native workflow acceptance.

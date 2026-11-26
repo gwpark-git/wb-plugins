@@ -1,0 +1,396 @@
+#+title: wb Active Development
+#+language: en
+#+version: 0.2.5
+
+* Purpose
+An active native Manager inspects an explicitly authorized software project,
+selects investigations, delegates independent QA, development and CI, evaluates
+the evidence and selects further work. A finished task does not stop the run.
+The existing Workbench Agent Profiles and Session Profiles retain identity,
+memory and recovery; this plugin adds their bounded coordination and controls.
+
+Project direction: Gunwoo Park. [[file:LICENSE][MIT license]].
+No credentials, private project records or default application target ship here.
+
+* Documentation maintenance (0.2.3 source/protocol)
+The Manager checks a finite current catalog and the affected source owners at
+selection, consequential changes and completion. Read [[file:references/protocol.org::#documentation-freshness][the documentation-freshness
+contract]] for actual read/semantic coverage, source pins, owner-first repairs,
+entry/catalog/translation reconciliation, preserved historical evidence and honest
+residuals. Reuse existing documentation tools and task records. This adds no
+renderer, registry, watcher or runtime test/installation authority.
+
+The0.2.3 documentation addition changes guidance and the portable Manager template
+only relative to0.2.2. It retains earlier source extensions; an installed older edition is a
+different package. An upgrade reviews the whole selected source delta, not merely
+this paragraph. Existing consumer masters/snapshots are not overwritten by a
+source-template edit. Source preparation is not native installation or observed
+workflow enforcement.
+
+* Excluded-reference path guards (0.2.4–0.2.5 source corrections)
+The local =ad_common.checked= helper now rejects an =external_references= path
+component case-insensitively before path probes. Bounded source inventory checks
+its selected project before walking and prunes reserved directory/file names
+before probing, hashing or descending into them. This repairs the generic source
+inventory boundary; it grants no payload access or storage operation.
+
+Source0.2.5 also applies case-insensitive reserved-component refusal to the
+storage route shared by measurement/quarantine/grouped helpers and to quarantine
+operational relative paths. An exclusion list may still name an excluded route
+as pure metadata; that flag performs no filesystem probe and never grants access.
+Operational path selection retains unconditional route refusal before probes.
+
+Existing archive records may pin exact =helper_source_pins= or grouped
+=source_pins=. Retain their original matching reader bundle and versioned
+receipts outside a replaceable native cache before upgrading. Use that pinned
+edition for an authorized historical read; do not rewrite stored pins, force a
+new reader onto old captures, probe archives or infer payload permission from
+an upgrade. Metadata discovery and separately authorized operational access
+remain different acts. Current source changes no archival catalog or receipt.
+
+This small runtime guard is separate from0.2.3's documentation-only addition.
+Source preparation does not update an installed older package, change an existing
+consumer master/snapshot or prove universal OS access enforcement. Preserve the
+reviewed full source delta and its actual refusal/regression evidence on upgrade.
+
+* Requirements and supported environment
+- Linux/POSIX with Python3.11+, SQLite, /proc and process-group signalling.
+- Existing native Codex CLI with exec/resume, --no-daemon, JSON lifecycle events
+  and --output-schema. Tested CLI editions belong in consumer execution evidence.
+- Installed wb-agent-profiles0.1.1-compatible helper and configured
+  wb-session-protocols0.6.0-compatible workspace, with an actually confirmed
+  parent Conversation/Thread and its genuine selection evidence.
+- Existing authorized model access and local tools needed by the selected target.
+
+No agent provider, alternate orchestration framework, global task registry,
+new database, scheduler, hook or MCP server is installed by this package. The
+Python controller executes native agents; it is not itself an AI Manager.
+Role/write checks are logical admission checks, not OS isolation or authentication.
+The configured sandbox and existing security policy remain the execution boundary.
+macOS/Windows and other runtimes are not implemented by this Linux adapter.
+
+* Initialize and activate
+Read [[file:references/protocol.org][the operating contract]] and [[file:INSTALLATION.org][installation effects]]. Copy and fill
+[[file:assets/config.example.json][the inert configuration example]] outside the package. Declare the target,
+objective, authority source, allowed writes, protected oracles, exclusions,
+installed lifecycle helper paths and finite budgets. No project starts by default.
+Set conversation_language for recovery communication and artifact_language for
+technical records/structured outcomes; both default to English independently.
+Use the exact reviewed native executable path; data/record symlinks are refused.
+
+#+begin_src sh :eval never
+python3 scripts/active_development.py init --config /consumer/development.json
+python3 scripts/active_development.py start --config /consumer/development.json
+#+end_src
+
+Init registers the four templates through the existing Agent Profile helper;
+it starts no agents. Start returns the owned run directory, allocated Manager
+invocation and observed process status. Save that run path for later controls.
+The native Manager performs real inspection and delegates through these same
+interfaces; a source-free Profile gate precedes forwarding the genuine parent
+selection and any task. Bootstrap does not invent a user selection.
+
+* Inspect and control an existing run
+#+begin_src sh :eval never
+python3 scripts/active_development.py status --run /consumer/manager-invocation/active-development
+python3 scripts/active_development.py inspect --run /consumer/manager-invocation/active-development
+python3 scripts/active_development.py pause --run /consumer/manager-invocation/active-development
+python3 scripts/active_development.py resume --run /consumer/manager-invocation/active-development
+python3 scripts/active_development.py stop --run /consumer/manager-invocation/active-development
+#+end_src
+
+Pause requests a safe boundary: an active specialist may finish its bounded
+step, then the Manager is saved and paused. Status remains pausing until that
+boundary. Stop cancels owned native/check process groups; retain partial files
+and inspect actual process state. Stopped runs are retained and not implicitly
+restarted. Resume supports paused, interrupted, bounded or blocked runs, keeps
+the same caller/Manager instance/native Thread and grants a new finite window.
+Unexpected coordinator death is observed as interrupted even if its last record
+said active. Unaccounted surviving jobs prevent Resume.
+
+Default fixed-mode time/task/delegation limits remain operational boundaries.
+For explicitly authorized software progress, the fresh opt-in documented in
+[[file:RESOURCE_CONTRACT.org][the resource and progress contract]] makes elapsed estimates advisory while preserving
+Stop/Pause, source, failure, ownership and real resource guards. At an applicable
+boundary the controller records the continuation and parks invocation memory.
+There is no unattended promise after its worker/native process has terminated.
+No-actionable-work can end with an evidence-linked idle assessment. A caller may
+later resume or authorize a fresh investigation; this adapter installs no timer.
+
+* Roles and customization
+| Role | Default Agent Profile | Portable authority |
+|------+-----------------------+--------------------|
+| Manager | P-ActiveManager | [[file:assets/profiles/manager.json][Manager template]] |
+| Independent QA | P-ContinuousQA | [[file:assets/profiles/qa.json][QA template]] |
+| Remediation/development | P-ActiveDeveloper | [[file:assets/profiles/development.json][Development template]] |
+| CI/CD | P-ActiveCI | [[file:assets/profiles/ci.json][CI template]] |
+
+Definitions are authoritative here; consumer masters/snapshots live in the
+configured existing Agent Profile store. Existing masters are never overwritten.
+Use the roles mapping to choose already reviewed consumer masters. Explicit
+allow_custom_profiles permits alternate personas with usable purpose fields;
+current consumer permissions still govern. Do not copy private persona memory
+back into portable templates. Profile definitions, invocation IDs, native Threads,
+task IDs and actual process lifetimes remain separate.
+
+* State, evidence and recovery
+Run/task/step/check artifacts live under the allocated Manager invocation's
+active-development directory. run.json is its atomic current coordination record;
+tasks have stable local IDs. Native and check receipts, outcome files and source
+editions preserve evidence. Existing Agent Profile memory records bounded outcomes.
+The responsible parent integrator retains Session Profile recovery handoffs;
+workers must not overwrite a shared handoff.
+
+Read-only QA findings require executed reproduction receipts. A failing product
+oracle may support a finding while preserving its honest expected/actual exit;
+QA and Manager inspect the cause, since a harness error alone is not a defect. Development cannot
+approve its own change. CI and verification passing receipts must cover exactly
+the admitted source before and after execution. New implementation invalidates
+prior integration/verification. Source implementation, integration, automated
+verification, independent workflow verification and researcher acceptance have
+separate flags; AI agents never set researcher acceptance automatically.
+
+Source drift refuses continuation while preserving all bytes. For an interrupted
+authorized partial correction, inspect the exact source and write a recovery
+report under RUN/scratch containing source_versions, reason and next_action.
+Then use =reconcile --run RUN --report RUN/scratch/report.json=. This requires
+observed quiescence, refuses protected/out-of-scope changes, retains previous
+editions and explicitly makes affected verification stale. It does not approve
+the change. Resume then delegates fresh QA from the retained state. Use the
+original pinned plugin/dependency edition for an existing run.
+
+* Verification and limits
+Run =python3 -B -m unittest discover -s tests -v= for local admission/process
+boundaries. These tests fake model outcomes only where testing record gates;
+they do not establish AI coordination. Complete acceptance additionally requires
+an actual synthetic Manager→QA→Development→CI→independent QA cycle, subsequent
+investigation and observed controls/recovery. Consumer Org records own those
+source-pinned execution results and limitations. This package makes no universal
+model-compliance, security, long-term stability or human-effort reduction claim.
+
+Underlying tools run with existing sandbox access. Exclusions, role instructions,
+scope checks and source-version comparisons cannot prevent every malicious
+command or a source being changed and restored entirely inside one command.
+Do not expose private data or expand security/host/network/MCP access. External
+push, deployment and publication need their applicable authorization. CI means
+local integration/readiness here; passing CI is not external delivery approval.
+
+* Explicit completed handoff recovery (0.1.3 source owner)
+=recover-handoff --run RUN --step STEP --report RUN/scratch/REPORT.json= admits
+only a completed native Development =implemented= result that the normal strict
+check-name gate interrupted. The actual configured parent Thread invokes this
+local operation; never impersonate the Manager or edit original files. The run
+must be resumable and quiescent. No native turn or new product edit is requested.
+
+The report has exactly =schema= (=wb.active-development.handoff-recovery.v1=),
+=source_versions= (the inspected current inventory), substantive =reason= and
+=next_action=, and =original_sha256=. That map pins config.json, run.json, the
+assigned task JSON, STEP/{step.json,interrupted.json,context.json},
+STEP/work/{receipt.json,final.txt}, every STEP/checks/ID/{receipt.json,stdout.log,
+stderr.log}, and the original actor snapshot. Keys are relative to RUN except an
+external snapshot uses its absolute path. Review the originals before pinning;
+operator pins identify the inspected bytes, not independent proof of their origin.
+Extra report keys, result/status edits and missing/incomplete pins refuse.
+
+Only =check-<32 lowercase hex>= with an optional colon and single-line annotation
+is normalized. All other result fields and every failure remain unchanged;
+original interrupted/native files remain intact. recovery.json separately records
+operator, actual actor, original/normalized metadata and all receipt IDs. Shared
+normal admission checks enforce the assigned delta/protected boundaries. At least
+one reported successful check must cover final current sources before and after
+execution. The task becomes implemented with integration/verification false;
+old tasks retain their version-specific evidence. CI and independent QA still
+follow. Duplicate recovery and stale task/source/actor/native receipts refuse.
+
+A reviewed source-owner invocation can recover a compatible retained 0.1.2 run
+without replacing its installed cache, runtime pins or config; its later Resume
+still uses its original pinned edition. This source correction is not an installed
+upgrade. The original helper instance/caller/runtime/state are checked and the parked
+actor is resumed through its original caller. A separate prepared attempt receipt
+precedes lifecycle memory finalization; canonical outcome/task/run admission
+follows only after helper completion. A helper failure preserves the attempt and
+leaves canonical admission untouched. Inspect the genuine helper state before
+retrying; a partially committed helper operation or filesystem failure needs
+explicit owner inspection, never a forged lifecycle record or repeated admission.
+
+Immediately after lifecycle completion, recovery rechecks the exact current source
+inventory and every original evidence pin before canonical admission. Late drift
+refuses admission, preserving the prepared attempt and separate lifecycle receipt
+(including actual returned DONE proof). That completed actor state needs explicit
+owner inspection before any retry; a refusal never authorizes record repair.
+
+* Explicit independent verification readmission (0.1.4 source owner)
+=readmit-verification --run RUN --task TASK --report RUN/scratch/REPORT.json=
+restores only the existing =integrated= admission stage after the latest recorded
+independent verification returned =partial= with no new findings. It requires
+implemented/integrated/automated_verified true, workflow_verified/researcher_accepted
+false, an unchanged task/run/current source edition, matching successful CI and
+completed genuine native actors/check receipts. A real failed verification is
+ineligible. All original outcomes, partials, failures and exact flags are preserved;
+this command neither performs verification nor grants acceptance. Normal original
+installed delegation can subsequently execute a fresh independent verify.
+
+The actual configured parent Thread invokes this explicit recovery only after
+observed quiescence. It shares recover-handoff ownership/control/dependency gates
+and normal CI/independent admission checks. It queries the existing Agent Profile
+helper for genuine original actor/caller/runtime/DONE identities and does not
+resume actors, append their memory or alter their lifecycle. No product change,
+new framework, installed cache/config/pin edit or external delivery is implied.
+
+The report has exactly =schema= (=wb.active-development.verification-readmission.v1=),
+=source_versions=, substantive =reason= and =next_action=, and =original_sha256=.
+Pins cover config.json, run.json, the task JSON, EVERY outcome in task.steps, and
+for matching latest CI and final partial: step.json, context.json,
+work/{receipt.json,final.txt}, actor snapshot, every checks/ID/{receipt.json,
+stdout.log,stderr.log}, and every result.evidence file (bounded to that step).
+Keys are relative to RUN except external actor snapshots use absolute paths.
+Review the actual unchanged originals before producing pins. Hashes identify
+reviewed bytes; they are not an independent origin signature.
+
+After helper queries, source inventory and every pin are checked again immediately
+before writes. Success creates steps/PARTIAL_STEP/verification-readmission.json
+with operator, reason, source/evidence pins and exact CI/partial identities, then
+changes only task stage plus its receipt pointer. Workflow/researcher flags remain
+false. Resume the original pinned runtime normally and request fresh verify;
+readmission is not a passing result. Repetition against the same partial refuses.
+A crash between receipt and task writes leaves evidence for explicit owner
+inspection/readback; it does not authorize direct projection repair or retry bypass.
+
+In source0.1.4 normal =delegate --role verify= also supports this same honest
+PARTIAL retry for the actual assigned native Manager. It runs the same complete
+source/CI/actor/native/check validation and records an =actual-manager-retry=
+readmission before using the ordinary integrated admission. The Manager must have
+current run/time/source authority and no active specialist/check assignment; its
+own active coordinator/native processes are expected. A real failed outcome,
+new finding, stale source/CI or mismatched evidence still refuses. This path does
+not require a parent operation or manufacture another Development correction.
+The explicit quiescent parent command remains for compatible older pinned runs.
+
+Normal delegation validates its budget, active assignment and bounded nonempty
+instruction before a partial retry can write admission. Every CI/partial receipt
+requires integer exit/expected codes (booleans refused), an actual boolean match,
+and an explicit valid interruption field. The match must agree with actual exit
+and interruption. Honest failed partial checks stay failed and grant no pass.
+
+* Explicit unchanged-candidate CI retry (source-only correction)
+This bounded addition to the retained0.1.4 source is separate from installation.
+=prepare-ci-retry= prints a guarded report; =retry-ci= admits only the exact latest
+implemented Development followed by honest FAILED CI at the unchanged candidate.
+The caller must review the failure as retryable without a product correction.
+Explanatory native findings are retained verbatim; the helper cannot establish
+that a prose finding is a harness failure rather than a product defect.
+
+#+begin_src sh :eval never
+python3 -B scripts/active_development.py prepare-ci-retry --run RUN --task TASK --request-record WORKSPACE_RELATIVE_RECORD --reason "Reviewed retryable failure and unchanged candidate" --next-action "Fresh CI, then independent QA"
+python3 -B scripts/active_development.py retry-ci --run RUN --task TASK --report RUN/scratch/REVIEWED_REPORT.json
+#+end_src
+
+Save prepare's stdout to a new scratch report and inspect it before retry-ci.
+Both commands require the genuine CODEX_THREAD_ID; never replace that variable.
+The actual caller's current confirmed Profile must equal the configured original
+parent's Profile. The original confirmation/time/locator must remain unchanged.
+The named recovery-request record must retain an exact hashed original and actual
+runtime-supplied role:user provenance from this caller Thread. A foreign Profile,
+copied summary, assistant text, historical request or modified original refuses.
+This logical provenance check does not authenticate an attacker owning the store
+or decide the semantic scope of arbitrary user prose; the integrator owns that
+authorization judgment. Existing recovery_boundary ownership is unchanged.
+
+Report fields are exactly =schema= (=wb.active-development.ci-retry.v1=),
+=operator_thread=, =run_id=, =task_id=, =development_step=, =failed_ci_step=,
+=source_versions=, =recovery_request= (workspace-relative record.json), substantive
+=reason=, =next_action= and =original_sha256=. Prepare derives the exact pins after
+checking the same source, actor, lifecycle, native and check guards. Pins include
+run/config/task, all ordered outcome/step/context records, original Manager/QA
+and latest Development/CI snapshots, current bindings/config, exact recovery
+request/original, latest native receipts/finals, every completed latest-step
+check/output and named latest-step evidence. Run-local keys are relative; other
+keys are absolute. Native evidence locators may be step-relative, absolute, or
+workspace-relative only when they still resolve within that same step.
+
+Worker/Manager/role/check liveness must be quiescent; only recorded dead empty
+stale check folders belonging to this failed CI are allowed. Those entries remain
+untouched for existing resume cleanup. Typed execution receipts, output hashes,
+ordered assignment/task/source provenance, genuine DONE Development/CI actors and
+independent CI identity are required. Prepare does not admit or launch work.
+
+Retry creates =steps/FAILED_CI/ci-retry-attempt-TIME.json=, rechecks dependencies,
+liveness, source inventory, evidence pins and stale folders at the last boundary,
+then creates =ci-retry.json= and changes ONLY task.stage from =ci-failed= to
+=implemented=. All five acceptance flags and every old failure remain untouched.
+Run/config/parent/native IDs and installed pins do not change. The returned
+=next_action= is guidance, not a run update; use existing reconcile for supported
+continuation text, then the original pinned runtime's resume and ordinary fresh CI.
+No new product edit is manufactured and no verification or acceptance is granted.
+Duplicate admission refuses. A crash between create-only receipt and task write
+retains a partial attempt for explicit owner inspection, never a bypass or hidden
+projection repair. There is no installation, process launch or lifecycle mutation.
+
+* Resource source extension
+See [[file:RESOURCE_CONTRACT.org][bounded resource contract]] for explicit specialty mapping, supported/unknown metrics,
+workload/baseline schemas, existing evidence interfaces and bounded cgroup-v2
+effective-memory support. Unknown/incomplete views defer. RSS peak comparison is
+supported. Configured storage roots now provide bounded no-follow device/inode
+union manifests, logical/allocated regular-file accounting, pinned growth deltas,
+conservative lifecycle classification and fresh target/output budgeting. Compatible
+storage improvement uses positive post-initial growth with verified manifests;
+physical/reclaimable quantities remain unknown. Cumulative counters and available
+capacity cannot claim resource wins. Fresh authorized progress start creates its
+own exact run/config/source/current-authority receipt before launch. Source-only; installation and real native workflow acceptance remain separate.
+
+** First-stage and second-stage quarantine (0.2.2 source/protocol)
+Read [[file:RESOURCE_CONTRACT.org::*Reversible quarantine and disposal evaluation][the quarantine lifecycle contract]] before selecting or using historical material.
+FIRST-STAGE QUARANTINE (1차격리) retains verified compressed information and one
+shared hot hash/member/archive/state/relationship catalogue, connected to ACTIVE
+alternatives. Default lookup is metadata-only. Archival/raw-retirement consent does
+not permit operational payload read/decode/restore/use; obtain distinct actual
+item/use-scoped authority. Internal integrity QA is separately scoped and logged.
+State/relationship discovery needs no release grant; an active alternative may be
+related-only or of unknown equivalence, not a proven historical/scientific substitute.
+
+Group related small files into useful independent units rather than one archive
+and document per file.20–100 units (or100–1000 sufficiently large units) are guidance,
+not quotas. Current targeted helper work supports coherent historical regular DB
+captures with one entry per archive in the unchanged v1 reader. The versioned
+=storage_grouped.py= companion now supports explicitly complete historical-fixture
+trees as grouped units (at most two roots/unit, four units/live group), with a
+sequential codec and shared member chunks/hash-location metadata plus unit/root
+phases. It does not broaden the v1 reader, select sibling controls or implement
+a universal arbitrary-directory cleanup adapter.
+Co-packaging does not grant access to other members. Manager/QA/Development/CI/SAMEQA
+retain the contract's scope, source and verification responsibilities.
+
+SECOND-STAGE QUARANTINE (2차격리) records removal from the current working environment
+with retained locator/provenance, normally preserving an external archive. It is
+protocol-only here. Later permanent removal needs verified original-containing
+historical coverage and recovery, including intervening versions; a hash cannot
+recover lost data. No stage2 relocation, snapshot creation, deletion or backup change
+follows from this source update. Source0.2.2 does not upgrade native
+installed0.1.5 or establish helper implementation/CI/SAMEQA/real-data acceptance.
+
+Grouped CLI: =python3 scripts/storage_grouped.py COMMAND --request FILE=, default
+=plan=. =pack=, =isolate= and =restore= require =--execute=. Requests use
+=wb.storage-grouped.request.v2=; plan/pack name a manifest, later commands name a
+=group=. Pack also pins =expected_input_sha256=. Manifests explicitly declare units,
+roots/owner/provenance/consumer assessment, protected/excluded paths, source/config,
+archival authority, capacity/RAM/metadata/member/depth bounds and reserve. Lookup
+uses =original_sha256= or exact =source= and stays metadata-only. Restore requires
+=destinations={member_id: workspace-relative-new-path}= and separate
+=access_authority={path,sha256}=; its =wb.storage-grouped.access-authority.v2=
+record binds group/manifest/input, operations=[restore], exact destinations,
+archive_sha256_by_unit and actual approval_source. Only approved regular files
+are published into existing owned parents; no co-member/directory release follows.
+See the maintained contract for preservation, partial-root recovery and unsupported
+metadata behavior. No real-data authority follows from a source example.
+
+One cohort's success does not complete a project-wide storage task. Reassess the
+largest credible remaining families and explicit HOLDs; stop when marginal safe
+benefit is disproportionate to implementation/QA/restore/performance cost. Reuse
+unchanged verified evidence, preserve HOT controls/provenance and distinguish
+metadata discovery from payload integrity maintenance. Avoid quotas, repeated
+payload verification and endless small-item cleanup.
+
+* Practical start
+Select the authorized workspace, source baseline, outcome and actual Manager/QA roles. Check the existing prerequisites before scheduling.
+Record source changes, local tests, independent verification and researcher acceptance separately.
+[[file:references/protocol.org][Maintained protocol]]

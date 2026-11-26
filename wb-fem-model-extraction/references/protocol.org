@@ -1,0 +1,108 @@
+#+title: wb FEM model extraction — evidence before reconstruction
+#+language: en
+
+* Trigger, output and authority
+Use for a legacy FEM project, proprietary solver migration or an incomplete
+simulation archive. The output is a source-pinned mathematical specification,
+an explicit extraction boundary and, when requested, a separate implementation.
+It is not automatic proof of the original calculation or publication identity.
+Keep the consumer's paths, source files, decisions and receipts outside this
+package. Use its actual exclusion, source ownership and resource rules.
+
+* Establish the smallest adequate source route
+Identify named inputs, hashes, format/version and permitted reads before making
+copies. A filename is a locator, not proof of geometry, units or publication case.
+Never execute archived scripts or embedded model expressions during inspection.
+Use supported solver text/Java/MATLAB/mesh/table exports or read-only API first
+when available. Preserve their version and full export commands.
+
+If the archive is genuinely ZIP-based, a bounded inventory and selected readable
+XML/metadata can establish facts without a proprietary solver. Our helper reads
+at most a 256 MiB input, 256 members, 8 MiB per selected text member and 16 MiB
+selected text in total. It never extracts paths, recurses into nested archives,
+loads binary code or interprets mphbin. XML DTD/entity declarations are refused.
+Only allowlisted metadata fields are returned; personal paths/serial numbers
+are omitted from model summaries. Treat remaining strings as inert source data.
+Do not upload an archive or start unlimited binary reverse engineering.
+
+Choose an isolated new output path. The helper opens output exclusively and
+refuses overwrites. It protects the source's parent directory by default and
+rejects any output within that directory before writing. =--protected-root=
+selects a wider existing input tree; it must contain the source, and output
+must be outside it. Resolved paths are checked, including symlink parent
+destinations. The helper does not create directories or change the source. Record
+the command and source hash in the consumer. An opaque archive, encrypted text,
+unavailable solver or unsupported binary requires a named export/resumption
+condition rather than a fabricated model. Metadata XML is not an official
+solver API or a guarantee of stable interpretation across versions.
+
+* Specify facts and unresolved dependencies
+Use schema =wb.fem-model-spec/v1= and unique IDs for sources/facts. Each source
+needs a SHA256, citation and distinct rights statement. Facts use these statuses:
+
+| Status | Meaning |
+|--------+---------|
+| confirmed | Directly present in a named source at the cited locator |
+| derived | Explicit mathematical consequence; record derivation and assumptions |
+| inferred | Plausible interpretation awaiting confirmation; never silently executable |
+| missing | Needed information absent from the inspected source route |
+| solver_specific | Raw solver representation whose physical meaning is not resolved |
+| implementation_choice | A disclosed new numerical/modeling choice for the new artifact |
+
+Pin geometry and coordinate map, unit system, unknowns, weak/strong equations,
+material laws, boundary/initial conditions and selections, solve/study settings,
+mesh/order/stabilization and observables. Preserve disabled features as disabled;
+default values or a stored study do not prove what actually executed. Boundary
+entity numbers do not by themselves establish physical locations. Record scaling
+transformations explicitly; never infer their effect from a parameter name.
+Separate original facts from deliberate simplifications (e.g. zero concentration,
+constant viscosity or a reduced dimensional limit) and state their validity range.
+Declare =required_for_execution= only for the chosen scope. A blocked whole model
+does not prevent an independently documented supported slice from executing.
+
+The checker checks references, statuses, reasons and explicit comparison state.
+=--require-executable= rejects inferred, missing or solver-specific required facts.
+It cannot verify equations, source comprehension, units, well-posedness, physical
+validity or rights. A passed schema never authenticates a research result.
+
+* Reconstruct and assess only the stated level
+Select an available open-source solver suited to the confirmed equations. A small
+direct weak-form assembly is valid when that scope is clearer than a large new
+dependency stack. State the actual formulation, quadrature, unknowns and linear/
+nonlinear solves. Avoid labeling finite differences or an analytic evaluator FEM.
+Keep source/fixtures separate from build/run/cache products and declare budgets.
+
+Before running, fix observable definitions and tolerances appropriate to the
+slice. Use analytical/reference solutions, mesh/refinement and conservation
+checks where they have physical meaning. Record actual commands, source hash,
+environment, outcomes and failures with the consumer's test evidence procedure.
+Do not confuse algebraic residual, mesh error, model approximation and original
+solver discrepancy. A fixed-seed or a converged mesh does not prove the model.
+
+Keep three explicit evidence levels:
+1. Mathematical specification recovered, including unresolved/derived entries.
+2. Solver implemented and executed for the declared slice, with its checks.
+3. Quantitative original comparison, only with compatible, authenticated outputs
+   and explicit units/coordinates/normalization/tolerances.
+
+If the third level is absent, say so. Nearby publication data can be genuine yet
+incompatible with a limiting slice; do not compare unlike models to manufacture
+agreement. Resume the full reconstruction only after the named geometry/export,
+constitutive, solve-history or reference-output gap is resolved.
+
+* Reuse owners and finish
+Use the consumer's citation/attribution and license procedure for provenance and
+redistribution decisions; citation is not permission. Use wb Security Intake for
+new instructions/dependencies and wb Test Protocols for behavior/evidence review
+when available, rather than copying their full procedures here. No companion
+plugin is a solver runtime dependency. If unavailable, report that boundary and
+retain a plain source/evidence record. Keep extraction/application receipts in
+the consumer. Installation and public release remain separately scoped actions.
+
+In a wb collection providing wb Research Audit, its =citation-audit= and
+=license-audit= skills own those two generic reviews. This is optional routing,
+not a cross-package filesystem link or an undeclared installation dependency.
+
+* Provenance
+Directed by Gunwoo Park. Proprietary models and private case records stay with
+their owners. The package LICENSE governs the grant. Dependencies retain their terms.

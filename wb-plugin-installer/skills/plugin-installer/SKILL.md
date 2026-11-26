@@ -62,10 +62,3 @@ Exercise one relevant use of the installed entrypoint, then recheck the result.
 Report source review, staging, native installation, hook trust, runtime discovery
 and semantic application separately. Stop once these bounded checks finish or
 state the specific unresolved condition. This plugin adds no watcher or hook.
-
----
-
-**AI-generated text**.  
-Documentation revision tool: OpenAI Codex; exact revision model unverified, 2026-11-13.
-Earlier recorded revision model: OpenAI **`gpt-6.1-sol`**.
-Original generation model: not recorded per file before this revision.

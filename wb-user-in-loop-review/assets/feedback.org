@@ -1,0 +1,32 @@
+#+title: Agent feedback on user comments
+#+language: en
+
+* Identity and scope
+This is agent-authored interpretation and feedback, separate from preserved user
+text. Replace these prompts with concise output; translate labels and prose to
+each comment's language while preserving stable IDs and technical identifiers.
+
+Capture ID/path and source identity:
+Preserved request / annotated originals / required read order:
+Technical report and actual work/evidence paths:
+Task boundary and remaining decisions:
+
+* Comment ID — understandable topic
+Source document and exact comment locator; language:
+Disposition: completed / answered / partly completed / deferred / declined / blocked
+
+Explain what the comment meant, what was done or answered and where to inspect
+the result. Say what the evidence actually shows and what it leaves unknown.
+Assess the suggestion's usefulness and cost; do not assess the user's personality.
+Report unavailable cost or comparison data honestly. Give the concrete next step
+or decision only if one remains. A shared explanation must be linked from each ID.
+
+* Capability explanation, when a real approval is pending
+Describe the user-visible change and how to use it. Identify prepared versus
+installed/observed capabilities, benefits, checked stability, unmeasured future
+gains, added effects/costs and the precise pending choice. Existing authorization
+is not replaced by this template. Omit this section when no approval is pending.
+
+* Integrated coverage and limits
+Record comment-to-feedback coverage, preserved capture verification, actual checks
+and unresolved items. Keep fixture results, live use and causal comparison distinct.

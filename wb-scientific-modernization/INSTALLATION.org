@@ -1,0 +1,30 @@
+#+title: wb Scientific Modernization — discovery, installation and removal
+#+language: en
+
+[[file:references/protocol.org::#ai-generation-details][AI-generated text]]
+
+* Source discovery
+The collection marketplace registers wb-scientific-modernization. Copying the
+package includes its hidden .codex-plugin manifest, skill, resources and LICENSE.
+No originating workspace is required. The optional planner needs Python 3.11+;
+the procedure is language independent and can be used without the planner.
+Keep all package-relative resources together, including the main protocol,
+level overview, three Level documents, verification and interface references,
+planner contract and evaluation worksheet.
+From the copied package root, open =README.md= and
+=skills/scientific-modernization/SKILL.md= as plain text. The documented
+relative routes let you inspect the procedure and worksheet before registering
+the package with a native client.
+
+* Native installation
+Use the receiving runtime's supported local marketplace registration and plugin
+installation after Security Intake and the wb Plugin Installer's concrete plan.
+No hooks, server, shell initialization, trust changes or dependency downloads
+are requested by this package. Source discovery is not native installation.
+The skill selector after installation is
+=wb-scientific-modernization:scientific-modernization=.
+
+* Removal
+Disable/uninstall the package with the native plugin manager and remove only
+its managed edition when appropriate. Keep consumer templates, input/source,
+validation receipts and historical records; this package owns none of them.

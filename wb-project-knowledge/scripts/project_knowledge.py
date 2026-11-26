@@ -41,6 +41,7 @@ def identity(value):
     return value
 
 
+# Require relative POSIX paths, then check the selected source or destination route before access.
 def relative(value):
     require(isinstance(value, str) and value and "\\" not in value and not value.startswith("/"), "Expected relative POSIX path")
     require(all(x not in ("", ".", "..") for x in value.split("/")), "Non-normalized path")
@@ -81,6 +82,7 @@ def read(path):
         os.close(fd)
 
 
+# Read a bounded JSON record and reject duplicate object keys before interpreting its schema.
 def document(path):
     def pairs(items):
         result = {}
@@ -103,6 +105,7 @@ def write(path, data):
         os.fsync(stream.fileno())
 
 
+# Validate explicit scope and per-item selection before walking named sources.
 def selection(path):
     value = document(path)
     require(set(value) == {"schema", "source", "destination", "subspace", "mode", "items", "gaps"}, "Selection fields differ from v1 contract")
@@ -129,6 +132,7 @@ def selection(path):
     return value
 
 
+# Observe selected source bytes and capture read/disclosure disposition as a finite inventory.
 def inventory(root, selected):
     root = checked(root)
     require(root.is_dir(), "Source root unavailable")
@@ -148,6 +152,7 @@ def inventory(root, selected):
             "subspace": selected["subspace"], "mode": selected["mode"], "items": items, "gaps": selected["gaps"]}
 
 
+# Validate schema and matching selection before reusing a previous inventory as a baseline.
 def receipt(value):
     require(isinstance(value, dict) and value.get("schema") == SCHEMA and value.get("kind") == "receipt", "Invalid baseline receipt")
     claimed = value.get("revision")
@@ -199,6 +204,7 @@ def matching(a, b):
     require(all(a[k] == b[k] for k in ("source", "destination", "subspace", "mode")), "Source/destination/subspace/mode differs from baseline")
 
 
+# Prepare a new bundle from the declared selection and baseline, preserving the recorded content hashes.
 def pack(root, selected, output, baseline=None, full=False):
     snap = inventory(root, selected)
     if baseline:
@@ -235,6 +241,7 @@ def pack(root, selected, output, baseline=None, full=False):
             "destination_updated": False, "missing": [k for k, v in snap["items"].items() if v["status"] == "missing"]}
 
 
+# Verify incoming bundle shape and payload bytes before computing receiving changes.
 def bundle(path):
     value = document(local(path, "bundle.json"))
     body = {k: v for k, v in value.items() if k != "bundle_id"}
@@ -284,6 +291,7 @@ def actual_hash(store, item):
     return digest(read(path)) if path.exists() else "MISSING"
 
 
+# Compare the incoming bundle with current local content and account for explicit conflict decisions.
 def plan(bundle_root, destination, store_rel, decisions=None):
     incoming = bundle(bundle_root)
     destination = checked(destination)
@@ -338,6 +346,7 @@ def plan(bundle_root, destination, store_rel, decisions=None):
             "state": "BLOCKED" if any(v["action"] == "blocked" for v in rows.values()) else "READY"}
 
 
+# Recompute the approved plan against the receiving state before writing staged, verified entries.
 def receive(bundle_root, destination, store_rel, approved_plan):
     fresh = plan(bundle_root, destination, store_rel, approved_plan.get("decisions"))
     require(fresh == approved_plan and fresh["state"] == "READY", "Stale/blocked plan; review a new plan")
@@ -398,7 +407,7 @@ def receive(bundle_root, destination, store_rel, approved_plan):
                 lines.append("Original: " + (src["path"] if src else "removed from selection; see prior receipt"))
                 lines.append("Mapped topic: " + (src["target"] if src else "historical"))
                 lines.append("Store-relative payload: " + str(entry["payload"]))
-            lines.extend(["", "AI-generated index; OpenAI Codex, exact model unverified. Not a semantic reconciliation certificate."])
+            lines.extend(["", "This index inventories files. Semantic reconciliation requires its own evidence."])
             write(stage / "INDEX.org", ("\n".join(lines) + "\n").encode())
             final.parent.mkdir(parents=True, exist_ok=True)
             os.rename(stage, final)
@@ -416,6 +425,7 @@ def receive(bundle_root, destination, store_rel, approved_plan):
         os.close(fd)
 
 
+# Read the stored receipt and verify actual receiving bytes without changing the store.
 def verify(destination, store_rel):
     store = local(checked(destination), store_rel)
     head = current(store)

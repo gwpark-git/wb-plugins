@@ -1,0 +1,33 @@
+{
+  "objective": "Document an existing relation without changing its behavior",
+  "source_root": ".",
+  "source_files": [
+    "demo_model.txt"
+  ],
+  "protected_roots": [
+    "."
+  ],
+  "excluded_roots": [],
+  "behavior_to_preserve": "y = 2*x, declared units and domain",
+  "template": "a new consumer-selected directory",
+  "change_categories": [
+    "documentation"
+  ],
+  "environment": {
+    "python": "3.11+",
+    "model_execution": "not requested"
+  },
+  "prior_evidence": [
+    {
+      "kind": "fixture",
+      "status": "NOT_RUN"
+    }
+  ],
+  "validation": [
+    {
+      "id": "comment-accuracy",
+      "verifies": "Comments reflect the stated relation",
+      "does_not_verify": "Numerical convergence, provenance or scientific validity"
+    }
+  ]
+}

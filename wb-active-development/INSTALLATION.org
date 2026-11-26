@@ -1,0 +1,47 @@
+#+title: wb Active Development — installation and removal
+#+language: en
+
+* Reviewed installation
+Use the existing wb Security Intake and Plugin Installer procedures. Stage this
+declarative package through a chosen local marketplace, then run its emitted
+native registration/install commands and inspect a fresh native runtime for
+the active-development skill. Optional scripts are inert until explicitly run.
+Installation and a real development run are separate operations.
+
+Dependencies: Python3.11+/Linux, an existing native Codex CLI and installed
+Agent Profiles/Session Protocols with the supported contracts described in
+[[file:README.org][the README]]. This package installs no dependency, hook, MCP server, shell
+startup route, trust change, network permission, provider or background service.
+No application is selected or executed merely by installing the plugin.
+
+* Configuration and records
+Copy the configuration example into the consumer; supply actual target, current
+authority, confirmed Profile and exact installed helper paths. Init registers
+portable role definitions into the existing consumer Agent Profile store without
+overwriting masters. Start allocates native work and writes its run artifacts
+only when explicitly invoked. Existing grants/security policies remain binding.
+
+Consumer configuration, invocation records, source snapshots, task outcomes,
+request originals, control state and execution evidence stay outside this package.
+Do not package private records or live approvals. Configuration defaults must
+never silently select a production target.
+
+* Pause, removal and update
+Before removal, request Stop and inspect actual owned jobs and retained state.
+Use the native plugin removal command for the chosen marketplace; the Installer
+receipt owns any staging restore. Remove no other marketplace or shared package.
+Uninstalling the skill does not terminate an active job or erase consumer records.
+Preserve source snapshots, role masters, invocations and evidence for recovery.
+
+Keep an existing run with its original pinned code/lifecycle dependencies. A new
+plugin edition requires its delta review and new installation evidence; do not
+rewrite old receipts or silently resume a run using modified coordination code.
+
+[[file:LICENSE][MIT license]].
+
+* Resource source extension
+See [[file:RESOURCE_CONTRACT.org][bounded resource contract]] for explicit specialty mapping, supported/unknown metrics,
+workload/baseline schemas, existing evidence interfaces and bounded cgroup-v2
+effective-memory support. Unknown/incomplete views defer. RSS peak comparison is
+supported; cumulative counters and available capacity cannot claim peak wins.
+Source-only; installation and real native workflow acceptance remain separate.

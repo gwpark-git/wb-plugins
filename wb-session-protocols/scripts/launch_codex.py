@@ -9,6 +9,7 @@ import subprocess
 import sys
 
 from session_protocols import configuration, local
+from profile_activity import LAUNCH_PROCESS, launch_identity
 
 
 VALUE_OPTIONS = {"-C", "--cd", "-c", "--config", "-m", "--model", "-p", "--profile",
@@ -58,6 +59,7 @@ def interactive_target(arguments, cwd):
     return target.resolve()
 
 
+# Use the tested interactive route for the selected workspace and keep native argument handling intact.
 def launch(workspace, arguments, native_command=None):
     workspace = Path(workspace).resolve()
     native = shutil.which(native_command or "codex")
@@ -93,7 +95,11 @@ def launch(workspace, arguments, native_command=None):
         except (OSError, ValueError, subprocess.SubprocessError):
             print("Startup guide unavailable; continuing to Codex.", file=sys.stderr)
     # Existing SessionStart/profile/parking handlers and persisted trust stay active.
-    os.execv(native, [native, *forwarded])
+    environment = os.environ.copy()
+    environment.pop(LAUNCH_PROCESS, None)
+    if eligible and (identity := launch_identity()):
+        environment[LAUNCH_PROCESS] = identity
+    os.execve(native, [native, *forwarded], environment)
 
 
 if __name__ == "__main__":

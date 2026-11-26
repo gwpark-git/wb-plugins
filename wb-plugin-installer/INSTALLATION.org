@@ -55,9 +55,3 @@ The helper's guarded restore handles staging only, not native removal. Preserve
 consumer records and unrelated plugins/marketplaces. Review a changed edition
 and its migration before updating; do not overwrite a prior snapshot or silently
 expand to hooks, services or unrelated settings.
-
-* Documentation provenance
-AI-generated text.
-Documentation revision tool: OpenAI Codex; exact revision model unverified, 2026-11-12.
-Earlier recorded revision model: OpenAI =gpt-6.1-sol=.
-Original generation model: not recorded per file before this revision.

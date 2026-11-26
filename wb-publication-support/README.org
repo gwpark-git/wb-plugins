@@ -1,61 +1,68 @@
-#+title: wb Publication Support
+#+title: wb Publication Support — navigation
+#+author: Gunwoo Park
+#+options: author:nil
 #+language: en
 
+[[#ai-generation-details][AI-generated text]]
+
 Part of Workbench (=wb=), the project author's independent project.
-Package ID: =wb-publication-support=.
+Package ID: =wb-publication-support=; source version 0.5.5.
 
-Prepare repository documentation with selected languages, author attribution,
-AI-generated text/model provenance, examples, disclaimers and explicit license
-scope. The requested alias publication_support is registered as
-=wb-publication-support= under the collection's hyphenated identifier convention.
+The maintained landing document is [[file:README.md][README.md (English)]], with complete
+[[file:README.de.md][German]] and [[file:README.ko.md][Korean]] translations. It owns the public introduction,
+examples, setup/dependencies, limitations, attribution and license explanations.
+This Org file is a navigation entry, not a second maintained README edition.
 
-Source version 0.4.3 requires a complete README in every selected language,
-including common notices, link captions, examples and provenance/license
-explanations. Keep English proper/technical names, or conventional local terms
-with English in parentheses. Review topic coverage and meaning after source
-changes; label untranslated linked targets and explicitly requested partial
-summaries honestly. Existing installed editions need a separate reviewed update.
-The [[file:references/documentation-sources.org][Markdown-entry/Org-source and ownership policy]] owns translation maintenance,
-plain-text Org notation and exact project abbreviation spelling.
-[[file:skills/publication-support/SKILL.md][SKILL.md]] routes the agent to the required Org procedures; links alone do
-not load them. Internal Org preference does not require duplicate public prose.
+- [[file:skills/publication-support/SKILL.md][publication-support skill]]: multilingual publication preparation.
+- [[file:skills/documentation-system/SKILL.md][documentation-system skill]]: reusable documents/presentations and optional evidence.
+- [[file:references/protocol.org][Publication protocol]]: author/languages/AI provenance/license.
+- [[file:references/documentation-sources.org][Documentation-source policy]]: Markdown/Org reading and source maintenance.
+- [[file:references/documentation-system.org][Documentation-system procedure]]: documentation-only, evidence-review and
+  executable-verification modes; separate publication QA and behavior evidence.
+- [[file:references/publication-navigation.org][Reader navigation, edition credits, PDF links and example copy]].
+- [[file:references/document-utility-examples.org][Local commands for rendering, previewing, printing and checking finished documents]].
+- [[file:references/feature-help.org][Feature-help procedure]]: three help layers, exact source links, scaffolds and full-inventory audit.
+- [[file:references/multi-perspective-review.org][Bounded multi-perspective review]]: only when requested and delegation is authorized.
+- [[file:INSTALLATION.org][Installation/removal]], [[file:PROVENANCE.org][source ownership]] and [[file:LICENSE][MIT LICENSE]].
 
-The [[file:references/multi-perspective-review.org][bounded multi-perspective review and discussion method]] remains available:
-human-interest, technical and AI legal/licensing perspectives preserve first
-findings, exchange questions/replies, synthesize by evidence and recheck material
-edits. It applies when requested, with authorized delegation. These roles supply
-critical perspectives, not user consent or professional certification.
+Preparing source 0.5.5 does not update an existing installed edition. Direct source use is supported
+and must be reported separately from native installation. The package remains
+declarative, with no scripts, hooks, services or model/network calls.
 
-[[file:skills/publication-support/SKILL.md][The skill]] and [[file:references/protocol.org][procedure]] cover the complete local preparation,
-review, packaging, authorized installation/application and release-state boundary.
-Use [[file:assets/publication-record.org][the consumer record template]] outside the distributable.
+The earlier source edition is preserved in consumer-owned review evidence.
 
-Example after installation:
-#+begin_example
-$wb-publication-support:publication-support Prepare English, German and Korean
-README documentation for ./my-package, credit its actual author, record the
-actual AI model or unknown provenance, explain the chosen license throughout
-the subtree, and include setup/usage examples. Do not publish it.
-#+end_example
+* Short-request routing0.5.3
+[[file:references/documentation-request.org][Short documentation requests]] reuse the current project and reader context,
+route to the existing Quarto/Reveal/PPTX templates, preserve mode/authority
+boundaries and finish with actual readable output links.
 
-Dependencies: wb Security Intake for source/disclosure and integrated review;
-wb Plugin Installer for requested installation; wb Protocol to Plugin for requested
-extraction/packaging. Missing tooling is recorded and bootstrapped only within
-actual scope. A manual documentation task does not require native installation
-unless requested. This declarative package itself contains no hooks, scripts,
-services, network/model calls or background extraction. Requested agent review
-uses the invoking agent's available tools within the actual scope. No Profile
-lifecycle plugin is required.
+* Practical application manuals0.5.4
+[[file:references/documentation-system.org#practical-application-manuals][The practical-manual owner]] adds first-use completion paths, complete minimal
+examples/expected outputs and relevant environment diagrams without changing modes
+or authority.
 
-[[file:INSTALLATION.org][Installation and removal]] preserve actual authorization. Source validation and
-runtime discovery do not prove model compliance, native-speaker translation
-review or legal verification. No local source path or private Conversation/Profile
-history is included.
+* Practical start
+Use documentation-only for source authoring and rendering. Declare the reader, sources, language and required detail and summary outputs.
+Open the actual browser and PDF artifacts. Check source links, edition/date,
+the opening AI notice, closing author and AI details, and example copying where relevant.
+[[file:references/documentation-system.org][Maintained protocol]]
 
-License and copyright notice: [[file:LICENSE][LICENSE]].
+* Review source units
+The [[file:references/documentation-system.org::#source-unit-documentation-review][source-unit review]]
+covers implementation, scripts, settings and data before a public refresh.
+Document each unit in place and in its maintained technical reference. Use
+a keyed companion for strict data formats and route unresolved owner decisions
+to the consumer's private review summary.
 
-* Documentation provenance
-AI-generated text.
-Documentation revision: OpenAI Codex, 2026-11-13; exact revision model unverified.
-Previously recorded revision model: OpenAI =gpt-6.1-sol= (Codex).
-Original generation model: gpt-6.1-sol.
+* Author and project information
+Gunwoo Park is the Workbench project author and Project Director. He set
+the concept and direction for this package.
+[[https://github.com/gwpark-git/agentic-workbench#readme][Workbench project page and introductory letter]]
+
+* AI generation details
+:PROPERTIES:
+:CUSTOM_ID: ai-generation-details
+:END:
+AI assisted in drafting and revising this package documentation under Gunwoo
+Park's direction.
+[[file:PROVENANCE.org::#ai-generation-details][Detailed provenance]]

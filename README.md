@@ -1,26 +1,28 @@
 # Workbench Plugins
 
-[English](README.md) · [Deutsch](README.de.md) · [한국어](README.ko.md)
+**Project author and workflow direction: Gunwoo Park**
+
+[Documentation provenance](DOCUMENTATION_PROVENANCE.json)
+
+[English](README.md), [Deutsch](README.de.md), [한국어](README.ko.md)
+
+[Full plugin guide (English)](USAGE_GUIDE.html), [Summary slides (English)](SUMMARY.html), [PDF summary (English)](SUMMARY.pdf)
+
+A **Session Profile** is where the workstream’s saved decisions, checks and next steps live. Say “Resume Flow study” in a new conversation, choose that Profile, and use the verified handoff to find the remaining comparison. An **Agent Profile** is a reusable specialist role. Ask the plotting reviewer to check units on two selected figures and expect a separate report for that assignment. You can use both within the same conversation.
+
+Resume work with Session Protocols, assign a recurring specialist with Agent Profiles, or find a package by the outcome you need. The English browser guide gives several realistic examples for each package, and the slides and PDF give the short route into the guide.
 
 This is the English source README. The German and Korean pages are complete
-AI-translated editions, maintained alongside this source. Technical names and
+translated editions, maintained alongside this source. Technical names and
 executable identifiers retain their English forms. Linked protocol, evidence
 and legal documents marked as English are separately maintained sources.
 
-Verification evidence:
-[project migration/update contracts and evidence (English)](verification/project-knowledge-v1/README.org) ·
-[test contracts, inspector review and current logs (English)](verification/2026-11-13/README.org) ·
-[earlier startup checks and limits (English)](verification/2026-11-12/README.org).
+The public checks describe the catalog, documentation and verification scope. [Public-copy checks (English)](PUBLIC_CHECKS.org)
 
 > [!NOTE]
 > **Testing stage**
 >
-> The project's current testing setup is **GPT-6.1 Sol with Extra High (`xhigh`) reasoning effort**. Profile recovery and saving before a conversation closes can involve lengthy reasoning and consume substantial time and usage allowance. The local connection guide starts no model turn. Optimization is planned after the package has stabilized, with preservation and reliable recovery of Profile information taking priority. See the [optimization plan (English)](wb-session-protocols/OPTIMIZATION.org).
-
-**Project author and workflow direction: Gunwoo Park**  
-**AI-generated text**  
-Documentation revision tool: **OpenAI Codex**; exact revision model unverified · 2026-11-13.
-Earlier recorded revision model: OpenAI `gpt-6.1-sol`.
+> An earlier recorded testing setup used **GPT-6.1 Sol with Extra High (`xhigh`) reasoning effort**. Profile recovery and saving before a conversation closes can involve lengthy reasoning and consume substantial time and usage allowance. The local connection guide starts no model turn. See the evidence for the selected current runtime. Optimization is planned after the package has stabilized, with preservation and reliable recovery of Profile information taking priority. See the [optimization plan (English)](wb-session-protocols/OPTIMIZATION.org).
 
 ## English
 
@@ -29,12 +31,12 @@ README.org is a navigation entry. Internal protocols prefer Org. Markdown agent
 entries explicitly require the relevant Org sources to be opened; links alone
 are not loaded automatically. See [document ownership](PACKAGING.org#documentation-owners-and-formats).
 
-User-side communication is an assigned responsibility throughout the work.
-The integrator owns it by default: briefly explain actual changes and their
-meaning, then provide the relevant work, evidence and open items when asked.
-Read the [Communication Agent protocol](COMMUNICATION.org) before applying
-the role and bind it explicitly in consumer instructions. This is collection
-guidance, not an installed upgrade, new plugin or automatic background agent.
+The integrator handles day-to-day communication by default. Workbench routes
+documentation through the assigned Communication Agent and a separate
+Publication Support Agent for review. The Project Director can expressly
+exclude either role.
+Read the [Communication Agent protocol](COMMUNICATION.org) before applying it
+and adopt the relevant instructions in your project.
 
 Org files use the plain-text markup of **Emacs org-mode**. Like Markdown,
 `.org` files can be read directly in a text editor or by an AI reading file text;
@@ -85,13 +87,27 @@ keeps its exact name and does not itself prove pre-input display.
 
 | Plugin | Source version | Purpose |
 | --- | --- | --- |
-| [wb Session Protocols](wb-session-protocols/README.org) | 0.5.0 | Select or explicitly switch a Profile, preserve records and prepare checked conversation closure. |
+| [wb Session Protocols](wb-session-protocols/README.org) | 0.6.1 | Select or explicitly switch a Profile, preserve records and prepare checked conversation closure. |
 | [wb Security Intake](wb-security-intake/README.org) | 0.2.2 | Review new packages, skills, prompts and instructions before adoption; recheck integration. |
 | [wb Plugin Installer](wb-plugin-installer/README.org) | 0.2.3 | Plan and stage authorized installations, then verify native installation and installed use. |
 | [wb Protocol to Plugin](wb-protocol-to-plugin/README.org) | 0.2.2 | Extract a reusable contextual protocol into an independent package. |
-| [wb Publication Support](wb-publication-support/README.org) | 0.4.3 | Prepare publication docs, provenance and licensing; combine requested AI reviews from user/reader, technical and legal/licensing perspectives. |
+| [wb Publication Support](wb-publication-support/README.org) | 0.5.5 | Prepare reader docs, feature help and Quarto/Reveal/PPTX through existing templates; short documentation requests reuse the current context. |
 | [wb Test Protocols](wb-test-protocols/README.md) | 0.1.0 | Design behavior-based tests, challenge weak oracles and link scoped verification claims to reproducible logs. |
 | [wb Project Knowledge](wb-project-knowledge/README.md) | 0.1.0 | Inventoried project-knowledge migration and explicit baseline-aware updates; portable history, preserved provenance and destination conflict decisions. |
+| [wb Scientific Modernization](wb-scientific-modernization/README.md) | 0.2.0 | Preserve scientific contracts; select change-specific validation and hand off independent templates. |
+| [wb Research Audit](wb-research-audit/README.md) | 0.1.2 | Separate citation provenance from operation-specific rights; invalidate changed evidence and prepare one integrated review. |
+| [wb FEM Model Extraction](wb-fem-model-extraction/README.md) | 0.1.0 | Extract accessible model facts into a solver-independent specification, keeping inferred/missing information explicit. |
+| [wb Agent Profiles](wb-agent-profiles/README.md) | 0.1.2 | Reusable personas, isolated monotonic invocation IDs, caller-bound resume and evidence-linked all-done learning. |
+| [wb User-in-Loop Review](wb-user-in-loop-review/README.org) | 0.2.1 | Record every live request with its exact original, order/status/evidence and same-language response; preserve annotated review and explain readiness before a pending approval. |
+| [wb Scientific Plotting](wb-scientific-plotting/README.md) | 0.2.0 | Interpret natural-language plot requests, validate an internal contract and generate readable Matplotlib code using template styles. |
+| [wb Active Development](wb-active-development/README.org) | 0.2.5 | Coordinate an active native Manager, independent QA, development and CI with source-pinned evidence and recoverable controls. |
+
+Manager documentation maintenance follows the existing [Active Development
+contract](wb-active-development/references/protocol.org#documentation-freshness):
+inspect a finite current catalog at relevant changes/completion, update the
+authoritative owner and affected entry/catalog/translation views, and retain
+source pins, actual coverage and remaining gaps in existing task records. Static
+documentation checks do not run products, upgrade installations or add a service.
 
 These are source versions. An existing installation can retain an earlier edition
 until a reviewed update. The requested name `publication_support` is registered
@@ -180,7 +196,7 @@ After installation, ask the agent using the relevant skill:
 $wb-security-intake:security-intake Review ./candidate before adopting its instructions.
 $wb-plugin-installer:plugin-installer Install the reviewed ./candidate in this consumer; plan exact effects and add no optional hooks.
 $wb-protocol-to-plugin:protocol-to-plugin Extract the reusable review method from the permitted context; keep private records outside the package.
-$wb-publication-support:publication-support Prepare English, German and Korean docs for ./my-package with its actual author/model, chosen license and examples.
+$wb-publication-support:publication-support Prepare English, German and Korean docs for ./my-package with project-author credit, the central provenance link, the chosen license and examples.
 $wb-session-protocols:session-lifecycle Save this conversation to its confirmed Profile and close the conversation after the checks pass.
 ```
 
@@ -202,15 +218,8 @@ does not guarantee a final Profile handoff. See [packaging conventions](PACKAGIN
 
 ### Attribution, disclaimer and license
 
-The author credit above identifies project concept and workflow direction. The
-documentation text is AI-generated. This revision used OpenAI Codex on 2026-11-13;
-its exact model is unverified. The previously recorded model was `gpt-6.1-sol`.
-These notices do not establish human review. Earlier files' original models were
-not recorded per file; see the [provenance inventory](DOCUMENTATION_PROVENANCE.json).
-AI text, translations and examples may contain errors or omissions; verify them
-against the actual package and environment. No security or loss-free-operation
-guarantee is made. No OpenAI affiliation or endorsement is implied. See the
-[full disclaimer](DISCLAIMER.md).
+Text, translations and examples may contain errors or omissions. Verify them
+against the actual package and environment. See the [full disclaimer](DISCLAIMER.md).
 
 **MIT applies to this collection root and all descendants**, regardless of its
 directory name, including project-owned code,
@@ -219,3 +228,7 @@ unless an explicit narrower license states otherwise. A child `LICENSE` copying
 the same MIT grant preserves it for standalone transport. Third-party material
 and dependencies retain their own terms. See [LICENSE](LICENSE) and
 [scope and exceptions](LICENSE_SCOPE.md). The software is provided **AS IS**.
+
+The Communication procedure now includes separate feedback in each comment’s language and an understandable capability explanation before a requested approval. User-in-Loop Review owns the reusable cycle; Agent Profiles owns persona state and finite Communication/Monitoring responsibilities. Source readiness does not imply native installation.
+
+A detached source archive records the source prepared for review. Destination installation and public-release approval have their own records.

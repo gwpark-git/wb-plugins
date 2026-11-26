@@ -1,0 +1,19 @@
+#+title: wb User-in-Loop Review — navigation
+#+language: en
+
+Package =wb-user-in-loop-review=, source version =0.2.1=, part of Workbench (=wb=).
+The maintained public landing document is [[file:README.md][README.md (English)]],
+with complete manually maintained [[file:README.de.md][German]] and [[file:README.ko.md][Korean]] editions.
+This Org file is a navigation entry, not a second maintained procedure.
+
+The [[file:skills/user-in-loop-review/SKILL.md][skill]] routes to the full [[file:references/protocol.org][review procedure]] and,
+for live request receipt/status, the full [[file:references/request-records.org][request-records procedure]].
+[[file:INSTALLATION.org][Installation, update and removal]] remain a separate concern.
+[[file:LICENSE][LICENSE]] retains the MIT grant for the independently copied package.
+
+The preserved earlier edition remains consumer evidence.
+
+* Practical start
+Capture the exact authorized user source and its receipt order. Record treatment, evidence and same-language response separately.
+Verify the original bytes and disposition. Record separate approval or execution evidence where applicable.
+[[file:references/request-records.org][Maintained protocol]]

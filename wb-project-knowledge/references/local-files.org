@@ -90,5 +90,4 @@ privacy authorization, active Profile recovery or receiving platform support.
 Export HEAD to the source only after byte checks and review, with any unresolved
 semantic decisions explicitly recorded. Keep all real receipts consumer-local.
 
-AI-generated text. OpenAI Codex, 2026-11-13; exact generation/revision model
-unverified. MIT LICENSE applies to project-owned material.
+MIT LICENSE applies to project-owned material.

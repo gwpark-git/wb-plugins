@@ -6,7 +6,7 @@
 This collection uses the owner-selected [[file:LICENSE][MIT license]] throughout this collection root and its descendants,
 unless an explicit narrower license states otherwise. [[file:LICENSE_SCOPE.md][Scope and exceptions]]
 explain inheritance and standalone child copies. Public-facing documents use
-central author/license notices and visible per-document AI/model notices; [[file:wb-publication-support/README.org][wb Publication Support]] owns that procedure.
+project author and license notices and one linked documentation-provenance disclosure; [[file:wb-publication-support/README.org][wb Publication Support]] owns that procedure.
 
 A plugin is the independently versioned distribution and installation unit.
 Its skills describe procedures; hooks and other integrations are optional
@@ -21,13 +21,12 @@ convert every observation into a package or apply every discovered candidate.
 
 * User-side communication responsibility
 [[file:COMMUNICATION.org][The Communication Agent protocol]] owns ongoing user-side communication:
-answer the actual question, briefly explain verified changes and their meaning,
+oversee user-facing documentation, answer the actual question, explain verified changes,
 and provide the relevant work/evidence/open items when asked for detail. Before
 applying that role, read this Org source in full; a link alone is not exposure.
-Assign responsibility throughout the task, with the integrator responsible by
-default. A separate agent is a scoped delegation under current authority, not
-an automatic watcher or a required new process for every response. Publication
-Support's user/reader review remains a distinct publication-review concern.
+Assign day-to-day communication to the integrator by default. For Workbench
+documentation, follow the [[file:COMMUNICATION.org::#documentation-oversight][documentation oversight procedure]] for the assigned
+Communication Agent and separate Publication Support Agent review.
 
 This is collection guidance, not a new package, skill, hook or installed upgrade.
 Consumers must explicitly bind it to their own recognized instructions.
@@ -57,13 +56,20 @@ private Workbench operations or claiming official client affiliation.
 
 | Package ID | Local skill names |
 |------------+-------------------|
-| wb-session-protocols | session-lifecycle; session-protocols-setup |
+| wb-session-protocols | session-lifecycle; session-protocols-setup; user-state |
 | wb-security-intake | security-intake |
 | wb-plugin-installer | plugin-installer |
 | wb-protocol-to-plugin | protocol-to-plugin |
-| wb-publication-support | publication-support |
+| wb-publication-support | publication-support; documentation-system |
 | wb-test-protocols | test-protocols |
 | wb-project-knowledge | project-migration; cross-project-update |
+| wb-scientific-modernization | scientific-modernization |
+| wb-research-audit | citation-audit; license-audit |
+| wb-fem-model-extraction | fem-model-extraction |
+| wb-agent-profiles | agent-profiles |
+| wb-user-in-loop-review | user-in-loop-review |
+| wb-scientific-plotting | scientific-plotting |
+| wb-active-development | active-development |
 
 Native skill selectors combine package and local skill, for example
 =wb-publication-support:publication-support=. Keep manifests, folders, catalog
@@ -118,7 +124,8 @@ Neither extension nor a link establishes source authority or completed reading.
 |---------+-------------------+----------------------------------|
 | Public collection introduction, inventory and examples | README.md (English source) | README.de.md and README.ko.md are complete, manually maintained AI translations; all opening/closing content and topic/command parity are reviewed together; README.org is navigation only |
 | Collection packaging/namespace/installation conventions | PACKAGING.org | README.md gives a scoped summary and link |
-| Ongoing user-side communication and brief change explanations | COMMUNICATION.org | PACKAGING.org and README.md route to the source; consumer instructions bind the role |
+| User-facing documentation oversight, ongoing communication and change explanations | COMMUNICATION.org | PACKAGING.org and README.md route to the source; consumer instructions bind the role |
+| Manager documentation freshness at selection, consequential change and completion | wb-active-development/references/protocol.org, Documentation freshness at change and completion | Active Development skill/Manager template and collection entries route to the finite current-catalog/owner check; actual task coverage and residuals remain consumer-local |
 | Publication procedure and document-source method | wb-publication-support/references/protocol.org and documentation-sources.org, each for its named concern | skills/publication-support/SKILL.md owns trigger/discovery and requires both Org files; package README is an introduction |
 | Other plugin detailed procedures | Each package's named references/*.org or INSTALLATION.org | SKILL.md entry identifies the relevant required reading; preserve immediate runtime guards |
 | Portable Profile recovery and Conversation closure guards | wb-session-protocols/skills/session-lifecycle/SKILL.md | Deliberate Markdown skill contract; consumer-specific Profile Org records own local settings/evidence, not a competing portable edition |
@@ -130,6 +137,13 @@ Neither extension nor a link establishes source authority or completed reading.
 No automatic Markdown/Org conversion is installed. These are deliberately
 maintained sources/navigation, not generated mirrors. Change the named owner
 first and reconcile affected summaries/translated examples in the same change.
+
+* Collection self-review before public refresh
+Apply the [[file:wb-publication-support/references/documentation-system.org::#source-unit-documentation-review][Publication Support source-unit review]]
+to the actual source packages, hidden marketplace/native manifests, executable
+helpers, test and fixture contracts, configuration and schemas. Link each
+unit's source explanation to technical documentation and record verified
+coverage independently of packaging, installation and native behavior.
 
 * Installation must reach observable application
 | State | Required evidence and next boundary |
@@ -215,8 +229,21 @@ Keep construction provenance and private installation evidence in the consumer.
 Record what was actually applied and remaining gaps; do not promote a structural
 test or agent agreement into a security certification or user adoption decision.
 
-* Documentation provenance
-AI-generated text.
-Documentation revision: OpenAI Codex, 2026-11-13; exact revision model unverified.
-Previously recorded revision model: OpenAI =gpt-6.1-sol= (Codex).
-Original generation model: not recorded per file before this revision.
+* Marketplace and package JSON fields
+=.agents/plugins/marketplace.json= names the collection and its
+=interface.displayName=. Its =plugins= array lists package =name=,
+=source.source= and =source.path= for the local package route, =policy= for
+the declared installation/authentication behavior, and optional =category=
+for display. For this collection each source is local and its path is
+the package name relative to the collection root.
+
+Each portable =plugin.json= has =$schema=, =name=, =version= and
+=description=. =extensions= lists the offered skill (and, where declared,
+other extension) paths. The native =.codex-plugin/plugin.json= repeats
+identity and version and declares a =skills= root and =interface= display
+metadata. A package may also declare special native fields, such as
+Session Protocols' =hooks= or =onboardingSkill=. These fields describe
+selected behavior, subject to installation and execution authority.
+The package's README and procedure own any package-specific metadata.
+Keep strict JSON keys accepted by each consumer and place explanations
+in this companion and the package guide.

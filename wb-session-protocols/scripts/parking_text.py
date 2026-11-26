@@ -45,6 +45,7 @@ def clean(text):
                    for c in str(text))
 
 
+# Validate the declared display language before selecting an English or reviewed local translation.
 def language_tag(value):
     if not isinstance(value, str):
         raise ValueError("Language must be a language tag string")
@@ -97,6 +98,7 @@ def wrap(text, width):
     return result
 
 
+# Fit the illustration into the declared terminal width alongside the recovery text.
 def artwork(width):
     if width >= 54:
         car = ("",) * (len(SIGN) - len(CAR)) + CAR

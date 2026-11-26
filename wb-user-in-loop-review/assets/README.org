@@ -1,0 +1,11 @@
+#+title: User-in-Loop Review — inert example data
+#+language: en
+
+[[file:capture.example.json][Capture metadata]] and [[file:event.example.json][event input]] show the optional helper's
+field shape using synthetic labels. They are not requests, authority, evidence
+of completed work or automatic execution instructions. Replace their values
+with actually authorized source provenance and observed outcomes in consumer
+records; do not ship private data back into this package. [[file:feedback.org][Feedback scaffolding]]
+is optional and should be shortened/adapted to the source comment's language.
+
+The example data are synthetic. MIT scope follows [[file:../LICENSE][LICENSE]].

@@ -1,11 +1,10 @@
 # wb Test Protocols
 
-[English](#english) · [Deutsch](#deutsch) · [한국어](#한국어)
+[English](#english), [Deutsch](#deutsch), [한국어](#한국어)
 
 Part of **Workbench (`wb`)**, directed by project author **Gunwoo Park**.
-Package: `wb-test-protocols` **0.1.0**. **AI-generated text**, OpenAI Codex,
-2026-11-13; exact model variant unverified. Translations are manually maintained
-AI-authored views of this introduction; the named Org references own procedure.
+Package: `wb-test-protocols` **0.1.0**. The translations are maintained manually.
+The named Org references own the procedure.
 
 ## English
 
@@ -38,6 +37,14 @@ After source review, from the package directory, inspect the deliberately
 
 ```sh
 python3 scripts/check_evidence.py --root . --manifest assets/evidence.example.json
+```
+
+Use the [practical-example protocol](references/practical-examples.org) to prepare
+hands-on cases and blank outcome forms. The standard-library renderer reads
+a manifest and prints a Markdown worksheet with explicit boundaries and criteria.
+
+```sh
+python3 scripts/make_practice_sheet.py --manifest assets/practice.example.json > practice-sheet.md
 ```
 
 Read [the evidence contract](references/evidence.org) before preparing actual
@@ -93,6 +100,14 @@ Beispielplan prüfen, ohne Tests auszuführen:
 python3 scripts/check_evidence.py --root . --manifest assets/evidence.example.json
 ```
 
+Das [Protokoll für Praxisbeispiele](references/practical-examples.org) beschreibt
+Übungsfälle und leere Ergebnisfelder. Das Werkzeug verwendet die Python-Standardbibliothek
+und gibt aus dem Manifest ein Markdown-Arbeitsblatt mit Grenzen und Prüfkriterien aus.
+
+```sh
+python3 scripts/make_practice_sheet.py --manifest assets/practice.example.json > practice-sheet.md
+```
+
 Vor echten Aufzeichnungen den [Nachweisvertrag](references/evidence.org) lesen.
 [Plan](assets/test-plan.org) und [Inspektionsvorlage](assets/inspection-record.org)
 halten Verbraucheraufzeichnungen außerhalb des Pakets. Die Methode ist unabhängig
@@ -116,7 +131,7 @@ Paket- oder Nachweisvorbereitung bewirkt keine Veröffentlichung.
 
 독립적으로 관찰할 수 있는 동작 계약(behavior contract)을 기준으로 테스트를
 설계하고, 그럴듯한 결함으로 약한 판정 기준(oracle)을 반박하며, 검증 주장을
-정확한 소스·실행 사본·로그와 연결합니다. 테스트 개수는 목록 정보이며 품질
+정확한 소스, 실행 사본, 로그와 연결합니다. 테스트 개수는 목록 정보이며 품질
 지표가 아닙니다.
 
 [스킬 진입 문서](skills/test-protocols/SKILL.md)는
@@ -127,10 +142,10 @@ Paket- oder Nachweisvorbereitung bewirkt keine Veröffentlichung.
 거부 계약을 증명하는 오류와 금지된 부작용의 부재는 함께 검사할 수 있습니다.
 
 선택적 표준 라이브러리 [검사 도구](scripts/check_evidence.py)는 선언된 구조,
-참조·파일 해시·근거 범위의 일치만 검사합니다. `CONSISTENT`는 실제 실행의
+참조, 파일 해시, 근거 범위의 일치만 검사합니다. `CONSISTENT`는 실제 실행의
 진실성, 테스트 실효성, 배포 준비 완료나 사용자 승인을 뜻하지 않습니다.
-시험 구성(fixture)·네이티브 런타임 관찰(native)·모델 대화(model)·사용자 확인(user report)을
-구분하고 실패·미완료·건너뜀·미실행 결과를 보존합니다.
+시험 구성(fixture), 네이티브 런타임 관찰(native), 모델 대화(model), 사용자 확인(user report)을
+구분하고 실패, 미완료, 건너뜀, 미실행 결과를 보존합니다.
 
 검토된 네이티브 설치 후 사용 예시:
 
@@ -145,19 +160,34 @@ $wb-test-protocols:test-protocols 이번 변경의 동작 계약과 약한 판�
 python3 scripts/check_evidence.py --root . --manifest assets/evidence.example.json
 ```
 
+[실무 예시 프로토콜](references/practical-examples.org)은 직접 수행할 사례와
+결과 기록 양식을 만드는 절차를 안내합니다. Python 표준 라이브러리 도구가
+매니페스트를 읽어 수행 범위와 판정 기준이 담긴 Markdown 워크시트를 출력합니다.
+
+```sh
+python3 scripts/make_practice_sheet.py --manifest assets/practice.example.json > practice-sheet.md
+```
+
 실제 기록 전 [근거 형식](references/evidence.org)을 읽으세요.
-[계획](assets/test-plan.org)·[검사 기록](assets/inspection-record.org) 양식을
+[계획](assets/test-plan.org), [검사 기록](assets/inspection-record.org) 양식을
 이용하되 개별 프로젝트 기록은 패키지 밖에 둡니다. 방법은 테스트 프레임워크와
 독립적이며 선택적 검사 도구는 POSIX에서 추가 의존성 없는 Python 3.11+를 요구합니다.
-훅·자동 명령 실행·상시 감시·모델/네트워크 호출·설정 설치·업로드는 없습니다.
-[설치·제거](INSTALLATION.org)를 참고하세요. 소스 작성은 네이티브 설치와 다릅니다.
+훅, 자동 명령 실행, 상시 감시, 모델/네트워크 호출, 설정 설치, 업로드는 없습니다.
+[설치, 제거](INSTALLATION.org)를 참고하세요. 소스 작성은 네이티브 설치와 다릅니다.
 
 Org는 Emacs org-mode의 일반 텍스트이며 읽는 데 Emacs가 필요하지 않습니다.
 `* Heading`은 Markdown의 `# Heading`, `**`는 `##`에 대응하고
-`[[file:path][label]]`은 Org 링크입니다. 링크·예시는 자동으로 읽히거나 실행되지
+`[[file:path][label]]`은 Org 링크입니다. 링크, 예시는 자동으로 읽히거나 실행되지
 않습니다. 현재 검사는 Docker/Linux의 Python을 대상으로 하며 다른 환경은
 별도 근거가 필요합니다.
 
-AI가 돕는 검사 방법이며 안전·배포 인증은 아닙니다. 독립 패키지에는 프로젝트
-소유 코드·문서·스킬·양식을 위한 원문 [MIT 라이선스](LICENSE)가 포함되며
+AI가 돕는 검사 방법이며 안전, 배포 인증은 아닙니다. 독립 패키지에는 프로젝트
+소유 코드, 문서, 스킬, 양식을 위한 원문 [MIT 라이선스](LICENSE)가 포함되며
 제3자 권리는 유지됩니다. 패키지나 근거 준비가 원격 릴리스 발행을 뜻하지 않습니다.
+
+## Practical start
+
+Define a staged practice manifest with prerequisites, exact input, independent expected result and recovery. Render a blank worksheet.
+
+Run the selected approved case separately and retain the scope of the observed evidence.
+[Maintained protocol](references/practical-examples.org)

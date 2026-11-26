@@ -30,8 +30,3 @@
 - Separate installation/runtime state:
 - Missing checks, limitations and concrete next action:
 - Consumer-local recovery/evidence routes; no secret values or hidden reasoning:
-
-* Documentation provenance
-AI-generated text.
-Documentation revision model: OpenAI =gpt-6.1-sol= (Codex), 2026-11-12.
-Original generation model: not recorded per file before this revision.

@@ -70,9 +70,3 @@ into “safe”, a full dependency audit, or guaranteed prompt-injection resista
 This plugin itself supplies no scanner, hook, remote judge, model call,
 background watcher or external upload. A candidate integration adding those effects requires
 its own concrete reviewed installation scope.
-
----
-
-**AI-generated text**.  
-Documentation revision model: OpenAI **`gpt-6.1-sol`** (Codex), 2026-11-12.  
-Original generation model: not recorded per file before this revision.

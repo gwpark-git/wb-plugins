@@ -1,0 +1,487 @@
+#+title: Resource evidence and bounded dispatch — source contract
+#+language: en
+#+version: 0.2.2
+
+* Scope, support and authority
+This source extension is inert until explicitly configured/executed. It adds no
+service, dependency, database, host adapter, privilege or network flow. Reuse the
+existing run/task/step/check records and native/AgentProfiles lifecycle. No cache,
+draft, data, history or recovery deletion is provided. Linux process RSS, CPU time,
+process storage I/O and filesystem capacity use explicit owned process lifetimes
+and authorized filesystem roots. System MemAvailable is a separate Linux-visible
+scope and may exceed container limits. Browser heap, host compressed memory,
+process cache/swap and standalone cgroup memory remain unavailable with reasons.
+Configured owned regular-file logical/allocated growth is supported below; no
+physical/reclaimable or automatic process-causal attribution is inferred. No Linux fixture establishes macOS or Safari.
+Filesystem free-space changes cannot attribute another process's temporary files.
+
+* Configure and apply actual roles
+Use assets/config.resource.example.json as an explicit reviewed starting point.
+Replace example costs with measured task-specific estimates and rationale. Enable
+resources and map all four roles to explicit specialty names. init uses existing
+AgentProfiles create/status APIs; a resource-enabled master must exactly match the
+reviewed current template and resource contract. An old immutable master mismatch
+refuses initialization; it is never silently overwritten. Invoke uses the existing
+caller-bound immutable snapshot path. Default non-resource configuration preserves
+the old mismatch-reporting behavior. Source edits do not update installed packages,
+existing masters, snapshots, IDs, callers or active-learning locks.
+
+* Execute within an existing authorized run
+CLI: resource --run RUN --request REQUEST.json. Request must be a bounded regular
+single-link JSON file under the actual caller's existing run/scratch or assigned
+step/scratch. Only the actual Manager or active assigned specialist may call it.
+No arbitrary command is accepted. action observe requires target (exact identity
+from current run-owned process records) and settings. Exclusions and symlink routes
+are rejected before observation. PID/start ticks/boot ID/command hash must still
+match. Native liveness uses actual process identity; assignment ACTIVE is no proof.
+
+Actions workload and baseline validate request.value. action compare takes before,
+after and threshold. Optional task_id and check_id associate evidence with the
+existing task/check; assigned specialists cannot attach to another task. Records
+are create-only resource-TIME.json in existing scratch and referenced from the
+task. Observe-only evidence never changes acceptance flags. Existing check receipts
+in resource mode also link controller before/after observations; these are NOT
+child peak measurements. Use explicit bounded observation of an authorized live
+check child for that scope. Collection performs no signalling or file deletion.
+
+* Workload, baseline and comparison schemas
+workload schema is wb.active-development.workload.v1. Required identities:
+workload_id, revision, environment, configuration, start_state, ordered_operations,
+repeats, method, sampling, stabilization, functional_oracle, evidence, uncertainty.
+Sampling uses samples, interval_seconds, max_seconds, max_record_bytes and
+max_overhead_seconds. Hard ceilings are120samples/30seconds/512KiB/5seconds CPU-wall
+observation overhead; duration planning is checked before first measurement.
+Caller overhead uses monotonic elapsed measurement, including proc reads; it is
+not OS scheduler CPU accounting. record_bytes includes the JSON record itself.
+Sampled peaks may miss transients. Samples alone do not identify workload phases.
+
+baseline schema is wb.active-development.baseline.v1: workload plus metric, unit,
+scope, source, target, method, limitations and cycles. Each repeated cycle requires
+initial, peak, post, stabilization_seconds, functional_pass=true and evidence.
+Cycle values must be nonnegative finite numbers and peak >= initial/post. Caller
+must retain independently executed functional logs, phase timing and actual
+stabilization method: numeric summaries do not prove the workload was executed.
+Supported baseline metrics are RSS/CPU/process I/O/filesystem available bytes
+and manifest-qualified storage logical bytes;
+unknown observations cannot become zero baselines. Compare requires equal material
+workload identities except revision/evidence, equal metric/unit/scope/source/method,
+and threshold.minimum_fraction, max_retained_growth and nonempty justification.
+After baseline requires tradeoffs describing measured costs and preservation.
+Peak-reduction comparison supports RSS; storage uses the distinct growth contract below. Cumulative CPU/storage I/O
+counters and filesystem available bytes may be retained as baseline evidence but
+are refused by compare: raw counter offsets and available-capacity direction do
+not establish resource reduction. They need separately defined workload deltas.
+Result reports mean sampled RSS peak reduction and every cycle's retained delta; a
+functional failure or material mismatch refuses comparison. Useful caches are not
+presumed leaks. A comparison reports supplied evidence, not causal attribution.
+
+* Dispatch and recovery
+Native phases write resource-preflight.json before any Popen. Preflight measures
+current explicitly run-owned target and counts distinct live native process
+lifetimes, applies configured max_concurrency and per-role estimated memory/disk/
+time/observation costs. It uses fresh supported effective execution-limit memory
+and filesystem availability; Linux-visible host memory never substitutes. Unknown
+policy supports defer only. The source Linux cgroup-v2 adapter resolves an exact
+owned PID, unified membership, a single normalized cgroup2 mount rooted at / and
+at most32 exact ancestor levels. A different target mount view is unsupported.
+Every finite memory.max/current pair contributes max(0,max-current); overlapping
+levels are never summed. Missing leaf memory interfaces inherit only with positive
+disabled-controller/domain and parent subtree-control evidence. A genuine root
+requires memory-controller presence and root-only absence of cgroup.type and
+memory.max/current; hidden/ambiguous/unreadable roots remain unknown. Only this
+complete proof permits same-kernel MemAvailable to bound physical headroom.
+Uncapped max contributes no invented cap. The minimum physical/finite headroom is
+a non-atomic point estimate, never a reservation or a model-cost estimate.
+
+The proof retains per-source path/hash/time/bytes, target, mount/membership,
+classifications, completeness and reason. Reads use exact /proc/PID paths,
+no-follow/exclusion checks, bounded regular files, <=131072 aggregate read bytes,
+one-second read checks, a110000-byte proof envelope and the existing outer
+collection time/output/overhead ceilings. Membership/mount and target lifetime/
+command identity are rechecked after observation. Unsupported platforms, malformed
+values, stale/changed identities, symlinks or incomplete proof cannot dispatch.
+No caller-supplied memory cap or host namespace adapter is accepted. The existing
+native preflight also retains actual live native concurrency and filesystem checks.
+The receipt preserves reasons, cost, observation,
+next action and false acceptance. No unrelated process is terminated. Recover by
+obtaining a supported fresh observation or retaining a deferred noncritical task;
+do not fabricate availability or disable an established limit. Current source
+tests reach the sufficient branch before an inert Popen sentinel; no real model
+launch, native optimization cycle, installation or researcher acceptance follows.
+
+* Installation, verification and handoff
+Source-only readiness needs Development, CI and SAME independent QA with actual
+passing receipts and protected tests unchanged. Installation is parent-owned via
+the existing Installer and security intake; this document installs nothing. Keep
+implementation, integration, automated verification, workflow verification and
+researcher acceptance separate. A passing module test or updated four-role template
+cannot establish native Manager->QA->Dev->CI->SAMEQA optimization, persistent update
+or subsequent investigation. A separate parent-reviewed installation and bounded
+native cycle remain required. Handoff exact source hashes, tests/failures, unsupported
+adapters, live owned jobs and next action in existing records; shared Session Profile
+handoff belongs to the parent. No consumer application or project-wide inventory follows without its separate gate.
+
+* Storage operations in existing resource evidence (0.2.0 source)
+Public requests retain action=storage, operation=measure|delta|classify, and an
+existing task_id. Actual Manager/assigned specialist, request/check ownership,
+create-only resource receipts, append-only task links and acceptance_granted=false
+are unchanged. Other operations, including cleanup/delete/prune, are refused.
+No content reader, separate monitor/registry/database/service or platform adapter.
+
+Configure resources.storage.roots as 1..32 root IDs mapped to absolute directories
+inside the declared project; max_files (1..4096), max_depth (0..32) and max_seconds
+(.001..30) bound measurement. config_input captures actual initial root/filesystem
+identities; missing targets stay unknown. Roots must already exist: no mkdir,
+replacement directory, different-filesystem redirect or implicit mount. Explicit
+configured roots include .work/build/dist/dependency/Git artifacts when in scope;
+source inventory retains its existing SKIP behavior and never substitutes for
+storage measurement. Consumer exclusions and lexical external_references routes
+are checked before target probes, including default project/workspace exclusions.
+
+measure takes root_ids and returns kind=storage-measure, complete, roots,
+manifest/manifest_sha256 (SHA256 of ad_common.encoded(manifest)), metrics, timestamp,
+method, elapsed time and limitations. Every directory opens descriptor-relative
+with O_DIRECTORY/O_NOFOLLOW, including ancestors. Symlinks/exclusions/nonregular
+entries are explicitly omitted; there is no content access. Overlapping roots,
+hardlinks and bind/device-inode aliases are a single union, with bounded aliases.
+Unique st_size is storage_logical_bytes; st_blocks*512 is measured allocated
+regular-file blocks, including sparse/shared accounting limits. It is NOT physical,
+reclaimable or exclusive allocation. storage_physical_bytes and
+storage_reclaimable_bytes remain null+reason; no APFS/clone/snapshot/Docker/host
+inference. Root device/inode/filesystem_id are actual local identity, not a universal
+volume UUID. Nested other-device directories require an explicitly selected root;
+otherwise scope is incomplete. Missing/unreadable/depth/racy scope yields incomplete
+null totals; traversal/time/record ceilings refuse explicitly. No partial zero or
+improvement. This non-atomic metadata scan cannot exclude an unobserved later race.
+
+Public measure also records filesystem_capacity: one point per local device/
+filesystem_id, associated roots (id/path/inode) and observed_from_root. Its values
+are total_bytes, used_bytes, free_bytes, available_to_caller_bytes and
+reserved_or_unavailable_to_caller_bytes. raw records the same fstatvfs f_frsize/
+f_blocks/f_bfree/f_bavail point used for coherent arithmetic; timestamp, bytes,
+filesystem scope, source, method, supported and unavailable_reason are explicit.
+Unknown/malformed provider points have null values plus reason. Capacity provider
+failure does not replace accessible artifact metadata with zero. Same-volume
+roots are associated, never summed; distinct volumes stay separate. These dynamic
+non-atomic shared OS block statistics are separate from stable roots/initial
+filesystem identity, project artifact totals, physical/reclaimable space and task
+causation. There is no cross-root/global capacity aggregate or deletion estimate.
+
+Delta validates complete manifest pins, unique inode/path/alias coverage, totals
+and compatible roots/filesystem identity without probing supplied evidence paths.
+It reports new/expanded/shrunk/removed/replaced groups and signed deduplicated
+logical_delta_bytes. These observations perform no corresponding file operations.
+Optional attribution requires task_id/component/capability/workload_id/operation/
+evidence; absent evidence is unattributed. Association with supplied operation
+evidence is labelled separately from independently verified causation. Coincident
+timestamps, capacity deltas and raw I/O never establish cause or waste.
+
+classify takes value with path, project, component, purpose, authoritative_location,
+retention, reproduction, dependencies, consumers, cleanup_eligibility, authorization
+and recovery. Purpose uses authoritative/generated-research/development/
+runtime-environment/operational/backup-archive/unknown. Retention independently is
+KEEP/REBUILDABLE/TEMPORARY/UNCLASSIFIED. Supplied records are retained as evidence;
+effective_cleanup_eligibility and cleanup_authorized remain false. Unknown,
+generated, duplicate, a hash or TEMPORARY never establishes reproducibility or
+permission to discard useful caches, sources, history, data or recovery.
+
+For baseline metric=storage_logical_bytes, unit=bytes, scope=owned-artifacts,
+each cycle supplies storage_manifests.initial/post. Complete verified totals must
+match its numeric initial/post, and all root/filesystem scopes agree. Compare
+requires the existing workload/source/method/functional-pass/tradeoff/retention
+contracts and equal scopes before/after. Reduction uses mean max(0,post-initial)
+growth, not absolute size or peak. Zero before growth yields no fractional claim.
+Measurements remain versioned historical evidence at their as-of times, not fresh
+availability or cleanup permission. RSS behavior is unchanged.
+
+Optional per-role cost.storage has root_id, temporary_bytes, output_bytes,
+reserve_bytes and owned_growth_budget_bytes (nonnegative integer bytes).
+Temporary+output must fit owned budget; disk required is the maximum of existing
+disk_bytes aggregate estimate and temporary+output+reserve, avoiding counting the
+same declared aggregate twice. Fresh dispatch requires the exact configured root
+and filesystem identity, including its initial configured identity. Missing,
+unmounted/replaced or unknown targets defer before native launch. Fresh supported
+effective-memory, observation-age and owned-concurrency checks remain mandatory.
+Point statvfs availability is checked again, never a reservation or physical-gain
+claim. Disk observations for another directory cannot substitute even on the same
+filesystem. No cleanup or automatic output lifecycle executor exists.
+
+* Reversible quarantine and disposal evaluation
+This extends existing storage/lifecycle records. Its descriptive name is =data
+lifecycle management — reversible quarantine, reference tracking and disposal
+evaluation=. =QIV= (Quarantine Impact Validation) is a consumer-local shorthand,
+not an external standard or statistical uncertainty measure. The existing
+action=storage measure/delta/classify API is unchanged and supplies no cleanup
+executor. No global database, monitoring service, ML analysis or new trust boundary
+is introduced. Protocol requirements, implemented helper support, independent
+verification, native installation and actual application are separate claims.
+
+** Lifecycle states and authority
+=FIRST-STAGE QUARANTINE= (=1차격리=) retains verified, independently restorable
+lossless compressed information with a hot location/relationship index, while
+selected ordinary raw copies are retired under explicit scoped archive-only
+authority. Keep originals until complete archive/restore proof; no second raw
+hold is required in this mode. Never infer authority from scarce capacity,
+similarity, candidate status or an index entry. Current authoritative inputs,
+research, sources, useful caches and required recovery remain protected unless
+actual selected scope expressly covers an operation on them.
+
+First-stage archival/raw-retirement authority does NOT authorize later operational
+payload access. Default discovery is metadata-only: report quarantine state,
+location, provenance and suitable ACTIVE alternatives, revalidating their current
+identity/normal permissions. Reporting that state or linking a permitted active
+alternative needs no quarantine-release permission. Mark each alternative's
+equivalence scope as known-for-a-declared-contract, related-only or unknown;
+a relationship is not proof of byte, historical or scientific substitution.
+The lookup itself reads no ACTIVE payload to invent a hash or equivalence;
+unknown metadata stays unknown. Using an ACTIVE alternative is a separate action
+within its existing authority.
+Do not open/hash archive payloads, decompress, restore
+or use quarantined contents as an automatic lookup fallback. An important need
+justifies requesting specific permission; the agent cannot grant it to itself.
+
+Before operational read/decode/restore/use, retain distinct actual authority for
+the exact items, purpose/use and permitted operations, with source/authority pins
+and caller/workflow identity. An archive-policy receipt, claimed criticality or
+the caller's own request document is insufficient. Log the authorized operation
+and outcome; refuse missing/stale/mismatched scope without payload access. Such
+permission does not release all items or change first-stage state by implication.
+Internal integrity/roundtrip QA has separately recorded scope and origin; it is
+not operational reuse permission or evidence of user demand.
+
+=SECOND-STAGE QUARANTINE= (=2차격리=) removes material from the current working
+environment, retaining its external locator, versions, relationships and provenance,
+normally with a preserved archive elsewhere. This is a protocol state, not a
+relocation/external-storage/mount/backup/delete action authorized by this text.
+Before any later permanent information removal, verify original-containing complete
+historical snapshot(s) or retained recovery copies covering each exact item/version
+and demonstrate recovery. State the snapshot's agreed scope and uncovered periods:
+periodic snapshots can miss newly created or intervening versions. Hashes, indexes
+and tombstones cannot reconstruct lost contents. Missing original-containing
+coverage blocks the removal; otherwise future content analysis may be impossible.
+Do not claim complete snapshots exist without evidence, or manufacture huge
+duplicate captures under scarce capacity. Preserve existing backup procedures.
+
+** Bounded grouping and one shared hot catalogue
+Select only named, owned items with consumers/protected dependencies accounted for.
+Reuse existing component/relationship evidence. Group eligible small files by
+owner/category, task/workflow, time/recovery lineage, dependencies and likely
+co-access; do not build a global graph or complex ML system for packaging. Around
+20–100 useful units across a substantial collection is planning guidance;100–1000
+can be reasonable when units are sufficiently large. Neither range is a quota,
+minimum, universal cap or permission to combine unrelated owners/permissions.
+Balance actual bytes, file/index overhead, decompression CPU/I/O, restore scratch,
+permission scope and retrieval granularity. Avoid tiny per-document packs and a
+giant collection-wide monolith. A large coherent DB capture may itself be one
+unit; this is a cohort choice, not a universal one-file/one-archive policy.
+
+Use a bounded shared hot catalogue/manifest and compact handling/reference log,
+not an Org/JSON report beside every document or archive merely for tracking.
+Retain full original SHA256 -> all item IDs/old paths -> exact member/unit/archive
+path and archive SHA256, supported metadata, state, restoration route, ACTIVE
+alternatives and relationship/copy provenance. Equal hashes never collapse distinct
+history or ownership. Record unknown/stale relationships, unknown hashes, missing
+archives and collisions explicitly. Hash lookup reads metadata, not payload scans.
+
+An authorized member restore may decode its selected bounded containing unit;
+it must not open/hash/decode unrelated units. Co-packaging never authorizes exposing,
+materializing or operationally using unapproved co-members. Record necessary
+unit-level mechanical processing; if the adapter cannot enforce the authorized
+item/use boundary, refuse that operation or require a compatible layout/scope.
+
+** Ordered execution and evidence gates
+1. Plan selected items, exact source/filesystem identities, normal use, known
+   consumers and history-dependent uncertainty. Similar names/schemas or available
+   replacements do not prove equal historical value. The v1 reader remains limited to explicit regular single-link files. The v2
+   grouped adapter admits only explicitly complete historical-fixture directory
+   roots under its bounds; it never extends selection to sibling controls or
+   silently omits links/Git/unsupported metadata. No symlink changes or typed-data
+   placeholders follow.
+2. Use fresh existing effective-memory, configured-filesystem and concurrency
+   preflight. Budget a conservative no-compression archive bound, verification/
+   restore scratch, catalogue/journal and reserve; avoid unnecessary full raw
+   staging copies. Record codec/preset and RAM/CPU/restore tradeoffs. High-ratio
+   lossless compression is preferred when those costs fit; capacity is not a
+   reservation, storage alert or promised physical gain.
+3. Pack privately with sources available. Verify every selected member's bytes,
+   full hashes, complete member set, supported metadata and actual plain-byte
+   restoration, plus representative find/restore usability. Streaming full-member
+   checks and bounded per-member scratch can avoid full simultaneous copies.
+   Retire only newly created verified QA scratch. Do not use application restore
+   routines that migrate sessions/schema as proof of exact byte restoration;
+   archive instructions remain inert.
+4. Journal the authorized archive-only transition. Immediately recheck source,
+   hash and archive pins; retire only exact selected raw names. Refuse changed
+   sources, links, collisions and foreign/unexpected filesystem identities.
+   Interruption must retain each complete byte stream in a verified archive plus
+   any unretired original. Recovery privately verifies bytes/metadata and publishes
+   with no overwrite of later current data. A partial/colliding transition is HOLD.
+5. Track references through actually covered metadata lookup/read interfaces and
+   named representative workflows. Record item/use, origin, workflow/caller/source,
+   operation/outcome and evidence. Separate operational demand, integrity QA,
+   bookkeeping, static links and unknown origin. Important need produces HOLD/
+   reassessment and a scoped permission request, never an automatic payload read. Ordinary
+   watchers do not establish coverage of all failed opens; uninstrumented readers
+   remain unknown.
+6. Compare successful before/after evidence for every named required workflow.
+   Idle duration alone proves no absence of need. Evaluation returns only HOLD
+   or PROVISIONAL_DISPOSAL_CANDIDATE with coverage/uncertainty; neither releases
+   first-stage access nor authorizes stage2/permanent deletion. Current archive-only
+   replacement preserves information and is not a generic prune/delete endpoint.
+
+** Existing roles and support boundary
+Manager selects material authorized work, controls packaging scope/budget and
+reassesses observed impact; when no meaningful target remains, record evidence
+and idle rather than fill a unit/task quota. Independent QA freezes the behavioral
+and preservation oracles, including no-payload default lookup, distinct access
+authority, full hash recall, selective restore, collisions and interruption.
+Development implements only the admitted subset. CI checks exact source integration;
+SAMEQA independently rechecks affected behavior. Preserve originals, failures,
+source pins and actual invocation/runtime records; no role/master/snapshot rewrite
+is implied. Model agreement is not runtime evidence.
+
+The retained historical v1 =storage_quarantine.py= reader and its source pins
+remain the recovery edition for its existing captures. The v1 single-file layout
+is unchanged. Source0.2.2 adds =scripts/storage_grouped.py= with explicit
+=wb.storage-grouped.manifest.v2= / =wb.storage-grouped.request.v2= routing; the v1
+reader does not accept grouped trees. The initial grouped adapter supports only
+owner-closed historical-fixture regular-file/directory trees, one or two complete
+roots per unit and at most4 named units per live group. It uses one sequential
+codec/Manager lock, not an OS-wide scheduler or a parallel-speed claim. Aggregate
+fresh RAM/archive/index/probe/restore/reserve admission remains mandatory; stricter
+budgets can defer. No next group is admitted while the current group is unresolved;
+HOLD never silently substitutes another unit or expands selection.
+
+Source0.2.5 changes reserved-component case matching in current operational
+path guards, without changing archive schemas or granting archive access. Pure
+exclusion-list metadata may name the reserved path without a filesystem probe;
+operational routes still refuse it. Preserve the exact historical reader bundle
+required by stored =helper_source_pins= / =source_pins= outside replaceable caches.
+Do not rewrite those records, force the current reader onto an older batch or
+read/restore payloads merely because an upgrade is available. Actual retained
+reader verification and any item/use permission remain consumer-owned evidence.
+
+Grouped metadata uses bounded member chunks/hash-location shards and one compact
+unit/root phase journal. Preserve full member/empty-directory sets, byte hashes,
+core mode/uid/gid/mtime and exact supplementary xattr values in PAX/member records.
+Supported xattrs are restored and checked; unsupported/unknown values or nonzero
+unsupported flags HOLD the affected unit. Birthtime observations remain information,
+not a promise of automatic recreation. Full plain-byte member materialization and
+reread precede source retirement. Retire only freshly verified private probes.
+
+A two-root unit is not globally atomic. Check full source/archive proofs, journal
+each private same-FS root detachment, then validate ALL detached roots before
+irreversible private retirement. Interruption is partial/HOLD, recoverable from
+verified archive plus surviving originals. Unexpected private data and any newly
+created old-path data survive. Only exact proved private entries may be retired;
+no recursive arbitrary cleanup or per-file archive rehash/log reread is allowed.
+
+Grouped operational =restore= requires a separate v2 exact member/use/destination
+approval, frozen manifest/input/unit hashes and actual approval-source provenance
+BEFORE payload access. The initial publication surface supports selected regular
+files into explicitly approved, already existing owned destination parents; whole
+root/directory publication is unsupported. Decode only selected containing units,
+materialize only approved members and publish with atomic no-overwrite semantics.
+Co-members may be mechanically streamed, never exposed. Metadata lookup joins
+recorded member metadata/state/relationships without opening payload. Integrity
+maintenance and evaluation are separate operations, never default discovery.
+Stage2 and automatic whole-snapshot production remain unimplemented.
+
+** Proportionate continuation and operational lessons
+A successful cohort is not umbrella optimization completion. Reassess remaining
+largest credible owner-closed families and specific HOLD reasons until marginal
+safe benefit no longer justifies implementation/independent QA/restore/performance
+cost. Do not impose a rigid GB/clock quota, endlessly clean small items or discard
+protected/useful data to fill a target. Keep task controls, failures, source pins,
+recovery and provenance HOT. Grouped members and unit/root phases reduce per-file
+archive/control amplification; actual counts, metadata overhead, RAM, temporary
+peak and read work must substantiate that claim at the admitted scale. Reuse
+unchanged durable successful evidence and guards rather than repeatedly reading
+payload. Report logical/raw-retired/archive/control/probe quantities separately
+from unknown physical/reclaimable space; source text and model agreement establish
+no independent acceptance or real-data benefit. Consumer evidence owns those gates.
+
+*** Operational refinements — post-execution documentation, 2026-11-23
+Classify the complete owned unit before adding filename heuristics. Cache bytes
+inside an ended isolated test fixture can be retained historical evidence; current
+shared/user/toolchain caches remain a separate preservation and performance concern.
+Qualify that exact owner boundary once instead of repeating a walk for each cache
+context name. Actual links, unknown consumers, unsupported metadata and source
+changes still HOLD the unit under the unchanged technical guards.
+
+Forecast the final serialized size and file count of controls as well as payload:
+shared catalogues, member/hash indexes, restoration proofs, journals and monitoring
+evidence all consume resources. Preserve one version-pinned reader edition. Prefer
+compact group references to retained canonical manifest/index/chunk records rather
+than duplicating complete unit metadata in every shared projection. A catalogue
+capacity refusal requires a settled checkpoint and a bounded record correction;
+do not raise guards, truncate history or replay verified payload merely to repair
+the projection. Check exact-once group/unit coverage, resolvable recovery references,
+metadata-only lookup and the forecast for ALL remaining admitted groups before
+continuing. Preserve original refusals and distinguish record repair from a product
+change or new archival permission.
+
+Admit an exact finite cohort once, then fresh-gate and settle each named batch of
+at most4 units. A planning partition is not a larger live batch. Small standalone
+capsules and large sparse fixtures may remain HOT when real retained overhead,
+allocated usage or recovery cost makes further transformation disproportionate.
+Compare complete case costs and the final observed workspace delta separately;
+unrelated growth and unmeasured physical reclamation remain explicit. Reuse unchanged
+executed evidence and record necessary corrections without another verification
+pipeline. These refinements change documentation, not the frozen executable edition
+or native installation.
+
+* Explicit fresh software progress start (source-only opt-in)
+Unrelated configurations retain default fixed expiry and all existing bounds.
+When the consumer has current explicit authority for finite software progress,
+add this exact input to the normal versioned config before init/start:
+#+begin_src json
+"execution_policy": {
+  "mode": "progress",
+  "authority": {
+    "path": "workspace-relative/current-authority.org",
+    "sha256": "EXACT_SHA256_OF_CURRENT_AUTHORITY_BYTES"
+  }
+}
+#+end_src
+The authority file must already exist under the workspace, outside exclusions,
+be bounded regular single-link bytes and match the supplied current hash. The
+integrator judges actual authority/scope; a hash/receipt does not grant it.
+Use ordinary init --config CONFIG then start --config CONFIG. Do not supply an
+old authority_receipt/run_id or hand-edit a managed config. No launch happens here
+merely from this recipe. Parent Profile confirmation and dependencies still gate.
+
+Start allocates the normal Manager invocation/run, writes its create-only
+scratch/initial-sources.json and progress-authority.json before worker launch,
+and binds exact normalized config hash/full config, run ID/directory, controller
+source pins, initial source snapshot and current authority path/hash. It creates
+no fictitious prior config backup or parallel registry. Receipt schema is
+wb.active-development.progress-start.v1. Its canonical path/hash and run identity
+are also recorded as run.json origin before launch. get_config checks that origin
+and canonical receipt presence independently of the mutable execution_policy
+selector: removal/fixed downgrade cannot turn the fresh run into a legacy fixed
+run. Missing/mismatched origin or missing/changed own receipt refuses. Genuinely
+fixed runs without a fresh origin/receipt and compatible existing recovery receipt
+validation remain supported. This consistency guard is not cryptographic or OS
+security against an owner rewriting all evidence. Changed config/run/source snapshot,
+controller bytes or current authority refuse; live source drift still uses normal
+admission/reconciliation. The reviewed existing-run progress-policy.v1 backup/
+source receipt validation is retained for compatible recoveries, not borrowed by
+fresh start. Existing task/resource/native/ownership/control/failure guards stay.
+
+Authorized progress removes elapsed run/native/check and remaining-time-only
+termination; duration/cost estimates are planning advisory. Silence is not proven
+stall. Finite tasks, output/observation bounds, actual failures, real resource
+limits and explicit Stop/Pause remain. Native receipts qualify one ordered
+thread.started→turn.started→turn.completed with actual exit/reap/final. Preserved
+preceding diagnostic errors have UNKNOWN cause and confer no verification; failed,
+duplicate, late, malformed or incomplete terminal events refuse. Existing recovery
+uses compatible qualification, without unrelated diagnostic/deferred-CI/recovery
+commands. No immutable role template/master/active snapshot changes are needed.
+
+Source tests exercise this genuine config_input/start route with disclosed inert
+helper/allocation/worker/native substitutions; they also check elapsed behavior,
+Stop/Pause/fixed compatibility and tamper refusal. They establish source behavior
+only. Independent CI/SAMEQA, parent-owned installation if required, and the actual
+four-role native storage investigation/correction/preservation/reassessment cycle
+remain separate required operational gates. No native acceptance is claimed here.

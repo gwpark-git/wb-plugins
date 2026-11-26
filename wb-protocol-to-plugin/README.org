@@ -30,8 +30,7 @@ expanded runtime-support claims still require their own scope and checks.
 
 License and copyright notice: [[file:LICENSE][LICENSE]].
 
-* Documentation provenance
-AI-generated text.
-Documentation revision: OpenAI Codex, 2026-11-12; exact revision model unverified.
-Previously recorded revision model: OpenAI =gpt-6.1-sol= (Codex).
-Original generation model: not recorded per file before this revision.
+* Practical start
+Choose one authorized procedure and identify the generic contract, evidence and consumer-side state. Prepare a standalone source candidate.
+Verify copyability, provenance and use boundaries. Keep private case records with the consumer.
+[[file:references/extraction.org][Maintained protocol]]

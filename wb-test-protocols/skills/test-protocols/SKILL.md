@@ -38,5 +38,3 @@ Its `CONSISTENT` result does not establish semantic correctness, factual truth o
 attestations, actual execution, release readiness or permission to publish.
 Report checked behaviors, evidence paths, a brief summary and material gaps.
 Test totals may be an inventory; they are never the completion argument.
-
-AI-generated text. OpenAI Codex, 2026-11-13; exact model variant unverified.

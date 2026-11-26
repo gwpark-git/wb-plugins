@@ -1,0 +1,49 @@
+#+title: Natural-language scientific plotting — interpretation and delivery
+#+date: 2026-11-15
+#+language: en
+
+* Start with the researcher's plotting intent
+The researcher can say “Read data/A.csv, plot time against pressure in my default style, save a 300 dpi PNG, and give me the Python code.” The Agent performs the interpretation and internal contract work. Never require the user to author JSON/YAML or approve a specification on every request. A short mapping summary is useful only when it helps resolve ambiguity or explain the delivered result.
+
+* Inspect current context and actual data
+Use the selected Agent Profile and relevant current source routes without loading unrelated history. Identify the authorized data/project root and output boundary. Respect consumer exclusions and read-only original sources before any inspection; do not follow protected source aliases. Use the I/O template's inspect_csv to examine real headers, shapes, missing/nonfinite/text content and available metadata. Filenames alone do not establish columns or physical meaning. Retain source values unchanged.
+
+Recover established variables, units, dataset conditions and style choices from the request/context. If a scientific mapping remains ambiguous, ask one focused question or record the affected unresolved step while continuing independent work. A presentation omission such as DPI can use the selected style's documented export fallback. A scientific omission such as whether an unnamed column is pressure cannot be invented. Do not repeat questions already answered by the data or current context.
+
+* Normalize internally, then validate
+Construct the actual PlotSpec interface described in the developer reference. Infer no unit conversions, nondimensionalization, smoothing, fitting, averaging, filtering, interpolation or uncertainty estimates. Such work is separate and initially unsupported by this generator; report it when requested rather than silently pretending to perform it. Use the common personal style and color/monochrome mode from wb_plot_styles and keep any requested appearance overrides narrow. Style definitions stay in templates and parsing stays in the I/O template.
+
+Validate all selected data and output contracts before writing code. Use exact column names and actual known units for labels; unknown units remain absent. Multi-dataset curves may have different samples and are plotted independently. Log axes require positive values and positive error-interval lower bounds. A failed later dataset must leave no generated code or figure. Input/output aliases, unsupported format/types, output escape routes and unapproved overwrite are refusals, not automatic adaptations.
+
+* Generate readable code, execute only when requested
+For code-only, write a portable Python script and explain dependencies and command; create no figure. Explicit missing-file deferral can be appropriate when the user only wants future code, but disclose that it was not tested against those data. For a figure request, generate and execute in an isolated authorized environment with a controlled output root and MPLCONFIGDIR. Check actual process status and requested outputs, then inspect representative appearance. Rendering/number checks do not establish the underlying scientific model or exact publication reproduction.
+
+The generated code should use direct Matplotlib APIs, script-relative project resolution plus --project-root when moved, clear English comments and explicit overwrite. It must rerun without this plugin, retaining only declared style/I/O/library dependencies. Use small examples before costly rendering; inherit existing resource/user-state authorization rather than inventing a new process.
+
+* Deliver and retain proportionately
+Normally deliver the requested script and figure with a concise explanation of variables/style/output, what ran and any material unresolved meaning or font differences. Do not create a new Application for a simple figure. For a requested repeatable workflow or regression, opt into internal specification persistence and retain the actual natural-language request → spec → template version → generated code → environment → figure linkage in consumer evidence. Existing citation/license review owns library/template rights; changed dependencies get an incremental delta, not an unrelated full audit.
+
+For researcher review comments, preserve their exact text and annotated original according to the existing feedback-to-execution protocol, reconcile the changed intent and rerun only affected checks. Save bounded Agent Profile outcome memory with evidence links. No public release, new hook, model service, global installation or external upload is authorized by this plotting procedure.
+
+* Source-unit and data review
+Apply Publication Support's source-unit procedure to the plotting adapter,
+the companion style and data template, scripts and settings. Put explanations
+with code and a maintained technical reference. Use official Matplotlib
+references for named dash tuples. Report unresolved variable or meaning
+questions separately from the delivered code and data. Preserve literal
+selected arrays and units evidence. Appearance settings cannot stand in for
+scientific validation.
+
+| Unit family in wb_scientific_plotting/__init__.py | Contract |
+|--------------------------------------------------+----------|
+| =Dataset=, =Panel=, =PlotSpec=, =_coerce=, =coerce_spec= | Build explicit typed selections and copy caller state. |
+| =_text=, =_positive=, =_literal_value= | Check field shape, finite appearance sizes and exportable plain literal types. |
+| =_path=, =_aliases=, =_destination_access= | Bound paths to the project, reject overlapping names and check writable ancestors before generation. |
+| =_columns=, =_check_values=, =validate_spec= | Validate all selected arrays, shape, error/log constraints, style and output settings. Defer missing inputs only at explicit code-only entry. |
+| =RUNTIME_HELPERS= and =_source= | Emit an independent Python script that repeats path, data and output checks in its own environment. Literal appearance choices and units remain visible in generated code. |
+| =generate_code=, =_write_text=, =write_code=, =execute_script= | Return printable code, stage verified files, persist the optional internal spec only when selected, and execute only under an explicit execution request. |
+
+The [[file:developer.org][developer reference]] remains the contract for explicit CSV column names,
+scales, units and internal specification fields. =tests/test_plotting.py=
+checks exact arrays, real outputs, portability and refusal cases. Test
+docstrings identify their corresponding oracles.

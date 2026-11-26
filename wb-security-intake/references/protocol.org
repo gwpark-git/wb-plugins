@@ -83,8 +83,3 @@ This protocol is a local logical/static review and adoption method. It does not
 enforce filesystem/network permissions, certify malware absence or completeness,
 or establish resistance to all adversarial inputs. Claim only the performed
 source/structural/runtime checks and their actual coverage.
-
-* Documentation provenance
-AI-generated text.
-Documentation revision model: OpenAI =gpt-6.1-sol= (Codex), 2026-11-12.
-Original generation model: not recorded per file before this revision.

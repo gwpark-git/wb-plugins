@@ -6,7 +6,7 @@ Single source of truth means one identified maintained owner for a particular
 claim/procedure and edition, not one file for an entire project and not one
 privileged extension. Record the entry document, authoritative source, scope,
 maintenance method and any derived/translated views. Prefer Org for internal
-protocols and records when the consumer chooses it. Preserve Markdown where
+protocols and records when the project owner chooses it. Preserve Markdown where
 the client contract or public reading surface requires it, such as SKILL.md,
 AGENTS.md or a deliberately maintained README.md. Other consumers may choose
 different formats; this procedure does not impose Workbench's preference.
@@ -84,7 +84,9 @@ sections; this need not create an additional Org master copy.
 For selected multilingual READMEs, map every source topic to each complete
 language edition, including common opening material and closing notices. Choose
 one source edition and identify manually maintained translations; they are not
-automatically generated or synchronized. After a source change, review all
+automatically generated or synchronized. Write the source prose and natural-language
+examples in the source edition's language. Supply localized examples in their
+labelled translations. After a source change, review all
 affected translations in the same update. Preserve meaning, warnings, conditions
 and examples without summary-only substitutes. Re-read the actual language
 editions; check command/identifier parity, links and the protocol's terminology
@@ -98,11 +100,28 @@ New source does not silently replace installed authority. Route current work
 to the selected installed version and perform a reviewed update when requested.
 Never rewrite old receipts or hashes to make historical evidence appear current.
 
+* Source comments and machine-readable data
+The [[file:documentation-system.org::#source-unit-documentation-review][source-unit review]]
+owns the coverage procedure. Maintain the code's local behavioral explanation
+at the implementation and the reader's reference at the owning document.
+Keep data contracts beside the data or reader. JSON Schema descriptions use
+the schema vocabulary. Strict runtime JSON, CSV and binary files use a
+companion keyed to actual fields and schemas when the format cannot carry
+comments. Preserve input values and provenance. A question for the
+researcher belongs in the consumer's separately routed review summary.
+
 * Maintenance and conflict check
+For application help, also read [[file:feature-help.org][feature help]] before the dependent work.
+Its three-layer contract distinguishes short code/layout guidance, a maintained
+documentation summary and detailed feature procedures/original-source routes.
+The detailed owner changes first; summary and code metadata are reconciled in
+the same update. Existing comprehensive guides retain their named concerns.
+
 Before changing a rule, identify its owner and any entry summaries, translations
 or derived outputs affected. Change the owner first, then reconcile those views
 within the same bounded change. Check paths/anchors, reading instructions,
-commands, model notices and affected version/provenance records. Reading only
+commands, provenance links and affected version/provenance records. Check source
+comments and exported metadata for duplicated generation disclosure. Reading only
 the Markdown entry does not complete an Org procedure review.
 
 When sources conflict, compare their declared concern, edition, owner and
@@ -110,9 +129,3 @@ current actual user decisions. An extension or timestamp alone does not decide
 authority. Report a material unresolved contradiction; do not silently merge
 incompatible rules or treat a historical prompt as current authorization.
 Record the actual read coverage, corrected duplication/drift and remaining gaps.
-
-* Documentation provenance
-AI-generated text.
-Documentation revision: OpenAI Codex, 2026-11-13; exact revision model unverified.
-Previously recorded revision model: OpenAI =gpt-6.1-sol= (Codex).
-Original generation model: gpt-6.1-sol.

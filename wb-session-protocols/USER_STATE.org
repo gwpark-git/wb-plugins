@@ -1,0 +1,25 @@
+#+title: Profile user-state and bounded internal-test discretion
+#+date: 2026-11-14
+#+language: en
+
+* Input and output
+=scripts/user_state.py= accepts explicit local JSON metadata for one confirmed Profile and an operator-supplied policy. Metadata contains =profile=, timezone-aware =last_input_utc=, optional =last_task_utc= and =explicit_break=. It reports a classification, evidence time, waiting interval, effective role cap and suggested action. It reads only the two explicitly selected files; it does not discover conversations, record keystrokes, poll, sleep, run a test or write state. A timestamp describes input recency, not observed human attention.
+
+* Classification and documented gap
+An explicit break takes precedence and selects =user-inactive= with wt=3600 seconds. Otherwise a task instruction within 300 seconds selects =user-ready= with wt=300. Other input within 1200 seconds selects =user-responsive= with wt=1200. At least 3600 seconds without input selects =user-inactive=. The unassigned 20–60 minute interval is explicitly =UNKNOWN= and conservatively uses the responsive waiting interval. Boundaries are inclusive at 5 and 20 minutes; exactly one hour is inactive. Future timestamps and a task timestamp later than the latest input are rejected.
+
+* Authority before duration
+Policy contains the same =profile=, positive =max_test_seconds=, =authorization.internal_tests=true= and a nonblank =authorization.evidence= locator to the actual current grant. Optional =roles= entries may only narrow the global cap with =max_seconds=. The policy is an operator attestation; the helper cannot authenticate consent or legal rights. Omit an authorization that has not actually been given. Publication, source protection, scientific model decisions, security approvals and native execution restrictions remain governed by their actual owners.
+
+Below wt an authorized internal test returns RUN; from wt to less than 2wt it returns NOTIFY_AND_RUN. At or above 2wt it returns ASK unless an actual, separately recorded bounded-long-test preapproval already exists; that preapproval permits notification and execution only below 4wt and within the effective cap. The helper never treats an elapsed wait as permission. A genuine missing approval remains ASK for every elapsed time. =unresolved_required_approval=true= explicitly preserves that pending condition. Re-evaluate when user input, task, resource estimate or scope changes; stop/skip requests take effect immediately through the orchestrator.
+
+The originating feedback offered both a 30-minute unattended individual-test ceiling and state-dependent longer allowances. The consumer chooses the narrower 1800-second cap until the researcher refines that conflict; the portable helper accepts the consumer’s recorded cap rather than silently installing a global rule. P-Profiler uses at most one temporary helper and a 300-second initial role budget. Roles such as P-Prompt, P-Audit, P-FEM and P-Physics do not gain permission to approve releases or choose missing science through their role name or inactivity.
+
+* Minimal invocation
+#+begin_src sh :eval never
+python3 scripts/user_state.py --metadata /path/to/input-metadata.json --policy /path/to/scoped-policy.json --expected-seconds 90 --role P-FEM
+#+end_src
+The result is decision support for an orchestrator, not enforcement or a native hook. The existing installed lifecycle remains unchanged until a separately reviewed update. Tests use virtual timestamps and check state precedence, threshold equality, finite duration, role narrowing and the invariant that waiting cannot supply required consent.
+
+* Agent Profile Parking adapter
+Before a genuine Session Profile Parking request, stop scheduling new profiling, checkpoint or finish its current task-owned helper/merge, save instance memory and account for actual jobs. An Agent Profile status does not prove native process termination. The Agent Profile package’s lifecycle adapter supplies its instance checklist; the installed Session lifecycle owns save/verify/park/closure. This source addition introduces no handler, trust entry, daemon or service.

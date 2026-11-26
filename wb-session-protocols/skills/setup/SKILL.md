@@ -90,10 +90,3 @@ copy private Profiles into the plugin or submit an automatic model prompt/new
 Conversation. Preserve confirmed Thread bindings and unknown/later-edited
 launchers for explicit integration. Report the completed installation yourself;
 do not transfer routine activation and terminal verification to the user.
-
----
-
-**AI-generated text**.  
-Documentation revision tool: OpenAI Codex; exact revision model unverified, 2026-11-13.
-Earlier recorded revision model: OpenAI **`gpt-6.1-sol`**.
-Original generation model: not recorded per file before this revision.

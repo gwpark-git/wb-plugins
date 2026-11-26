@@ -39,8 +39,7 @@ Source 0.2.3 removes a stale fixed package count from the collection setup
 instructions. Declarative staging and Session Protocols' active setup remain
 separate plans; no installer Python behavior or installed consumer changes follow.
 
-* Documentation provenance
-AI-generated text.
-Documentation revision tool: OpenAI Codex; exact revision model unverified, 2026-11-13.
-Earlier recorded revision model: OpenAI =gpt-6.1-sol=.
-Original generation model: not recorded per file before this revision.
+* Practical start
+Select the exact package edition and target environment. Match the install plan to the user's scope and inspect the supplied entry points.
+Verify native discovery and actual permitted use after installation.
+[[file:references/installation.org][Maintained protocol]]

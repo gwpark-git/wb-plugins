@@ -275,6 +275,4 @@ trust, metadata coverage and central-agent semantic application.
 - [[https://learn.chatgpt.com/docs/hooks#sessionend][SessionEnd advisory/closure limits]].
 - [[file:INSTALLATION.org][Current installation procedure and proposed extension boundary]].
 
-AI-generated text, OpenAI Codex, 2026-11-12. Exact revision model unverified.
-Original generation model is not recorded. This proposal is not an installed
-capability or evidence of a particular runtime model.
+This proposal records candidate work. Installation and runtime use require their own evidence.

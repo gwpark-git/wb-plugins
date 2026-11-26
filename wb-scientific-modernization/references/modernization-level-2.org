@@ -1,0 +1,93 @@
+#+title: Level 2 Modernization — Basic, architecture-preserving
+#+language: en
+
+[[file:protocol.org::#ai-generation-details][AI-generated text]]
+
+* Objective
+Make the internal implementation clearer and verifiable while retaining the
+fundamental architecture and scientific contract of the established Level 1.
+
+* Scope
+Retain the fundamental component responsibilities, data flow, entrypoints,
+update/order semantics and observable functionality. Modernize within those
+boundaries using clearer types and names, local decomposition, safer ownership
+and readable implementation. Map each affected function, branch or state update
+from the earlier source range to its replacement. Follow line-level functional
+effects where ordering or side effects matter; formatting or extraction may
+change line numbers. Record intentionally changed behavior separately.
+
+* Scientific and architectural constraints
+Keep fundamental component duties, data flow, normal entrypoints and
+observable state/ordering semantics. Separate useful local refactoring from
+changes to the physics, discretization, estimators, admitted regimes or
+fundamental architecture.
+
+* Prerequisites
+Confirm the named Verification Scope and applicable
+[[file:modernization-level-1.org::*Handoff contract][Level 1 handoff]]. Pin the original baseline and verified predecessor
+for the common claims. Retain any unreproduced historical evidence with its
+origin and identify missing prerequisites by component.
+
+* Modernization procedure
+Use local decomposition, clearer types/naming and explicit memory or state
+ownership as the affected code benefits. Follow affected callers and state
+updates. Keep a map from named earlier source ranges to replacement units,
+including intermediate values, side effects and operation ordering. Label
+intentional behavior changes separately.
+
+* Level-specific verification requirements
+** Unit Verification
+Explain what each affected function consumes, computes, mutates, returns or
+rejects; identify the ordering constraints, units, error handling and test that
+detects a changed effect. Write comments for scientific intent, invariant or
+non-obvious decision. Test both normal and meaningful active/error branches,
+with a retained regression and an independent analytical or constructed check
+when the changed function affects scientific outcomes. Preserve important
+caller, output and restart contracts in the supported scope.
+
+** Result Verification
+Keep the computation path under test as well as the final output. Reuse the
+Level 1 benchmarks and their acceptance thresholds wherever the numerical
+configuration matches. Select intermediate checks that can detect a change in
+update order, threshold branches or stopping behavior. Investigate any path
+change and classify its numerical impact before carrying the Level 2 result
+forward.
+
+Use both original and verified predecessor references for the common scope.
+Where valid, retain the same representative cases and criteria. Add the
+affected intermediate operations, residuals, branch histories, stopping and
+recording phases. The same observations may remain the final Result targets.
+
+** Physical Quantity Verification
+Carry forward applicable physical regression and independent validation.
+Extend checks where changes affect estimators, normalization, numerical
+accuracy, invariants or physical observables. The same quantities, references
+and domain can remain valid after a refactor. Test any new or changed
+scientific claim under its separately owned scope.
+
+* Required documentation
+Document operation correspondence, functions, units, state mutation, restart,
+error paths, caller/output contracts and order constraints at their source.
+Use the [[file:protocol.org::*Explain code at the unit of work][source documentation contract]] for all affected units and artifacts.
+
+* Handoff contract
+The handoff is the updated code, operation correspondence, focused code-level
+documentation and validation trace. Close unresolved differences explicitly
+before carrying a result forward into Level 3 Modernization.
+
+Deliver Level 1 applicable evidence, updated source, an operation and
+state/order map, added unit and path comparisons, physical consequences,
+criteria and limitations. Name the verified predecessor and which concrete
+operations, boundaries and evidence Level 3 may rely on.
+
+* Completion criteria
+Applicable Level 1 obligations remain supported. New local checks and
+intermediate path evidence cover the affected implementation. Unresolved
+differences affecting the selected claim remain visible as partial, failed
+or blocked requirements before a Level 3 handoff.
+
+* Limitations and unresolved issues
+Scope remains component-specific. A Level 2 case can retain the same
+physical quantities, domain and benchmark as Level 1. Changing numerical
+order demands evidence suited to its physical and result effects. A detailed
+comment or an unchanged final output alone does not cover state transitions.

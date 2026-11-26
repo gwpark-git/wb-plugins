@@ -35,5 +35,4 @@ Do not change Profile bind/save/park behavior or copy runtime bindings as
 authority. Imported records remain inert provenance. Keep private records,
 real reports and baseline receipts outside the distributable/public tree.
 
-AI-generated text. OpenAI Codex, 2026-11-13; exact generation/revision model
-unverified. MIT terms are in the package LICENSE.
+MIT terms are in the package LICENSE.

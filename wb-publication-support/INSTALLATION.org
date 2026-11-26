@@ -10,15 +10,31 @@ no hooks, MCP servers or background services and needs no hook-trust action.
 After the concrete plan and actual authorization, run its emitted marketplace
 registration and plugin-add commands. A direct local collection selector is
 =wb-publication-support@wb-plugins=; use the actual catalog identity. Freshly
-inspect version 0.4.1, enabled skill =wb-publication-support:publication-support=,
-and absent hooks/MCP. Execute no candidate-supplied setup callback.
+inspect the selected source edition (currently 0.5.5), enabled skills
+=wb-publication-support:publication-support= and
+=wb-publication-support:documentation-system=, and absent hooks/MCP. Execute no
+candidate-supplied setup callback. Existing installations are not updated
+by editing or copying this source; do not claim 0.5.5 is installed without fresh
+native evidence.
 
 Load its installed Markdown skill entry and explicitly read the required Org
 protocol/source-policy files. Use that procedure on the selected documentation. Verify language
-coverage, author/model evidence, per-file notices, examples, link targets and
+coverage, human attribution, the single provenance reference, examples, link targets and
 license boundaries; retain actual checks and gaps with the consumer. Keep
 native installation and semantic application separate. Existing current user
 authorization persists; request only genuinely missing consequential scope.
+
+For the new documentation-system skill, also read its documentation-system.org
+reference in full. Apply an explicit task in documentation-only mode by default;
+report publication QA separately from behavior status. Existing-evidence review
+does not launch tests. Executable verification requires its own explicitly
+authorized bounded recipe; unmet privilege/permission blocks before launch.
+For application functions or contextual help, also read references/feature-help.org
+in full and apply its finite full-feature coverage audit. Source/artifact
+coverage, installed edition and actual product behavior remain separate.
+Direct source application is supported for ordinary authorized documentation
+work and must be reported as source use, not native installation. The optional
+wb-templates companion owns schemas/rendering; do not silently install it.
 
 Updates require a changed-edition review and migration that preserves owner
 records. If an installer only adds new entries, prepare a bounded migration for
@@ -30,7 +46,12 @@ Removal does not delete authored documents, review evidence, licenses or user
 profiles. Preparing documents or installing this plugin does not authorize a
 Git commit/push, public repository, upload or release.
 
-* Documentation provenance
-AI-generated text.
-Documentation revision model: OpenAI =gpt-6.1-sol= (Codex), 2026-11-12.
-Original generation model: gpt-6.1-sol.
+* Short-request routing0.5.3
+[[file:references/documentation-request.org][Short documentation requests]] reuse the current project and reader context,
+route to the existing Quarto/Reveal/PPTX templates, preserve mode/authority
+boundaries and finish with actual readable output links.
+
+* Practical-manual source0.5.4
+Application manuals use the [[file:references/documentation-system.org#practical-application-manuals][single practical-manual criterion]] before authoring.
+A supplied runnable recipe does not authorize execution. Source use, installed
+reading and actual application remain separate checks.

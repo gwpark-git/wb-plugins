@@ -242,9 +242,3 @@ Do not infer that an inert staged restore removed an enabled native package.
 - [[https://developers.openai.com/codex/hooks][Official OpenAI hook event and trust documentation]].
 Native CLI/API details must be checked against the actual target version;
 documentation claims and observed behavior are separate evidence.
-
-* Documentation provenance
-AI-generated text.
-Documentation revision tool: OpenAI Codex; exact revision model unverified, 2026-11-13.
-Earlier recorded revision model: OpenAI =gpt-6.1-sol=.
-Original generation model: not recorded per file before this revision.

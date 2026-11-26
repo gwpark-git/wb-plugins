@@ -67,5 +67,4 @@ deleted or completed merely because a connection or Conversation ends.
 See [[file:INSTALLATION.org][installation and approval]], [[file:STARTUP_GUIDE.org][Connection-guide integration]] and
 [[file:STARTUP_FIX.org][historical Profile-recovery repair]].
 
-AI-generated documentation, OpenAI Codex, 2026-11-12. Exact revision model
-unverified. Terminology does not rename stored identities or historical evidence.
+Stored identities and historical evidence retain their names.

@@ -1,0 +1,23 @@
+{
+  "schema": "wb.documentation.requirements.v1",
+  "description": "INERT EXAMPLE ONLY; not a completed task, evidence or execution recipe.",
+  "requirements": [
+    {
+      "id": "R-EXAMPLE-1",
+      "text": "Example product returns its documented output for a selected permitted input.",
+      "source_version": "0.1.0-example",
+      "tests": [
+        {
+          "id": "T-EXAMPLE-1",
+          "trigger": "A permitted bounded input is selected. No command is supplied or executed by this example.",
+          "oracle": "Compare the actual result with the independently specified expected output.",
+          "result": {
+            "status": "not-evaluated",
+            "evidence": []
+          }
+        }
+      ],
+      "implementation": []
+    }
+  ]
+}

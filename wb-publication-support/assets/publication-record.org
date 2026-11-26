@@ -8,11 +8,12 @@ and an authorized publication action.
 Record parent-project identity, exact abbreviation/capitalization, selected namespace, package/skill selectors and
 any performed native identity migration with deliberately retained compatibility.
 
-* AI provenance
-Record generated/AI-assisted/human text boundaries, actual generation or revision
-model and its evidence, date, original per-file unknowns and visible notices.
-Keep model provenance separate from a human-review claim. Do not copy transcripts,
-credentials or hidden reasoning into public source.
+* Documentation provenance
+Record the entry link and the one central, generic disclosure that covers the
+selected documents. Keep human project direction and actual review evidence
+explicit. Keep generation credits out of bylines, covers, comments and metadata.
+If it is relevant and verified, record the authoring environment once in that
+reference as secondary metadata. Keep private records in the consumer.
 
 * License scope
 Record the owner's chosen license, root coverage, explicit subtree/per-file
@@ -52,9 +53,3 @@ documentation work can mark this optional mode not requested.
 State local preparation, review, installation, application and public publication
 independently. List unresolved issues and the bounded next action. A completed
 template does not supply user approval or demonstrate a public release.
-
-* Documentation provenance
-AI-generated text.
-Documentation revision: OpenAI Codex, 2026-11-13; exact revision model unverified.
-Previously recorded revision model: OpenAI =gpt-6.1-sol= (Codex).
-Original generation model: gpt-6.1-sol.

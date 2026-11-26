@@ -41,9 +41,3 @@ codex plugin remove wb-security-intake@wb-plugins
 Review records remain consumer-owned. Remove a shared marketplace only after
 checking its other plugins. Neither removal nor a security finding authorizes
 deleting owner records, modifying unrelated packages or transmitting reports.
-
-* Documentation provenance
-AI-generated text.
-Documentation revision: OpenAI Codex, 2026-11-12; exact revision model unverified.
-Previously recorded revision model: OpenAI =gpt-6.1-sol= (Codex).
-Original generation model: not recorded per file before this revision.

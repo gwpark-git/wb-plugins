@@ -1,0 +1,80 @@
+#+title: Agent Profile lifecycle and evidence-linked learning
+#+date: 2026-11-14
+#+language: en
+
+* Purpose and ownership
+An Agent Profile retains a specialized perspective and reviewed procedural experience across invocations. A Session Profile retains a researcher's work grouping across Conversations. Their lifecycle boundaries differ: Agent Profiles load when an agent is assigned and save when the assignment finishes; Session Profiles recover at Conversation activation and save/park on an actual lifecycle request. This package implements the former without replacing the latter.
+
+Names should explain the specialty briefly, such as =P-FEM=, =P-Physics=, =P-Prompt= and =P-Profiler=. The helper supports a single optional specialty suffix, such as =P-FEM-mesh=. A name confers neither professional credentials nor independent evidence. Existing consumer role cards may seed a master; they are not silently reinterpreted as earlier persisted invocations.
+
+* Store and authoritative machine state
+Choose an explicitly authorized consumer-owned directory outside this package. Pass every excluded root with =--excluded-root=; the helper rejects lexical exclusions before existence probes and refuses symlink routes. No context crawl is performed. The SQLite =index.sqlite3= is the authoritative master/version/instance/memory index. It uses short transactions, not a process-lifetime database lock. It is a local record store, not a distributed database or access-control boundary against someone who owns its files.
+
+Visible files are readable projections: =NAME/master/v000001.json=, =NAME/master/CURRENT.json= and =NAME/instances/000001/{snapshot,memory,STATE}.json=. Each master edition and invocation snapshot is immutable. Notes imported through the helper are retained in the index and projected into memory.json. Other instance work files are owned by that instance and are not automatically imported, merged or deleted. Do not hand-edit managed projections as a state change. =materialize= regenerates missing views from committed data; a divergent immutable view is reported and preserved for reconciliation. A process crash between commit and projection may leave views stale, so inspect machine status rather than trusting a leftover JSON view alone.
+
+* Fresh invocation and caller-bound continuation
+Initialize a store, create a master from a reviewed persona JSON object containing a nonblank =purpose=, then invoke it with a caller identity and bounded task. The returned ID is reserved transactionally before file projection; even projection failure never frees that ID. A different Thread or caller invokes a new instance. The instance snapshots the complete current master document, including persona, advisory lessons and edition, while its memory begins empty.
+
+The caller identity is an orchestrator provenance association. It prevents accidental cross-caller helper operations but is not a secret or cryptographic authentication. Record the real native agent handle with =--runtime-agent= when available. The helper does not verify that handle or observe runtime liveness. The orchestrator must maintain the actual association.
+
+Keep an instance =IDLE= when followup is likely; resume it without allocating a fresh ID or reloading an unrelated master. The original caller may also resume a =DONE= instance, including a logically archived one. This preserves its original snapshot and memory while increasing the completion generation, so later learning can distinguish new work from an already merged completion. New invoke always consumes a new monotonically increasing number. IDs are never recycled.
+
+* Lifecycle states and logical master lock
+=ACTIVE= means assigned work may add memory. =IDLE= retains context for followup. =PARKED= means work was checkpointed for lifecycle recovery. =DONE= means the current assignment finished and outcome memory was saved; the helper requires nonempty saved memory first. The master is reported =LOCKED= while any instance is not DONE and =READY= otherwise. Even an IDLE or PARKED instance blocks consolidation. A failed file projection can leave a committed ACTIVE instance requiring reconciliation; the index retains it and its number. No expired lease or timeout silently marks it done.
+
+=state= supports IDLE, DONE and PARKED; =resume= restores ACTIVE. Notes may only be added to ACTIVE instances, so a completed-memory receipt cannot change silently. Each note contains a body, evidence locators, generation and save time. Evidence locators are recorded references, not claims that this helper read or authenticated their targets. Keep notes small and focused; historical case files remain external links rather than default context.
+
+* All-done learning and archive
+A finite P-Profiler is an actual agent responsibility assigned by the orchestrator, not a daemon installed by this package. Use capacity when useful, but do not run empty polling or repeat reviews with no new completed memory. The consumer may permit one temporary helper and a narrow duration; inherit those role limits and the current user-state policy. The helper does not spawn, schedule or call models.
+
+Only when every instance for that master is DONE can =learning-input= return pending completion generations and exact memory hashes. The profiler reads the relevant outcomes and proposes the smallest reusable lessons. Conflicting evidence remains an unresolved finding or a narrowly scoped lesson, not majority agreement. Do not copy private requests, personal data or task-specific scientific results into a distributable persona example. A consumer's own private master may retain authorized local routes, but the package never contains them.
+
+The proposal has exactly =name=, =expected_version=, =instance_receipts=, =reviewed_by=, =review_basis= and =lessons=. Copy the first three from learning-input, omit its =memories= view and add the review fields. A lesson has =summary=, =action=, =scope=, nonempty =evidence= and nonempty =source_instances= of ={id,generation}=. An empty lessons list is valid when no experience generalizes. The reviewer field identifies the actual performed review; it never represents researcher approval.
+
+=consolidate= rechecks all-DONE, the current master edition and every pending completed-memory receipt inside one SQLite write transaction. Racing invoke/resume either precedes it and blocks its commit or follows the completed version change; stale candidates are refused. The new immutable master edition retains the original persona and appends reviewed advisory lessons with provenance. It cannot change execution permissions, model definitions, citation status or publication approval. Completing learning logically archives those completion generations. Their folders and memory remain available; no recursive deletion occurs. An original caller can resume the archived context and produce a later generation without reusing the ID as a fresh invocation.
+
+* Session Profile Parking and interruption
+Before the consumer's installed Session Profile Parking checks, account for every task-owned profiling/helper job. Stop it or finish a bounded checkpoint; record observed native status separately. Save relevant instance memory and mark unfinished instances PARKED with the original caller identity. Preserve the actual instance/runtime association, pending profiler candidates and any projection failure in the Session Profile handoff. Then use the installed Session Profile save, read-back, verification and park procedure. Do not render a closure notice merely because an Agent Profile task ended.
+
+The helper neither terminates a process nor proves it stopped. PARKED is a record state, not observed native process exit. Abrupt client termination cannot guarantee a semantic checkpoint; recovery must inspect actual jobs and the authoritative index. No Session Profile source, installed hook, trust store, shell initialization or service is changed by this package.
+
+* Specialist escalation and Supervisor context
+A bounded handoff for an already authorized assignment includes the complete
+allocated Agent Profile snapshot, the mandatory policies that apply, the
+permitted source routes and exclusions, and the result and acceptance checks.
+Give the specialist the context needed to do that work and record what they
+actually read. When the runtime exposes conversation inheritance, verify the
+effective setting and choose it explicitly. Prefer independent context for
+independent work. Record why a tightly coupled assignment needs inherited
+history. If the runtime cannot limit inheritance, proceed only if the inherited
+exposure is within scope, or handle the work sequentially. A short brief alone
+does not change native inheritance.
+
+A specialist escalates information that changes scientific interpretation or admissibility, an accepted behavioral contract, a shared interface, source protection, operation permission, significant execution cost or release readiness. Give the Supervisor the observed finding, named source/conditions, consequence, uncertainty and exact decision required. Routine implementation detail remains with its evidence owner. A role's specialization explains which judgments it can make; it grants no scientific, legal or researcher authority.
+
+The Supervisor reads these decision-bearing summaries and directly inspects consequential disputed evidence. It need not load every specialist's complete source history. Resolve a material objection with a bounded affected reply/check; retain unresolved disagreement instead of starting a repeated review loop. Keep human input, source exposure, executed results and AI interpretation distinct in both the instance memory and any proposed lesson.
+
+* Communication and finite Monitoring
+P-Communication explains a new or materially changed capability before the user-requested approval: reflected requirements, current readiness, practical usage, observed evidence, unmeasured benefit, limitations and exact planned effects. A passing local lifecycle test does not establish improved research judgment or lower human-review cost. For an annotated review, the consumer retains separately labeled replies in each comment's language; see the optional companion route in [[file:feedback-to-execution.org][the review integration]].
+
+A consumer may define P-Monitor for material task/review/completion events. It identifies observed repeated clarification, stale claims, resource ambiguity and missing authority, then proposes the smallest scoped correction with evidence. The orchestrator assigns this finite responsibility when useful, rather than creating a model call per message or a continuous watcher. Monitoring and profiling have different roles: the former judges current workflow friction; the latter consolidates completed persona lessons. Neither changes permissions or scientific assumptions.
+
+* Operational example
+The helper requires Python 3.11+ with SQLite and a POSIX filesystem. Commands below use a fictional explicitly selected store; create the persona/body/proposal inputs outside the package and review them before use.
+
+#+begin_src sh :eval never
+python3 scripts/agent_profiles.py --root /chosen/consumer/agent_profiles init
+python3 scripts/agent_profiles.py --root /chosen/consumer/agent_profiles create --name P-FEM --persona-file /chosen/consumer/persona.json
+python3 scripts/agent_profiles.py --root /chosen/consumer/agent_profiles invoke --name P-FEM --caller thread-a --task "Inspect the selected model specification"
+python3 scripts/agent_profiles.py --root /chosen/consumer/agent_profiles note --name P-FEM --id 1 --caller thread-a --body-file /chosen/consumer/outcome.org --evidence evidence/model-check.json
+python3 scripts/agent_profiles.py --root /chosen/consumer/agent_profiles state --name P-FEM --id 1 --caller thread-a --state DONE
+python3 scripts/agent_profiles.py --root /chosen/consumer/agent_profiles learning-input --name P-FEM
+python3 scripts/agent_profiles.py --root /chosen/consumer/agent_profiles consolidate --name P-FEM --proposal-file /chosen/consumer/reviewed-lessons.json
+#+end_src
+
+For a minimal persona input use ={"purpose":"Inspect numerical model evidence","limits":["No change to scientific model or execution authority"]}=. Documentation is not a request to execute those examples. Apply the consumer's actual read/write exclusions and permission boundaries.
+
+* Verification scope
+Behavioral tests exercise isolated memory, same-caller continuation, fresh cross-process IDs, all-done and stale-receipt gates, archived resume generations and excluded/no-create/symlink boundaries. A deliberate isolated all-done-gate mutation should fail the same premature-merge oracle. These are local helper tests; they do not establish model judgment, native agent scheduling, process liveness, legal rights or scientific correctness. A source catalog entry is not installation, and local helper use does not prove universal agent compliance.
+
+Project direction and generic licensing follow the package README and LICENSE.

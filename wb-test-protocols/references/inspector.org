@@ -64,5 +64,3 @@ Use [[file:../assets/inspection-record.org][the inspection record]] or a consume
 accepted/rejected changes with reasons and the exact revised scope. Stop when
 material objections are resolved or explicitly bounded; do not create standing
 agents, repeated whole-suite runs or mandatory model calls for ordinary edits.
-
-AI-generated text. OpenAI Codex, 2026-11-13; exact model variant unverified.

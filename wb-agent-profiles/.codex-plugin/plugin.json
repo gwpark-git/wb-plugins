@@ -1,0 +1,10 @@
+{
+  "name": "wb-agent-profiles",
+  "version": "0.1.2",
+  "description": "Reusable agent personas with isolated invocation memory, caller-bound resume and evidence-linked all-done learning.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "wb Agent Profiles",
+    "shortDescription": "Persistent personas and isolated, resumable agent instances."
+  }
+}

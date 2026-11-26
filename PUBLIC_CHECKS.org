@@ -1,0 +1,11 @@
+#+title: Package and documentation checks
+#+language: en
+
+The catalog lists 14 packages. Each package's portable and native
+manifests identify its version and available skills.
+
+The [[file:USAGE_GUIDE.html][browser guide]] explains the package workflows.
+Its [[file:SUMMARY.html][slides]] and [[file:SUMMARY.pdf][PDF]] introduce
+the same workflows. The package directories contain their applicable examples
+and checks. Use [[file:THIRD_PARTY_NOTICES.md][the third-party notices]] for
+dependency attribution and terms.

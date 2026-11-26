@@ -1,0 +1,15 @@
+{
+  "schema": "wb.user-request.capture.v1",
+  "source": {
+    "key": "synthetic-example-message-1",
+    "kind": "synthetic_user_message",
+    "role": "user",
+    "thread_id": "synthetic-thread",
+    "timestamp": null,
+    "order": 1,
+    "locator": "explicit caller-selected synthetic source"
+  },
+  "language": "en",
+  "historical": false,
+  "provenance_note": "INERT SYNTHETIC EXAMPLE, not a live source or authorization."
+}

@@ -39,6 +39,7 @@ def text_json(value):
     return json.dumps(value, ensure_ascii=False, indent=2) + "\n"
 
 
+# Check lexical exclusions and resolve named children without accepting a symlink route.
 def excluded_path(path, exclusions):
     return any(path == item or path.is_relative_to(item) for item in exclusions)
 
@@ -67,6 +68,7 @@ def safe_child(root, relative, exclusions=()):
     return target
 
 
+# Hash the declared package contents for the immutable inventory, keeping native installation metadata in that identity.
 def file_map(root, exclusions=()):
     result = {}
     for directory, dirs, files in os.walk(root, followlinks=False):
@@ -133,6 +135,7 @@ def inventory(source, exclusions=()):
             "skill_entrypoints": skills}
 
 
+# Collect the selected packages and reject an ambiguous portable or native install identity.
 def inventories(sources, exclusions=()):
     values = [inventory(source, exclusions) for source in sources]
     names = [x["name"] for x in values]
@@ -141,6 +144,7 @@ def inventories(sources, exclusions=()):
     return values
 
 
+# Require the supplied security review to cover the exact selected package and source pins.
 def audit_check(path, packages, exclusions=()):
     path = no_symlinks(path, exclusions)
     data = read_json(path)
@@ -175,6 +179,7 @@ def audit_check(path, packages, exclusions=()):
     return {"path": str(path), "sha256": sha(path.read_bytes()), "attestation": data}
 
 
+# Capture receiving bytes so a later write can reject intervening changes.
 def baseline(path, exclusions=()):
     path = no_symlinks(path, exclusions)
     value = path.read_bytes() if path.exists() else None
@@ -189,6 +194,7 @@ def ensure_baseline(path, expected, exclusions=()):
         raise ValueError(f"File changed since planning/staging: {path}")
 
 
+# Prepare the scope and receiving state for approval. Preparation does not perform the native installation.
 def plan(args):
     exclusions = normalize_exclusions(args.exclude)
     root = no_symlinks(args.workspace, exclusions)
@@ -270,6 +276,7 @@ def atomic(path, value):
             os.unlink(temporary)
 
 
+# Reconcile the approved plan, security evidence and receiving baseline before an explicit stage write.
 def stage(args):
     data = load_plan(args.plan)
     exclusions = normalize_exclusions(data["excluded_paths"])
@@ -335,6 +342,7 @@ def stage(args):
             "native_remove_commands": data["native_remove_commands"]}
 
 
+# Restore only receipt-owned files after explicit confirmation and baseline verification.
 def restore(args):
     if not args.confirm:
         raise ValueError("Explicit restoration confirmation required")

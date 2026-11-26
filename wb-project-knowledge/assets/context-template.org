@@ -35,5 +35,4 @@ Inspect actual organization, reconcile conflicts, receive/verify, review semanti
 edits, return actual receipt to source. Explain baseline/lineage and manual copy
 between isolated spaces. Imported Profile receipts remain inert.
 
-AI-generated template, not a completed migration report. OpenAI Codex,
-2026-11-13; exact generation/revision model unverified. MIT LICENSE applies.
+This template is for preparing a migration report. MIT LICENSE applies.

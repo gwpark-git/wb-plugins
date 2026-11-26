@@ -1,0 +1,10 @@
+{
+  "name": "wb-research-audit",
+  "version": "0.1.2",
+  "description": "Incremental scientific citation and operation-specific rights review using a shared evidence inventory.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "wb Research Audit",
+    "shortDescription": "Trace scientific attribution and rights without granting publication approval."
+  }
+}

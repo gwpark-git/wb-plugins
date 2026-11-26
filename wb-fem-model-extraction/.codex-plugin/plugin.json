@@ -1,0 +1,7 @@
+{
+  "name": "wb-fem-model-extraction",
+  "version": "0.1.0",
+  "description": "Recover provenance-aware solver-neutral FEM specifications and distinguish a model slice from solver and original-comparison evidence.",
+  "skills": "./skills/",
+  "interface": {"displayName": "wb FEM Model Extraction", "shortDescription": "Inspect supported exports and reconstruct only evidence-backed model parts."}
+}

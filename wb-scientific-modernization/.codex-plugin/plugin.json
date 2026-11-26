@@ -1,0 +1,10 @@
+{
+  "name": "wb-scientific-modernization",
+  "version": "0.2.0",
+  "description": "Preserve scientific contracts while modernizing code and models with selective validation and reusable template handoffs.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "wb Scientific Modernization",
+    "shortDescription": "Scientific contracts, selective validation and portable templates."
+  }
+}

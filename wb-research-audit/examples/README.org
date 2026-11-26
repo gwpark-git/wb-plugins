@@ -1,0 +1,7 @@
+#+title: Audit fixture — no real scientific or license claim
+#+language: en
+
+* Purpose
+The adjacent inventory uses this file as synthetic evidence. It demonstrates
+schema and operation handling only; its declarations establish no real license,
+citation, human approval or source ancestry. The generic package itself is MIT.

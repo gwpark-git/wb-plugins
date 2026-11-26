@@ -130,5 +130,4 @@ for archive writes, BYTES_VERIFIED for integrity only, and explicitly state
 semantic reconciliation/Profile activation status. Missing platform access is
 a limitation, not permission to claim simulation as real migration.
 
-AI-generated text. OpenAI Codex, 2026-11-13. Exact generation/revision model
-unverified; project-owned material is distributed under the package MIT LICENSE.
+The package MIT LICENSE applies to project-owned material.

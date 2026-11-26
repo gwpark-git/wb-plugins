@@ -1,6 +1,0 @@
-{
-  "wb-session-protocols/tests/test_startup_guide.py": "3a432620a84ae002d8a92917c6ce5282d39bce330a87c8a628ed2d9f872d2a77",
-  "wb-session-protocols/tests/test_parking_text.py": "1923dbc0e3fb5f57b3fb1ada3e51c4193e25c4731b09c01d824253774cf6a946",
-  "wb-session-protocols/scripts/launch_codex.py": "b2a83a746b044d1c1959e5d650ed9e68fbf6e6fca4199adb776e05ea28d82af3",
-  "wb-session-protocols/scripts/parking_text.py": "8f8bf9977551ea07b7cf56808e85a8198f5987ae49f2a4b7c4d80b126ec3c7bb"
-}

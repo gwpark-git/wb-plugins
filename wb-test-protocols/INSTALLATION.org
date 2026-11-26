@@ -42,5 +42,3 @@ registration through the consumer's supported native workflow when applicable;
 do not delete test results, Profile records or later user changes. Removing a
 source directory alone does not prove native removal. No production configuration
 restore is needed from the checker itself because it does not change it.
-
-AI-generated text. OpenAI Codex, 2026-11-13; exact model variant unverified.

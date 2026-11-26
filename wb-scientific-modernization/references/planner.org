@@ -1,0 +1,75 @@
+#+title: Scientific modernization — optional planner contract
+#+language: en
+
+[[file:protocol.org::#ai-generation-details][AI-generated text]]
+
+* Planner code and data
+The optional planner uses Python 3.11+ and the standard library. It prepares a
+selective local plan or compares declared evidence identities. It never
+executes the model, establishes scientific validity or approves a scientific
+change or publication. The [[file:verification.org][verification contract]]
+defines the reusable requirements. Use the
+[[file:../assets/code-modernization-evaluation.org][worksheet]] to record scope,
+acceptance decisions and evidence from their respective owners.
+
+| Code unit in scripts/modernization.py | Contract |
+|---------------------------------------+----------|
+| =digest= | Hash the selected regular file to a SHA-256 string. |
+| =output_path= | Compare lexical exclusions first and refuse a symlink path segment. |
+| =plan= and its exclusion test | Check required request fields, allowed change categories and selected validation rows, pin explicit file bytes and flag a scientific change needing a decision. |
+| =reuse= | Compare nonempty dependencies, environment and oracle with a previous PASS; list changed or missing identity groups. |
+| =main= | Read caller-selected JSON, check required fields and source/output boundaries, write a new plan and report refusal as exit code 2. |
+
+=assets/request.example.json= supplies the objective, =source_root= and
+explicit =source_files= plus =protected_roots= and =excluded_roots=.
+=behavior_to_preserve= describes the invariant, =template= names the intended
+destination and =change_categories= selects from documented categories.
+=environment= and =prior_evidence= describe the declared work environment and
+recorded evidence. =validation= holds unique =id= rows with =verifies=
+and =does_not_verify=. An optional =scientific_decision= identifies a
+deliberate change to the model. The text fixture =assets/demo_model.txt=
+names a small relation and says to preserve its units and domain. The
+fixture supplies no actual unit or domain definition. A generated plan pins
+its selected inputs. A reuse receipt carries =dependencies=,
+=environment=, =oracle= and =outcome=.
+
+=tests/test_modernization.py= records oracle intent beside each test. The checks cover source and output refusal, authority
+and evidence scope, and creating a fresh plan. The recorded assurances
+concern the planner rather than the scientific model.
+
+* Optional worksheet links in a plan
+The format remains =wb.modernization.plan.v1=. The planner checks that the
+selected validation list has unique IDs and a nonempty =verifies= and
+=does_not_verify= in each row. It copies the complete row to
+=selected_validation=. Optionally carry the worksheet's identifiers and
+descriptive metadata through a row. The current planner does not interpret or
+validate extra fields, approval, physical references, scope or criteria.
+
+#+begin_example
+{
+  "id": "BD-Q2",
+  "verifies": "Named independent MSD comparison",
+  "does_not_verify": "Other regimes or coupled behavior",
+  "scope_id": "BD-EQ",
+  "level": 1,
+  "verification_type": "Physical Quantity",
+  "reference": "Researcher-selected independent benchmark for the named regime",
+  "acceptance": "Worksheet criterion for BD-Q2"
+}
+#+end_example
+
+The shipped request remains a documentation-only example and selects the
+actual comment-accuracy check. An ordinary documentation correction can retain
+existing numerical evidence if its dependencies and scope remain applicable.
+
+* Declared reuse, path protection and limits
+=check-reuse= compares nonempty =dependencies=, =environment= and =oracle=
+against the earlier receipt and requires earlier =outcome=PASS=. The user or
+reviewer still checks scope, reference applicability, reuse authority and
+material dependencies. An exact mechanical match is an input to that review.
+
+The planner rejects a lexical output name under configured =excluded_roots=
+before probing or creating that output. It refuses symbolic links in the output
+path before following them. Use a direct output outside the source and named
+protected roots, and a new filename to preserve older evidence. This describes
+the planner's checks, with ordinary filesystem race and isolation limits.

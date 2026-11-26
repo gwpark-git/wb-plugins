@@ -38,6 +38,7 @@ def local_path(root, value):
     return local(root, value, workspace_config(root), exists=True)
 
 
+# Require a saved and checked parking receipt from the selected workspace before rendering its completion notice.
 def checked_receipt(root, path):
     data = json.loads(path.read_text(encoding="utf-8"))
     if data.get("schema") != "agent-plugins.session-parking.v1":
@@ -91,6 +92,7 @@ def wrap(text, font, width):
     return lines
 
 
+# Compose an optional image using local fonts and the same verified notice content.
 def render(output, record, profile, preview, entries):
     from PIL import Image, ImageDraw, ImageFont
     text = {code: dict(entry) for code, entry in entries.items()}

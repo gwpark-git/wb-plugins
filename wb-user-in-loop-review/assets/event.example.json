@@ -1,0 +1,14 @@
+{
+  "schema": "wb.user-request.event-input.v1",
+  "actor": "synthetic-reviewer",
+  "status": "queued",
+  "treatment": "INERT EXAMPLE: plan a bounded documentation check; no work has run.",
+  "outcome": "",
+  "incomplete_reason": null,
+  "evidence": [],
+  "response": {"language": "en", "text": "Received as the next planned check; it has not started."},
+  "notification": {"delivered": false, "locator": null},
+  "queue_order": 1,
+  "depends_on": [],
+  "verification_scope": null
+}

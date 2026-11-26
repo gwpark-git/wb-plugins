@@ -1,0 +1,172 @@
+#+title: Scientific modernization — verification scope, references and evidence
+#+language: en
+
+[[file:protocol.org::#ai-generation-details][AI-generated text]]
+
+* User-defined Verification Scope
+:PROPERTIES:
+:CUSTOM_ID: verification-scope
+:END:
+A Modernization Level sets the intended engineering change. A Verification
+Scope states the scientific claims and conditions to be checked. Verification
+Evidence establishes the outcome for named requirements under those conditions.
+Keep all three records distinct and link them by stable IDs. Changing the level
+can deepen the checks at an unchanged scientific scope. Expanding a regime,
+model or claim requires its own scope decision even at the same level.
+
+| Scope element | Record |
+|---------------+--------|
+| Identity and authority | Scope ID and edition, researcher direction or source, intended use and acceptance owner |
+| Baseline | Original source and executable/import, preserved capability and applicable verified predecessor |
+| Component and function | Component, interface, operations, entrypoint and workflow under test |
+| Physical model and domain | Equations, assumptions, material, conditions, interactions and regimes |
+| Parameter and numerical domain | Parameter ranges, initial/boundary conditions, discretization, solver/tolerances, precision, hardware or backend, stochastic conditions where relevant |
+| Verification targets | Named Unit, Result, Physical Quantity and applicable Composition requirements |
+| References | Legacy, verified predecessor and independent sources with editions and provenance |
+| Acceptance | Prespecified tolerance by observable, uncertainty, sampling, convergence, invariants or exact discrete decisions as applicable |
+| Exclusions and limits | Unsupported regimes or claims, unresolved settings and effect on use |
+| Level and evidence links | Intended level, predecessor handoffs and requirement IDs to evaluate |
+
+Use a compact row or a short Org record when sufficient. A researcher can
+specify this in an existing request, decision record or study contract. Reuse
+that authority without a second approval. Infer candidate scope from code,
+publications and earlier evidence only as a proposal. Escalate a material
+uncertainty or discrepancy that would change scientific acceptance. A changed
+target, parameter domain, exclusion, reference or threshold needs an explicit
+scientific rationale and the researcher's decision when it affects the stated
+claim. Retain the original criterion, comparison and failing evidence. Never
+drop required independent validation or relax tolerances after seeing results
+merely to pass. Increment the scope edition when the contract changes and
+identify which prior rows still apply.
+
+* Targets and reference roles
+:PROPERTIES:
+:CUSTOM_ID: verification-types
+:END:
+| Type | Claim it checks | Typical targets |
+|------+----------------+-----------------|
+| Unit Verification | A meaningful calculation unit or interface obeys its contract. | Force, mathematical operation, numerical kernel, state/integration step, boundary, estimator, transform, I/O, interpolation or conversion |
+| Result Verification | The selected execution reproduces agreed results against a named comparison. | Intermediate/final numerical output, trajectory, state, residual, convergence, stopping, recorded data or discrete decision |
+| Physical Quantity Verification | A quantity and its physical meaning are preserved or satisfy the stated scientific contract. | Diffusion, MSD, stress, viscosity, pressure, permeability, RDF, flux, energy, balances or invariants |
+| Composition | An actual producer, exchange contract and consumer work together under the claimed conditions. | Equivalent exchange, controlled downstream response and boundary/failure behavior |
+
+A Unit can span multiple functions. Check input/output semantics, units and
+normalization, mathematical relation, precision, state mutation, side effects,
+dependencies, ordering and relevant active/error branches. An execution
+smoke test only checks execution. At Level 2 extend these checks to the affected
+internal operations and state transitions.
+
+Result Verification names the reference and matches effective input, defaults,
+initial and boundary conditions, discretization, numerical precision, compiler
+and library versions, floating-point policy, backend and sampling where
+relevant. Record residual, units, matched counts and output precision. Follow
+the [[file:modernization-level-1.org::#paired-benchmark][paired benchmark and divergence procedure]]
+if the results differ, then extend the trace as required by the selected level.
+
+Physical Quantity Verification has two reference roles:
+
+- *Physical Quantity Regression* compares the same observable, estimator,
+  units and physical/numerical conditions against the original or verified
+  predecessor. It checks preservation of the earlier result.
+- *Independent Physical Validation* compares with a scientific reference
+  independent of that legacy implementation, such as an analytical solution,
+  theory, a physical limit or invariant, a manufactured solution, an
+  independently implemented calculation, experiment or published benchmark.
+  Confirm applicability to the named quantity and domain. A manufactured
+  solution can support a numerical contract within its scope. Evidence for a
+  physical claim needs an oracle that addresses that claim.
+
+Classify the target separately from the reference. A legacy diffusion
+coefficient comparison is Physical Quantity Regression. An analytical
+force relation can be an independent Unit oracle. One execution can satisfy
+several requirements if each target, reference, criterion and supported claim
+is mapped. Legacy agreement alone does not establish independent validation.
+
+* References, history and evidence reuse
+:PROPERTIES:
+:CUSTOM_ID: evidence-identity
+:END:
+Identify the original scientific source, original executable or retained
+verified output, verified Level 1 and Level 2 editions as applicable, current
+candidate and independent references. Original comparisons expose accumulated
+drift; predecessor comparisons isolate the current step. Preserve both links
+for the common contract at higher levels. One matched case can carry both,
+and previously established evidence can satisfy either obligation when
+applicability is demonstrated. A predecessor comparison alone establishes only
+its documented comparison; show the support for the original-baseline claim.
+
+Where the original code was checked against a paper, preserve that relationship
+as scientific evidence for the original cases. An additional untested regime
+or changed scientific claim needs its own physical validation. Preserve
+distinct reference identities and acceptance measures.
+
+Record the source and what was actually done. Use distinct origins such as
+researcher-reported historical, independently inspected historical, reproduced
+in the declared conditions or newly observed. A successful replay can create
+new evidence while preserving its historical source. Missing archived flags,
+inputs or commands limit replay and do not erase researcher-reported validation.
+Historical evidence supports the named comparison and circumstances it records.
+
+Reuse prior PASS evidence only when it supports the same requirement, claim,
+scope and applicable dependencies. Check source/build/implementation and
+reference identities, effective inputs, oracle/test identity, environment,
+scientific regime, criteria and the actual PASS record. Record a justification
+for a claim-level identity that remains valid across a wider source revision.
+A comment change can leave a numerical dependency unchanged; an identical
+source digest cannot transfer a claim to a different regime. A changed or
+unverified dependency invalidates reuse for affected requirements. Pin the
+old evidence and record targeted rechecks; keep the original oracle frozen.
+Mark reuse as evidence origin/disposition, with the original origin and result
+linked. Reuse does not create a new execution or a new scientific PASS.
+
+The [[file:../assets/code-modernization-evaluation.org][worksheet]] records
+scope coverage and links to the original test results. Keep execution status as
+reported by Test Protocols (=PASS=, =FAIL=, =ERROR=, =TIMEOUT=, =INCOMPLETE=,
+=NOT_RUN=, =SKIP=). The worksheet uses the following scientific disposition
+labels without changing upstream run statuses:
+
+| Disposition | Meaning for a scoped requirement |
+|-------------+----------------------------------|
+| =PASS= / =FAIL= | Observable and criterion were checked and met / not met. |
+| =NOT_RUN= | Check has no execution evidence. |
+| =PARTIAL= | Some coverage exists; name the missing part. Preserve any linked =INCOMPLETE= run as recorded. |
+| =BLOCKED= | A necessary source, environment, decision or prerequisite is missing. |
+| =NOT_APPLICABLE= | Requirement does not apply in this scope; give the reason. Link =SKIP= if applicable. |
+| =INVALIDATED= | Material evidence no longer supports the requirement. Preserve the old result and state the affected dependency. |
+
+One execution may support multiple rows and one row may require several
+independent checks. Record the exact command, cwd, environment, logs and source
+pins once at their evidence owner. Test Protocols supplies oracle, behavior and
+defect-detection methods. This document defines the scientific claim boundary.
+
+* Stochastic calculations
+:PROPERTIES:
+:CUSTOM_ID: stochastic-calculations
+:END:
+Use pathwise replay when the random stream, draw order and update semantics
+match and pathwise preservation is part of the claim. A shared seed alone
+establishes only the seed identity. When pathwise comparison is unavailable
+or the path intentionally changes, check the stochastic rules and relevant
+observable distributions or ensemble statistics against a suitable reference.
+Specify the observables, sampling design, uncertainty and acceptance criteria
+before comparing.
+
+* Verification claims in publication material
+:PROPERTIES:
+:CUSTOM_ID: publication-evidence-scope
+:END:
+For each reported component, identify the named baseline, capability, checked
+cases and applicable evidence. Carry a result forward only for the behavior
+and source, input, oracle and environment identities supported by the evidence.
+State which capabilities were preserved and tested, which are under development
+and which await scientific validation. An inherited solver check provides no
+evidence for new physics, a new coupling or a separate analysis workflow.
+For a partial language port, name the ported numerical operation and the
+continued role of the original-language driver. Report each implementation's
+coverage and the scope of the comparison.
+
+For post-processing, report estimator formulas, normalizations, inputs and
+any unit or reconstruction checks separately from end-to-end scientific
+validation. A verified producer–consumer test at Level 3 establishes the
+observed exchange and its contract. Scientific validity of the exchanged
+quantity and the cross-scale mapping require their own evidence.

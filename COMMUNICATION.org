@@ -9,8 +9,8 @@ the user and what remains uncertain. This collection-owned protocol covers
 ongoing work communication; [[file:wb-publication-support/references/multi-perspective-review.org][Publication Support's user/reader review]] remains
 the procedure for its separate publication-review concern.
 
-Communication is an always-assigned responsibility. The integrating agent owns
-it by default, including during delegated work. When the task and current
+Day-to-day communication is an always-assigned responsibility. The integrating
+agent owns it by default, including during delegated work. When the task and current
 authorization warrant a separate Communication Agent, give it the user request,
 verified changes, material limits and a bounded review task; the integrator
 still owns the accuracy of the delivered answer. A role does not require a new
@@ -21,8 +21,87 @@ and the collection README route to it. Consumers explicitly bind the applicable
 procedure in their recognized instructions. Source documentation alone does not
 install a skill, change existing installations or guarantee client compliance.
 
+* User-facing documentation oversight
+:PROPERTIES:
+:CUSTOM_ID: documentation-oversight
+:END:
+The Communication Agent oversees the user-facing documentation. Confirm the
+reader, language, level of detail and delivery formats. Make sure the full
+procedure and summary are discoverable, that the work provenance identifies
+the actual role holder, and that verified behavior and remaining limits are
+clear. Carry reader feedback into the affected documentation and check the
+handoff against the original request. Review the visible hierarchy of version,
+date and credits using Publication Support's
+[[file:wb-publication-support/references/publication-navigation.org::#edition-and-credit-placement][edition and credit placement rules]].
+
+For Workbench documentation, route the task through the assigned Communication
+Agent and engage a separate Publication Support Agent for review by default.
+The Project Director may expressly exclude either role. The moderator
+integrates the findings and records the review disposition. A moderator's own
+review cannot complete the Publication Support Agent's review. Use the adopted
+agent assignment procedure and record each actual participant, any Agent
+Profile used and the review outcome. If a reviewer is unavailable, record the
+pending review and continue authorized work that can proceed independently.
+Other projects explicitly adopt their own role assignments and review defaults.
+
+The application and technical owners maintain the implementation facts and
+evidence. An assigned development Manager owns the corresponding freshness
+checks. The Communication Agent applies Publication Support for authoring and
+format QA, and the project administrator retains release authority.
+[[file:wb-publication-support/references/protocol.org::#work-provenance][Documentation work provenance]]
+
+For public package and collection documentation, apply Publication Support's
+[[file:wb-publication-support/references/protocol.org::#public-package-introductions][reader introduction and practical examples]] before delivery. Open
+the detailed guide and the selected summary as a first-time reader. Check that
+the package purpose, core concepts and practical outcomes are visible at the
+level appropriate to each format. Keep internal protocols available as references.
+
+* Practical examples and reader verification
+:PROPERTIES:
+:CUSTOM_ID: practical-examples
+:END:
+The Communication Agent applies
+[[file:wb-publication-support/references/protocol.org::#public-package-introductions][Publication Support's reader-value selection rule]]. Use a realistic workflow
+with reproducible inputs and an observable outcome. Use an offline or read-only
+checkpoint where it helps the reader enter the chosen workflow. Identify where
+the reader chooses a Session Profile, Agent role, authorized object or input.
+Describe how the application actually resolves the selection. Requests for
+specialist participation do not establish that an Agent Profile was invoked.
+
+In the lead worked example, name the task the intended reader needs to do, the
+actual package operation that makes it possible, and the observable result
+that helps the reader act. Review all three in the delivered example. The inputs
+may be synthetic when they exercise that operation. A package-specific guide
+needs a worked case that demonstrates the package's reason for use.
+
+Give each case its environment, prerequisites, exact action or prompt, expected
+observable result, refusal/recovery and blank fields for what the reader did
+and saw. Keep deterministic reference artifacts, selected request text and
+explicit input/output boundaries visible. A model report may supplement a
+check and has a different basis from fixture, native and user-observed evidence.
+Use the [[file:wb-test-protocols/references/practical-examples.org][practical worksheet protocol and renderer]].
+The tool prepares the sheet. Its output does not change what may execute.
+
+* Deliver review items explicitly
+Use the [[file:wb-user-in-loop-review/references/protocol.org::#visible-review-notice][separate review notice]]
+when the researcher must review, comment or decide. State the pending items
+in the Conversation and include a direct link to the tracked notice and
+artifact locations. Record the actual notification and separately record any
+observed response. A review note hidden in the deliverable is not a handoff.
+
 * Brief by default; answer the user first
+For every live user request, explicitly acknowledge receipt, actual processing
+order/dependencies and current status. Preserve the unchanged original and
+separate interpretation, treatment, outcome, evidence, remaining reason and
+same-language response under [[file:wb-user-in-loop-review/references/request-records.org][User-in-Loop Review's request-record procedure]].
+This applies across selected projects, including questions and corrections;
+neither recording nor monitoring a request starts work or grants permission.
+
 Respond in the user's language and at the level needed for their decision.
+Keep conversation language separate from product and artifact language. A request
+for English UI summaries or technical records does not switch interactive
+conversation to English. Apply the selected artifact language to generated copy,
+preserving original messages, quotations and explicitly requested translations.
 Answer a direct question before describing the plan or internal workflow.
 Start with the concrete outcome and connect each main change to its meaning.
 Do not make the user reconstruct the result from file names, agent activity,
@@ -85,6 +164,17 @@ If a genuine question is needed, make the missing choice and its consequence
 clear and continue independent authorized work where possible.
 
 * Bounded review before delivery
+Review the work procedure and record management as well as the delivered result.
+Unless the user explicitly prioritizes task performance over optional analysis,
+retain proportionate event-driven verification/documentation/optimization. When
+observed review overhead materially delays the task, or documentation/indexing
+failure causes actual rework or ownership confusion, promptly notify the user
+with the source, consequence, measured cost or its absence, and smallest remedy.
+An assigned monitor reports through the integrator; a private log alone does not
+establish user notification. Use the consumer's owner/thresholds and avoid a new
+per-message report or continuous watcher. Priority changes never waive required
+checks, source protection, permissions or honest material-burden reporting.
+
 Check the proposed answer against the completed work:
 
 - Does it answer the user's actual question and describe the real delta?
@@ -97,7 +187,27 @@ Revise unsupported or confusing claims before delivery. Record substantial
 communication corrections in the consumer's normal work record. This check is
 a role obligation, not evidence of an independent expert or model review.
 
+* Feedback in the comment language
+When a user reviews an artifact, preserve their exact request and annotated original before interpretation. After the affected work finishes, put separately labeled agent responses in the consumer's user-comments area, in the language of each comment, even when the technical report uses another language. Preserve stable comment IDs and raw quotations. Explain the interpreted request, actual treatment, direct evidence, remaining limit or disagreement and next decision. Several comments may share one implementation, but none disappears from the response map.
+
+Assess suggestions as well as their implementation: what concrete error, ambiguity or repeated work the feedback exposed; which change helped within observed evidence; and what cost or limitation it introduced. Traceability, test counts and agent agreement do not measure human usability, causal effectiveness or time saved. Mark missing comparisons unmeasured; do not flatter, score the user's personality or promote a plausible improvement into a proven benefit. Ordinary tasks without a requested review do not acquire a long report or a new approval gate.
+
+[[file:wb-user-in-loop-review/references/protocol.org][User-in-loop Review]] owns the reusable review-cycle details. The technical result remains the canonical implementation/evidence owner; the same-language response explains the handling without reproducing every log. Refresh changed dispositions after execution, and leave historical captures intact.
+
+* Explain a capability before the requested approval
+When the user asks to understand a capability before approving its adoption or installation, deliver a concrete explanation before that dependent operation. Describe how their request was reflected, what is prepared, implemented, tested, installed and actually used, and the smallest everyday usage example. Explain expected value, demonstrated behavior, unmeasured benefit and material drawbacks such as stale memory, operational overhead or manual scheduling. State exact proposed effects, data/configuration destinations, scope, dependencies and reversibility through the relevant reviewed installation plan.
+
+Review completion and user understanding are different from approval. Record a real scoped decision when one is supplied; do not infer it from silence, praise, prior technical tests or an agent recommendation. Existing authorization continues to cover routine work and need not be requested again. This explanation is a Communication responsibility, not a new security/installation procedure, mandatory extra agent or permanent monitoring service. An unapproved installation remains pending while independent authorized preparation continues.
+
+* Credits in reader-facing documentation
+Lead with the project title and credit the project's human direction. Route the
+reader to the single AI-assistance disclosure. Use the linked provenance by
+default. When the Project Director specifies the front page, use the requested
+placement and keep human project credit first. Use the
+[[file:wb-publication-support/references/protocol.org::#work-provenance][Publication Support provenance procedure]] for placement, relevant environment
+details and review evidence.
+
 * Documentation provenance
-AI-generated text. OpenAI Codex, 2026-11-13; exact authoring model unverified.
-Concept and communication requirements: the project author's explicit direction.
-Project authorship and applicable license are stated centrally in the collection.
+Concept and communication requirements follow the project author’s direction.
+Collection authorship and documentation provenance are recorded centrally in
+[[file:DOCUMENTATION_PROVENANCE.json][the provenance record]].

@@ -159,10 +159,3 @@ provide a guaranteed final handoff. Record this limit when relevant.
 Only the features approved at installation are active. Outside a configured
 workspace the hooks do nothing. Do not install, enable, trust or expand hooks
 merely because the package contains their definitions; use the setup procedure.
-
----
-
-**AI-generated text**.  
-Documentation revision tool: OpenAI Codex; exact revision model unverified, 2026-11-13.  
-Earlier recorded revision model: OpenAI **`gpt-6.1-sol`**.  
-Original generation model: not recorded per file before this revision.

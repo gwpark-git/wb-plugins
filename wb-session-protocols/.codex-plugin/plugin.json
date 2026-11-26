@@ -1,6 +1,6 @@
 {
   "name": "wb-session-protocols",
-  "version": "0.5.0",
+  "version": "0.6.1",
   "description": "Confirm or explicitly switch a Profile, preserving checked source Parking and recovery before continuing or closing a Conversation.",
   "skills": "./skills/",
   "hooks": "./hooks/hooks.json",

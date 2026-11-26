@@ -33,8 +33,3 @@ Retain failures and versioned corrections; state what was rechecked, unresolved
 limits, consumer recovery paths and the bounded next step. Keep package/review,
 runtime/application and release states separate. This record is not an approval
 or completion receipt merely because the template exists.
-
-* Documentation provenance
-AI-generated text.
-Documentation revision model: OpenAI =gpt-6.1-sol= (Codex), 2026-11-12.
-Original generation model: not recorded per file before this revision.
