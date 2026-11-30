@@ -10,11 +10,11 @@ no hooks, MCP servers or background services and needs no hook-trust action.
 After the concrete plan and actual authorization, run its emitted marketplace
 registration and plugin-add commands. A direct local collection selector is
 =wb-publication-support@wb-plugins=; use the actual catalog identity. Freshly
-inspect the selected source edition (currently 0.5.5), enabled skills
+inspect the selected source edition (currently 0.5.6), enabled skills
 =wb-publication-support:publication-support= and
 =wb-publication-support:documentation-system=, and absent hooks/MCP. Execute no
 candidate-supplied setup callback. Existing installations are not updated
-by editing or copying this source; do not claim 0.5.5 is installed without fresh
+by editing or copying this source; do not claim 0.5.6 is installed without fresh
 native evidence.
 
 Load its installed Markdown skill entry and explicitly read the required Org

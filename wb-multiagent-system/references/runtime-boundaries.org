@@ -1,0 +1,60 @@
+#+title: Separate runtimes on a shared Workspace
+#+language: en
+
+[[file:../README.md::#ai-assistance][AI-generated text]]
+
+* Environment configuration
+Record the actual Sandbox or host boundary, mount scope, Agent Environment,
+Runtime, Model and participant IDs with the consumer. For example, two sandbox
+templates can provide a native agent and a standalone API SDK client with
+separate processes, packages, contexts and state while mounting one project.
+Use the existing Session Protocols and Agent Profiles for shared definitions
+and independent Session and Agent Instance records. A sandbox name identifies
+the environment deployment. Use the caller and actual runtime handle for
+instance observation.
+
+Keep the native subscription and API credential routes independently scoped
+where the credential system supports that configuration. If the platform
+injects credentials through a trusted proxy, configure the client with the
+platform's supported placeholder when needed. Verify both routes in the
+receiving setup. Keep real credentials in their credential owner, and keep
+personal configuration and billing evidence in the consumer. A same-endpoint
+scope error can have several causes. Record the failing route, observed status
+and comparison evidence before attributing it to credential precedence or
+changing permissions.
+
+* Verification and admission
+For a standalone API SDK setup, record these checkpoints individually.
+
+| Checkpoint | Evidence in the consumer |
+|------------+--------------------------|
+| Connectivity | Endpoint, authenticated status or catalog result, date and actual environment. |
+| Inference | Selected model, neutral input or approved context reference, relevant request settings, outcome and available usage fields. |
+| Attribution | Intended project, credential and usage pool, provider-observed consumption or cost and checked time. Model catalog visibility and response usage alone leave attribution unknown. |
+| Workbench use | Existing Profile recovery receipt, distinct caller and runtime association, selected knowledge/tool scope, lifecycle result and an actual handoff or authorized invocation. |
+| Shared writes | Same case and authoritative resource identity, observed competing-claim results and revision visibility across the actual mounts. |
+
+Record source, freshness, coverage and unresolved observations at each step.
+Use a neutral, bounded, explicitly authorized API request when inference
+evidence is required. Keep its account, budget, context disclosure and tool
+authority with the applicable owner. Track provider tokens independently of
+cost and preserve the source's definition of token subsets. Apply the
+[[file:protocol.org::#resources][resource criteria]] before any redistribution.
+
+Successful standalone inference establishes a technical capability of the
+tested client. For =direct-api= mode, verify the Manager's supported interface,
+destination, effective authority and receiving role/tool scope. An independent
+Manager may still accept a pinned document request through an admitted
+=independent= or =user-mediated= route.
+[[file:protocol.org::#environment-modes][Collaboration-mode admission]]
+
+* Shared resource boundary
+Treat shared mount aliases as the same authoritative resources once their
+identity is established. Use separate working directories, one authorized
+writer, and the existing claim and reconciliation protocol. Distinct sandbox
+process boundaries leave shared files accessible under each mount's actual
+permissions. Case claims are advisory and rely on cooperating participants
+and filesystem semantics. Test the actual mount pair in a disposable case
+before relying on it for cross-sandbox coordination. Preserve current
+ownership while lock visibility or mount aliasing is unresolved.
+[[file:verification.org][Conformance and receiving checks]]

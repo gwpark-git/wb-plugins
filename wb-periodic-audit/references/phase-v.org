@@ -1,0 +1,16 @@
+#+title: Phase V — Verify independent receiving workflows
+#+language: en
+
+[[file:../README.md::#ai-generation-details][AI-generated text]]
+
+* Inputs and preparation
+Use the current layered procedures, Phase III applied changes, Phase IV custody disposition, role findings, evidence cutoffs and the selected receiver. Include the exact effective source and runtime editions. Agree in .1 and .2 on target behaviors and independent ownership. Keep evaluator oracles sufficient to detect failure, and allow the receiver to exercise ordinary discovery before providing precise implementation locations or remedies.
+
+* Apply and verify
+1. Observe a fresh receiver entering at its ordinary entrypoint. Record what it actually finds, misses and reads. Ask it to reconstruct applicable requirements and why they hold before revealing exact oracles or fix locations. Keep discovery, understanding and prompted recovery evidence distinct.
+2. Exercise the normal capability, composed workflow and authorized operational use appropriate to the claim. Use actual project fixtures or approved inputs, selected environment, exact expected behaviors and scoped failure probes. For scientific work, verify physical assumptions, input/output units, credible references and conditions with the scientific owner. For storage, verify approved catalogue/receipt/recovery operations and access limits with the custodian. Separate fixtures and live receiving results.
+3. Compare earlier and current evidence for behavior, oracles, coverage and legitimate input or edition changes. Tie any improvement claim to the observed difference. The verifier can test consequential counterexamples such as misleading indexes, stale installed editions, safe quarantine refusal or an oracle that passes incorrect behavior. Follow existing Test Protocols and domain validation methods where applicable.
+4. Preserve discoveries, failures and actual observations. Correct defects with the owning source or interface, verify affected downstream behavior independently and repeat from ordinary entry. Retain prior evidence and record whether working behavior was read, executed or observed in operational use.
+
+* Result and handoff
+Summarize claim-by-claim discovery, understanding, execution, composition and real application with exact environment and scope. Independent acceptance requires meaningful checks and evidence of any correction or limitation. Hand Phase VI observed deviations, gaps that persist between current and installed paths, earlier decision problems, reusable successful practices, overhead and the remaining authorized improvements.

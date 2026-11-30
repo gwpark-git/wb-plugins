@@ -1,10 +1,10 @@
 {
   "name": "wb-agent-profiles",
-  "version": "0.1.2",
-  "description": "Reusable agent personas with isolated invocation memory, caller-bound resume and evidence-linked all-done learning.",
+  "version": "0.3.0",
+  "description": "Share Agent Profile definitions across runtimes with caller-owned invocation state, scoped status and isolated memory.",
   "skills": "./skills/",
   "interface": {
     "displayName": "wb Agent Profiles",
-    "shortDescription": "Persistent personas and isolated, resumable agent instances."
+    "shortDescription": "Reusable roles and caller-owned agent instances."
   }
 }

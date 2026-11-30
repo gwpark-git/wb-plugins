@@ -1,11 +1,24 @@
 #+title: Package and documentation checks
+#+date: 2026-11-30
 #+language: en
 
-The catalog lists 14 packages. Each package's portable and native
-manifests identify its version and available skills.
+[[file:DOCUMENTATION_PROVENANCE.json][AI-generated text]]
 
-The [[file:USAGE_GUIDE.html][browser guide]] explains the package workflows.
-Its [[file:SUMMARY.html][slides]] and [[file:SUMMARY.pdf][PDF]] introduce
-the same workflows. The package directories contain their applicable examples
-and checks. Use [[file:THIRD_PARTY_NOTICES.md][the third-party notices]] for
-dependency attribution and terms.
+The local public source candidate has 16 catalog entries with matching native
+and portable package manifests. The [[file:PUBLIC_MANIFEST.json][public manifest]]
+identifies their editions and the exact distribution files.
+
+[[file:wb-periodic-audit/README.md][wb Periodic Audit 0.1.2]] includes the
+six phase references, Monitor and Historian procedures and the 15-stage
+guard. [[file:wb-multiagent-system/README.md][wb Multiagent System 0.1.2]]
+provides the Case helper. [[file:wb-agent-profiles/README.md][wb Agent Profiles 0.3.0]]
+supports per-actor invocation state and identity-preserving profile revision.
+Check these implementations in a disposable project before using them in
+an authorized operating environment.
+[[file:wb-periodic-audit/INSTALLATION.org][Setup and verification]]
+
+The [[file:USAGE_GUIDE.html::#wb-periodic-audit][browser walkthrough]],
+[[file:SUMMARY.html][slides]] and [[file:SUMMARY.pdf][PDF]] describe the
+reader workflow and its prerequisites. The
+[[file:THIRD_PARTY_NOTICES.md][third-party notices]] cover the embedded
+presentation material. The public source candidate records local preparation.

@@ -5,7 +5,7 @@
 [English](README.md), [Deutsch](README.de.md), [한국어](README.ko.md)
 
 Part of Workbench (`wb`), an independent project. Package ID: `wb-publication-support`; source version:
-**0.5.5**. Source preparation does not update an installed edition.
+**0.5.6**. Source preparation does not update an installed edition.
 
 Prepare complete multilingual repository documentation, author/AI provenance,
 examples, disclaimers and license scope. The new `documentation-system` skill
@@ -14,6 +14,8 @@ reports with optional behavior verification. The existing `publication-support`
 skill and its selector remain available.
 
 Apply the [source-unit documentation review](references/documentation-system.org#source-unit-documentation-review) to code, scripts, settings and data before preparing a public copy.
+
+For Git-managed preparation, verify the local source and candidate commits and record their exact identities within the project’s authority. [Git](references/protocol.org#git-commit-and-candidate-identity)
 
 ## Choose the procedure
 
@@ -69,7 +71,7 @@ For already generated files, the [local document commands](references/document-u
 show how to render an edited Markdown deck, preview HTML, save slide PDF and
 check a copied report without invoking a plugin. The guide is in English.
 
-After installing source 0.5.5, example requests are:
+After installing source 0.5.6, example requests are:
 
 ```text
 $wb-publication-support:publication-support Prepare complete English, German and Korean README files for ./my-package, credit its actual author, link the central documentation-provenance reference and explain its chosen license. Do not publish.

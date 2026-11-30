@@ -5,7 +5,7 @@
 [English (Englisch)](README.md), [Deutsch](README.de.md), [한국어 (Koreanisch)](README.ko.md)
 
 Teil von Workbench (`wb`), einem unabhängigen Projekt. Paket-ID: `wb-publication-support`;
-Quellversion: **0.5.5**. Die Vorbereitung des Quellpakets aktualisiert keine
+Quellversion: **0.5.6**. Die Vorbereitung des Quellpakets aktualisiert keine
 installierte Ausgabe.
 
 Erstellt vollständige mehrsprachige Repository-Dokumentation mit Autor- und
@@ -15,6 +15,8 @@ Referenzen, Websites, Folien und Evidenzberichte mit optionaler Verhaltensprüfu
 Der vorhandene Skill `publication-support` und sein Selektor bleiben verfügbar.
 
 Die [Quellprüfung (Englisch)](references/documentation-system.org#source-unit-documentation-review) umfasst Code, Skripte, Konfiguration und Daten vor der öffentlichen Bereitstellung.
+
+Bei Git-verwalteter Vorbereitung die lokalen Quell- und Kandidaten-Commits prüfen und ihre genauen Kennungen im Rahmen der Projektbefugnis festhalten. [Git](references/protocol.org#git-commit-and-candidate-identity)
 
 ## Verfahren auswählen
 
@@ -76,7 +78,7 @@ auf Englisch, wie man ein bearbeitetes Markdown-Foliendokument rendert, HTML in 
 Vorschau öffnet, Folien als PDF speichert und kopierte Dateien prüft. Dazu ist kein
 Plugin-Aufruf erforderlich.
 
-Beispielanfragen nach Installation der Quellversion 0.5.5:
+Beispielanfragen nach Installation der Quellversion 0.5.6:
 
 ```text
 $wb-publication-support:publication-support Vollständige englische, deutsche und koreanische READMEs für ./my-package vorbereiten, den tatsächlichen Autor nennen, den zentralen Herkunftsnachweis verlinken und die gewählte Lizenz erklären. Nicht veröffentlichen.

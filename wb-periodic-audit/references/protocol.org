@@ -1,0 +1,51 @@
+#+title: Periodic Audit reference protocol
+#+language: en
+
+[[file:../README.md::#ai-generation-details][AI-generated text]]
+
+* Scope
+Use this protocol when the current project operator authorizes systematic recovery, integration and verification of evolving project knowledge. It applies to first establishment, scoped recurring cycles, and recovery of interrupted work. A project can have a knowledge owner, reusable method owner, template owner and application owner without maintaining four separate repositories. Record the corresponding real owners and consumer routes.
+
+The audit recovers why decisions were made, which method a new receiver can apply, where it is maintained, and which executed evidence supports it. Preserve scientific assumptions, reproducibility and rights as specified by their owners. Scope and required depth come from the authorized project and the actual risks and previous coverage.
+
+* Two maintained layers
+This package owns the generic method (Layer A). The receiving project owns its persistent method (Layer B), including scope and protected corpus, authority, topology, exact discovery and operating routes, role requirements, effective procedures, observed corrections and acceptance checks. Use existing owner documents to carry those responsibilities. Store prompts, receipts, findings and historical records in the consumer's cycle record, and progression in its governing task or Case. Layer B must remain usable between cycles.
+
+Open and identify both applicable editions at each stage. At a generic update, compare both current layers, their last applied editions and the relevant actual results. Retain supported local learning and stricter local requirements. Resolve conflicts or weakened mandatory coverage before accepting a revised prompt. Replay the specific changed behavior through the receiver. Keep project-only improvements at their owners and require evidence of transferability for generic additions.
+
+* Phase references
+
+| Phase | Purpose and maintained reference |
+|-------+----------------------------------|
+| I | [[file:phase-i.org][Establish or explicitly reassess the audit foundation, scope and comparative baseline]] |
+| II | [[file:phase-ii.org][Investigate all three mandatory perspectives and prioritize findings]] |
+| III | [[file:phase-iii.org][Integrate and verify compressed knowledge and working capabilities]] |
+| IV | [[file:phase-iv.org][Resolve retirement boundaries, custody, reorganization and recovery]] |
+| V | [[file:phase-v.org][Verify discovery, operation and independent reuse]] |
+| VI | [[file:phase-vi.org][Improve the method, organization and evidence for the next cycle]] |
+
+Use the [[file:monitor.org][Monitor]] and [[file:historian.org][Historian]] references for distinct responsibilities, the [[file:agent-profiles.org][Agent Profile lifecycle]] for creation, reconciliation and continuity, and [[file:coordination.org][coordination]] for the stage, acceptance and recovery contract.
+
+Apply [[file:phase-i.org::#cycle-readiness][the unnumbered readiness refresh]]
+in existing cycle initialization and II.1. Use a current foundation or
+reassessment instruction for full Phase I. Recurring stage order and actual
+authority continue to follow the existing Case and guard.
+
+* Evidence and boundaries
+Build a shared register of authority, evidence locators and versions, actually inspected sections or operations, admitted scope and remaining gaps. An executable result states the command or receiving action, environment, inputs, expected behavior, observed result and applicable negative case. Reuse its claim only after checking all the variables that affect it. Track source, installed and used editions separately. Mark unknown custody, runtime activity, source exposure and coverage when the governing evidence is missing.
+
+Investigate within access and rights boundaries set by the source and project owners. Use prior decisions to locate relevant history. Resolve any material change in authority using current instructions. Preserve originals, citations, licenses and access conditions. Use scoped supporting procedures for security, scientific validation, legal/rights decisions, storage, source control and runtime selection. The audit organizes and verifies their use within current authority.
+
+* Route specialized work
+Use the receiving project's applicable source and tool editions. These wb procedures are usable companions when a receiving project has chosen them:
+
+| Concern | Supported route |
+|---------+-----------------|
+| Case task and handoff, role snapshots and recovery | Use the applicable wb Multiagent System Case helper, Agent Profiles lifecycle and Session Protocols recovery. [[file:coordination.org][Stage coordination]] [[file:agent-profiles.org][Role continuity]] |
+| Moving findings between owners | Use =wb-project-knowledge:cross-project-update= for an authorized receiving-baseline reconciliation or =wb-project-knowledge:project-migration= for an authorized transfer of knowledge. Current repository and scientific owners retain their authority. |
+| Scientific and publication evidence | Use the domain owner's oracle and =wb-research-audit:citation-audit= or =wb-research-audit:license-audit= for the applicable evidence claims. Use =wb-publication-support:publication-support= for an authorized edition and its intended readers. |
+| Retirement, custody and scheduling | Select the project's declared storage lifecycle and verify its exact supported operation. An approved wb Active Development storage or resource procedure can serve this role. Run coordination, storage custody, authorization and recovery retain their owners. |
+| Behavioral evidence and package updates | Use =wb-test-protocols:test-protocols= for defect-oriented receiver checks, =wb-protocol-to-plugin:protocol-to-plugin= for portable extraction, and the chosen Security Intake and Plugin Installer procedures for authorized adoption. |
+
+* Example
+For a representative workflow, see the [[file:../examples/three-perspectives.org][calibration workflow audit]].

@@ -3,7 +3,8 @@ title: "Workbench Plugins"
 subtitle: "Resume a project, assign a specialist, and check the result"
 lang: en
 author: Gunwoo Park
-date: 2026-11-26
+documentation-provenance: DOCUMENTATION_PROVENANCE.json
+date: 2026-11-30
 ---
 
 ## Two Profiles, one project {#profiles}
@@ -37,6 +38,14 @@ date: 2026-11-26
 - **Level 3** tests a defined property exchange between independent packages. Record evidence for the scientific mapping separately.
 
 [Scientific Modernization examples](USAGE_GUIDE.html#wb-scientific-modernization)
+
+## Audit an evolving project {#periodic-audit}
+
+- Establish the project's scope, baseline and role assignments in Phase I.
+- Generate, reconcile and execute a prompt with verification in every phase from II through VI.
+- Have the Monitor follow actual work and the Historian trace decision context. Verify that a fresh receiver can use the reorganized knowledge.
+
+[Periodic Audit walkthrough](USAGE_GUIDE.html#wb-periodic-audit)
 
 ## Share work people can use {#share}
 

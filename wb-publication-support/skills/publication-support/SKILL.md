@@ -14,6 +14,8 @@ repair truncated reads and report missing required sources before dependent work
 
 Prepare repository-facing documentation for an explicitly selected project or plugin collection. Preserve the user's author attribution, languages, licensing choice and publication scope. A publication-preparation request does not authorize a Git push, repository creation, release or upload.
 
+For Git-managed deliverables, apply the [commit and candidate identity procedure](../../references/protocol.org#git-commit-and-candidate-identity). Record and verify the reviewed local source and public-candidate commits within the project's authority.
+
 Follow the project's [documentation assignment and review procedure](../../references/protocol.org#documentation-agent-review).
 
 For a reusable project documentation system, selected document/presentation

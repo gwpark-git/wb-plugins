@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "wb-publication-support",
-  "version": "0.5.5",
+  "version": "0.5.6",
   "description": "Prepare multilingual publication documentation and practical application manuals with minimal runnable examples, feature help, provenance, licensing and separate bounded evidence review.",
   "extensions": {
     "com.openai": {

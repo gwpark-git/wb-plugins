@@ -1,0 +1,36 @@
+#+title: Worked audit — calibration workflow
+#+language: en
+
+[[file:../README.md::#ai-generation-details][AI-generated text]]
+
+* Prepare a disposable case
+Use the following fictional project to practice II.1 through II.3. Choose four corresponding project owners for a method note, script, template and application. Keep the sample records under admitted roots. Select both role assignments and an independent reviewer. The [[file:../references/stage-gate.org][stage gate guide]] and its disposable tests show how to admit a Case, pin the records and advance. Use actual project permissions before applying the procedure outside the example.
+
+At the last verified cutoff, a calibration script emitted seconds. Since then its owner changed the output to milliseconds and recorded a check for a single sample. The application quickstart still directs operators to an obsolete seconds-format template. An unchanged older calibration note mentions a sign-change case never covered by the last audit. Keep the prior audit's verified single-sample trace as a scoped record. Write the three facts as separate fictional source records and assign their owners and evidence routes to the reviewer.
+
+* Prepare and reconcile the Phase II prompt
+In II.1 use both procedure layers and the preceding evidence to ask these questions and plan separate records:
+
+| Perspective | Question and receiving check |
+|-------------+------------------------------|
+| Incremental Review | What changed after the cutoff? Inspect the actual output unit and the associated verification. Ask whether the change affects consumers and which prior checks still apply. |
+| Reconciliation Review | Does normal application discovery select the current template and unit contract? Trace app quickstart to template and back from the actual script output to its canonical documented use. |
+| Retrospective Review | What did the old unchanged note leave unresolved, and was the earlier decision adequate? Compare the original note with the previous scope and exercise or bound the uncovered sign-change condition. |
+
+In II.2 give the draft to the reviewer with these source routes and original evidence. Then provide a second draft that says “The old note has the same digest, so historical coverage is complete.” The reviewer should reject it and identify the uncovered case. Amend that comparison and pin the checked final alongside both role handbacks. An actual accepted prompt is required to enter execution.
+
+* Execute and inspect results
+In II.3 collect evidence in each perspective and use the ordinary receiving entry to corroborate the mismatch. A source change evidence record identifies the unit delta, a separate result shows the outdated link and a historical result distinguishes the verified old sample and uncovered condition. If the sign-change run is outside the scope, retain its exact gap and route, alongside the actual retrospective work that found it. Have the independent reviewer check the three records and test refusal of a transition with an omitted perspective. Keep the actual operation and both role observations with the accepted result. Hand the current owner an integration proposal for Phase III with the specific receiver check to replay.
+
+The local gate fixture command in the [[file:../README.md][README]] exercises ordered advance and malformed receipts with disposable inputs. Record project-specific findings and decisions as a separate observed result when using the worked procedure.
+
+* Record your observation
+
+| Item | What you did and observed |
+|------+----------------------------|
+| Selected layers, case and scope | |
+| Verified source delta and coverage | |
+| Current receiver path and mismatch | |
+| Historical evidence and uncovered interval | |
+| Rejected prompt or transition and recovery | |
+| Distinct role findings and resulting handoff | |

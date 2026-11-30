@@ -219,5 +219,32 @@ For requested multiple perspectives or reciprocal discussion, use [[file:multi-p
 
 If packaging as a plugin, create a standalone versioned package and validate its skill/manifests/resources. When installation/application is within current authorization, prepare an exact plan, reuse that authorization, stage, natively install and inspect a fresh runtime through wb Plugin Installer. Existing-entry upgrades need a reviewed migration when the generic helper does not support them; do not claim it performed an unsupported upgrade. Review/trust individually selected hooks only if present. Use the installed publication-support procedure on the selected artifact and recheck the result. If installation is outside scope, report source preparation with installation/application not performed. Do not claim native discovery proves semantic compliance.
 
+* Git commit and candidate identity
+:PROPERTIES:
+:CUSTOM_ID: git-commit-and-candidate-identity
+:END:
+For a Git-managed collection or package, establish the owning repository,
+branch and source base. Check tracked, staged, modified, untracked and
+ignored files against the requested deliverable. For Workbench publication
+preparation, local commits for the selected source and a distinct public
+candidate are part of completion under the project's delegation. Elsewhere,
+use the receiving project's authority for local commits. Record the actual
+Git state when no commit is authorized or the source has another owner.
+
+Review the intended path set and staged diff. Preserve unrelated work and
+exclude private inputs, working records and incidental files. Commit the
+reviewed source change locally. When the public tree is a separate copy or
+excluded from the source repository, commit its manifest-listed files and
+manifest through the existing public Git route or a dedicated local candidate
+ref. Keep the candidate's history within the public scope. Verify its
+committed bytes and exact member set against the reviewed manifest. Check
+the intended base and reachable history before any authorized publication.
+
+In the consumer's completion record, link the source commit, candidate
+commit and ref, manifest digest, and the actual check results. A checked
+working-tree copy and a local commit are separately observable. Push,
+remote repository creation, release and upload follow the separate
+publication decision and its own evidence.
+
 * Completion record
 Record produced languages/files, entry/authoritative-source roles, actual required Org read coverage, translation/derived-view maintenance, authorship, central documentation provenance and relevant verified environment details, actual license grant/exception scope, source versions, review disposition, performed link/content/native/application checks, unresolved issues and public status. Use the consumer's Profile record-preservation policy where installed. Distinguish LOCALLY_PREPARED, REVIEWED, INSTALLED, APPLIED and PUBLISHED. Do not change a publication state without the actual authorized action and evidence.

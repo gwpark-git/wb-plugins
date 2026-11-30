@@ -1,5 +1,7 @@
 # Workbench Plugins reader guide
 
+[AI-generated text · provenance](DOCUMENTATION_PROVENANCE.json)
+
 Workbench plugins give your agent repeatable ways to handle tasks you would otherwise explain from scratch. Use this guide when you want to resume a project, give a specialist a defined job, check a change, or prepare work for other readers. Each package below explains what you supply and what you should see in return.
 
 [Collection README](README.md), [Reveal.js summary](SUMMARY.html), [PDF summary](SUMMARY.pdf), [Communication Agent](COMMUNICATION.org)
@@ -32,7 +34,7 @@ Use Session Protocols when a project lasts across more than one chat. A **Sessio
 
 ## wb-agent-profiles
 
-**Source 0.1.2, Give a specialist a clear, resumable assignment**
+**Source 0.3.0, Give a specialist a clear, resumable assignment**
 
 Use an **Agent Profile** for a recurring specialty, such as checking model assumptions, reviewing documentation or assessing a test. A profile keeps the specialist’s method and limits. Each assignment takes a snapshot of that profile and has its own numbered record, so findings for different jobs remain attributable to the right work.
 
@@ -47,6 +49,16 @@ Use an **Agent Profile** for a recurring specialty, such as checking model assum
 **Use two specialists on one project.** In **Flow study**, have one specialist check the units and another read the documentation for clarity, if the runtime and scope permit delegation. Read their results separately and reconcile discrepancies against the source before recording a project decision.
 
 [Package entry](wb-agent-profiles/README.md), [Assignment and recovery procedure](wb-agent-profiles/references/protocol.org)
+
+**Revise an established role.** When an audit adds an evidence requirement, record the previous edition and the reasons for the reviewed change. Verify that a fresh invocation uses the revised profile and an existing invocation keeps its snapshot. [Profile revision procedure](wb-agent-profiles/references/protocol.org#persona-revision)
+
+## wb-multiagent-system
+
+**Source 0.1.2, Hand off work through a shared Case**
+
+An independent reviewer can accept a defined assignment, return an artifact and record evidence for the receiver. Give the reviewer a fixed document edition and the acceptance check. Use the receiving runtime to launch the assignment. In the Case, verify who accepted and returned it, which bytes they checked, and the receiver's final disposition. Periodic Audit uses this Case helper for snapshot and progression checks.
+
+[Package entry](wb-multiagent-system/README.md), [Case procedure](wb-multiagent-system/references/protocol.org)
 
 ## wb-security-intake
 
@@ -96,9 +108,21 @@ Use Protocol to Plugin when a successful local practice is worth using across pr
 
 [Package entry](wb-protocol-to-plugin/README.org), [Extraction procedure](wb-protocol-to-plugin/references/extraction.org)
 
+## wb-periodic-audit
+
+**Source 0.1.2, Recover useful knowledge and verify that a new receiver can use it**
+
+**Start or resume an audit.** Use Phase I to establish the project scope, baseline and two maintained protocol layers. For a previously audited project, compare the current baseline with the last verified one and confirm the actual Monitor and Historian assignments. Each authorized cycle then proceeds through Phases II–VI in fifteen separate stages. Generate, reconcile and execute a prompt with verification in each phase.
+
+**Audit a calibration workflow.** Investigate a changed output unit, a superseded quickstart and an unchanged note that points to a prior validation gap. Record each of the three perspectives in Phase II. Later, ask an independent receiver to discover and run the consolidated method. Check the resulting evidence and recheck any corrected deficiency.
+
+**Check a detached copy.** The package tests exercise the stage guard with the wb Multiagent System 0.1.2 Case helper. Agent Profiles 0.3.0 supports revising an existing Monitor or Historian while preserving its identity. The receiving runtime activates the roles, and their distinct stage evidence establishes actual participation.
+
+[Package entry](wb-periodic-audit/README.md), [Phase I foundation](wb-periodic-audit/references/phase-i.org), [Worked calibration example](wb-periodic-audit/examples/three-perspectives.org)
+
 ## wb-publication-support
 
-**Source 0.5.5, Give a reader a usable manual, summary or presentation**
+**Source 0.5.6, Give a reader a usable manual, summary or presentation**
 
 Use Publication Support to explain a project to readers who did not help build it. Start with what they need to do and the source that supports it. Deliver the chosen formats with clear provenance and checks appropriate to each one.
 
@@ -111,6 +135,8 @@ Use Publication Support to explain a project to readers who did not help build i
 **Deliver an editable teaching deck.** If you request Reveal.js and PowerPoint, check both outputs. If only the Reveal.js file validates, keep it with its status and record that the requested pair is incomplete.
 
 [Package entry](wb-publication-support/README.org), [Source-unit documentation review](wb-publication-support/references/documentation-system.org#source-unit-documentation-review)
+
+**Record the prepared edition.** For a Git-managed release, record the local source and public-candidate commits and verify the candidate tree against its manifest. [Git commit and candidate identity](wb-publication-support/references/protocol.org#git-commit-and-candidate-identity)
 
 ## wb-test-protocols
 
@@ -259,8 +285,8 @@ Use Active Development to coordinate a software task with a named Manager and se
 
 **Project Director:** Gunwoo Park
 
-Reader edition 4, 2026-11-26. The integrating agent held the Communication Agent
-role. Package purpose and limits were compared with the maintained source editions.
+Reader edition 5, 2026-11-30. The integrating agent held the Communication Agent
+role. The Periodic Audit, Case and Profile walkthroughs were compared with the maintained source editions.
 Examples are illustrative and were reviewed as documentation.
 See [collection provenance](DOCUMENTATION_PROVENANCE.json).
 

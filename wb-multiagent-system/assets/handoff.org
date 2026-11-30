@@ -1,0 +1,40 @@
+#+title: Independent environment handoff worksheet
+#+language: en
+
+[[file:../README.md::#ai-assistance][AI-generated text]]
+
+Use the consumer's task ID and authorized case. Complete every applicable
+section, and state unknown or not applicable with a reason. Prepare a new
+reviewed edition when material scope or inputs change.
+
+* Identity and objective
+Task ID, requesting Manager and environment, recipient or needed capability,
+objective and why delegation helps, current state, Workspace and Session
+Profile, requested Agent Profile or compatible role. Name the Integration
+Owner and the unchanged originating task owner.
+
+* Scope and exact context
+Authorized scope and its actual reference, admitted collaboration mode, tool
+and read limits, allowed and excluded writes, data class and permitted
+destinations. Include only necessary document identifiers, exact editions,
+sections, hashes and bounded approved excerpts. Record dependencies, open
+questions, owner and lock conflicts. Avoid credentials and unrelated context.
+
+* Deliverables and verification
+Expected outputs and locations, scientific or behavioral acceptance,
+independent review scope and required evidence, time/cost/context limits and
+resource observations. State where actual approval is required and what work
+can continue within assigned scope while it is pending.
+
+* Receiving decision
+Recipient identity and state, accepted or rejected with reasons, request for
+information, proposed scope change, or actual user authorization still needed.
+Retain changed editions; a proposed scope change needs a revised offer and
+applicable authorization. Record the relevant case revision and exact offer.
+
+* Return and integration
+Submitted work, actual execution identity, scope limits, observed results,
+revision pins, checks, unresolved issues or reviewer disagreement. Identify
+owned claims to release or carry forward and working copies to resolve.
+Point to the authoritative base, compare current revision, and record the
+Integration Owner's acceptance or rejection through the existing owner.

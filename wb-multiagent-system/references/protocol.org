@@ -1,0 +1,320 @@
+#+title: Cross-runtime collaboration protocol
+#+language: en
+
+[[file:../README.md::#ai-assistance][AI-generated text]]
+
+* Identity and authority
+:PROPERTIES:
+:CUSTOM_ID: participants
+:END:
+
+| Entity | Responsibility and identity source |
+|--------+-----------------------------------|
+| User | Human participant and final authority. May take a Manager role, review, prioritize or intervene through an existing authorized control. |
+| Manager | Accountable role for a task. Record the actual human or Agent Instance and granted authority. The origin retains responsibility unless explicitly transferred. |
+| Agent Environment | The consumer's operational combination of runtime, local access, tools, provider or account policy and supported collaboration modes. |
+| Runtime | Implementation that runs a Session, invokes tools and supplies execution observations. |
+| Model | Exact inference edition or deployment used, where known. Runtime, service, account and Model identities can differ. |
+| Session Profile | Persistent work grouping and recovery owner in Session Protocols. Several Sessions can use the same record. |
+| Agent Profile | Reusable role definition and reviewed advisory memory in Agent Profiles. |
+| Session | A runtime's execution context using a selected Profile. Use its existing Thread or independent Session identity. |
+| Agent Instance | One caller-owned invocation with an immutable role snapshot and its own context, lifecycle, runtime association and outcome. |
+| Workspace | Configured project scope and authority over paths, tools, records and working directories. |
+
+Do not mint a second identity for something already registered. Record actual
+relationships with exact existing IDs and authority references. Defined role
+capability and effective permission are separate. Create or resume the actual
+Agent Profile invocation before an authorized delegation and use the
+receiving runtime's scoped context control. Keep another participant's context
+and writes isolated through dedicated instance directories, bounded inputs
+and existing access policies. Never inherit entire private conversations
+by default.
+
+Report presence, assigned responsibility, work availability, recorded lifecycle,
+last relevant activity, runtime observation and available resources as separate
+fields. Each observation needs source, time, coverage and freshness or UNKNOWN.
+A loaded native Session or checked handoff does not imply a running job.
+An assigned ACTIVE invocation can be idle, waiting, paused, stopped or
+unobservable operationally. An inactive User may still have applicable prior
+authorizations. Do not treat input recency as process state or consent.
+Use the actual runtime observer and pair caller/runtime handle exactly.
+
+* Environment configuration and collaboration modes
+:PROPERTIES:
+:CUSTOM_ID: environment-modes
+:END:
+
+Keep live environment and account configuration in the consumer. Record
+environment ID, runtime, actual model/edition where known, available Profile
+roles and tools, context limits, document-access classes, interfaces and
+permitted destinations, isolation/security properties, license/subscription
+restrictions, usage pools, cost evidence, known strengths/limits and dated
+known incompatibilities. Use source/checked time and expiry or a freshness
+condition on each consequential observation. Keep documented support,
+empirical outcomes and unresolved assumptions separate. Do not put credentials
+or person-specific account records in a portable package or handoff.
+For independent deployments with a common project mount, apply the
+[[file:runtime-boundaries.org][shared Workspace runtime and evidence guidance]].
+For canonical integration responsibility, use the consumer's
+[[file:environment-governance.org][Primary and subordinate designations]].
+
+| Mode code | Interface and receiving boundary |
+|-----------+----------------------------------|
+| native | Use the current runtime's admitted native delegate. Supply the existing invocation, bounded sources, and a verified no-history-inheritance option when available. Return evidence and actual runtime association. |
+| direct-api | Use a separately admitted adapter and project credential, permitted payload, exposed tools and cost envelope. The receiver needs equivalent role/tool access. Partial compatibility is explicit. Apply provider terms and any uncertain-response recovery before retry. |
+| independent | Deliver a pinned document offer to a separately managed environment. It can inspect, decline, request context or accept within its own authority. The document route assumes neither direct invocation nor a shared context window. |
+| user-mediated | Prepare the same self-contained handoff for the User to relay, initiate or authorize. Record that transfer or approval only when observed. |
+| communication | Record a question, answer, status, resource notice, review request or result reference. The message grants no control, assignment or execution authority. |
+
+For each mode record technical status (=supported= / =unsupported= /
+=unknown=) and policy status (=permitted= / =approval-required= /
+=prohibited= / =service-unsupported= / =unknown=), exact endpoint or
+human route, authority and policy sources, effective scope, checked time
+and a freshness condition. Supported with required approval stays pending
+until actual applicable approval. Service prohibition, unsupported mode or
+unknown evidence is a reason to refuse that execution route. Use
+communication or a specifically permitted user-mediated route for manual
+workflows. Manual handoffs still need an actual permissible data destination.
+Indirect queues, separate local processes and account reuse do not bypass
+provider terms. Verify automation permission before any automatic poll,
+acceptance or invocation. The package does not hard-code provider policy.
+
+* Resource-aware decisions
+:PROPERTIES:
+:CUSTOM_ID: resources
+:END:
+
+First validate fit, authorization, provider policy, source access, operational
+security, independent review requirements and scientific acceptance.
+Then consider workload, availability, context capacity, expected quality,
+delegation/verification overhead and CPU, GPU, memory and storage capacity.
+For paid work keep usage, reset period, exact pool ID, linked product limits,
+authorized cost, estimated reservation and evidenced remaining amount separate.
+Count shared pools once. Observe or reconcile uncertain accepted calls before
+making another charge. Reserve under the existing grant before acting. Unknown,
+stale or exhausted required headroom leaves that work pending. Do not infer
+separate allowances, convert Codex usage into API dollars or fill unused
+allowances for their own sake.
+
+A consumer can authorize provider-managed financial operation. In that
+mode the runtime records usage, local estimates and unresolved reservations
+while the provider determines availability. A historical local estimate
+supplies no enforcement condition in that mode. Actual billing exhaustion
+or an uncertain billable result uses the runtime's suspension and
+reconciliation procedure.
+
+Tag each value observed, provider-reported, user-reported, estimated,
+unknown or stale, with observation source/time and scope. Keep paid/freshness
+checks distinct from estimates of fit. Consider redistribution for eligible
+tasks approaching limits, keeping the original identity, evidence and
+ownership. For empirical performance retain comparable task, model/settings,
+input and test evidence before attributing a benefit. This is a decision
+order for the Manager, not an optimizer or autonomous scheduler.
+
+* Asynchronous coordination and handoff
+:PROPERTIES:
+:CUSTOM_ID: handoff
+:END:
+
+Reuse the current task record, existing worker queue when applicable, and
+installed lifecycle and Parking for real Sessions. Use User-in-Loop Review
+for the User's exact request, order, review and decision. A collaboration
+note is separate from that immutable user original. An inactive participant
+can later receive a question or offer through an existing approved channel.
+With no approved channel, retain it locally for the responsible operator.
+
+The origin inspects actual state and eligibility, chooses a permitted mode
+for an identifiable gain, identifies authorizations, sources, deliverables,
+tests, working bounds, conflicts and integration owner, and prepares the
+[[file:../assets/handoff.org][handoff worksheet]]. Pin its exact edition.
+References are data. Follow existing selective source access and export
+approval. Every disclosure must stay within the actual receiver's allowed
+view and provider scope.
+
+The receiving Manager checks the offer, current authority, mode, source
+edition and fit. Record accept, reject, information needed or scope change
+and the reason/evidence. A changed scope uses a revised offer linked to the
+earlier disposition, and applicable new approval. Use existing native or
+human controls for actual launch. Acceptance is neither worker state nor
+permission to execute. An elapsed timeout, duplicate delivery or missing
+acknowledgment does not authorize a retry or another execution. Reconcile
+identity and any unresolved side effects first. When work returns, record
+actual runtime state, artifacts, source/base versions, verification, limits,
+and what remains pending. The origin integrates or explicitly transfers
+responsibility under the existing authority.
+
+* Specialized API task handoff
+:PROPERTIES:
+:CUSTOM_ID: specialized-api-handoff
+:END:
+
+Reuse the existing offer, receiving decision, execution and return records.
+Identify the capability, task owner, admitted receiver and provider scope,
+source or reference versions, artifact destination, acceptance criteria
+and usage policy. Pass only the relevant approved context. A complete
+specification can be executed by an admitted adapter. A task requiring
+contextual judgment can be assigned to an Agent Instance.
+
+Pin the return record and give the receiver access to the actual artifacts.
+Include original/reference identities, output paths and digests,
+generation or transformation provenance, acceptance evidence, reported
+usage and unresolved operations where applicable. An artifact locator
+requires separate receiving verification of its availability, identity,
+permission and suitability. The applicable capability owns its detailed
+artifact checks. The existing integration owner records the result and
+disposition.
+
+Use an observed Case event for continuation only when the runtime has an
+effective reception grant and can correlate the event to a waiting task.
+An unrelated message, offer or change of revision carries no dispatch
+authority. Reconcile uncertain writes and provider acceptance before retry.
+
+* Independent verification and security
+:PROPERTIES:
+:CUSTOM_ID: verification
+:END:
+
+Define the independent task and acceptance separately from implementation.
+Use an appropriately authorized independent instance, and prefer a distinct
+environment or model family for consequential work when its actual suitability,
+access, and provider terms support it. Security review normally has read-only
+access to the exact candidate/evidence. Use the consumer's Security Intake,
+behavior-based test/evidence and scientific source rules. An audit requires
+specific permission for any repair, execution, Host inspection or disclosure.
+Escalate unresolved security policy, authentication, network-facing, Host or
+release concerns to the responsible owner. Preserve exact performed checks,
+failed/rejected cases, disagreements, unresolved questions and observed
+independence. Same-instance rereads, multiple agreeing agents and a passed
+fixture are not proof of scientific correctness or deployment safety.
+
+* Shared write claims and reconciliation
+:PROPERTIES:
+:CUSTOM_ID: reconciliation
+:END:
+
+Distinguish authoritative source, task owner, resource owner, write holder,
+authorized contributor, copy/proposed change, Integration Owner and independent
+reviewer. Decide responsibilities explicitly. Check existing scopes, locks
+and current content/revision before writable work. Existing owner locks and
+permissions take precedence. Read-only inspection remains available within
+its existing authority. Use one scoped writer and one authorized Integration
+Owner. For this helper all cooperating participants use the same case for
+managed resources. Other cases, editors, mounts and non-cooperating peers
+are outside that advisory lock. It is not a filesystem or access-control lock.
+
+Record resource path/identity, holder, task, environment through the task
+record, scope, base revision and acquisition time. Acquire a set atomically
+or leave all unchanged. Reconcile a competing or unverifiable claim with
+the actual owner. An ended process, Parking, age and unknown availability
+are not automatic release. Only its holder can record release or an evidenced
+transfer to an accepted task with compatible scope. Unavailable-holder recovery
+requires existing owner/user authority and explicit reconciliation evidence.
+Do not delete another participant's lock to continue, or use a new case to
+route around a collision. The current helper has no forced-release action.
+
+Use Git branch/worktree/patch for code in the actual repository, using its
+normal ownership and user permissions. For documents use a temporary proposal
+under a scoped task directory when parallel edits justify it. Avoid copying
+datasets or executables as a generic remedy. Keep origin and copy IDs,
+base hash/edition, author/instance/environment, task/handoff, creation time,
+change scope, Integration Owner and lifecycle. Use the current document/
+resource namespace and exclude proposals from default canonical discovery.
+Record when a copy is created, active, submitted, reconciled, integrated,
+rejected, superseded or archived. Preserve independent reviews as evidence,
+not replacements for the source. Cleanup needs its existing authorization.
+
+The Integration Owner compares base, current and proposal. Use existing
+diff or three-way merge. Check simultaneous edits and do not overwrite a
+changed source wholesale. Escalate semantic, scientific, authorization
+and security conflicts. Verify actual integrated work, record source and
+acceptance, resolve affected claims and copy dispositions, then update
+the task. A result pointer or ledger status is not an integration test.
+
+* Human participation and presentation
+:PROPERTIES:
+:CUSTOM_ID: user-review
+:END:
+
+Use existing User-in-Loop Review for exact human authority and any actual
+decision requested. Distinguish read-only inspection, optional intervention,
+recommended review and mandatory approval. The User can inspect authority,
+tasks, status, copies and claims through existing allowed interfaces, set
+priorities or intervene by the runtime's authorized controls. Significant
+objective/science, access-policy, publication, private disclosure and budget
+changes retain their respective approval gates. While a decision is pending,
+park or queue only its dependent work. Continue unrelated authorized work.
+
+Studio may project admitted task facts, participant observations and resource
+claims after an explicitly scoped integration. Keep existing request views
+and owner records. No GUI, always-on process, global index, provider connection
+or native dispatcher is required for the document workflow or CLI.
+
+* Shared improvement requests
+Use [[file:improvement.org][the existing-case improvement procedure]] for
+diagnostic handoffs, queue inspection, two-way review, integration and
+receiving regression. Keep one case lifecycle for these records.
+
+* Optional case interface
+:PROPERTIES:
+:CUSTOM_ID: case-interface
+:END:
+
+Select a private existing case directory relative to an absolute Workspace
+root. Keep it separate from authoritative working trees and state belonging
+to other components. All participants coordinating the same resources must
+use that case. Use =--exclude WORKSPACE_RELATIVE_DIR=
+for each consumer exclusion; the built-in reserved reference component is
+blocked even when the caller omits it. On a local POSIX filesystem the case
+helper locks a sidecar briefly, verifies an expected revision, then replaces
+the JSON event record atomically. Snapshot reads see a complete edition
+without taking the writer lock. Working sources, locators and hashes supplied
+in events are never opened by the helper. Its outputs are record observations,
+not authenticated identity, policy checks at the provider, or write permission.
+
+#+begin_src sh :eval never
+python3 -B scripts/coordinate.py --workspace /operator/workspace --case local-case snapshot
+python3 -B scripts/coordinate.py --workspace /operator/workspace --case local-case record < reviewed-event.json
+#+end_src
+
+A record request is ={ "expected": "<snapshot revision>", "event": {...} }=.
+The helper returns the current state and revision. Supply an event's exact
+fields below. Every event includes =kind=, =actor= and =task=. Actor and task
+are stable existing identifiers from the case. Paths are exact workspace-
+relative POSIX references, with declared exclusions. A pin has =ref= and
+lowercase =sha256=. Text and referenced evidence remain inert. An unbound
+general message can carry =task: null=.
+
+| kind | Additional fields and permitted effect |
+|------+-----------------------------------------|
+| offer | =recipient,environment,mode,handoff,scope_ref,write_paths=. Actor is origin. Handoff is a pin. Queue one immutable offer by ID. |
+| respond | =decision,note,permission=. Only recipient can set =accepted,rejected,needs-info,scope-change=. Non-accept responses use =permission:null=. |
+| message | =topic,note= for a message, question, answer, review, resource, decision or availability; no assignment effect. |
+| claim | =resources= list of ={path,kind,base_sha256}=, =authority_ref=. Accepted recipient only; kind =file= or =tree=; a null base denotes a new resource. Every root must be separately declared on the offer. |
+| release | =paths,note=. Recorded holder only, exact claim roots. |
+| transfer | =paths,to_task,authority_ref,receipt_ref=. Recorded holder to another accepted task with the same declared paths and its actual receiving acknowledgment. |
+| return | =result,note=. Accepted recipient only, result is a pin. |
+| resolve | =disposition,integration,note=. Origin only after return and resolution of held claims; =integrated= or =rejected= with a pinned integration/result record. |
+
+The accept permission object has =environment,mode,technical,policy,policy_ref,
+authority_ref,approval_ref,checked_at,valid_until=. UTC timestamps use
+=YYYY-MM-DDTHH:MM:SSZ=. Check matching mode/environment, supported status,
+permitted policy or completed approval and live evidence. References are only
+representations of prior review. The helper refuses acceptance for the
+communication mode; use a message. Recheck authorization and data permissions
+before actual dispatch or write. The helper exposes no dispatch action.
+
+Repeated acceptance or a stale request fails without changing the file.
+Exclusion and claim-overlap checks use case-folded NFC path components
+while retaining the original path. This conservatively refuses case-only
+or canonically equivalent path collisions. The helper neither resolves
+working-resource links nor detects unrelated mount aliases.
+A replacement followed by an uncertain durability confirmation or failed
+receipt output reports exit 3. If no acknowledgment arrives, inspect the
+current revision and recorded effects before any retry.
+A crash can leave an unused temporary file; retain it for reconciliation.
+Case growth follows available storage, memory and full-history projection
+cost. The present helper reads the full event history and atomically rewrites
+it on record, with no cumulative event or byte ceiling. One claim admits
+up to 16 paths. The helper retains revision comparison and claim authority.
+Multi-host coordination and remote lock semantics require receiving review
+and explicit scope.

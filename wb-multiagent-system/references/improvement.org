@@ -1,0 +1,87 @@
+#+title: Improvement coordination through existing cases
+#+language: en
+
+[[file:../README.md::#ai-assistance][AI-generated text]]
+
+* Scope and authority
+Agent Environments diagnose their operating capability using the runtime
+owner's evidence procedure. Use the consumer's shared case for a diagnosed
+limitation requiring another participant. Use the
+[[file:environment-governance.org][existing Environment governance]]
+for canonical authority, subordinate scope and retirement of superseded
+extensions. Human authority and changes to financial, security, licensing
+and policy boundaries follow the User Profile and User-in-Loop Review.
+
+* Handoff and case identity
+Use the [[file:../assets/handoff.org][existing handoff worksheet]]. For improvement,
+include a stable issue key, the Session, exact requester and designated
+Manager (or the unresolved assignment), current state and evidence,
+existing bindings checked, attempted steps, blocker, permissible proposed
+scope, necessary authority/resources, acceptance checks, expected
+deliverables and requested Integration Owner. Pin the local record and
+include exact source and verification references. Retain an undelivered draft
+in its owned Session area. Limit any transfer to the reviewed recipient
+and evidence scope.
+
+Record one =offer= with the stable task identity and pin in the existing
+[[file:protocol.org::#case-interface][case interface]]. Before creating an
+offer, check prior open and resolved records for the same requirement and
+scope. Continue with messages on the existing task when applicable. The
+scope and issue key identify a retry of the same binding. An equivalent
+issue under another key requires an evidence review by the Manager. A
+revision conflict requires readback before any retry. A changed requirement
+after a disposition may use a successor that links the predecessor and
+new evidence. Keep the older task and receipt.
+
+The shared queue is a view of the selected case's =tasks=, scoped by actor,
+receiver, assignment and observed state. Queue entries distinguish prepared
+draft, case-recorded offer, receiving response, returned evidence and
+resolved task. Confirm actual receipt through a receiving message, decision,
+or equivalent observation. No independent message store is needed.
+
+* Two-way participation and verification
+At initialization, assignment boundaries, explicit coordination requests,
+completion or Parking, an active Manager may inspect the relevant case when
+the assigned policy and observed runtime allow it. Distinguish the recorded
+ACTIVE state, work activity, runtime availability, capacity and task authority.
+Before accepting, inspect ownership, existing or competing work, current
+resources, permitted execution and independence. Optional periodic inspection
+uses a bounded, approved running environment and service policy.
+
+1. Origin records the approved offer. Receiver can send a =question= or
+   =review= message under the existing task before deciding. The origin
+   adds an =answer= or a pinned evidence reference. In the existing CLI,
+   a formal =needs-info= or =scope-change= response disposes that offer
+   without acceptance. A materially revised offer can reference it.
+2. Receiver records =respond= once for the inspected offer. Only a valid
+   =accepted= response may proceed to the existing ownership and claims
+   checks. Acceptance supplies neither dispatch nor permission changes.
+3. Use a controlled working copy and verify on the agreed evidence. The
+   Primary decides canonical integration within its assigned authority and
+   records the actual decision or request for human review. The receiving
+   participant records a pinned =return= with edition, results and remaining
+   work. Use =message= for review, questions, additional evidence, and
+   a request for receiving regression. Either Environment may originate a
+   later verification task with its own bounded authority.
+4. Origin checks the return and exercises receiving or regression tests.
+   Keep the original task open while acceptance criteria remain unresolved.
+   When criteria are satisfied, use the existing =resolve= event and record
+   the Integration Owner's evidence. Release outstanding claims through
+   their holders. For a rejected or suspended effort preserve its actual
+   decision and remaining work.
+
+Retire only the superseded provisional extension after verified integration
+or explicit retirement. Preserve evidence, remaining work and necessary
+runtime-specific bindings. Stop or suspend at the agreed completion
+condition, loss of authority, budget ceiling, unresolved claim or repeated
+attempt without new evidence. Capability to record a case event grants no
+automatic acceptance, dispatch, polling, or canonical write.
+
+* Current bounded binding
+In wb-python, =wb_case_queue= projects eligible task IDs and states.
+=wb_improvement= prepares a stable local handoff, and records an ordinary
+offer only when the selected case grant includes =improvement=. The
+existing =wb_case_message= can add scoped follow-up. =read_messages=
+explicitly admits bounded case notes and a result reference to the model.
+The local operator has the existing case snapshot interface. Case records
+and payload access use their existing ownership and admission boundaries.

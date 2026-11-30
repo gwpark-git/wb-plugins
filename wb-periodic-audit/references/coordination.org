@@ -1,0 +1,41 @@
+#+title: Audit prompts, stage transitions and recovery
+#+language: en
+
+[[file:../README.md::#ai-generation-details][AI-generated text]]
+
+* Entry and stage order
+Choose the actual authorized Case or project task and its accepted participant and scope. Identify the current cycle and present authority, both layer editions, two distinct role profiles and actual initial contributions, project sections to preserve, independent acceptance and escalation owner. Use [[file:phase-i.org::#cycle-readiness][the Phase I readiness refresh]] within cycle initialization and II.1. Start a recurring cycle on current authority once the foundation and both actual roles are ready. Explicit Phase I establishment or reassessment sits outside the recurring order.
+
+| Stage | Activity |
+|-------+----------|
+| II.1 | Prompt Generation |
+| II.2 | Prompt Reconciliation |
+| II.3 | Execution |
+| III.1 | Prompt Generation |
+| III.2 | Prompt Reconciliation |
+| III.3 | Execution |
+| IV.1 | Prompt Generation |
+| IV.2 | Prompt Reconciliation |
+| IV.3 | Execution |
+| V.1 | Prompt Generation |
+| V.2 | Prompt Reconciliation |
+| V.3 | Execution |
+| VI.1 | Prompt Generation |
+| VI.2 | Prompt Reconciliation |
+| VI.3 | Execution |
+
+Keep each stage paired with its own evidence, acceptance and permitted transition. An authorized cycle proceeds through dependent stages without separate routine launches. A new cycle after VI.3 needs a distinct authority and restarts at II.1. An existing first establishment already authorized specifically at VI.3 can supply its verified accepted prompt, predecessor and layers through the gate's one-time establishment route. Use this bridge only with explicit authority and evidence of the establishment; its terminal snapshot covers what was actually done at VI.3.
+
+* Prompt Generation (.1)
+Read the matching phase reference in Layer A, the applicable persistent procedure in Layer B, current implementation, actual predecessor and cross-cycle feedback, authority and both roles' latest applicable findings. Draft the actionable inputs, ordered work, owner, outputs, performed-work evidence, negative boundaries, independent tests and handoff. Pin both consulted layers and evidence, date the draft and retain it separately. The stage accepts a retrievable draft and both verified role contributions. Follow [[file:phase-ii.org::#three-perspectives][Phase II]] to represent each mandatory investigation perspective separately.
+
+* Prompt Reconciliation (.2)
+Compare the draft to both layers, the previous comparable final and actual execution, later feedback and both roles' new input. If the comparable prior cycle is unavailable, capture the verified local and generic baselines and exact gap. Identify preserved, added, lost or weakened, obsolete and conflicting requirements. Give reasons for material changes, incorporate corrections and obtain independent approval of the exact final edition, its scope, checks and layer identities. Retain the draft, prior evidence, comparison, final and approval as distinct records. Recheck changed requirements and any affected stage acceptance before executing against a superseding final. In II.2 reject a draft that omits a perspective or uses unchanged identity as complete coverage.
+
+* Execution (.3)
+Bind the exact accepted final prompt digest and applicable layer editions. Perform the authorized work and ensure the independent verifier can observe claim-relevant receiving behavior and meaningful failures. Verify separate actual contributions from both roles and record how consequential findings affect the current or next instruction. Pin the performed operation and outcome, independent acceptance, limitations and handoff before allowing the next phase's .1. II.3 requires a separate investigation and disposition for all three perspectives. Activity plans, summaries and tests listed without observed results cannot fulfill an execution.
+
+* State and recovery
+The [[file:../scripts/stage_gate.py][stage gate]] adds audit state to an existing accepted Multiagent System Case task and uses its cooperating writer lock and Case revision, while the Case retains coordination and scope ownership. Use the [[file:stage-gate.org][command reference]] at entry, advance and recovery. If the receiving environment uses an equivalent guard, verify the same stage and identity bindings with actual transitions and negative checks. Work outside mechanical enforcement needs clearly attributed procedural verification.
+
+At an interruption, record current stage, completed work, missing evidence or dependency, actual role status and exact next recovery action. Read the governing Case and audit snapshot before resuming. Compare revisions, current authority, accepted prompt, layers, recorded outputs and both assignments against actual evidence. Reuse accepted work that still applies. Re-reconcile invalidated prompts and repeat the affected checks. Recover successor roles through their prior and current assignment evidence. Retry an ambiguous write with the exact verified request only after checking current state. Confirm that stale, competing, missing-output and out-of-order advances are refused and that interruption resumes at the recorded stage.

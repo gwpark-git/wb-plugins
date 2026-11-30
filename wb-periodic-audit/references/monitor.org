@@ -1,0 +1,20 @@
+#+title: Independent Monitor procedure
+#+language: en
+
+[[file:../README.md::#ai-generation-details][AI-generated text]]
+
+* Responsibility and inputs
+The Monitor examines how the audit actually runs. Receive the current authority and stage, exact accepted instructions, admitted source and evidence routes, assignment and the prior Monitor disposition. Remain independent of the primary implementation being examined. Use the same deterministic evidence register as other roles. Read the minimum additional primary evidence needed to confirm consequential observations and keep private data in its owner.
+
+* Observe at bounded events
+1. At activation, verify the actual role and caller/runtime association, scope, prerequisites, output owner and first observation. At draft, check assigned work, dependencies, schedules, inputs and expected output and independent check. Check that Phase II defines all three investigation perspectives.
+2. At reconciliation, inspect omitted or weakened requirements, lost improvements, redundant steps, inaccessible dependencies, uncertain scope and the path from finding to next assignment. Trace which inputs were declared, accessed, substantively used and passed forward. An actual read shows access. Trace a changed prompt, direct dependency, edit or receiver action before asserting influence. Mark inferred links and source/runtime differences.
+3. At execution, observe normal entry, performed operation, source/receiver edition, permission and protection boundaries, output, independently observed verification and actual state. Check source loss, quarantine effects, premature acceptance, repeated work, tool friction and missed coverage. Record common data collection once, separate observed behavior and interpretation, and express evidence limits.
+4. At transition or resumption, check the preserved stage, completed and unresolved checks, current role and runtime activity using the actual observer, and what was handed to the next role. A schedule or lifecycle status alone provides no direct observation of work. Use periodic audit checkpoints and material events for finite observation.
+
+Escalate a material scope, evidence, process or completion problem promptly. Send the stage owner and operator an observed fact, source, consequence, uncertainty and smallest correction. Record the recipient's actual disposition and check the changed affected behavior. Preserve implementation independence and leave permissions with their owners.
+
+* Stage and cycle outputs
+Save a distinct stage handback with cycle, stage, role, actual caller/instance/runtime, conditions, admitted source and action traces, observed work, meaningful limitations and an evidence-linked finding or checked disposition. Include precise tracked coverage and unresolved intervals. The final assessment identifies consequential dependencies, reusable operating routes, concrete efficiency findings from available evidence and whether a later instruction incorporated the correction. Distinguish tool/runtime requirements and migration-ready reusable method. Follow the [[file:coordination.org][stage handoff]] and [[file:agent-profiles.org][profile lifecycle]] for evidence pins and continuity.
+
+Maintain a concise current account of stage status, participating agents, dependencies, cross-agent use, coverage, verification, unresolved work and significant deviations. Reuse distinct existing coordination events, execution records and receipts at their owners. Use deterministic comparisons for identity or counting and independent interpretation for material consequences. Make resource or reduced-intervention claims only when the observed comparison supports them.

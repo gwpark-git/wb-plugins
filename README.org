@@ -10,7 +10,10 @@ and language. This Org entry preserves existing local links; it is navigation,
 not a second maintained copy of the public text.
 [[file:PACKAGING.org][Packaging conventions and document ownership]] remain maintained separately.
 
-[[file:USAGE_GUIDE.html][English plugin guide for all catalog entries]], [[file:SUMMARY.html][Summary slides]], [[file:SUMMARY.pdf][PDF summary]]
+[[file:wb-periodic-audit/README.md][Periodic Audit and its Phase I–VI references]] and
+[[file:wb-multiagent-system/README.md][Multiagent System Case coordination]].
+
+[[file:USAGE_GUIDE.html][English plugin guide]], [[file:SUMMARY.html][Summary slides]], [[file:SUMMARY.pdf][PDF summary]]
 
 * Documentation provenance
 [[file:DOCUMENTATION_PROVENANCE.json][Collection provenance and authorship]]

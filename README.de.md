@@ -1,12 +1,14 @@
 # Workbench Plugins
 
-**Projektautor und Ablaufkonzept: Gunwoo Park**
+[KI-generierter Text · Herkunft (Englisch, JSON)](DOCUMENTATION_PROVENANCE.json)
 
-[Herkunft der Dokumentation (Englisch, JSON)](DOCUMENTATION_PROVENANCE.json)
+**Projektautor und Ablaufkonzept: Gunwoo Park**
 
 [Englisch](README.md), [Deutsch](README.de.md), [한국어 (Koreanisch)](README.ko.md)
 
 [Vollständiger Plugin-Leitfaden (Englisch)](USAGE_GUIDE.html), [Folienübersicht (Englisch)](SUMMARY.html), [PDF-Übersicht (Englisch)](SUMMARY.pdf)
+
+Das [Periodic-Audit-Beispiel (Englisch)](USAGE_GUIDE.html#wb-periodic-audit) zeigt, wie man die Projektgrundlage schafft oder ein autorisiertes Audit fortsetzt.
 
 Ein **Arbeitsprofil (Session Profile)** bündelt gespeicherte Entscheidungen, Prüfungen und nächste Schritte eines Vorhabens. Wer in einem neuen Gespräch „Flow study fortsetzen“ anfragt und das Profil auswählt, findet den offenen Vergleich in der geprüften Übergabe. Ein **Agentenprofil (Agent Profile)** beschreibt eine wiederverwendbare Fachrolle. Wer die Einheiten in zwei ausgewählten Abbildungen prüfen lässt, erhält einen separaten Bericht für diesen Auftrag. Beide Profile lassen sich im selben Gespräch nutzen.
 
@@ -107,13 +109,15 @@ Anzeige vor der ersten Eingabe.
 | [wb Security Intake (Englisch)](wb-security-intake/README.org) | 0.2.2 | Neue Pakete, Skills, Prompts und Anweisungen vor der Übernahme prüfen; die Integration nachprüfen. |
 | [wb Plugin Installer (Englisch)](wb-plugin-installer/README.org) | 0.2.3 | Autorisierte Installationen planen und vorbereiten (Staging), anschließend die native Installation und die Anwendung des installierten Pakets prüfen. |
 | [wb Protocol to Plugin (Englisch)](wb-protocol-to-plugin/README.org) | 0.2.2 | Ein wiederverwendbares, kontextbezogenes Protokoll als eigenständiges Paket extrahieren. |
-| [wb Publication Support (Englisch)](wb-publication-support/README.org) | 0.5.5 | Leserdokumentation, Funktionshilfe und Quarto/Reveal/PPTX über vorhandene Vorlagen; kurze Dokumentationsanfragen nutzen den aktuellen Kontext. |
+| [wb Periodic Audit (Englisch)](wb-periodic-audit/README.md) | 0.1.2 | Projektgrundlage schaffen, die 15 wiederkehrenden Auditschritte mit Monitor und Historian ausführen und die unabhängige Nutzung prüfen. |
+| [wb Publication Support (Englisch)](wb-publication-support/README.org) | 0.5.6 | Leserdokumentation vorbereiten und lokale Commits für Quelle und Veröffentlichungskandidat prüfen. |
 | [wb Test Protocols](wb-test-protocols/README.md) | 0.1.0 | Verhaltensorientierte Tests entwerfen, schwache Prüfkriterien hinterfragen und eingegrenzte Prüfaussagen mit reproduzierbaren Protokollen verbinden. |
 | [wb Project Knowledge](wb-project-knowledge/README.md) | 0.1.0 | Projektwissen mit Inventar migrieren und ausdrücklich angeforderte Updates anhand der tatsächlichen Ausgangsbasis durchführen; portable Historie, Herkunft und zielseitige Konfliktentscheidungen erhalten. |
 | [wb Scientific Modernization](wb-scientific-modernization/README.md) | 0.2.0 | Wissenschaftliche Verträge erhalten, änderungsbezogene Prüfungen auswählen und unabhängige Vorlagen übergeben. |
 | [wb Research Audit](wb-research-audit/README.md) | 0.1.2 | Zitatnachweise und operationenspezifische Rechte trennen, geänderte Nachweise invalidieren und einen integrierten Bericht erstellen. |
 | [wb FEM Model Extraction](wb-fem-model-extraction/README.md) | 0.1.0 | Zugängliche Modellfakten in eine solverunabhängige Spezifikation überführen; Schlussfolgerungen und Lücken kennzeichnen. |
-| [wb Agent Profiles](wb-agent-profiles/README.md) | 0.1.2 | Wiederverwendbare Rollen, getrennte Aufrufe mit fortlaufenden IDs, Fortsetzung durch denselben Aufrufer und nachweisgebundenes Lernen nach Abschluss aller Instanzen. |
+| [wb Agent Profiles](wb-agent-profiles/README.md) | 0.3.0 | Wiederverwendbare Rollen, aufruferbezogener Status, getrennte Aufrufdaten und Profilrevision bei erhaltener Identität. |
+| [wb Multiagent System (Englisch)](wb-multiagent-system/README.md) | 0.1.2 | Laufzeitübergreifende Übergaben, Annahmeentscheidungen, Nachweise und kooperative Schreibreservierungen je Vorgang (Case). |
 | [wb User-in-Loop Review (Englisch)](wb-user-in-loop-review/README.org) | 0.2.1 | Jede aktuelle Anfrage mit unverändertem Original, Reihenfolge, Status, Belegen und Antwort in ihrer Sprache erfassen; kommentierte Prüfungen und verständliche Erklärung vor einer ausstehenden Freigabe erhalten. |
 | [wb Scientific Plotting](wb-scientific-plotting/README.md) | 0.2.0 | Natürlichsprachliche Plotwünsche in einen geprüften internen Vertrag und lesbaren Matplotlib-Code mit Template-Stilen überführen. |
 | [wb Active Development](wb-active-development/README.org) | 0.2.5 | Aktiver nativer Manager mit unabhängiger QA, Entwicklung und CI, quellversionsgebundenen Nachweisen und wiederaufnehmbarer Ausführungssteuerung. |

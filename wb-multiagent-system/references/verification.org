@@ -1,0 +1,50 @@
+#+title: Bounded conformance and application checks
+#+language: en
+
+[[file:../README.md::#ai-assistance][AI-generated text]]
+
+* Evidence standards
+
+Pin the package version/digest, existing authority, cooperating filesystem
+scope, implementation/receiver identities and exact source editions. Keep
+schema/refusal conformance, observed operation, scientific validity and UI
+observations separate. Store local application evidence with its consumer.
+Use the installed test, security and user-review procedures for their named
+concerns. Keep actual outcome, failure, unknowns and review dissent explicit.
+
+* Initial checks
+
+| Area | Positive and refusal cases | Required evidence |
+|------+----------------------------+-------------------|
+| Case lifecycle | Offer to an inactive receiver, record question, accept, return result and reconcile. Race two acceptances against one revision and replay. | Exactly one accepted response, unchanged stale case, no invocation. Automated CLI coverage. |
+| Environment and policy | Select permitted independent mode, then try wrong receiver, unsupported/unknown/expired evidence and required approval without a reference. | No accepted transition for the negative cases. Automated CLI coverage. |
+| Ownership | Race two claims, include an overlapping subtree in a batch, reject alien release, then transfer only with a receiving decision and compatible scope. | One holder, no partial claim, ownership recorded explicitly. Automated CLI coverage. |
+| Read/recovery bounds | Snapshot with no lock creation, only exact case directory, denied path/symlink/hard link, and replacement with uncertain directory persistence. | Denial precedes file access, no unrelated mutations, reconcile uncertain state. Automated CLI coverage. |
+| Profile independence | Use installed helpers to recover one named Profile, allocate separate caller-owned instances, compare operational states, and read allowed context/tools. | Existing receipts, actual local calls and distinct contexts. Verify with no Codex binary on PATH where supported. Record any Profile/tool unavailable. |
+| Working copy | Pin a disposable base, change authoritative and proposal sides, detect exact conflict, independently review any accepted merge and confirm the source/copy remains with its owner. | Run the existing diff/merge operation on a fixture. Refuse wholesale overwrite and keep proposals out of discovery. |
+| Review and user roles | Request independently scoped read-only review, preserve dissent, record a user-mediated acknowledgment and plan separate authorized work while a required decision stays pending. | Actual review and authority records when available. A synthetic input exercises protocol only. |
+
+* Receiving checks beyond the initial local case
+
+- Native delegation uses the installed Agent Profiles lifecycle, actual native
+  agent and bounded inheritance where available. Exercise a real handoff,
+  compare participant and process observations, then record independent
+  findings. A second invocation of the same model shows instance separation.
+- Direct API requires a real approved credential, permitted payload, tool
+  scope and budget. Check one bounded call and uncertain acceptance recovery.
+  A stub gives logical evidence only. Manual handoff is a separate mode.
+- Resource scenarios should include a stale or unknown allowance, shared usage
+  pools, a nearing limit, and a low-resource but eligible receiver. The
+  acceptance oracle is that policy/suitability win, unknown required headroom
+  withholds paid execution, and pool capacity is counted once. The current
+  package specifies this logic for Managers; it does not simulate provider
+  billing or add a numeric scheduler.
+- Independent verification selects an actual independent instance and known
+  capability. Verify one factual source and one contradictory outcome.
+  Scientific confirmation needs the relevant real scientific oracle. Security
+  review needs an actual exact-version read and preserves disagreement. Neither
+  a document nor local fixture proves another provider or model family ran.
+- Presence, priority changes, stopping jobs and managed approvals use each
+  environment's admitted control. Verify user authority and out-of-scope
+  refusal with that control if adopted. Studio presentation needs its own
+  scoped test and is optional for the protocol.

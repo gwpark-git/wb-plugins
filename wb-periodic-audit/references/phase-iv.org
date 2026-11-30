@@ -1,0 +1,16 @@
+#+title: Phase IV — Reorganize, preserve and verify recovery
+#+language: en
+
+[[file:../README.md::#ai-generation-details][AI-generated text]]
+
+* Inputs and preparation
+Use the verified Phase III owner changes and retirement candidates, current dependencies, references and actual storage/custody policy. Read the exact authorization for each operation, current storage and version-control facts, any prior archive decision and its rationale. Distinguish scientific inputs, rebuildable outputs and maintained source. In the prompt stages, choose permitted catalogue, task and recovery interfaces, define evidence for every planned effect and have the independent reviewer challenge acceptance for partially completed operations.
+
+* Apply and verify
+1. Recheck candidate classification against current owners, actual use and applicability of prior decisions. Establish member identity, dependency references, authority, pre-operation location and recovery prerequisites. Assess shared blockers affecting multiple items at their owner before handling individual cases. Keep unknown or disputed candidates in the existing protected state with an exact resolution route.
+2. Verify preservation and a representative restore before authorized retirement from active routes. Use the project's identified catalogue, integrity receipts and recovery tool. Where data is restricted, use authorized metadata and disposable fixtures when they suffice. Keep retention scope, checksums where appropriate, version, rights and locations with the custodian. Apply only effects covered by authority, including any grouping, isolation, transfer or disposal.
+3. Execute by bounded groups through the applicable source/storage owner. Track successes, interruptions and retries with item-level disposition. Recheck canonical discovery, backlinks, retained history and representative recovery through normal entry. Record prerequisite conditions and recovery failures. Distinguish local placement, a transfer log, independently verified destination custody and actual recovery authority.
+4. Reconcile expected inventory against all observed effects and receipts. If a shared failure leaves work in scope unresolved, record the exact result and dependency and resume at the actual checkpoint. Completion requires resolution or an explicitly accepted disposition consistent with scope for each in-scope item, including still-active and deferred items.
+
+* Result and handoff
+Deliver applied reorganization and operational reference changes, preserved identities, verified custody facts, unresolved locations or access, exact observed restoration and controls against premature retirement. Wait for reading/recovery authorization when an operation requires it. Send Phase V verified locations, relevant failed/repaired cases and scope-appropriate non-destructive receiver tests.

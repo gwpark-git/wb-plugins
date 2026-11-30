@@ -1,0 +1,23 @@
+#+title: Phase VI — Improve the method, integration and agent organization
+#+language: en
+
+[[file:../README.md::#ai-generation-details][AI-generated text]]
+
+* Inputs and preparation
+Recover the exact current scope and accepted predecessors, actual Phase I–V work and failures, both maintained layer editions, and profile snapshots and observed role work. Compare the intended procedures, generated and accepted prompts, actual execution, reception, interventions and prior changes. Identify unsupported conclusions and observed maintenance costs. Review candidate changes through the applicable protocol authoring, security, installation and validation owners.
+
+* Reconcile feedback at four levels
+
+| Level | Apply and demonstrate |
+|-------+-----------------------|
+| Knowledge and capabilities | Correct material integration and discovery gaps in the current knowledge, reusable tool, template or application owner. Replay ordinary use and retain earlier evidence. |
+| Project procedure | Incorporate accepted corrections, effective local practice and failed assumptions into Layer B. Show a fresh project receiver can recover and use the result. |
+| Generic method | Evaluate whether a change transfers. Integrate supported reusable improvements into the generic package and verify in a clean receiver. Keep project-specific details with the project, with the reason and evidence for the disposition. |
+| Agent organization | Apply observed Monitor or Historian improvements to portable role procedures, local role routes, profiles and continuity. Verify actual participation and trace findings to later instructions. |
+
+For each finding identify the original source or observed failure, expected and actual outcome, identities, owners, authorized decision, implemented change and independent replay. Record a retained previous method when evidence supports it. Coordinate maintenance timing and resource use through the owning project and runtime. Reuse bounded verified inputs and deterministic checks and record observed and unmeasured effort separately.
+
+* Independent acceptance and handoff
+In .1 and .2 select first-time and established receiver cases, an independent verifier and meaningful adverse cases. In .3 show the new receiver can establish Phase I, Layer B, both roles and recurring entry. Show an established receiver can update Layer A while retaining stricter local requirements, methods, profile identities and admissible prior evidence. Verify Phase II perspective generation, reconciliation and execution through both layers, including rejection of a missing perspective and unchanged identity offered as coverage. Exercise progression, stale input, interrupted continuation and role replacement through the actual supported entry. Include real, distinct role contributions and one finding from each role carried into a later instruction.
+
+Record the updated owners and versions, checked use, actual role assignment and recovery, observed limitations and any interrupted scope. Verify the final evidence against the accepted prompt before accepting VI.3. Retain the handoff and prepare the next II.1 inputs, constraints and scope threshold. Only a new current authorization starts the next recurring cycle.

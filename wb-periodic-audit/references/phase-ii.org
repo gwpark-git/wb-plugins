@@ -1,0 +1,39 @@
+#+title: Phase II — Investigate project knowledge and capabilities
+#+language: en
+
+[[file:../README.md::#ai-generation-details][AI-generated text]]
+
+* Inputs
+Open the present Layer A and Layer B procedures, current project scope, Phase I or last-cycle handoff, corpus and owner map, current editions, prior coverage and exclusions, and both role findings. Gather original decisions, recovery metadata, working implementations, observed verification and applications through the named access routes. Set a cutoff and retain coverage gaps separately from source identity.
+
+Use [[file:phase-i.org::#cycle-readiness][the foundation readiness refresh]]
+in existing initialization and II.1. Open the current readiness evidence
+and its scope, baseline comparison, roles and exact Case state before drafting.
+Carry non-blocking prior coverage gaps into the selected inquiries. Resolve an
+unmet foundation prerequisite under its owner before the affected cycle can
+advance. II.1 starts the numbered sequence.
+
+* Three mandatory perspectives
+:PROPERTIES:
+:CUSTOM_ID: three-perspectives
+:END:
+
+| Perspective | Work and distinct evidence |
+|-------------+----------------------------|
+| Incremental Review | Investigate knowledge, methodologies, implementations and development experience accumulated since the last verified cutoff. Locate and read the significant originals and observed outcomes. Record the cutoff, compared source boundaries, actual deltas, effects and dispositions. A verified empty delta still requires the actual comparison and its boundaries. |
+| Reconciliation Review | Investigate existing knowledge and capabilities that have not been appropriately integrated in the project's knowledge, reusable method/tool, template or application owners. Compare expected canonical owners and normal discovery and use routes with the actual implementations and observed receiving behavior. Trace in both directions. Record each gap or supported match, the affected owners and evidence of the routes checked. |
+| Retrospective Review | Reevaluate previously overlooked knowledge, partial investigations, earlier classifications and potentially incorrect methodological decisions. Select consequential cases using actual prior gaps, uncertainties, likely impact and the Historian's findings. Compare original rationale and coverage with new evidence and current understanding. Record a retained or corrected decision, why, and unresolved intervals. |
+
+Choose depth based on admitted scope, stakes, evidence and past coverage. Every audit cycle must substantively investigate all three perspectives. One artifact can support different conclusions if each perspective separately identifies the evidence, covered bounds, use and disposition. When reusing evidence, check source and implementation edition, original coverage, assumptions, method and current applicability. An unchanged file or digest proves identity, and any unexamined coverage remains open. Perform a new check or record and route the gap when an earlier claim cannot be reused.
+
+* II.1 Prompt Generation
+Write the questions, source boundaries, owner routes, cutoff, prospective reuse and invalidation conditions, required findings and independent checks separately for the three perspectives. Include authorized consumers and verification entrypoints. Trace material prior results and findings from Monitor and Historian into the draft. Pin the consulted layers, inputs and identified draft. Include a planned consequence for a verified empty delta and for unknown coverage.
+
+* II.2 Prompt Reconciliation
+Compare each perspective against both layer editions, the previous comparable final prompt and actual execution, the planned receiving check, coverage gaps, later corrections and both role findings. Identify omissions, narrowed/replaced coverage, revoked assumptions and unjustified reuse. Refuse acceptance while any perspective is missing, unsupported, conflated with another or dismissed solely on unchanged bytes. If a prior comparable artifact is unavailable, record the specific gap and use the actual first-cycle baseline. Independently check the corrected final against the three-perspective table, retain the draft and comparison, and pin the accepted final.
+
+* II.3 Execution and completion
+1. Load the accepted final and compare each source's admitted identity and coverage. Follow the planned questions in all three perspectives. Use scoped discovery, provenance and dependency inspection, commands whose read/write boundaries are authorized, and the consumer's rights and source review methods. For a consequential claim, inspect original reasoning and evidence within the authorized scope.
+2. Trace top-down from authoritative decisions, owner rules and intended procedures to actual implementations and receiving actions. Trace bottom-up from capabilities, interfaces, failure records and normal entries back to the governing source and purpose. Resolve conflicting editions and identify missing integration routes at the proper owners.
+3. Recover a logical tool as the smallest reusable procedure that can achieve a meaningful verified outcome. Record preconditions, ordered actions, decisions, exceptions, outputs, oracle and recovery. Test a critical decision and failed precondition with a fresh authorized receiver. For its functional counterpart, trace the actual entrypoint, inputs/outputs, dependencies, configuration, trust boundary, failure behavior and supported environment. Pin separately what is described, implemented, verified, discoverable and operational. Record whether it is active, incompletely integrated, a candidate for improvement, superseded, protected or unresolved. Prioritize by material effect, evidence and ownership. Distinguish a proposed integration or retirement decision from an applied outcome.
+4. Record separate actual findings or checked bounds, coverage, reuse and unresolved gaps for each perspective. Include both role contributions and independent confirmation against the final prompt. A report without observable work, a missing perspective, or reuse whose only support is an unchanged fingerprint cannot establish completion. Retain the source-pinned outcome, independent checks and dispositions. Hand Phase III the actionable findings, intended owners, protected context, prioritization and checks to replay.

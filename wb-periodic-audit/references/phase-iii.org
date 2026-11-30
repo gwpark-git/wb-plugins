@@ -1,0 +1,16 @@
+#+title: Phase III — Compress and integrate at canonical owners
+#+language: en
+
+[[file:../README.md::#ai-generation-details][AI-generated text]]
+
+* Inputs and preparation
+Use Phase II's verified evidence and priorities, the current layer editions and receiving owner baselines. Read original evidence for semantic risks, along with actual recent code, procedures, instructions, fixtures and consumer behavior. Use Prompt Generation and Prompt Reconciliation to determine exact delegated authority, ownership, chosen cases, preservation criteria and independent tests. Freeze or record the receiver baseline before changing it.
+
+* Apply and verify
+1. Extract the operative rule or capability, meaning, assumptions, decision history, interfaces and recovery routes. Identify contradictions, lost context, dependencies, unread portions and the original evidence needed for reproducibility. Mark uncertain claims and unresolved differences with their owner.
+2. Select the existing authority for each change. Add the shortest sufficient maintained procedure, implementation or index route with links to evidence and rationale. Preserve exact originals with their version context. Distinguish reusable methods from local choices and scientific claims from workflow notes. Keep supporting sources discoverable by following the current owner. Avoid introducing a competing canonical edition or changing a separate owner's scientific contract.
+3. Under the consumer's source and version-control procedures, reconcile callers and receiving procedures that depend on affected content or behavior. Check the receiving baseline, retain valid subsequent local edits and confirm scope before writes or release. Use established project knowledge, source integration and licensing procedures as applicable.
+4. Verify that an independent receiver using ordinary discovery can recover and apply the requirement. Exercise a meaningful positive path and a negative boundary related to the change. Check the executable and composition where relevant. Reconcile and replay any loss of meaning, stale route or changed behavior and record before/after identities and observations.
+
+* Result and handoff
+Record applied changes and exact current home, displaced routes, output and independent receiving evidence for each claim. Classify remaining material for Phase IV as active reference, safely relocatable candidate, protected, superseded with retained historical value or unresolved. Cite dependencies and evidence for the proposed classification. A Phase III classification carries the evidence and rationale for a later disposition. Storage authority remains with the governing operator and owner.

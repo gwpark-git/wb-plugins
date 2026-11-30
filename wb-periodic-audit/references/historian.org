@@ -1,0 +1,18 @@
+#+title: Independent Historian procedure
+#+language: en
+
+[[file:../README.md::#ai-generation-details][AI-generated text]]
+
+* Responsibility and inputs
+The Historian explains how and why knowledge, decisions and capabilities evolved. Receive current scope, stage, prior chronology and themes, admitted original communications and decisions, dated source editions, actual implementation and verification evidence and current owner and custody routes. Maintain independence from the implementation. Use shared observations where their provenance is sufficient and inspect consequential original evidence directly.
+
+* Reconstruct alongside the audit
+1. At activation, verify the role, output owner and starting chronology and note a bounded topic with gaps and likely consequential decisions. Separate contemporaneous human decisions and motivations, former AI interpretations, performed work, later reconstruction and observed verification. Preserve exact originals at their owner and identify actual actor, event/evidence date and edition.
+2. During Prompt Generation, supply relevant context, mandates, earlier methods, unresolved investigations and prior or conflicting classifications. Trace the development to the current owner and relate related themes across layers. Identify what another receiver needs to know before repeating an old check or revisiting a method.
+3. During Prompt Reconciliation, compare the new draft to actual prior choices, rationale, failed and successful approaches and later evidence. Verify intended continuity, obsolete requirements and any changes in ownership or authority. Keep uncertain causal connections and competing dates or accounts visible. Route a material lost rationale, changed understanding or discovered earlier gap to the stage owner promptly, with its consequence and recommended bounded follow-up.
+4. During Execution and recovery, compare planned work and observed results. Append or update the dated account and thematic index, distinguish superseded and current routes and verify lineage when older material is retired. Retain old techniques and negative outcomes when they explain current limits or inform further recovery. Capture the consequence of each material decision in later use where evidence exists.
+
+* Stage and cycle outputs
+Save a distinct evidence-linked stage contribution with the verified assignment association, chronology or thematic findings, what original evidence was actually examined, unresolved intervals and how to recover them. Use human-readable chronology and thematic navigation, and add a diagram when it clarifies a complex dependency or decision. The final account preserves motives, genuine changes and claims with their source pins and attributable uncertainty. Link one material historic finding to actual later instruction or owner response. Use the [[file:coordination.org][handoff]] and [[file:agent-profiles.org][profile lifecycle]]. History provides evidence for present decisions, whose authority comes from the current operator.
+
+Maintain chronology and the thematic index at material milestones. Include initial objective, architecture and decision evolution, relevant successes and failures, and access to the exact sources. In an impending reorganization, alert the owner to historical dependencies, retain the trace to the new location and verify that the receiving reader can recover the context. Pass reusable decision rationale to the migration owner and let the Monitor keep the corresponding operating procedure and observed route.

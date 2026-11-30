@@ -1,0 +1,47 @@
+#+title: Primary and subordinate environment governance
+#+language: en
+
+[[file:../README.md::#ai-assistance][AI-generated text]]
+
+* Administrative designation
+Record one Primary Environment and any subordinate designations in the
+consumer's existing environment configuration. Record the runtime,
+canonical workspace/project references, human authority and existing review
+reference. Resolve that human through the consumer's User Profile. This
+designation delegates system-level installation and canonical integration
+responsibility. Assess actual task authority, provider permissions, OS
+access, Agent Profile roles, quality and resource capacity separately.
+The canonical Primary is the default for system-level integration.
+Either type may make independent contributions within its approved scope.
+Workspace discovery, ordinary document use and granted execution are independent
+of designation. An independent runtime can hold the Primary designation without
+another agent acting as its supervisor. The recorded human designation and exact
+action scope govern canonical integration and changes to authority.
+
+* Independent development and reconciliation
+Use the canonical Workbench for common knowledge, Profiles, protocols,
+plugin definitions and executable interfaces. Before extending a
+subordinate environment, identify whether the gap is a missing runtime
+binding, absent common capability, defect, deployment difference or
+permission boundary. Pin the common base. Put environment-specific
+bindings, test installations and candidate changes in an owned working
+area. Use the existing offer, acceptance, claims, handoff and evidence
+contract for shared resources.
+
+The receiving Integration Owner compares pinned base, authoritative
+revision and proposal. Verify actual behavior, reconcile the accepted
+change and record its origin under the existing procedures. Mark the
+superseded extension or provisional installation deprecated only after
+verified integration or an explicit decision to retire it. Retain evidence,
+unresolved work and necessary runtime configuration. The subordinate
+Environment may continue operating.
+
+* Transfer of system management
+Require explicit authorization from the human with the applicable authority.
+Record before/after designation, canonical installation, outstanding work,
+owners, claims, integration responsibilities, receiving capabilities and
+verification. Confirm the new Environment can use the same human and
+project identities, Profiles, records and shared resources. Reconcile
+authority-dependent changes before transitioning and retain the decision
+and handoff. Runtime availability or technical capability supplies
+no authorization to self-promote.

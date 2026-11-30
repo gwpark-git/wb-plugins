@@ -1,0 +1,140 @@
+#+title: Phase I — Establish the audit foundation
+#+language: en
+
+[[file:../README.md::#ai-generation-details][AI-generated text]]
+
+* Select the applicable work
+:PROPERTIES:
+:CUSTOM_ID: foundation-modes
+:END:
+Identify the current operator and authorized objective, project boundary,
+applicable generic edition, local method and working routes. Phase I establishes
+or explicitly reassesses the persistent foundation. Use the appropriate entry.
+
+| Situation | Required work |
+|-
+| Initial audit | Derive the project's Layer B from admitted project context and the generic procedure. Establish actual owners, scope, present baseline, prerequisites, both roles and a verified handoff. Record the absence of a comparable previous audit or prompt. Use both layers once the project method is established. |
+| Established project with a scoped reassessment | Recover the latest verified local procedure, previous generic edition, baseline, actual outcomes and applicable lessons. Compare with the current project and reconcile justified changes. Preserve valid local improvements, history, authority and stricter requirements. |
+| Ordinary authorized audit cycle | Refresh the [[#cycle-readiness][existing foundation in cycle initialization and II.1]]. A material foundation defect may call for an explicitly authorized reassessment. Recover applicable validated work instead of repeating the initial foundation. |
+
+Each establishment or reassessment uses both maintained protocol layers. Keep
+generic findings that are supported in other contexts with the package owner,
+and local-specific procedure and scope with their project owners. Use the
+actual extraction and receiving procedures when changing a reusable method.
+
+* Account for the whole project
+Map the whole project and its responsibilities before selecting audit work.
+Account for objectives and scientific context, repositories and independent
+owners, canonical knowledge and historical records, logical methods and tools,
+executables and applications, models, data and verification resources, logical
+and native roles, Session recovery, configuration and dependencies. Include
+isolated or archived areas and external dependencies by permitted metadata.
+Capture the project boundary, active operating set, admitted cycle scope,
+conditionally accessible resources, external relationships and exclusions.
+Scope accounting conveys no access or use authority.
+
+Keep a maintained scope entry that points to project and domain owners. For
+each material area record its owner, location or dependency, purpose and state,
+admission, counterpart or working route, evidence edition/cutoff, known gap and
+next action. Group related items with visible coverage. Use existing catalogs,
+registries and ownership routes. Apply scope restrictions before enumeration
+or payload access. Record metadata, payload access, custody, verified recovery
+and permitted operations separately where the owner controls those claims.
+
+* Establish a current baseline and compare
+Pin previous comparable scope, cutoff, exact source and receiving editions,
+method, assumptions, verified prompt and outcome, observation depth and known
+gaps. A prior stage verification can support its specific claim. Establish a
+new baseline without invented historical values when prior coverage is absent.
+Record the current project entries, owners, dependencies, actual capabilities,
+evidence conditions and unresolved issues so later receivers can compare them.
+
+Distinguish introduced, modified, superseded, relocated, removed and previously
+unrecognized material. Include changes to purpose, topology, knowledge, tools
+and scientific requirements, actual interfaces, roles, coordination, archives,
+previous gaps and methods. For each consequential difference record the prior
+and current evidence, meaningful change or continuity, impact, owner, priority
+and follow-up check. Hashes, inventories and versions corroborate identity.
+Reuse valid evidence within its actual original coverage, assumptions, current
+authority and receiving conditions. Keep previously unexamined intervals open.
+
+Verify a bounded working trail from original decision through logical procedure,
+implementation, actual operation and later use, and one reverse trail from a
+receiving entry to the original evidence. Include a real or appropriate test
+check of retrieval, semantic reconstruction, executable use and an adverse
+boundary. Record missing references, assumption changes and independent
+exposure. In established work, explain at least one consequential baseline
+change and its effect on a later investigation or owner. Put supported changes
+in their existing canonical owners and preserve dated evidence at its cutoff.
+
+* Prepare roles and operations
+Use the [[file:monitor.org][Monitor]], [[file:historian.org][Historian]], and
+[[file:agent-profiles.org][profile lifecycle]]. Start or resume both actual
+independent roles early in the foundation. Create a missing master from its
+generic procedure and project context. Reconcile existing profiles through
+their supported owner interface, preserving identities, documented history,
+local lessons, and already issued snapshots. Verify the actual current
+caller, instance and native association. The Monitor supplies an observed
+operational baseline and dependency trace. The Historian supplies a separately
+authored prior baseline or explicit comparator gap and reasons for significant
+changes. Use shared facts and distinct evidence, and arrange record owners,
+recovery and handoffs.
+
+Check actual sources, installed and active interfaces, dependencies, Case,
+evidence paths, role and Session recovery and tested tools. Follow the
+[[file:coordination.org][existing coordination procedure]] and
+[[file:stage-gate.org][existing stage guard]]. Exercise an actual narrow route,
+scoped adverse check and recovery. Use detached fixtures where transitions or
+test mutations would otherwise change live state. Verify missing prerequisite
+resources after establishing them through their owners and actual authority.
+Save foundation work through the ordinary accepted Case task and its recovery
+owner. The Periodic Audit guard starts at the recurring II.1 entry on separate
+current authority. Its first-only =establishment= entry is reserved for an
+explicitly authorized founding VI.3 bridge.
+
+Choose the supported maintenance window and resource availability in the
+selected environment. Agree any temporary pause with the responsible owners.
+Use scoped deterministic work and verified reuse to limit repeated work. Keep
+an exact checkpoint, current cutoff and resumption route for any interruption.
+Maintenance choices preserve the required stages and independent roles.
+
+* Recurring cycle readiness
+:PROPERTIES:
+:CUSTOM_ID: cycle-readiness
+:END:
+Refresh or verify the maintained scope, current cutoff, materially changed
+baseline evidence, selected generic and local editions, admitted owner routes,
+technical and resource readiness, both actual independent assignments and the
+current Case/recovery state. Save that evidence in the existing cycle
+initiation and II.1 route. On new current authority, use the selected guard's
+ordinary recurring entry and the exact admitted Case. This readiness procedure
+uses the existing entry and precedes work in the 15 numbered stages, which
+begin at II.1. It requires no separate numbered stage or gate state.
+
+Hand II.1 the preliminary evidence and open gaps for all three
+[[file:phase-ii.org::#three-perspectives][Phase II investigations]]: Incremental
+Review for newly accumulated material, Reconciliation Review for incompletely
+integrated knowledge and capabilities, and Retrospective Review for earlier
+gaps and uncertain decisions. Unchanged material may still require investigation.
+Generate each later prompt at its actual stage and current context.
+
+* Independent foundation acceptance and handoff
+Have a fresh receiver open the ordinary entry, both relevant procedures and
+the admitted evidence. Verify whole-project accounting and excluded-route
+refusal, actual owner routes and prerequisite availability, present baseline,
+applicable substantive comparison, preservation of local lessons, and real
+contributions from both roles. A clean consumer demonstrates bootstrap from
+the package before establishing local owners and both roles. An established
+consumer verifies current comparison and retained local method after a generic
+update. Recheck a meaningful gap despite unchanged identity. Use the existing
+Case for bounded readiness and interruption recovery, with actual fixture
+negative results and independently observed behavior appropriate to the claim.
+
+Deliver discoverable Layer B, project scope and owner map, verified current
+baseline and comparable prior or absence, completed prerequisites, actual role
+and recovery evidence, priorities and exact II.1 handoff. Record scope limits,
+current state and allowed next action. If a required prerequisite remains
+unresolved, record interruption and the receiving dependency. Phase I is
+complete when the foundation has been applied and independently verified.
+Live II.1 requires separate current cycle authorization. Historical results
+and the accepted earlier Case remain available at their original cutoffs.

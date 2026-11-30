@@ -1,6 +1,8 @@
 #+title: wb Agent Profiles — source use, installation and removal
 #+language: en
 
+[[file:README.md::#ai-assistance][AI-generated text]]
+
 * Source use and portability
 Copy this package with its hidden .codex-plugin manifest, skill, references, scripts and LICENSE. The local helper requires Python 3.11+ with standard-library SQLite on a POSIX filesystem. No originating Workspace is required. Consumer profile records and review receipts belong outside the package. Source validation and helper use do not install or enable the native skill.
 

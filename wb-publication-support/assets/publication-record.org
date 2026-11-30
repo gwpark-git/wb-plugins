@@ -49,6 +49,12 @@ cannot consent, technical roles cannot certify unchecked behavior, and AI legal
 issue review cannot supply licensed advice or professional clearance. Ordinary
 documentation work can mark this optional mode not requested.
 
+* Git commit and candidate identity
+Record the selected repository, branch and base, source commit, public
+candidate commit and ref, manifest digest, and path and byte verification.
+Record any excluded or uncommitted work that affects the requested
+deliverable. Preserve separate evidence for any authorized publication.
+
 * Completion and release status
 State local preparation, review, installation, application and public publication
 independently. List unresolved issues and the bounded next action. A completed

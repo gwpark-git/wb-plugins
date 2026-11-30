@@ -1,0 +1,28 @@
+#+title: Install, verify and remove wb Periodic Audit
+#+language: en
+
+[[file:README.md::#ai-generation-details][AI-generated text]]
+
+* Select the receiver
+Choose the actual runtime, an authorized target scope and a reviewed package edition. Source reading only needs the package's relative references. A compatible native client discovers the skill through its supported plugin registration and installation flow. On Codex, use a reviewed marketplace containing the local source entry or the client's supported equivalent. Choose wb Security Intake and wb Plugin Installer or an equivalent review, installation and rollback procedure when installing. Preserve the edition, reviewed paths and renderer/runtime discovery receipts in the consumer.
+
+The stage gate requires Python 3.11+, local POSIX locking, =/dev/fd= support and the selected wb Multiagent System =coordinate.py= interface. The companion source edition is wb Multiagent System 0.1.2. The disposable
+fixtures find the sibling =wb-multiagent-system/scripts/coordinate.py= by
+default. Set =WB_CASE_HELPER= to a reviewed compatible helper's absolute path
+to select another location for testing. For actual Case commands, give the
+guard the exact helper and pinned consumer inputs described in the command
+reference. Review both executable sources and confirm the admitted roots and
+exclusions.
+
+Use wb Agent Profiles 0.3.0 for =revise= when an existing role's master
+needs an identity-preserving change, or use the consumer's equivalent
+lifecycle with verified identity, snapshots, invocation ownership and a
+native observer. See [[file:references/agent-profiles.org][profile continuity]] for case-specific choices.
+
+* Verify the selected installation
+1. Check matching manifest identity, edition and the declared skill and relative reference files in a clean copy. Include hidden compatibility metadata. Keep local case inputs, profiles and records outside the distributable.
+2. For authorized native installation, use the target's reviewed workflow and confirm the actual discovered =wb-periodic-audit:periodic-audit= and installed resource edition in the selected runtime. Select the required companions through the receiving runtime’s reviewed route and verify their actual paths and versions. This package has no hooks or dependency installer.
+3. In an authorized disposable Case, use the [[file:references/stage-gate.org][command reference]] and the [[file:examples/three-perspectives.org][worked audit]] to check stage progression and exact refusal boundaries. Verify independent use and actual role work within the chosen scope. Keep source checks, fixture results, native discovery and semantic use as separate observations.
+
+* Removal
+Use the target runtime's supported removal path for exactly this package and any package-specific registration you own. Check absence and preserve unrelated registrations, configuration and companion plugins. The consumer owns Case state, evidence and Agent Profiles. Keep those records through removal and use their own retention procedure for separately authorized changes. Keep exact recovery references for any audit whose continuation depends on the removed edition.

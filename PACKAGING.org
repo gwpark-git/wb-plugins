@@ -60,6 +60,7 @@ private Workbench operations or claiming official client affiliation.
 | wb-security-intake | security-intake |
 | wb-plugin-installer | plugin-installer |
 | wb-protocol-to-plugin | protocol-to-plugin |
+| wb-periodic-audit | periodic-audit |
 | wb-publication-support | publication-support; documentation-system |
 | wb-test-protocols | test-protocols |
 | wb-project-knowledge | project-migration; cross-project-update |
@@ -67,6 +68,7 @@ private Workbench operations or claiming official client affiliation.
 | wb-research-audit | citation-audit; license-audit |
 | wb-fem-model-extraction | fem-model-extraction |
 | wb-agent-profiles | agent-profiles |
+| wb-multiagent-system | multiagent-system |
 | wb-user-in-loop-review | user-in-loop-review |
 | wb-scientific-plotting | scientific-plotting |
 | wb-active-development | active-development |
@@ -210,6 +212,9 @@ Profile recovery summary need their own evidence. See
 [[file:wb-session-protocols/STARTUP_GUIDE.org][startup integration]] for the package-owned contract.
 
 * Copy and verify
+:PROPERTIES:
+:CUSTOM_ID: copy-and-verify
+:END:
 Prepare a reviewed distribution copy, preserving required hidden metadata such
 as =.agents/= and each package's =.codex-plugin/=, LICENSE files, resources and
 declared dependencies. Omit Git metadata (=.git=), generated caches

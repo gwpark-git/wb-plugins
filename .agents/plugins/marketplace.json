@@ -53,6 +53,18 @@
       "category": "Productivity"
     },
     {
+      "name": "wb-periodic-audit",
+      "source": {
+        "source": "local",
+        "path": "./wb-periodic-audit"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
       "name": "wb-publication-support",
       "source": {
         "source": "local",
@@ -129,6 +141,18 @@
       "source": {
         "source": "local",
         "path": "./wb-agent-profiles"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "wb-multiagent-system",
+      "source": {
+        "source": "local",
+        "path": "./wb-multiagent-system"
       },
       "policy": {
         "installation": "AVAILABLE",

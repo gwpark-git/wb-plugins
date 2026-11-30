@@ -1,12 +1,14 @@
 # Workbench Plugins
 
-**Project author and workflow direction: Gunwoo Park**
+[AI-generated text · provenance](DOCUMENTATION_PROVENANCE.json)
 
-[Documentation provenance](DOCUMENTATION_PROVENANCE.json)
+**Project author and workflow direction: Gunwoo Park**
 
 [English](README.md), [Deutsch](README.de.md), [한국어](README.ko.md)
 
 [Full plugin guide (English)](USAGE_GUIDE.html), [Summary slides (English)](SUMMARY.html), [PDF summary (English)](SUMMARY.pdf)
+
+Follow the [Periodic Audit walkthrough](USAGE_GUIDE.html#wb-periodic-audit) to establish a foundation or resume an authorized audit.
 
 A **Session Profile** is where the workstream’s saved decisions, checks and next steps live. Say “Resume Flow study” in a new conversation, choose that Profile, and use the verified handoff to find the remaining comparison. An **Agent Profile** is a reusable specialist role. Ask the plotting reviewer to check units on two selected figures and expect a separate report for that assignment. You can use both within the same conversation.
 
@@ -91,13 +93,15 @@ keeps its exact name and does not itself prove pre-input display.
 | [wb Security Intake](wb-security-intake/README.org) | 0.2.2 | Review new packages, skills, prompts and instructions before adoption; recheck integration. |
 | [wb Plugin Installer](wb-plugin-installer/README.org) | 0.2.3 | Plan and stage authorized installations, then verify native installation and installed use. |
 | [wb Protocol to Plugin](wb-protocol-to-plugin/README.org) | 0.2.2 | Extract a reusable contextual protocol into an independent package. |
-| [wb Publication Support](wb-publication-support/README.org) | 0.5.5 | Prepare reader docs, feature help and Quarto/Reveal/PPTX through existing templates; short documentation requests reuse the current context. |
+| [wb Periodic Audit](wb-periodic-audit/README.md) | 0.1.2 | Establish the project foundation, execute the 15 recurring audit stages with Monitor and Historian, and verify independent use. |
+| [wb Publication Support](wb-publication-support/README.org) | 0.5.6 | Prepare reader documentation and verify local source and publication-candidate commits. |
 | [wb Test Protocols](wb-test-protocols/README.md) | 0.1.0 | Design behavior-based tests, challenge weak oracles and link scoped verification claims to reproducible logs. |
 | [wb Project Knowledge](wb-project-knowledge/README.md) | 0.1.0 | Inventoried project-knowledge migration and explicit baseline-aware updates; portable history, preserved provenance and destination conflict decisions. |
 | [wb Scientific Modernization](wb-scientific-modernization/README.md) | 0.2.0 | Preserve scientific contracts; select change-specific validation and hand off independent templates. |
 | [wb Research Audit](wb-research-audit/README.md) | 0.1.2 | Separate citation provenance from operation-specific rights; invalidate changed evidence and prepare one integrated review. |
 | [wb FEM Model Extraction](wb-fem-model-extraction/README.md) | 0.1.0 | Extract accessible model facts into a solver-independent specification, keeping inferred/missing information explicit. |
-| [wb Agent Profiles](wb-agent-profiles/README.md) | 0.1.2 | Reusable personas, isolated monotonic invocation IDs, caller-bound resume and evidence-linked all-done learning. |
+| [wb Agent Profiles](wb-agent-profiles/README.md) | 0.3.0 | Reusable roles, caller-scoped status, separate invocation memory and identity-preserving profile revision. |
+| [wb Multiagent System](wb-multiagent-system/README.md) | 0.1.2 | Cross-runtime handoffs, receiving decisions, evidence and cooperative Case write claims. |
 | [wb User-in-Loop Review](wb-user-in-loop-review/README.org) | 0.2.1 | Record every live request with its exact original, order/status/evidence and same-language response; preserve annotated review and explain readiness before a pending approval. |
 | [wb Scientific Plotting](wb-scientific-plotting/README.md) | 0.2.0 | Interpret natural-language plot requests, validate an internal contract and generate readable Matplotlib code using template styles. |
 | [wb Active Development](wb-active-development/README.org) | 0.2.5 | Coordinate an active native Manager, independent QA, development and CI with source-pinned evidence and recoverable controls. |

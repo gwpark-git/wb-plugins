@@ -57,6 +57,21 @@ def integer(value, label):
     return value
 
 
+def validate_persona(persona):
+    if not isinstance(persona, dict) or not persona:
+        raise ValueError("Persona must be a nonempty JSON object")
+    text_field(persona.get("purpose"), "Persona purpose")
+
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"Duplicate JSON field: {key}")
+        result[key] = value
+    return result
+
+
 class Store:
     """A local record store with short atomic state changes and no long-lived lock.
 
@@ -107,12 +122,15 @@ class Store:
                 raise ValueError("Symlink route is not supported")
         return path
 
-    def read_input(self, path, *, as_json=True):
+    def read_input(self, path, *, as_json=True, unique_keys=False):
         path = self.safe(path)
         if path.stat().st_size > MAX_INPUT:
             raise ValueError("Input exceeds 256 KiB")
         raw = path.read_text(encoding="utf-8")
-        return json.loads(raw, parse_constant=lambda v: (_ for _ in ()).throw(ValueError(f"Nonfinite JSON: {v}"))) if as_json else raw
+        if not as_json:
+            return raw
+        return json.loads(raw, object_pairs_hook=unique_object if unique_keys else None,
+                          parse_constant=lambda v: (_ for _ in ()).throw(ValueError(f"Nonfinite JSON: {v}")))
 
     @contextmanager
     def transaction(self):
@@ -160,13 +178,21 @@ class Store:
             if os.path.exists(temporary):
                 os.unlink(temporary)
 
+    def project_master(self, name):
+        """Publish a consistent master view, serialized with other source writers."""
+        with self.transaction():
+            row = self.master(name)
+            base = self.root / name / "master"
+            for edition in self.db.execute("SELECT * FROM editions WHERE name=? ORDER BY version", (name,)):
+                self.write_projection(base / f"v{edition['version']:06d}.json",
+                                      json.loads(edition["document"]), immutable=True)
+            self.write_projection(base / "CURRENT.json", {"version": row["version"],
+                                                          "document_sha256": digest(json.loads(row["document"]))})
+        return row["version"]
+
     def materialize(self, name):
         """Rebuild managed views only; preserve instance work files and old editions."""
-        row = self.master(name)
-        base = self.root / name
-        for edition in self.db.execute("SELECT * FROM editions WHERE name=? ORDER BY version", (name,)):
-            self.write_projection(base / "master" / f"v{edition['version']:06d}.json", json.loads(edition["document"]), immutable=True)
-        self.write_projection(base / "master" / "CURRENT.json", {"version": row["version"], "document_sha256": digest(json.loads(row["document"]))})
+        self.project_master(name)
         for instance in self.db.execute("SELECT * FROM instances WHERE name=? ORDER BY id", (name,)):
             self.project_instance(instance)
         return self.status(name)
@@ -191,9 +217,7 @@ class Store:
 
     def create(self, name, persona):
         name_field(name)
-        if not isinstance(persona, dict) or not persona:
-            raise ValueError("Persona must be a nonempty JSON object")
-        text_field(persona.get("purpose"), "Persona purpose")
+        validate_persona(persona)
         document = {"schema": SCHEMA, "name": name, "version": 1, "persona": persona, "lessons": [], "created_utc": now(), "authority": "Memory is advisory evidence; it grants no permissions or researcher approval."}
         with self.transaction():
             if self.db.execute("SELECT 1 FROM masters WHERE name=?", (name,)).fetchone():
@@ -201,6 +225,55 @@ class Store:
             self.db.execute("INSERT INTO masters VALUES(?,?,?,?)", (name, 1, 1, encoded(document)))
             self.db.execute("INSERT INTO editions VALUES(?,?,?)", (name, 1, encoded(document)))
         return self.materialize(name)
+
+    def revise(self, name, proposal):
+        name_field(name)
+        fields = {"name", "expected_version", "persona", "revised_by", "revision_basis", "evidence"}
+        if not isinstance(proposal, dict) or set(proposal) != fields:
+            raise ValueError("Revision proposal schema has missing or unexpected fields")
+        if proposal["name"] != name:
+            raise ValueError("Revision proposal names a different Agent Profile")
+        expected = integer(proposal["expected_version"], "Expected master version")
+        persona = proposal["persona"]
+        validate_persona(persona)
+        text_field(proposal["revised_by"], "Reviser identity")
+        text_field(proposal["revision_basis"], "Revision basis")
+        evidence = proposal["evidence"]
+        if not isinstance(evidence, list) or not evidence:
+            raise ValueError("Revision requires evidence locators")
+        for locator in evidence:
+            text_field(locator, "Evidence locator")
+        proposal_sha256 = digest(proposal)
+
+        revision_version = expected + 1
+        with self.transaction():
+            master = self.master(name)
+            current = master["version"]
+            replayed = expected < current
+            if replayed:
+                edition = self.db.execute("SELECT document FROM editions WHERE name=? AND version=?",
+                                          (name, revision_version)).fetchone()
+                receipt = json.loads(edition["document"]).get("last_revision", {}) if edition else {}
+                if receipt.get("from_version") != expected or receipt.get("proposal_sha256") != proposal_sha256:
+                    raise ValueError("Stale master version for revision")
+            else:
+                if expected != current:
+                    raise ValueError("Expected master version does not match the current edition")
+                document = json.loads(master["document"])
+                if digest(document["persona"]) == digest(persona):
+                    raise ValueError("Revision must change the persona")
+                receipt = {"from_version": expected, "previous_document_sha256": digest(document),
+                           "proposal_sha256": proposal_sha256, "revised_by": proposal["revised_by"],
+                           "revision_basis": proposal["revision_basis"], "evidence": evidence, "utc": now()}
+                document.update(version=revision_version, persona=persona, last_revision=receipt)
+                updated = encoded(document)
+                self.db.execute("INSERT INTO editions VALUES(?,?,?)", (name, revision_version, updated))
+                self.db.execute("UPDATE masters SET version=?,document=? WHERE name=?",
+                                (revision_version, updated, name))
+        master_version = self.project_master(name)
+        return {"schema": SCHEMA, "name": name, "revision_version": revision_version,
+                "master_version": master_version, "replayed": replayed, "revision": receipt,
+                "edition_path": str(self.root / name / "master" / f"v{revision_version:06d}.json")}
 
     def invoke(self, name, caller, task, runtime_agent=None):
         text_field(caller, "Caller")
@@ -323,6 +396,9 @@ def main(argv=None):
     create = sub.add_parser("create")
     create.add_argument("--name", required=True)
     create.add_argument("--persona-file", required=True)
+    revise = sub.add_parser("revise")
+    revise.add_argument("--name", required=True)
+    revise.add_argument("--proposal-file", required=True)
     for command in ("status", "materialize", "learning-input"):
         p = sub.add_parser(command)
         p.add_argument("--name", required=command != "status")
@@ -331,7 +407,7 @@ def main(argv=None):
     invoke.add_argument("--caller", required=True)
     invoke.add_argument("--task", required=True)
     invoke.add_argument("--runtime-agent")
-    for command in ("note", "state", "resume"):
+    for command in ("instance-status", "note", "state", "resume"):
         p = sub.add_parser(command)
         p.add_argument("--name", required=True)
         p.add_argument("--id", required=True, type=int)
@@ -354,8 +430,12 @@ def main(argv=None):
             result = store.status()
         elif args.command == "create":
             result = store.create(args.name, store.read_input(args.persona_file))
+        elif args.command == "revise":
+            result = store.revise(args.name, store.read_input(args.proposal_file, unique_keys=True))
         elif args.command == "invoke":
             result = store.invoke(args.name, args.caller, args.task, args.runtime_agent)
+        elif args.command == "instance-status":
+            result = store.public_instance(store.instance(args.name, args.id, args.caller))
         elif args.command == "note":
             result = store.note(args.name, args.id, args.caller, store.read_input(args.body_file, as_json=False), args.evidence)
         elif args.command == "state":
@@ -370,7 +450,7 @@ def main(argv=None):
             result = getattr(store, args.command)(args.name)
         print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
         return 0
-    except (ValueError, OSError, sqlite3.Error) as error:
+    except (ValueError, OSError, RecursionError, sqlite3.Error) as error:
         print(json.dumps({"state": "REFUSED_OR_INCOMPLETE", "error": str(error), "recovery": "Inspect authoritative index; committed IDs are never reused. Run materialize after resolving a projection failure."}), file=sys.stderr)
         return 2
     finally:

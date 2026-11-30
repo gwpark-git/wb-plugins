@@ -2,10 +2,22 @@
 #+date: 2026-11-14
 #+language: en
 
+[[file:../README.md::#ai-assistance][AI-generated text]]
+
 * Purpose and ownership
 An Agent Profile retains a specialized perspective and reviewed procedural experience across invocations. A Session Profile retains a researcher's work grouping across Conversations. Their lifecycle boundaries differ: Agent Profiles load when an agent is assigned and save when the assignment finishes; Session Profiles recover at Conversation activation and save/park on an actual lifecycle request. This package implements the former without replacing the latter.
 
 Names should explain the specialty briefly, such as =P-FEM=, =P-Physics=, =P-Prompt= and =P-Profiler=. The helper supports a single optional specialty suffix, such as =P-FEM-mesh=. A name confers neither professional credentials nor independent evidence. Existing consumer role cards may seed a master; they are not silently reinterpreted as earlier persisted invocations.
+
+For a specialized API task, the Agent Profile describes contextual
+responsibilities and judgment. Allocate an Agent Instance when the task
+needs those responsibilities. The capability plugin defines the operation,
+the receiving runtime supplies the executable adapter and the provider
+model performs inference. A complete request can use the admitted adapter
+directly. Record the actual execution route and runtime association if an
+Agent Instance acted. Keep model choices, credentials and scope grants in
+their existing consumer owners. A specialized handoff selects relevant
+approved context and acceptance criteria.
 
 * Store and authoritative machine state
 Choose an explicitly authorized consumer-owned directory outside this package. Pass every excluded root with =--excluded-root=; the helper rejects lexical exclusions before existence probes and refuses symlink routes. No context crawl is performed. The SQLite =index.sqlite3= is the authoritative master/version/instance/memory index. It uses short transactions, not a process-lifetime database lock. It is a local record store, not a distributed database or access-control boundary against someone who owns its files.
@@ -17,7 +29,48 @@ Initialize a store, create a master from a reviewed persona JSON object containi
 
 The caller identity is an orchestrator provenance association. It prevents accidental cross-caller helper operations but is not a secret or cryptographic authentication. Record the real native agent handle with =--runtime-agent= when available. The helper does not verify that handle or observe runtime liveness. The orchestrator must maintain the actual association.
 
+An independent Session uses its Session UUID as the caller and records its
+actual runtime handle. The same master serves authorized Sessions. The
+0.2.0 helper's =instance-status --name NAME --id ID --caller CALLER=
+uses the existing ownership check to read only the nominated invocation's
+metadata. Its lifecycle and memory digest describe saved state. Use the
+matching caller and runtime handle to correlate independent process evidence.
+
 Keep an instance =IDLE= when followup is likely; resume it without allocating a fresh ID or reloading an unrelated master. The original caller may also resume a =DONE= instance, including a logically archived one. This preserves its original snapshot and memory while increasing the completion generation, so later learning can distinguish new work from an already merged completion. New invoke always consumes a new monotonically increasing number. IDs are never recycled.
+
+* Owner-reviewed persona revision
+:PROPERTIES:
+:CUSTOM_ID: persona-revision
+:END:
+Use =revise= for a consumer-authorized change to the role's reusable persona.
+Read the current master edition, preserve still-applicable persona content, and
+prepare a complete replacement persona using the same object contract as
+=create=. The proposal has exactly =name=, =expected_version=, =persona=,
+=revised_by=, =revision_basis= and =evidence=. Supply the current positive
+master version, the actual reviser, the basis for the change, and a nonempty
+list of evidence locators. Retain the proposal with its consumer evidence.
+The helper records the submitted provenance. The consumer determines authority
+and verifies the referenced evidence.
+
+=revise= compares the expected version and appends one immutable edition in
+a SQLite write transaction. The edition records =last_revision= with the
+previous edition's version and canonical document SHA-256, the canonical
+proposal SHA-256, reviser, basis, evidence and UTC time. The existing name,
+stored authority, lessons, consolidation receipts and invocation rows are
+carried forward. A stale competing proposal is refused. Submitting the same
+proposal again returns its original =revision_version= and receipt with
+=replayed= true. The response's =master_version= identifies the current
+projected version and can be newer. After a projection interruption, the same
+proposal repairs missing master views once an obstruction is resolved.
+
+Active assignments continue on their allocated snapshots. A fresh =invoke=
+snapshots the revised edition from SQLite. To adopt the revision in ongoing
+work, checkpoint the existing caller-owned instance, invoke a successor within
+the authorized task, and verify the new snapshot, runtime association and
+handoff before finalizing the predecessor. =resume= recovers the prior
+snapshot. Advisory consolidation still requires every instance to be DONE.
+The v1 SQLite and document schema identifiers are retained. Readers with v1
+invocation and status support can use revised records.
 
 * Lifecycle states and logical master lock
 =ACTIVE= means assigned work may add memory. =IDLE= retains context for followup. =PARKED= means work was checkpointed for lifecycle recovery. =DONE= means the current assignment finished and outcome memory was saved; the helper requires nonempty saved memory first. The master is reported =LOCKED= while any instance is not DONE and =READY= otherwise. Even an IDLE or PARKED instance blocks consolidation. A failed file projection can leave a committed ACTIVE instance requiring reconciliation; the index retains it and its number. No expired lease or timeout silently marks it done.
@@ -65,6 +118,7 @@ The helper requires Python 3.11+ with SQLite and a POSIX filesystem. Commands be
 #+begin_src sh :eval never
 python3 scripts/agent_profiles.py --root /chosen/consumer/agent_profiles init
 python3 scripts/agent_profiles.py --root /chosen/consumer/agent_profiles create --name P-FEM --persona-file /chosen/consumer/persona.json
+python3 scripts/agent_profiles.py --root /chosen/consumer/agent_profiles revise --name P-FEM --proposal-file /chosen/consumer/reviewed-role-revision.json
 python3 scripts/agent_profiles.py --root /chosen/consumer/agent_profiles invoke --name P-FEM --caller thread-a --task "Inspect the selected model specification"
 python3 scripts/agent_profiles.py --root /chosen/consumer/agent_profiles note --name P-FEM --id 1 --caller thread-a --body-file /chosen/consumer/outcome.org --evidence evidence/model-check.json
 python3 scripts/agent_profiles.py --root /chosen/consumer/agent_profiles state --name P-FEM --id 1 --caller thread-a --state DONE
@@ -75,6 +129,6 @@ python3 scripts/agent_profiles.py --root /chosen/consumer/agent_profiles consoli
 For a minimal persona input use ={"purpose":"Inspect numerical model evidence","limits":["No change to scientific model or execution authority"]}=. Documentation is not a request to execute those examples. Apply the consumer's actual read/write exclusions and permission boundaries.
 
 * Verification scope
-Behavioral tests exercise isolated memory, same-caller continuation, fresh cross-process IDs, all-done and stale-receipt gates, archived resume generations and excluded/no-create/symlink boundaries. A deliberate isolated all-done-gate mutation should fail the same premature-merge oracle. These are local helper tests; they do not establish model judgment, native agent scheduling, process liveness, legal rights or scientific correctness. A source catalog entry is not installation, and local helper use does not prove universal agent compliance.
+Behavioral tests exercise isolated memory, same-caller continuation, fresh cross-process IDs, all-done and stale-receipt gates, archived resume generations and excluded/no-create/symlink boundaries. Revision tests cover immutable older snapshots, current lesson and receipt preservation, fresh invocation, malformed or competing proposals, and exact replay after a projection interruption. A deliberate isolated all-done-gate mutation should fail the same premature-merge oracle. These are local helper tests; they do not establish model judgment, native agent scheduling, process liveness, legal rights or scientific correctness. A source catalog entry is not installation, and local helper use does not prove universal agent compliance.
 
 Project direction and generic licensing follow the package README and LICENSE.

@@ -1,6 +1,6 @@
 {
   "name": "wb-publication-support",
-  "version": "0.5.5",
+  "version": "0.5.6",
   "description": "Prepare multilingual publication documentation and practical application manuals with minimal runnable examples, feature help, provenance, licensing and separate bounded evidence review.",
   "skills": "./skills/",
   "interface": {

@@ -1,12 +1,14 @@
 # Workbench Plugins
 
-**프로젝트 저자 및 운영 방향: Gunwoo Park**
+[AI 생성 텍스트 · 출처 기록(영문 JSON)](DOCUMENTATION_PROVENANCE.json)
 
-[문서 출처 기록(영문 JSON)](DOCUMENTATION_PROVENANCE.json)
+**프로젝트 저자 및 운영 방향: Gunwoo Park**
 
 [English](README.md), [Deutsch](README.de.md), [한국어](README.ko.md)
 
 [전체 플러그인 가이드(영문)](USAGE_GUIDE.html), [슬라이드 요약(영문)](SUMMARY.html), [PDF 요약(영문)](SUMMARY.pdf)
+
+[Periodic Audit 예제(영문)](USAGE_GUIDE.html#wb-periodic-audit)는 프로젝트 기반 수립과 승인된 감사의 재개 절차를 설명합니다.
 
 **세션 프로필(Session Profile)**은 한 작업의 결정, 검사 결과와 다음 단계를 저장하는 기록 묶음입니다. 새 대화에서 “Flow study를 이어서 하자”고 요청하고 그 프로필을 선택하면, 검증된 인계 기록에서 남은 비교 작업을 찾을 수 있습니다. **에이전트 프로필(Agent Profile)**은 반복해서 맡길 수 있는 전문가 역할입니다. 지정한 그림 두 장의 단위를 검토해 달라고 하면 해당 작업의 결과를 별도로 확인할 수 있습니다. 같은 대화에서 두 프로필을 함께 활용할 수 있습니다.
 
@@ -92,13 +94,15 @@ sandbox를 사용하지만 폴더와 sandbox는 서로 다른 대상입니다.
 | [wb Security Intake(영문)](wb-security-intake/README.org) | 0.2.2 | 새 패키지, 스킬, 프롬프트, 지침의 도입 전 검토와 통합 후 재검수. |
 | [wb Plugin Installer(영문)](wb-plugin-installer/README.org) | 0.2.3 | 승인 범위에 맞는 설치 계획, 스테이징(staging) 및 실제 native 설치, 설치본 적용 검증. |
 | [wb Protocol to Plugin(영문)](wb-protocol-to-plugin/README.org) | 0.2.2 | 허용된 맥락에서 재사용할 절차를 추출하여 독립 패키지로 제작. |
-| [wb Publication Support(영문)](wb-publication-support/README.org) | 0.5.5 | 현재 맥락을 재사용하는 짧은 documentation 요청, 기능 도움말과 기존 템플릿의 Quarto, Reveal, PPTX 문서화를 제공. |
+| [wb Periodic Audit(영문)](wb-periodic-audit/README.md) | 0.1.2 | 프로젝트 기반을 수립하고, Monitor와 Historian이 참여하는 반복 감사 15단계를 수행하며 독립 사용을 검증. |
+| [wb Publication Support(영문)](wb-publication-support/README.org) | 0.5.6 | 독자용 문서를 준비하고 정본과 공개 후보의 로컬 Git 커밋을 검증. |
 | [wb Test Protocols](wb-test-protocols/README.md) | 0.1.0 | 동작 계약 중심의 테스트, 반례를 통한 판정 기준 검토, 재현 가능한 로그와 검증 주장 연결. |
 | [wb Project Knowledge](wb-project-knowledge/README.md) | 0.1.0 | 선택한 프로젝트 지식의 목록 기반 이관(Project Migration), 명시적인 기준선(baseline) 기반 업데이트(Cross-Project Update), 이력, 출처, 목적지 충돌 결정 보존. |
 | [wb Scientific Modernization](wb-scientific-modernization/README.md) | 0.2.0 | 과학적 계약을 보존하고 변경 종류에 맞는 검증을 선택하며 독립 템플릿으로 인계. |
 | [wb Research Audit](wb-research-audit/README.md) | 0.1.2 | 인용 출처와 작업별 권리를 분리하고 변경된 근거를 무효화하며 하나의 통합 검토 문서 작성. |
 | [wb FEM Model Extraction](wb-fem-model-extraction/README.md) | 0.1.0 | 접근 가능한 모델 정보를 솔버 독립 명세로 정리하고 추론, 누락을 구분. |
-| [wb Agent Profiles](wb-agent-profiles/README.md) | 0.1.2 | 재사용 페르소나, 독립, 증분 호출 번호, 원래 호출자의 재개, 모든 인스턴스 완료 후 근거를 보존하는 학습. |
+| [wb Agent Profiles](wb-agent-profiles/README.md) | 0.3.0 | 반복 사용 역할, 호출자별 상태, 독립 호출 기록과 기존 프로필 식별자를 보존하는 개정. |
+| [wb Multiagent System(영문)](wb-multiagent-system/README.md) | 0.1.2 | 런타임 간 인계, 수신 판단, 근거 기록과 작업 건(Case)별 쓰기권 조정. |
 | [wb User-in-Loop Review(영문)](wb-user-in-loop-review/README.org) | 0.2.1 | 모든 실제 요청의 정확한 원문, 처리 순서, 상태, 근거와 같은 언어의 응답을 기록하며, 주석 리뷰와 승인 전 준비 상태 설명을 보존합니다. |
 | [wb Scientific Plotting](wb-scientific-plotting/README.md) | 0.2.0 | 자연어 plotting 요청을 내부 명세로 검증하고 템플릿 스타일을 사용하는 읽기 쉬운 Matplotlib 코드 생성. |
 | [wb Active Development](wb-active-development/README.org) | 0.2.5 | 실제 Manager와 독립 QA, 개발, CI를 조정하며, 소스 버전별 증거와 복구 가능한 실행 제어를 제공합니다. |
