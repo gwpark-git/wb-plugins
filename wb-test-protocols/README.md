@@ -3,10 +3,17 @@
 [English](#english), [Deutsch](#deutsch), [한국어](#한국어)
 
 Part of **Workbench (`wb`)**, directed by project author **Gunwoo Park**.
-Package: `wb-test-protocols` **0.1.0**. The translations are maintained manually.
+Package: `wb-test-protocols` **0.1.5**. The translations are maintained manually.
 The named Org references own the procedure.
 
+Source 0.1.1 clarifies [composed-workflow evidence](references/protocol.org).
+Observe the requested effect through its normal entry point and record the
+scope of each scripted, local and live test. The checker and evidence schema
+retain their current contracts.
+
 ## English
+
+To review a prior check, compare its frozen inputs with the current dependency closure. A changed oracle or expired validity returns `rerun`. A `reuse-candidate` still requires the verifier to run the applicable suite during shadow evaluation. [Evidence contract](references/evidence.org)
 
 Design tests around independent observable contracts, challenge weak oracles
 with plausible faults, and connect verification claims to exact source, executed
@@ -66,6 +73,8 @@ project-owned code, docs, skills and templates; third-party rights remain intact
 Preparing a package or evidence does not publish a release.
 
 ## Deutsch
+
+Beim Vergleich eines früheren Tests mit den aktuellen Abhängigkeiten führen ein geändertes Prüfkriterium oder ein abgelaufener Gültigkeitszeitraum zu `rerun`. Bei `reuse-candidate` führt der Prüfer im Schattenbetrieb die erforderlichen Tests weiterhin aus. [Evidenzvertrag, Englisch](references/evidence.org)
 
 Tests orientieren sich an unabhängig beobachtbaren Verhaltensverträgen
 (behavior contracts). Plausible Fehler stellen schwache Prüfkriterien (oracles)
@@ -128,6 +137,8 @@ projektzugehöriger Texte, Skills und Vorlagen; Fremdrechte bleiben erhalten.
 Paket- oder Nachweisvorbereitung bewirkt keine Veröffentlichung.
 
 ## 한국어
+
+이전 검사의 입력과 현재 의존성을 비교합니다. 판정 기준이 바뀌거나 유효기간이 지나면 `rerun`을 반환합니다. 병행 평가 중에는 `reuse-candidate`가 나와도 검증자가 필요한 검사를 실행합니다. [증거 계약, 영어](references/evidence.org)
 
 독립적으로 관찰할 수 있는 동작 계약(behavior contract)을 기준으로 테스트를
 설계하고, 그럴듯한 결함으로 약한 판정 기준(oracle)을 반박하며, 검증 주장을

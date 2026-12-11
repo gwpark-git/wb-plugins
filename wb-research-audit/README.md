@@ -2,9 +2,9 @@
 
 ## English
 
-Workbench (`wb`) package `wb-research-audit` 0.1.2 by Gunwoo Park.
+Workbench (`wb`) package `wb-research-audit` 0.1.3 by Gunwoo Park.
 
-Version 0.1.2 corrects the Codex compatibility manifest for reviewed installation; the checker and scientific/rights decisions are unchanged.
+Version 0.1.3 corrects the synthetic inventory’s evidence digest so the example can verify its bundled input. Version 0.1.2 corrected the Codex compatibility manifest for reviewed installation; the checker and scientific/rights decisions are unchanged.
 
 Two focused skills share one evidence inventory: `citation-audit` tracks
 scientific/software attribution; `license-audit` assesses rights for each
@@ -51,7 +51,7 @@ Keep third-party notices and inspect actual terms before redistribution.
 
 ## Deutsch
 
-Paketversion 0.1.2. Das Codex-Kompatibilitätsmanifest und die Versionsangabe im Bericht wurden korrigiert; die Prüflogik bleibt unverändert. Leere Quellen-/Versions-/Methodenangaben werden abgelehnt; eine unbekannte Version muss ausdrücklich angegeben werden. Ausgaben dürfen auch fehlende benannte Belegdateien nicht ersetzen und werden exklusiv angelegt. Ergebnis und Bericht bilden keine absturzatomare Transaktion; Behauptungen werden nicht authentifiziert.
+Paketversion 0.1.3 korrigiert den Prüfwert im synthetischen Beispielinventar. Das Codex-Kompatibilitätsmanifest und die Versionsangabe im Bericht wurden korrigiert; die Prüflogik bleibt unverändert. Leere Quellen-/Versions-/Methodenangaben werden abgelehnt; eine unbekannte Version muss ausdrücklich angegeben werden. Ausgaben dürfen auch fehlende benannte Belegdateien nicht ersetzen und werden exklusiv angelegt. Ergebnis und Bericht bilden keine absturzatomare Transaktion; Behauptungen werden nicht authentifiziert.
 
 Ein Workbench-Paket (`wb`) von Gunwoo Park.
 
@@ -100,7 +100,7 @@ vor Weitergabe die tatsächlichen Bedingungen prüfen.
 
 ## 한국어
 
-패키지 버전은 0.1.2입니다. Codex 호환 manifest와 보고서 버전 표기를 바로잡았으며 검사 판단 로직은 유지했습니다. 출처, 버전, 방법은 빈 값일 수 없고 모르는 버전은 명시해야 합니다. 파일이 없더라도 증거로 지정된 경로에는 결과를 쓰지 않으며 출력은 덮어쓰기 없이 새로 만듭니다. 결과와 검토 파일은 장애 시 함께 반영되는 단일 트랜잭션이 아니며, 입력 주장의 진위를 인증하지 않습니다.
+패키지 버전 0.1.3은 합성 예제 목록의 증거 파일 해시를 바로잡습니다. Codex 호환 manifest와 보고서 버전 표기를 바로잡았으며 검사 판단 로직은 유지했습니다. 출처, 버전, 방법은 빈 값일 수 없고 모르는 버전은 명시해야 합니다. 파일이 없더라도 증거로 지정된 경로에는 결과를 쓰지 않으며 출력은 덮어쓰기 없이 새로 만듭니다. 결과와 검토 파일은 장애 시 함께 반영되는 단일 트랜잭션이 아니며, 입력 주장의 진위를 인증하지 않습니다.
 
 Gunwoo Park의 Workbench(`wb`) 패키지입니다.
 

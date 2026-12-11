@@ -318,3 +318,33 @@ it on record, with no cumulative event or byte ceiling. One claim admits
 up to 16 paths. The helper retains revision comparison and claim authority.
 Multi-host coordination and remote lock semantics require receiving review
 and explicit scope.
+
+* Handoff to a current Profile Main
+:PROPERTIES:
+:CUSTOM_ID: profile-main-handoff
+:END:
+
+Resolve a Profile-addressed task through its current Session Protocols owner.
+Use the owner's =main-handoff-offer= to bind the request reference, bounded work,
+and return criteria to the sender and intended Main activation. Send only the
+operation UUID through the separately authorized transport. The actual
+receiving Main redeems it through the owner. Its receipt has a different scope
+from transport acknowledgement, a user-input prompt, or an observed native
+Turn. Record each fact at the point it is confirmed. After interruption,
+reconcile the original operation and exact receiving identity before any new
+offer. A task addressed explicitly to a specific Thread uses its separately
+authorized scope.
+
+* Host an individual from another Profile
+
+When an authorized Thread asks a registered individual to work here, use the execution Profile's commissioned visit adapter. Discover the source affiliation, select one or several individuals and send the same parent task and selected discussion with one stable invitation ID. The host owns the workspace and runs. Keep answers identifiable by individual, visit and operation. Ask a follow-up on the selected visit. Reconcile timeouts against the original operation before considering a new turn. Worker-initiated children require their own enforceable scope and capacity. The standard local worker offers no nested invocation tool.
+
+Delivery of a result to the parent completes a task. On explicit return, record each individual's experience and the source Profile's contextual account. An overlapping group return reuses each previously returned participant's receipts. A task expressly addressed to a different Profile for execution still uses the receiving Main procedure above. Use the installed wb-agent-profiles visiting-agent procedure and the compatible wb-python runtime for the local workflow.
+
+* Shared Notebook questions
+
+On a rule-aware Notebook invitation, preflight each selected individual's authorized instructions and document access before fan-out. A missing grant identifies a participant for reselection. Preserve independent answers, worker history and reference-read evidence. The researcher's current notebook supplies working instructions within the host Profile. Each participant keeps its own affiliation and scientific background.
+
+* Receiving a bounded result
+
+In a synthetic calibration review, first read back the Case owner’s accepted task with its named reviewer and expected check. Next inspect the reviewer’s actual result and cited fixture. Finally read the source owner’s decision on that result. A completed Case task alone leaves the third observation open. A managed Sub additionally has a parent return protocol. The receiving Main needs the frozen packet in its native input and its completed Turn. A host visit records a separate account for the individual’s source on explicit return. Select the configured adapter and verify its original operation before reporting that delivery.

@@ -1,0 +1,10 @@
+{
+  "name": "wb-docker-migration",
+  "version": "0.1.2",
+  "description": "Qualify a research environment before and after a Docker Sandbox replacement using the same evidence contracts.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "wb Docker Migration",
+    "shortDescription": "Inspect continuity, compare qualification runs and prepare a controlled cutover."
+  }
+}

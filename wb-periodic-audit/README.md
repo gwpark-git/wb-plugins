@@ -19,6 +19,8 @@ Read the Org references as plain text in any editor. Org headings `*` and `**` c
 
 Phases II–VI each require Prompt Generation, Prompt Reconciliation, and Execution with verification, in that order. Phase I is the foundation. The current scope, baseline and role readiness are refreshed at ordinary cycle entry. [Lifecycle protocol](references/protocol.org)
 
+Version 0.1.4 includes optional architectural questions for an already authorized audit. An evaluator can use a bounded accounting interval to locate a changed input, follow the original receipt and identify the responsible owner. That owner decides whether to alter the procedure. [Phase II evaluation](references/phase-ii.org)
+
 ## Start with a calibration workflow
 
 A calibration script changed its output unit, its application still links to a superseded quickstart, and an unchanged archived note identifies an earlier missing validation. Give the audit both procedure editions and the admitted current and historical sources. Use Phase II to investigate all three findings and record which prior evidence can still support each one. The walkthrough includes decisions to record in the draft, checks of the reconciled instruction and the expected receiving evidence. [Worked audit](examples/three-perspectives.org)
@@ -36,8 +38,8 @@ The fixture advances a disposable Case through the recurring stages and checks r
 ## Dependencies and scope
 
 - The written references are runtime-independent. The Codex manifest exposes one skill; a compatible installation must discover it in the selected runtime.
-- The bundled stage gate uses the Python 3.11+ standard library, local POSIX locking and `/dev/fd`. Use the reviewed wb Multiagent System 0.1.2 `coordinate.py` shipped as a companion in the collection, or verify a compatible edition with the Case snapshot, accepted-task and writer-lock interfaces. It writes scoped audit state in the selected existing Case directory. [Coordination and recovery](references/coordination.org)
-- Use wb Agent Profiles 0.3.0 or a verified equivalent lifecycle to establish actual Monitor and Historian assignments and immutable snapshots. For an established wb Profile that needs a structural change, 0.3.0 supplies identity-preserving `revise`. The optional wb companion procedures for Security Intake, Plugin Installer, Test Protocols, Project Knowledge, Research Audit, Publication Support, Active Development and Session Protocols govern their own concerns where applicable. The gate imports none of these optional companions. [Role lifecycle](references/agent-profiles.org)
+- The bundled stage gate uses the Python 3.11+ standard library, local POSIX locking and `/dev/fd`. Use the reviewed wb Multiagent System 0.1.5 `coordinate.py` shipped as a companion in the collection, or verify a compatible edition with the Case snapshot, accepted-task and writer-lock interfaces. It writes scoped audit state in the selected existing Case directory. [Coordination and recovery](references/coordination.org)
+- Use wb Agent Profiles 0.7.1 or a verified equivalent lifecycle to establish actual Monitor and Historian assignments and immutable snapshots. For an established wb Profile that needs a structural change, 0.3.0 supplies identity-preserving `revise`. The optional wb companion procedures for Security Intake, Plugin Installer, Test Protocols, Project Knowledge, Research Audit, Publication Support, Active Development and Session Protocols govern their own concerns where applicable. The gate imports none of these optional companions. [Role lifecycle](references/agent-profiles.org)
 
 ## Author and project
 

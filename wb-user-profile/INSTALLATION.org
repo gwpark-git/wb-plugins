@@ -1,0 +1,70 @@
+#+title: Install wb User Profile and establish the initial human Admin
+#+language: en
+
+[[file:README.md::#ai-assistance][AI-generated text]]
+
+* Installation and startup
+Use the consumer's reviewed local plugin installation path. Codex users
+can register it with wb Plugin Installer under the selector
+=wb-user-profile:user-profile=. Other runtimes can use the same reviewed
+skill and helper directly. The package contains declarative metadata and a
+skill. Initialization is an explicit local action.
+
+For a new wb installation, include this bootstrap before reporting the
+workspace ready. Identify the initiating human and obtain their explicit
+configuration or confirmation of the proposed stable User ID, enabled
+Human account, highest Workbench Admin assignment and any project roles.
+For each workspace, choose and record one canonical consumer pathname, then
+use it for all runtimes, installations and retries. The helper checks the
+selected pathname and has no registry discovery. Before initializing an
+existing workspace, resolve its established path and inspect that record.
+Correct or transfer authority through a future separately authorized procedure.
+
+1. Use the existing confirmation or review owner to keep the exact human
+   configuration or decision. Record its locator and SHA-256. Verify that
+   the decision actually authorizes the declared identity and assignments.
+   An installation agent may transcribe and apply an actual human decision.
+2. Copy [[file:assets/initial-profile.example.json][the inert template]] to
+   a separate consumer-local input. Fill its account, profile, project
+   roles and bootstrap provenance from that decision. The human must
+   explicitly approve the highest authority and be the identified
+   initiating account. Set =bootstrap.confirmed= to =true= only after
+   verifying that decision. The template's unconfirmed default refuses.
+3. Create or select the existing owned parent directory for the canonical
+   record. Run the installed or reviewed helper with the exact inputs.
+
+#+begin_src sh :eval never
+python3 scripts/user_profile.py --workspace /selected/workspace \
+  --record workbench-state/user-profile.json initialize \
+  --definition setup/initial-profile.json \
+  --confirmation-source setup/human-confirmation.txt \
+  --confirmed-by user-EXAMPLE
+python3 scripts/user_profile.py --workspace /selected/workspace \
+  --record workbench-state/user-profile.json inspect \
+  --confirmation-source setup/human-confirmation.txt
+#+end_src
+
+Run from the installed plugin root or use the helper's absolute path.
+Replace the example paths and ID with the authorized values. Paths after
+=--record=, =--definition= and =--confirmation-source= are relative to the
+selected workspace. Supply =--exclude PATH= for consumer exclusions.
+Inspect displays the local configuration, so keep its output within the
+operator's scope. The =verified= result means the supplied bytes match
+=source_sha256=. The originating interaction and existing review procedures
+establish who confirmed which decision and how it relates to =source_ref=.
+
+* Effect, repeat and removal
+The helper publishes one complete record with no replacement operation.
+An identical previously saved profile produces =already_initialized=.
+A different valid candidate, an invalid existing record, unavailable
+filesystem semantics or an unverified confirmation produces an error.
+Keep the existing file and inspection evidence when resolving a conflict.
+If a crash leaves a temporary sibling and the destination is not readable,
+reconcile those bytes with the authorized input through the current
+consumer's recovery procedure before retrying.
+
+Verify the record and repeat initialization with the same authorized input.
+Check the actual runtime's discoverable skill and exercise one attribution
+or governance lookup. Removing the native plugin or source does not remove
+the consumer-owned account or its evidence. The consumer retains its
+established governance and authorization records.

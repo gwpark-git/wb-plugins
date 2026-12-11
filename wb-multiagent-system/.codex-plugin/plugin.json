@@ -1,6 +1,6 @@
 {
   "name": "wb-multiagent-system",
-  "version": "0.1.2",
+  "version": "0.1.5",
   "description": "Coordinate authorized work across independent agent environments with scoped handoffs, evidence and shared write claims.",
   "skills": "./skills/",
   "interface": {

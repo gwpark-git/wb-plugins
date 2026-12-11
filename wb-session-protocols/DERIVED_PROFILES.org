@@ -1,0 +1,148 @@
+#+title: Duplicate and Branch a Session Profile
+#+date: 2026-12-01
+#+language: en
+
+* Choose the scientific starting point
+
+Gunwoo Park designed this workflow for a researcher taking an established method into a new investigation. Session Protocols 0.8.0 provides these choices in a configured workspace.
+
+| Choice | What opens in the new Thread | Where subsequent work goes |
+|--------+-------------------------------+----------------------------|
+| New Thread in this Profile | The existing Profile, its owner and latest checked handoff | The same Profile |
+| Duplicate | A separately registered Profile with selected independent copies at the previewed cutoff | The Duplicate. Its separately owned shared references require current grants. |
+| Branch | A separately registered Profile with current authorized parent and shared sections available on request | The Branch's =work/= directory. An approved parent writer can later apply a selected finding. |
+
+Creation returns the new identity and leaves the source Thread in place. Activation of either derived kind requires a fresh authorized Thread. An ordinary-to-ordinary switch follows the existing [[file:PROFILE_SWITCH.org][same-Thread Parking procedure]].
+
+* Configure access at the receiving workspace
+
+Add =--enable-derived-profiles= to the regular installation or upgrade plan. Review the plan and use the [[file:INSTALLATION.org][existing installation procedure]]. The option initializes a stable workspace ID and an empty operator policy. In =.codex/session-protocols.json=, =derived_policy= names that policy by its workspace-relative path. Retain the workspace ID when updating policy. Keep the configuration and policy under the trusted operator's write authority.
+
+The example below is a complete *disposable fixture* with an existing Profile =Parent= under the configured =profiles_root= of =profiles=. Its confirmed source Thread is =source-thread=. A scientific file at =profiles/Parent/research/method.org= has one Org heading =* Method=. Apply an actual enrollment only for the chosen researcher, actual Thread identities, named successor and authorized sources. A reference in another Profile's conversation, an attachment in an earlier request or a budget allowance supplies no grant.
+
+#+name: synthetic-derived-policy
+#+begin_src json
+{
+  "schema": "wb.derived-policy.v1",
+  "workspace_id": "test-space",
+  "principals": {
+    "Researcher": ["source-thread", "copy-thread", "trial-thread"]
+  },
+  "destinations": [
+    {"principal":"Researcher","source":"Parent","child":"Copy","kind":"duplicate"},
+    {"principal":"Researcher","source":"Parent","child":"Trial","kind":"branch"}
+  ],
+  "sources": {
+    "method": {"owner":"Parent","path":"profiles/Parent/research/method.org","section":"Method","coordination":"session-protocols-lock"},
+    "units": {"owner":"shared","path":"shared/units.org","section":"Units"}
+  },
+  "grants": [
+    {"principal":"Researcher","source":"Parent","child":"Copy","selector":"method","action":"copy"},
+    {"principal":"Researcher","source":"Parent","child":"Copy","selector":"units","action":"shared"},
+    {"principal":"Researcher","source":"Parent","child":"Trial","selector":"method","action":"live"},
+    {"principal":"Researcher","source":"Parent","child":"Trial","selector":"units","action":"shared"}
+  ],
+  "max_context_bytes": 8192,
+  "reconciliation": {
+    "parents": {
+      "Parent": {"reviewers":["Researcher"],"writers":["Researcher"],"targets":["method"]}
+    }
+  }
+}
+#+end_src
+
+The principal mapping is a trusted mapping of actual Thread identity to the authenticated researcher. The operator authenticates that caller before using these local commands on their behalf. The =destinations= permission names an exact source, child and kind. =sources= resolves a logical selector to one regular file and, optionally, one exact Org heading/subtree. Parent sources lie under the parent owner. Shared sources have their own authority outside the managed Profile and control roots. A =sha256= grant pins the exact UTF-8 bytes of the section including its heading and preserved line endings. An optional =expires_at= uses a timezone-aware ISO timestamp. Removing a grant takes effect at the next resolution. A source change with a digest-pinned grant needs renewal.
+
+Copy supports UTF-8 Org, TXT, CSV and TSV. Selected Org links can point to another permitted copy or a named shared reference. An omitted or unsupported dependency has an omission entry. Use an Org selector for independently owned linked scientific content. The reader accepts up to 32 selectors per operation and bounded files up to one MiB each. Live budget is the lower of the caller's available bytes and the operator maximum. The transport and native model retain their actual limits.
+
+* Create and recover a Duplicate
+
+These examples use the fixture names above. Set =ROOT= to the configured workspace and =HELPER= to the selected installed package's =scripts/session_protocols.py=. Run the helper under the trusted operator identity. Review the exact child, choices, omissions and source cutoff in the returned JSON.
+
+#+begin_src sh
+python3 "$HELPER" --workspace "$ROOT" derived-preview \
+  --thread source-thread --principal Researcher --source Parent --child Copy --kind duplicate \
+  --select method --select units
+#+end_src
+
+Set =FINGERPRINT= to the returned =fingerprint= after review. Use a new operation ID once, and retain it until receipt lookup confirms the result.
+
+#+begin_src sh
+python3 "$HELPER" --workspace "$ROOT" derived-create \
+  --thread source-thread --principal Researcher --source Parent --child Copy --kind duplicate \
+  --select method --select units --operation copy-1 --fingerprint "$FINGERPRINT"
+python3 "$HELPER" --workspace "$ROOT" derived-lookup --principal Researcher --operation copy-1
+#+end_src
+
+Expect =COMMITTED= and the new owner at =profiles/Copy/INDEX.org=. The owner links to its copied method under =seed/=. Its =SESSION_RECORDS.json= begins empty. Registrations use a distinct typed table or JSON collection. Legacy readers continue to see ordinary registrations. A new helper checks the derived relation on selected recovery. The =profiles --thread ID= command lists derived choices visible to that operator-mapped Thread.
+
+After the researcher selects the new destination in a fresh authorized Thread, use their actual confirmation text in =CONFIRMATION=.
+
+#+begin_src sh
+python3 "$HELPER" --workspace "$ROOT" bind --thread copy-thread --profile Copy --confirmation "$CONFIRMATION"
+python3 "$HELPER" --workspace "$ROOT" startup --thread copy-thread
+#+end_src
+
+If acknowledgement was lost, look up the original operation first. A matching =RESERVED= or =PREPARED= creation can resume with the identical create request. If inputs or grants have since changed, cancel the exact unpublished transaction. Verified staged contents remain in an operation-specific recovery directory and the cancellation remains in its journal. Obtain another preview and use a new operation ID for the new cutoff. An unexpected directory, changed staged file or incompatible existing registration requires owner reconciliation.
+
+#+begin_src sh
+python3 "$HELPER" --workspace "$ROOT" derived-cancel --thread source-thread \
+  --principal Researcher --operation copy-1 --fingerprint "$FINGERPRINT"
+#+end_src
+
+* Open a Branch and supply its first research request
+
+Repeat the preview/create pair with =--kind branch --child Trial= and its own new operation ID. The Branch records selectors and creation editions. A =COMMITTED= receipt establishes the owner. For an operator check of the committed or archived owner and latest handoff, use the authorized =derived-status= command.
+
+#+begin_src sh
+python3 "$HELPER" --workspace "$ROOT" derived-status --principal Researcher --thread source-thread --profile Trial
+#+end_src
+
+The operator must provision the fresh confined native Thread and a dedicated Notebook destination. The Linux =branch_runtime.py run= entry prepares a worker with branch-local persistent writes. The operator's =admit= operation verifies the actual native and Notebook writer processes, their confinement, the exact native session and evidence for the writer checks. The Notebook route must check its authenticated principal, local socket, contents process and session again at attach and dispatch. An ordinary interactive shell, a new tab or a working-directory choice cannot establish this evidence. Treat Branch research actions as unavailable on a deployment lacking the verified writer boundary.
+
+The Notebook deployment needs a trusted bridge outside the confined contents process. The bridge authenticates the researcher, calls Session Protocols with operator authority, and verifies the actual contents process ID, native socket and session at admission. Keep the helper, policy, control records and management credentials on the trusted side. The confined contents process saves the Notebook only inside the Branch work directory. A deployment that runs the privileged bridge inside its contents writer must keep Branch research unavailable until those responsibilities run under separate authority.
+
+A dedicated read-only runtime may be staged under =/opt= and declared through =branch_runtime_dependencies= in the workspace configuration. Each entry supplies exact =source= and =target= paths beneath =/opt=. Review the distribution's contents and authority. The implementation checks root-owned protected ancestors and members, independent regular files or directories, and excludes symlinks, overlapping projections, nested mounts and workspace or home sources. Keep credentials and control sockets outside that distribution. A passing offline worker check establishes only the tested filesystem boundary. Branch admission for a Notebook requires the actual native writer, contents writer and any enabled kernel to pass the separate checks on their live route.
+
+After admission, bind the actual fresh Thread, run =startup= and use the returned child owner/handoff. Supply the selected source IDs, unique request ID and remaining byte budget to the trusted resolver for that research request.
+
+#+begin_src sh
+python3 "$HELPER" --workspace "$ROOT" bind --thread trial-thread --profile Trial --confirmation "$CONFIRMATION"
+python3 "$HELPER" --workspace "$ROOT" startup --thread trial-thread
+python3 "$HELPER" --workspace "$ROOT" derived-context --thread trial-thread \
+  --principal Researcher --profile Trial --request research-1 --budget 4096 --select method --select units
+#+end_src
+
+Inspect =complete=, the per-item statuses, effective byte budget, =changed_editions= and receipt identity before sending any excerpts. A delivered item includes exact text, section, source digest and byte count. The receipt records the resolver output. Record provider receipt, native read and use in a scientific conclusion separately when observed. A missing required source, invalid parent packet or small budget leaves affected work incomplete. A changed edition identifies the prior request and the findings that need review. A =fresh_context_required= result requires a fresh authorized native context before dispatch. One-use measured tables travel through their separately authorized request route. Recovered methods cannot supply missing observations.
+
+Keep findings and supporting evidence under =profiles/Trial/work/=. Save the child handoff through the ordinary =save --thread ... --body-file ... --title ...= entry using a branch-local work file. Perform the existing owner/job/startup checks and =park= when requested. A park preserves child recovery. Operator =derived-status= remains available for an archived Branch.
+
+* Offer selected findings to the parent
+
+All five reconciliation commands take =--thread THREAD --branch NAME= and read a bounded JSON object on standard input. Each request carries the authenticated =principal=. Supply a frozen local finding and its evidence first. The ordinary parent writer and reviewer need their respective operator roles, exact parent Thread bindings and current authorized destination under =Parent/research/=. Every writer for the chosen Org leaf heading must cooperate with the configured Session Protocols lock.
+
+| Caller and command | Additional JSON request fields | Receipt and next action |
+|--------------------+--------------------------------+-------------------------|
+| Branch, =branch-finalize= | =items= list. Each item contains =id=, =target= selector, =local_file= (a case-sensitive =.org= file relative to =work/=), =local_sha256=, =base= (consulted parent section body), =classification=, =evidence_sha256=, =author=, =assumptions= and =applicability=. | =FINALIZED= returns a =cut=. Later edits to work files leave this cut intact. |
+| Branch, =branch-propose= | =cut= and selected item IDs in =items= | =PROPOSED= returns a =proposal=. Query the same command with just the principal and =proposal= for per-item status. |
+| Parent reviewer, =branch-review= | =proposal= and =item= for comparison. After review, include the exact =fingerprint=, =decision= and =reason=. | Inspect the prior/current/proposed section and evidence. Choose =approve=, =decline= or =defer=. When =base_changed= is true, recheck the current parent content and send the JSON boolean =acknowledge_changed_base: true= with approval. Approved items return a =review= ID. |
+| Parent writer, =branch-integrate= | New =operation= and the exact =reviews= list | Read each item in =INTEGRATED= or =PARTIAL=. Preserve unresolved or stale items for renewed review. An exact repeated operation returns the recorded effects. |
+| Parent writer, =branch-disposition= | =choice= and actual =reason= | =retain= continues the Branch. After accepted integration, =integrate-retain= continues research and =integrate-archive= preserves read-only recovery. |
+
+For =classification= choose exactly =addition=, =correction=, =redundant= or =contradiction=. The reviewer can approve an addition or correction. A redundant or contradictory item requires a resolved revision before approval. Finalize accepts a nonempty UTF-8 Org leaf body up to 16,384 bytes with an LF ending. Use plain paragraphs, lists or tables and keep headings, directives and executable forms out of the finding file.
+
+For example, the authorized reviewer can inspect a proposed item from a request file before making a decision.
+
+#+begin_src sh
+python3 "$HELPER" --workspace "$ROOT" branch-review --thread source-thread --branch Trial < review-request.json
+#+end_src
+
+Use =preview-remove= only after archiving a disposable Branch. =integrate-remove= additionally requires separate operator clearance for the exact operation, inventory, closed jobs, revoked writers, protected evidence, retention and replay reviews. The helper verifies an archived backup of the scoped work, parent provenance and the removal receipt. A refused removal leaves the evidence available for receiving review.
+
+* Verification and edition
+
+In the maintained source checkout, =tests/test_derived_profiles.py= exercises the fixture policy, independent source retirement, use-time grants, stale editions, no-clobber publication and transaction recovery. The source suite =tests/test_branch_reconciliation.py= exercises isolated receiving writers, approvals, retries and disposal on synthetic work. A unit test using a supplied admission result exercises the authorization decision only. Qualify each deployed native and Notebook writer separately before reporting end-to-end Branch research. Version-pinned older peers can continue their eligible ordinary workflows. Select the reviewed package in each receiving workspace and verify its local installation and served route.
+
+* Edition provenance
+
+Gunwoo Park is the wb project author and directed this research workflow. OpenAI Codex assisted with drafting and checking this English operator guide under his direction. The collection checkout maintains its edition inventory in =DOCUMENTATION_PROVENANCE.json=.

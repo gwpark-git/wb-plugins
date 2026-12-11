@@ -21,12 +21,14 @@ Codex entrypoint, existing integration migration and rollback in one concrete
 change list. In a collection installation, the selected declarative plugins and this
 active setup can have separate plans. State which plan has no hooks and which
 adds the listed hooks; do not describe the whole installation as hook-free.
-On initial installation with no registered profiles, the plan creates
-`wb_plugins_management` and its owner guide in the consumer workspace. Explain
-this default without requiring the user to invent a first name. Keep existing
-profiles and bindings; upgrades do not create the default. Creating the profile
-does not select it for a conversation or grant hook trust. Report its creation
-after apply; unbound chats still choose a profile through the lifecycle skill.
+Setup registers session_management as the default management Profile. If the
+configured registry already contains that name, setup verifies and preserves
+its owner. A reviewed upgrade can add the missing owner while keeping ordinary
+Profiles, the older wb_plugins_management identity, bindings and saved history.
+An unregistered directory or conflicting management owner requires reconciliation.
+The new record starts unbound. The researcher selects a Profile before work.
+Protected administration uses the deployment's authenticated operator entry.
+
 Ask only for choices not already explicit in the user's request. The
 default recommendation is `profile_gate,startup_summary,parking`: profile
 selection before work, a Connection session overview and a Profile recovery

@@ -1,24 +1,21 @@
-#+title: Package and documentation checks
-#+date: 2026-11-30
+#+title: Public plugin collection checks
+#+date: 2026-12-11
 #+language: en
 
 [[file:DOCUMENTATION_PROVENANCE.json][AI-generated text]]
 
-The local public source candidate has 16 catalog entries with matching native
-and portable package manifests. The [[file:PUBLIC_MANIFEST.json][public manifest]]
-identifies their editions and the exact distribution files.
+The December local candidate contains 18 portable source packages. Compare its [[file:PUBLIC_MANIFEST.json][member list and SHA-256 digests]] with the files in your copy, including hidden marketplace and native plugin metadata. Use the [[file:PACKAGING.org::*Selected public package editions][package edition table]] for changes and prerequisites.
 
-[[file:wb-periodic-audit/README.md][wb Periodic Audit 0.1.2]] includes the
-six phase references, Monitor and Historian procedures and the 15-stage
-guard. [[file:wb-multiagent-system/README.md][wb Multiagent System 0.1.2]]
-provides the Case helper. [[file:wb-agent-profiles/README.md][wb Agent Profiles 0.3.0]]
-supports per-actor invocation state and identity-preserving profile revision.
-Check these implementations in a disposable project before using them in
-an authorized operating environment.
-[[file:wb-periodic-audit/INSTALLATION.org][Setup and verification]]
+[[file:wb-user-profile/INSTALLATION.org][Set up the initial human Admin]] and [[file:wb-session-protocols/INSTALLATION.org][initialize the management Session Profile]] in the selected workspace. Qualify any protected broker, native Main/Sub endpoint, Admin signing identity and OS-protected writer there before enabling the dependent feature. The [[file:wb-docker-migration/README.md][migration helper]] compares pre/post reports supplied by the receiver.
 
-The [[file:USAGE_GUIDE.html::#wb-periodic-audit][browser walkthrough]],
-[[file:SUMMARY.html][slides]] and [[file:SUMMARY.pdf][PDF]] describe the
-reader workflow and its prerequisites. The
-[[file:THIRD_PARTY_NOTICES.md][third-party notices]] cover the embedded
-presentation material. The public source candidate records local preparation.
+Package tests use disposable fixtures. Examples include refusal of an unconfirmed Admin, exact replay of a confirmed bootstrap, pinned Agent Profile invocations, and detection of a changed qualification baseline. Active Development includes historical compatibility checks that require separately retained legacy helpers. A fresh standalone copy skips the checks whose prerequisites are absent.
+
+During the December 3 qualification, on a disposable Linux receiver, the packaged initial Admin helper created the synthetic identity, verified it, and accepted an identical retry. The staged Session helper created =session_management=, bound the synthetic Thread, saved a handoff, and recovered its verified owner and handoff. Of the 192 Session tests, 191 passed in the ordinary run. The separate five-case run with a root-owned disposable trust store exercised the remaining Admin case. The 34 Agent Profiles, 8 User Profile and 4 Docker Migration cases passed. Of 159 Active Development cases, 146 passed on the detached copy and 13 depended on separately maintained legacy inputs.
+
+The earlier [[file:USAGE_GUIDE.html][browser guide]], [[file:SUMMARY.html][summary slides]] and [[file:SUMMARY.pdf][PDF]] explain the workflows. The [[file:THIRD_PARTY_NOTICES.md][third-party notices]] accompany the slides and embedded fonts. This local source inventory identifies the prepared bytes. Installation, protected deployment and publication have separate receiving evidence.
+
+* December source and receiving checks
+
+This selection contains eighteen packages. Manifests identify their exact editions. A clean local native marketplace installation checked the public package copies. A separate disposable native receiving test compared the specialist assignment text from the installed Active Development controller with the input recorded in the actual worker. On an ordinary receiver upgraded from Session Protocols 0.9.9 to 0.12.1 with its prior binding policy, Codex 0.175.0 received the full instruction, including original-operation recovery and the adaptive single-check route. A deterministic local provider returned the fixture answer. On a freshly configured single-Main receiver the second binding returned =REUSE_MAIN= before the task was delivered.
+
+The public reader example issued three selected document queries and recovered two successful results when the middle heading was absent. Compare the configured managed receiver, independent scientific evidence and local software tests at their respective boundaries. Earlier qualification counts above belong to their earlier package editions. [[file:CHANGES-2026-12.md][Comparison with the November public edition]] · [[file:USAGE_GUIDE.md][Current reader guide]]

@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Cite the plugin editions and the source revision used in your work."
+title: "Agentic Workbench plugins"
+type: software
+authors:
+  - family-names: Park
+    given-names: Gunwoo
+license: MIT

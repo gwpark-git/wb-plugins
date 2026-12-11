@@ -29,6 +29,28 @@ current save/use metadata without reading Profile bodies. After selection, the
 agent reads the selected Profile's checked recovery records and presents the
 Profile recovery summary. The pre-input guide does not resume any work.
 
+Plain entry opens a fresh native Conversation for Profile selection when an
+ordinary Main is registered. An explicit resume of that Main uses the existing
+=hide_replayed_parking_notice= setting. It prints the selected binding and
+verified recovery paths, then flushes the complete guide before native resume.
+At the ready input the recent and active sections and the workspace connection
+instructions lead into the native header and composer. A small screen may
+require scrolling to the recent list. The launcher omits the prior Conversation
+from the initial inline history insertion. The researcher can press =Ctrl+T=
+to inspect that history. Live replies and new closing notices use the native UI.
+
+The stdout adapter is qualified against the Linux Codex 0.167 inline renderer.
+It locates the native identity header after any update banner. During resume
+it also compares painted rows with the selected Main's last saved closing
+notice, from the first line of artwork through the final translated sentence.
+An exact match can be omitted from a separate history insertion even when the
+header is unrecognized. During a width change the adapter restores the guide
+and subsequent live rows when it recognizes the original history boundary.
+An ambiguous reflow preserves surrounding native output. Qualify new native
+versions at a ready composer with the guest's actual update-check setting and
+cached version notice. Include the previously closed Thread and an already
+loaded private daemon in the terminal check.
+
 * Default installation: connect the actual codex entrypoint
 The reviewed installer plan includes:
 
@@ -99,6 +121,13 @@ SessionStart/profile/parking hooks and their trust remain unchanged. Unlike the
 old project, this package has no warning-based duplicate guide hook to suppress.
 
 * Curated content and freshness
+
+The optional =connection_guidance= array holds up to four plain-text lines
+of 240 characters each. Use the workspace language to describe this
+Connection session and give a literal example of how to select a Profile
+in the input area. These lines appear after the Active Profiles section.
+Check both messages in the ready terminal viewport, including an ordinary
+small terminal, in addition to checking the full guide in scrollback.
 The renderer lists current registry names, so new profiles appear without
 regenerating the guide. It reads the configuration, registry, named guide,
 local bindings and bounded startup activity and checkpoint indexes. It checks

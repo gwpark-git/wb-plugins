@@ -1,0 +1,10 @@
+{
+  "name": "wb-user-profile",
+  "version": "0.1.0",
+  "description": "Reuse a human participant's stable User ID, recorded authority and annotation convention across workbench environments.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "wb User Profile",
+    "shortDescription": "Human identity, attribution and initial administrator."
+  }
+}

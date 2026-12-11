@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check a declared local evidence map; do not execute tests or certify its claims."""
 import argparse
+from datetime import datetime, timezone
 import hashlib
 import json
 import os
@@ -296,8 +297,57 @@ def validate(data, files, report, manifest_path):
                     problem("unsupported_pass", "PASS claim lacks its required typed evidence", key)
 
 
+# Compare owner-attested applicability only after validating the exact original evidence.
+def compare_validity(files, prior_path, current_path, data, manifest_bytes):
+    fields = ('manifest_sha256', 'claim', 'requirement', 'target', 'dependencies', 'config',
+              'environment', 'oracle', 'level', 'verifier', 'audience', 'validity', 'closure_complete')
+    records = []
+    for path in (prior_path, current_path):
+        record = json.loads(files.read(path, MAX_JSON).decode(), object_pairs_hook=reject_duplicate_keys)
+        shape(record, fields, ("valid_until",), location="validity")
+        records.append(record)
+    prior, current = records
+    reasons = []
+    for key in fields:
+        if prior[key] != current[key]:
+            reasons.append("changed:" + key)
+        if key == 'closure_complete':
+            if prior[key] is not True or current[key] is not True:
+                reasons.append("unknown-dependency-closure")
+        elif key in ('dependencies','environment'):
+            for r in records:
+                if not isinstance(r[key], dict) or (key == 'environment' and not r[key]):
+                    reasons.append("unknown:" + key)
+                    break
+                if any(not isinstance(v,str) or not v.strip() for v in r[key].values()):
+                    reasons.append("unresolved:" + key)
+                    break
+        elif any(not isinstance(r[key],str) or not r[key].strip() for r in records):
+            reasons.append("unknown:" + key)
+    if prior.get('valid_until') != current.get('valid_until'):
+        reasons.append("changed:valid_until")
+    if 'valid_until' in prior:
+        try:
+            deadline = datetime.fromisoformat(prior['valid_until'])
+            if deadline.tzinfo is None or deadline <= datetime.now(timezone.utc):
+                reasons.append("expired-or-unzoned")
+        except (ValueError,TypeError):
+            reasons.append("unknown-expiration")
+    if prior['manifest_sha256'] != hashlib.sha256(manifest_bytes).hexdigest():
+        reasons.append("different-evidence-edition")
+    claim = next((c for c in data['claims'] if c['id'] == prior['claim']), None)
+    if claim is None or claim['status'] != 'PASS':
+        reasons.append("no-supported-pass")
+    elif claim['edition'] != prior['target'] or claim['environment'] != prior['environment']:
+        reasons.append("claim-target-or-environment-mismatch")
+    if prior['level'] not in ('source','installed','active','user-visible'):
+        reasons.append("unknown-verification-level")
+    return {"disposition":"rerun" if reasons else "reuse-candidate",
+            "reasons":reasons, "claim":prior['claim'], "mode":"shadow"}
+
+
 # Return the observed consistency, errors and missing evidence along with the scope limits.
-def check(root, manifest):
+def check(root, manifest, prior=None, current=None):
     report = {"consistency": "INCONSISTENT", "errors": [], "gaps": [], "declared_statuses": {}, "limits": LIMITS}
     files = None
     try:
@@ -306,6 +356,10 @@ def check(root, manifest):
         data = json.loads(raw.decode("utf-8"), object_pairs_hook=reject_duplicate_keys,
                           parse_constant=lambda value: problem("json", "Nonfinite JSON number", value))
         validate(data, files, report, relative(manifest, "manifest"))
+        if prior is not None or current is not None:
+            if prior is None or current is None:
+                problem("validity", "Both prior and current validity records are required", "validity")
+            report["validity"] = compare_validity(files, prior, current, data, raw)
         report["consistency"] = "CONSISTENT"
     except EvidenceError as exc:
         report["errors"].append({"code": exc.code, "location": exc.location, "message": str(exc)})
@@ -319,8 +373,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", required=True)
     parser.add_argument("--manifest", required=True)
+    parser.add_argument("--prior-validity", help="Prior owner-attested validity record relative to root")
+    parser.add_argument("--current-validity", help="Current owner-attested validity record relative to root")
     args = parser.parse_args(argv)
-    report = check(args.root, args.manifest)
+    report = check(args.root, args.manifest, args.prior_validity, args.current_validity)
     print(json.dumps(report, ensure_ascii=True, indent=2))
     return 0 if report["consistency"] == "CONSISTENT" else 1
 

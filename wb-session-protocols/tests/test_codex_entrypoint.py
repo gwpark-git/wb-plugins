@@ -67,6 +67,21 @@ class EntrypointTests(unittest.TestCase):
         self.assertTrue(entrypoint.restore(Path(receipt2))["original_entry_restored"])
         self.assertEqual(self.native, self.link.resolve())
 
+    def test_replanning_preserves_selected_main_and_restore_preserves_later_selection(self):
+        root, _, path, approval = self.stage("first")
+        receipt = Path(entrypoint.activate(path, approval)["receipt"])
+        state_path = self.storage / "entrypoint.json"
+        state = json.loads(state_path.read_text())
+        selection = {"profile": "study", "thread": "00000000-0000-4000-8000-000000000001",
+                     "peer_uid": 0, "socket": "/run/study/main.sock"}
+        state["workspaces"][str(root)]["managed_main"] = selection
+        state_path.write_text(json.dumps(state))
+        update = entrypoint.plan_integration(root, "sandbox", self.link, self.storage)
+        self.assertEqual(selection, update["state_after"]["workspaces"][str(root)]["managed_main"])
+        with self.assertRaisesRegex(ValueError, "later entrypoint/workspace edits"):
+            entrypoint.restore(receipt)
+        self.assertEqual(state, json.loads(state_path.read_text()))
+
     def test_concurrent_entrypoint_edit_is_not_overwritten(self):
         _, _, path, approval = self.stage("first")
         other = self.base / "other"; other.write_text("Later work")

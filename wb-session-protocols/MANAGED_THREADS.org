@@ -1,0 +1,357 @@
+#+title: Operating a managed Session Profile
+#+language: en
+
+* Deployment and enrollment
+
+An enrolled Profile has one designated Main while OPEN. Each Sub belongs to
+one native endpoint, Thread, Session, authenticated principal, task and Main
+activation. A Parking receipt releases the Main slot. A successor recovers the
+same verified Profile on a fresh native Thread. The default installation
+leaves ordinary Profiles on their existing route.
+
+Operate this edition from the trusted local broker. Its canonical workspace
+must be owned by the broker UID with mode 0700. Keep native agents, old
+helpers, Jupyter Contents, kernels and CLI clients outside the broker UID and
+its writable mounts, credentials, sockets, retained open descriptors and
+control directory. A worker UID must have no privileged groups or capability
+to recover the broker identity. A native work area can be separately
+provisioned outside the broker workspace. The adapter verifies its mapping
+and the actual endpoint on each effect. Only the broker writes Profile files
+or seals retrieved outcomes. Direct worker access to a shared full-access
+checkout is ineligible. A copied workspace needs a separate reviewed mapping
+and current recovery evidence.
+
+1. Choose the exact registered ordinary Profile, expected current canonical
+   handoff and confirmed native Main. Resolve previous workers, pending
+   Profile switches and incomplete native operations on their respective
+   owners. Preserve native histories. Verify the proposed Main Thread and
+   Session at the chosen endpoint. A newly created ordinary Profile can
+   acquire its first checked handoff through existing =bind= and =save=.
+2. Run actual write, read and dispatch checks for every enabled native and
+   Notebook surface. Pin the results under the private operator workspace.
+   Include the old/direct writer's attempted protected write and its readback,
+   endpoint, effective UID, scope, process identity, build and environment.
+   An absent worker or a cached status does not establish a denied write.
+3. In the existing Session Protocols configuration, specify =managed_policy=
+   as a workspace-relative file and =runtime_work_root= as an existing
+   dedicated directory outside the managed records. Install the policy below
+   with actual identifiers. The SHA-256 references identify exact bytes.
+   The =operators= list permits whole-Profile administration and viewing its
+   complete inventory. Each authenticated principal's =grants= controls its
+   allowed operations and endpoints. Change the optional grant =history_revision= when permitted context or scientific audience changes. Old Threads retain their original scope and a newly admitted Sub starts with fresh history. The service must derive the principal
+   from the authenticated connection. The CLI runs as the trusted operator.
+4. Invoke =managed-action --action enroll= with the exact native Thread,
+   Session, endpoint, actual =confirmation=, unique =operation=,
+   =expected_binding_sha256= (the installed helper's =binding_digest= of
+   the current confirmed row) and =expected_handoff_sha256=. The command
+   validates and archives the former registry, bindings, owner, index, checked
+   packets and referenced evidence. Enrollment publishes the Main slot under
+   the same writer lock as legacy changes. Other confirmed associations stay
+   recorded. Run =managed-status= to inspect the elected Main.
+
+Example policy shape (substitute the actual root, IDs and evidence hashes):
+
+#+begin_src json
+{
+  "schema": "wb.managed-policy.v1",
+  "workspace_id": "lab",
+  "workspace_root": "/srv/lab/private",
+  "profiles": {
+    "study": {
+      "profile_id": "lab-study-1",
+      "operators": ["researcher"],
+      "qualification": {"path": "admission/qualification.json", "sha256": "<digest>"},
+      "grants": {
+        "researcher": {"actions": ["status", "connect", "submit", "write", "retire", "lookup"], "endpoints": ["local-study"]}
+      }
+    }
+  }
+}
+#+end_src
+
+The pinned qualification uses =schema: wb.managed-route-qualification.v1=,
+=mode: private-broker=, =workspace_root=, =profile_id=, =endpoints=,
+=all_writers_accounted: true=, empty =legacy_direct_writers= and
+=unsettled_prior_work= lists, the observed nonprivileged =worker_uids= and
+nonempty =checks= containing ={path,sha256}= references. Record observed
+conditions in the checks. The manager re-reads this evidence. The native
+adapter additionally checks live peer credentials, executable, effective
+configuration, Thread, Session and work scope. The local store cannot
+independently discover a privileged service omitted from an operator's route
+inventory.
+
+* Reopen an existing ordinary Main in sbx
+:PROPERTIES:
+:CUSTOM_ID: ordinary-main-entry
+:END:
+
+An operator can register the researcher's existing ordinary Codex Conversation
+for explicit recovery in one client workspace. Use the actual registered Profile,
+confirmed Thread and native Session. For a local Codex resume the two UUIDs
+must match. The existing Session Protocols owner must report =READY= and
+verify the latest handoff before the selection is recorded. Keep the approved
+pre-change workspace registration with the operator's installation record.
+
+#+begin_src sh :eval never
+python3 "$operator_runtime/codex_entrypoint.py" select-ordinary-main \
+  --state /usr/local/lib/wb-session-protocols/entrypoint.json \
+  --workspace /srv/study-client --profile study \
+  --thread 00000000-0000-4000-8000-000000000001 \
+  --session 00000000-0000-4000-8000-000000000001
+#+end_src
+
+The operator-owned workspace row then contains
+=ordinary_main={profile,thread,session}=. Explicitly run =codex resume UUID=
+with that selected UUID in the registered workspace. The launcher prints the workspace guide, identifies
+=Ordinary Main Profile= and shows the verified owner and latest handoff. It
+runs native =codex resume UUID= with the original sbx startup flags. Local
+Codex retains its normal execution permissions and native history. Plain
+=codex= opens a fresh Conversation for ordinary Profile selection from 0.9.7.
+The =--wb-profile-choice= option remains accepted. The regular
+picker (=codex resume=) and explicit unrelated UUIDs remain available.
+
+At each selected entry the installed helper matches the existing binding,
+checks its current canonical handoff, and applies the ordinary writer guard
+before native exec. An unavailable or altered recovery packet, changed
+registration or managed enrollment stops that selected resume. Enrollment
+and an authorized gateway connection are separate operations. Test the
+ordinary route in a PTY with the intended user, native session storage and
+workspace. Verify the resumed UUID from the native UI or app-server session
+readback as well as the pre-input guide.
+
+To remove the special explicit recovery route, use =clear-ordinary-main=
+with the same =--state=, =--workspace=, =--profile=, =--thread= and =--session=
+to restore its prior startup choice. The command matches that exact edited
+row and updates only its ordinary selection. To restore a prior ordinary
+selection, run =select-ordinary-main= with those recorded prior values and
+=--expected-thread= set to the current selected UUID. To promote this same
+Profile and UUID after successful managed enrollment, use =select-main= below
+with =--expected-thread= set to the selected UUID. The two routes are mutually
+exclusive. Managed retirement and rollback use the broker's procedure.
+
+* Open the selected Main in the native Codex TUI
+:PROPERTIES:
+:CUSTOM_ID: native-main-entry
+:END:
+
+Use a Linux sbx client workspace with a readable Connection guide and the
+activated 0.9.3 dispatcher. The broker owns its separate private workspace. Its
+qualified Unix gateway authenticates the connecting TUI user, reads the current
+Main and implements the Codex remote app-server protocol for that same Main.
+The client UID must differ from the gateway service UID. The client needs
+permission to traverse the socket's directory and connect to the socket.
+The socket may grant a client group access. Keep the directory, its ancestors,
+the installed dispatcher/runtime and the native executable under operator
+control. A root-owned sticky ancestor such as =/tmp= can contain a dedicated
+protected directory. Use a canonical absolute socket path with real directory
+components. Protect the client host and privileged service credentials through
+the deployment's existing operator boundary.
+
+When the researcher has selected an enrolled Profile and its designated Main,
+run the installed operator-owned helper with the actual client workspace,
+registered native UUID and service UID. An example first selection is
+
+#+begin_src sh :eval never
+python3 "$operator_runtime/codex_entrypoint.py" select-main \
+  --state /usr/local/lib/wb-session-protocols/entrypoint.json \
+  --workspace /srv/study-client --profile study \
+  --socket /run/study-gateway/main.sock --peer-uid 970 \
+  --thread 00000000-0000-4000-8000-000000000001
+#+end_src
+
+This command updates =workspaces[absolute client workspace].managed_main=
+with =profile=, =socket=, =peer_uid= and =thread= under the dispatcher's
+existing lock. The registration lives in a root-owned regular file outside
+the researcher-writable workspace. Give the client read access and keep
+write permission with the operator. Provisioning selects the destination for
+this client workspace. The gateway checks current lifecycle and authorization
+for each new connection and operation.
+
+In that workspace, run =codex= in a terminal, or =codex resume THREAD_UUID=
+for the selected Thread. The normal sbx startup flags =--no-daemon=,
+=--dangerously-bypass-approvals-and-sandbox= and =--no-alt-screen= can occur
+on these commands. The dispatcher also recognizes =-C= or =--cd= for client
+workspace selection. It checks the gateway's kernel peer UID, requests
+=GET /main=, matches the Profile and Thread and validates their recovery
+paths. It displays the client workspace guide and the broker's Profile,
+activation, Thread, Session, owner path and latest handoff before running
+
+#+begin_src sh :eval never
+codex --no-alt-screen --remote unix:///run/study-gateway/main.sock resume THREAD_UUID
+#+end_src
+
+The server supplies the resumed Thread's work directory and execution policy.
+For a fresh ordinary Profile selection use =codex --wb-profile-choice=.
+The ordinary resume picker, explicit resumes of unrelated Threads, fork,
+prompts, help and noninteractive commands retain their existing entry routes.
+Custom execution options on an explicit selected Main resume require a plain
+resume of that Thread. The managed route keeps the raw managed-Thread hook
+guard in place.
+
+If the selected Main is parked, recovery is invalid or the gateway is
+unavailable, the selected startup stops before native execution. Inspect the
+broker's current activation. After a designated successor is admitted, repeat
+=select-main= with its fresh =--thread= UUID and the prior =--expected-thread=
+UUID. The previous UUIDs are retained in =previous_threads= to refuse direct
+local resumes of earlier selections. An operator can select an eligible Main
+again through its current gateway. Ordinary installer upgrades preserve the
+selection. Rollback that encounters a later selection asks the operator to
+reconcile the changed registration.
+
+To qualify a deployment, launch the actual dispatcher under the intended TUI
+UID in a PTY. Verify the Profile, recovery paths, remote Thread and a bounded
+accepted turn through that gateway. Repeat with an unavailable or mismatched
+gateway and confirm the selected startup stops. Check the ordinary Profile
+choice and an unrelated native command at the same entrypoint. Record the
+sandbox and native build used for each observation.
+
+* Normal commands and execution
+
+These commands run in the broker's existing Python installation. The installed
+helper path and private workspace are deployment parameters. For example:
+
+#+begin_src sh
+python3 "$helper" --workspace "$workspace" managed-status --profile study --principal researcher
+python3 "$helper" --workspace "$workspace" managed-action --profile study --principal researcher --action enroll < enroll.json
+python3 "$helper" --workspace "$workspace" managed-action --profile study --principal researcher --action attach < main.json
+#+end_src
+
+A Main attach request supplies =activation=, =endpoint=, =thread= and
+=session=. Its response includes the checked recovery paths for the startup
+summary. Sub attachments return their own scope. =managed-status= reads
+owner metadata with audience filtering ahead of presentation and counts.
+An operator sees the full inventory. A participant sees its eligible
+activities. Pending allocation, idle native runtime, retired binding and
+incomplete shutdown have distinct dispositions. Native work is UNKNOWN
+from the binding owner. Use the separately qualified adapter for an observed
+execution state and timestamp.
+
+| Action | Required input and effect |
+|--------+---------------------------|
+| =reserve= | Supply the Main =activation=, =endpoint=, unique =operation= and =task=. An adapter may record its trusted =origin= and optional =requested_partner=. The broker allocates a unique private =work_dir=. |
+| =managed_effect(..., operation, callback)= | Under the owner lock revalidate the current phase, Main, binding and grant, durably record EXECUTING and invoke the bounded native acceptance callback once. An allocation returns ={thread,session}=, a submission returns ={turn}= with optional matching Thread/Session. Only perform the native acceptance exchange inside the lock. A lost ACK leaves EXECUTING. Reconcile by the original correlation and native readback before any further dispatch. |
+| =register= | Supply the original allocation =operation= and observed native =thread=, =session=. They must equal its accepted result. A late acceptance stays attributable during shutdown. A registered Sub never alters the Profile head. |
+| =register-manual= | An operator supplies the same destination/task identity, explicit classification and pinned =native_evidence=. Its =wb.managed-manual-native.v1= record must name workspace_id, profile_id, activation, operation, endpoint, principal, thread, session, work_dir, task, eligible prior history, verified writer and dispatch confinement, empty unsettled native operations and readbacks. Verify these on the actual native interface. The operation creates zero native Threads. |
+| =submit=, =lookup=, =settle= | A submission uses the exact activation, endpoint, Thread, Session, unique operation and SHA-256 of its payload. The broker performs the native effect under its protected callback. Lookup requires the original principal and disclosure grant. Settlement requires a pinned =wb.managed-effect-settlement.v1= from the operator, with profile_id, activation, operation, endpoint, disposition, original native result and named readbacks. Uncertainty remains pending. Authenticated receipt access and payload disclosure have separate checks. |
+| =records= | Select an exact Sub with =activation=, =thread=, =session= and =endpoint=. The current principal needs its original lookup permission at the endpoint and matching history revision. The response lists its own submission and terminal handoff operation references, newest admission first. The default is 20. Use =limit= from 1 through 32. Each row gives the operation ID, kind, state and an available native turn ID. Use the existing authorized result or handoff reader for the chosen reference. |
+| =write= | An active Sub submits its destination, operation, exact workspace-relative =path=, =text= and =expected_sha256= (null for create). Its private work area permits this write. A designated project file additionally requires an exact =project_files[thread]= entry in the grant and a separate =project_roots= directory in the Profile policy. All writes verify the prior edition. The =.broker= area holds operator-sealed readbacks. =reconcile-write= checks a previously prepared file write by its operation without a new write. |
+| =checkpoint= | The Main supplies its destination, operation, title and pinned handoff body. The frozen projection journal updates the native-compatible handoff, receipt, backlink and canonical index with compare-and-readback checks. |
+| =retire-begin= and =retire-finish= | Begin with the Sub destination, operation and exact confirmation. During coordinated Parking also identify the shutdown. Settle outstanding turns, jobs, real assignments, documents and native writers. Finish with the original operation and pinned =wb.managed-retirement.v1= evidence. Include the exact profile_id, activation, operation, thread, session, endpoint, empty outstanding/dirty lists, worker disposition, revoked writers, pinned Sub-local completion and actual readbacks. Account for independent transfers at their receiving owner. Keep incomplete cases RETIRING. |
+| =recover-main= | Supply a *fresh* native Thread/Session, current parked activation, endpoint, operation, confirmation and expected latest handoff digest. The new activation reads back the checked prior packet. Earlier Threads and former Sub work areas retain their recorded identities. |
+
+To find records after a Notebook disconnects, select the Sub from the Profile
+overview and submit its exact destination to =managed-action --action records=.
+A retired Sub remains discoverable under its original activation, subject to
+current lookup and disclosure permission. A successor Main can read the prior
+researcher's permitted receipts using that earlier destination. Discovery
+reads the lifecycle journal. Notebook content, native history and saved
+reports stay with their respective owners. Other callers' operations remain
+private even when the viewer administers the Profile.
+
+Workers must never invoke unrestricted owner actions, manufacture a
+qualification report, select a trusted evidence filename or directly access
+the private broker. Use =managed_bound_guard= for an active scoped
+effect, =managed_settlement_guard= for original effect reconciliation,
+=managed_retirement_guard= for final native/assignment withdrawal and
+=managed_route_uid= to correlate the actual native peer at the protected
+effect. Reentrant owner commands inside a held guard would take the same
+nonreentrant workspace lock.
+
+* Researcher-directed Main Parking
+
+1. Submit =park-begin= from the actual Main with =operation=, =activation=,
+   =thread=, =confirmation= and Boolean =ui_closure_requested=. This freezes
+   admission before inventory and leaves all children intact. A trusted
+   native closing turn can identify =control_operation= and pinned
+   =wb.managed-parking-control.v1= evidence tying that exact accepted Main
+   submission to its native turn and fenced ordinary writes. Other Main
+   operations remain outstanding.
+2. Submit =inventory= with the shutdown operation. Show each identified
+   investigation/reservation, stage and actual known execution or UNKNOWN.
+   Obtain the researcher's answer for the displayed targets. Submit =consent=
+   with =operation=, displayed =revision=, =children= (the displayed creation
+   operation IDs), Boolean =approved= and exact =confirmation=. Keep partial
+   approvals bounded. With an empty internal inventory no child prompt is
+   needed. A decline before effects restores OPEN. After partial effects,
+   =cancel= preserves retired children, checks uncertainty and retains any
+   remaining unsafe fence.
+3. Settle and retire each authorized child. Reconcile pre-existing accepted
+   dispatches. Once the authoritative inventory is empty, =finalize= takes
+   the original shutdown =operation=, =title=, pinned handoff =body= and
+   pinned =checks=. The =wb.managed-parking-checks.v1= document names
+   =profile_id=, =activation=, =shutdown=, empty =blocking_issues=,
+   =verification= (owner_links_checked, task_jobs_accounted_for,
+   startup_guide_available) and actual pinned =readbacks=. The owner
+   revalidates the children and canonical head, then records one deterministic
+   packet. Retry the identical request after interrupted projection.
+4. On explicit UI-closing intent, use the existing =render_parking_notice.py=
+   with the returned receipt and language. It checks the current Profile
+   activation and head under the lock through display. Native archive/close
+   observation remains with the runtime. An interrupted or superseded
+   Parking receipt cannot produce a managed closing notice.
+
+For an interrupted same-Thread change, use the original source Parking and
+operation readbacks. The unmanaged =prepare-switch= and =switch= commands
+refuse any managed source, destination or historical Thread. To move research
+on the managed route, complete the source's identified Parking and explicitly
+recover the destination on its own eligible fresh native Thread. A destination
+conflict leaves the source parked.
+
+* Restart, recovery and rollback
+
+Use the original operation ID and payload digest across retries. A changed
+grant or unresolved native effect halts the affected operation. The bindings
+owner, its =.managed-head= high-water file and any =.managed-pending= journal
+share a private directory. After an interrupted owner commit run:
+
+#+begin_src sh
+python3 "$helper" --workspace "$workspace" managed-reconcile-store
+#+end_src
+
+The command only completes the recorded previous/expected transition and
+verifies the effects. Preserve divergent files, independent edits and
+unresolved effects for explicit reconciliation. For packet interruptions,
+invoke the original =checkpoint= or =finalize= request again after the
+owner is current. Logical high-water checks detect an older binding store
+restored against a current high-water file. Restore all control files from an
+authenticated current backup when the entire control volume is lost.
+
+At checked Parking, use =rollback-cut= with a fresh operation and
+=retained_files= containing explicitly selected, pinned additional artifacts
+(e.g. a Notebook saved under its document owner). It includes the pre-enroll
+baseline, Profile/packet history, current binding store/marker, known written
+outputs, terminal/effect evidence, journals, checks and selected additional
+files. Independently run =verify-backup= with the returned =manifest= and
+compare with the owner-specific native/Notebook/Agent backup inventories.
+The archive records its cutoff before the receipt of the archive itself.
+Keep the managed Profile fenced. Restore eligible ordinary operations in
+a separately controlled deployment only after proving current identity,
+protected writer routes, a compatible checked head and retained tombstones.
+The commands here support a verified read-only rollback cut. They do not
+reenable a pre-enrollment helper with writes to the managed workspace.
+
+The executable [[file:tests/test_managed_sessions.py][owner tests]] exercise synthetic
+ordinary and enrolled profiles, settlement, admission races, role-scoped files,
+interrupted finalization and rollback. Qualification of a deployed native
+worker, a Notebook, scientific outcomes, external provider use and physical
+host transport requires observations at those interfaces.
+
+For the first protected Session policy, an explicit human Admin revision or
+revocation, use the [[file:ADMINISTRATION.org][operator's signed policy procedure]].
+
+* Notebook-specific execution histories
+
+A commissioned interface may select a registered execution Sub for a notebook edition. The requesting Sub retains its identity. The managed_notebook_effect adapter verifies both Subs' current activation, principal, qualified endpoint, role and authorization under the existing owner lock through the external effect. The execution worker and its original operations appear in the ordinary managed inventory. An installed consumer must pin a Session owner providing this call before enabling rule-aware dispatch.
+
+* Automatic Sub returns in a managed Profile
+:PROPERTIES:
+:CUSTOM_ID: sub-returns
+:END:
+
+For an attended Main on the wb-python 0.8 managed gateway, set =parent_intake= to =managed-main-v1= in the Profile entry of the private managed policy. Use Session Protocols 0.12.0 with the updated helper pin. The owner captures the exact Main Thread, Session, activation, endpoint, principal and disclosure revision when reserving each new Sub. Earlier allocations retain their existing contract. A Sub owned by another principal also requires its own grant's =return_to_main= to name the receiving principal.
+
+An authorized close fences the instance, settles its accepted operations, verifies native archive and writer release and freezes the continuation. Its receipt becomes =AWAITING_PARENT=. The next eligible ordinary managed Main request carries a batch of released reports as attributed user-context data. The owner records =RETIRED= after matching the completed Main Turn, exact native input and frozen packet. A user can continue another task in that Turn. Closing a tab, finishing one cell or switching Rule editions leaves the instance available under its original scope. A visiting agent's explicit return to its source Profile remains a separate operation.
+
+The closing actor supplies a summary cleared for the parent. Its exact text travels with the return. The packet identifies the original Sub, creation and retirement operations, cutoff, latest disposition and independent results under their existing access controls. Same-principal, same-endpoint ordinary operator investigations with instruction-only or Main-dialogue inputs may include up to 8,192 characters of recent final answers. Scoped Notebook, affiliation and document histories use the released handoff and source identifiers. Their private inputs and restricted answers stay with the original audience. The owner selects eligible reports in sequence and ends a batch when its packet bytes reach 64 KiB. Later reports stay queued. An unsuccessful carrier releases its claim after settlement. A revoked release stays pending. Restore the original grant or reconcile the original operation through the responsible owner.
+
+The private Main adapter can inspect a return by retirement operation before or after recognition while the original Main activation is OPEN. A completed native Turn with verified input qualifies the receiving boundary. Scientific adoption and propagation to an agent's source require their own decisions. Existing command-only deployments and independent Codex UIs require their own qualified Main adapter.

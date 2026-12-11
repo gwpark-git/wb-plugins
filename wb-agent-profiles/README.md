@@ -2,7 +2,11 @@
 
 [AI-generated text](#ai-assistance)
 
-Part of **Workbench (wb)**, directed by **Gunwoo Park**. Package `wb-agent-profiles` 0.3.0. The English Org references own the detailed procedures. The German and Korean introductions below are maintained translations. Generic package code and documents use the [MIT license](LICENSE). Consumer records and research rights remain separate. Local preparation does not approve publication.
+Part of **Workbench (wb)**, directed by **Gunwoo Park**. Package `wb-agent-profiles` 0.7.1. The English Org references own the detailed procedures. The German and Korean introductions below are maintained translations. Generic package code and documents use the [MIT license](LICENSE). Consumer records and research rights remain separate. Local preparation does not approve publication.
+
+A Global master defines a reusable role. A numbered invocation reserves one caller’s snapshot of that role. An affiliated individual has its own identity and experience. Membership belongs to a particular Profile, and a scoped assignment admits that individual to a specific task and audience. A host invitation can bring an eligible individual into the host’s workspace. The three-role offline exercise in the companion wb-templates collection is at `examples/affiliated-agents/README.md`. It can be read without provisioning a host.
+
+A visiting individual can carry released source background into another Session Profile. The host owns the visit and its results. Explicit return records one experience for each participant and an account in the source Profile. See the [visiting-agent procedure](references/visits.org).
 
 ## English
 
@@ -60,6 +64,9 @@ Human feedback cycles are owned by the optional `wb-user-in-loop-review` compani
 
 ## Source changes
 
+
+Version 0.5.0 supports replayable Global guest invocations with an exact native binding and atomic terminal memory. It also supports Affiliated Agents, checked closure of an unused assignment and proof-bound settlement after membership withdrawal. Rejoining a Profile requires a fresh assignment for new research. A researcher can enrol the same individual in two Session Profiles, assign separate Sub studies and reuse a reviewed method only where its source and receiving owner allow it. The original Global role remains available as a guest. Read the [Global guest invocation contract](references/protocol.org), [Affiliated owner interface and worked verification](references/affiliations.org) and [installation procedure](INSTALLATION.org).
+
 Source 0.3.0 adds [owner-reviewed persona revision](references/protocol.org#persona-revision).
 A revision records the previous edition and evidence while retaining the
 profile's identity, advisory lessons and existing invocation snapshots.
@@ -74,7 +81,7 @@ The helper, record schema and installation procedure are unchanged.
 
 After authorizing delegation, allocate the selected Agent Profile, read its snapshot and associate the actual native runtime.
 
-Keep the caller-bound identity for continuation. Save outcome and evidence before marking the invocation DONE.
+If the caller loses a reply, inspect the allocated invocation and resume its original ID under the same caller. Its immutable snapshot fixes the loaded master edition. A new task or different caller needs its own invocation. Keep the caller-bound identity for continuation. Save outcome and evidence before marking the invocation DONE.
 [Maintained protocol](references/protocol.org)
 
 ## AI assistance

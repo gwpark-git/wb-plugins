@@ -246,5 +246,27 @@ working-tree copy and a local commit are separately observable. Push,
 remote repository creation, release and upload follow the separate
 publication decision and its own evidence.
 
+* Confirmed publication and the local publish tag
+:PROPERTIES:
+:CUSTOM_ID: verified-publication-tag
+:END:
+After the operator publishes through the authorized route, read the actual
+public Git branch and commit. Verify the committed tree and public manifest
+against the reviewed candidate. Record the remote, branch, commit, tree,
+manifest digest, and verification result in the consumer's release record.
+For a verified public revision, Workbench keeps its local =publish= tag on
+the exact public commit. Import that commit into the owning local repository
+and verify the object and tree there. A pending candidate or a later
+canonical source commit cannot serve as proof of publication.
+
+When =publish= already points elsewhere, preserve its previous object under
+=refs/tags/publish-history/<previous-object-id>=. Keep the existing archival
+ref if it already names that object. Verify the current tag target and use a
+conditional local ref update. Take the previous preservation and tag update
+in one transaction where supported. Read back the exact target and archived
+ref. If publication or tree verification fails, retain the existing tag and
+record the discrepancy. The tag update is local. Remote tag operations and
+publication follow the operator's separate release scope.
+
 * Completion record
 Record produced languages/files, entry/authoritative-source roles, actual required Org read coverage, translation/derived-view maintenance, authorship, central documentation provenance and relevant verified environment details, actual license grant/exception scope, source versions, review disposition, performed link/content/native/application checks, unresolved issues and public status. Use the consumer's Profile record-preservation policy where installed. Distinguish LOCALLY_PREPARED, REVIEWED, INSTALLED, APPLIED and PUBLISHED. Do not change a publication state without the actual authorized action and evidence.

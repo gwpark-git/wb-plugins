@@ -1,6 +1,6 @@
 {
   "name": "wb-test-protocols",
-  "version": "0.1.0",
+  "version": "0.1.5",
   "description": "Design behavior-based tests, challenge their oracles and connect scoped claims to reproducible evidence.",
   "skills": "./skills/",
   "interface": {

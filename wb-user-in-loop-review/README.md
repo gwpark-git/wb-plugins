@@ -3,11 +3,13 @@
 [English](README.md), [Deutsch](README.de.md), [한국어](README.ko.md)
 
 Part of Workbench (`wb`), a project by Gunwoo Park. Package ID:
-`wb-user-in-loop-review`; source version **0.2.1**. This edition extends the
+`wb-user-in-loop-review`; source version **0.2.3**. This edition extends the
 existing annotation-review method to every live user request across selected
 projects. It preserves the actual original and records receipt, processing
 order/dependencies, status, treatment, outcome, evidence, incomplete reasons and
 a separate response in the original language.
+
+If the ledger owner enables workflow observations, a fabricated request and its later verification can be joined using their original event identities. Inspect the result under the original operation before deciding whether the request succeeded. [Event correlation](references/request-records.org)
 
 ## Use and source ownership
 

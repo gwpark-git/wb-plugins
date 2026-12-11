@@ -41,25 +41,37 @@ def process_stat(pid):
     return fields[0], int(fields[1]), fields[19]
 
 
-def launch_identity():
+def process_identity(pid):
     try:
-        pid = os.getpid()
         _, _, start = process_stat(pid)
         return f"{process_scope()}:{pid}:{start}"
     except (IndexError, OSError, ValueError):
         return None
 
 
-def live_pid(identity, scope):
+def launch_identity():
+    return process_identity(os.getpid())
+
+
+def process_observation(identity, scope):
+    """Observe this Linux process lifetime in the current PID namespace."""
     match = IDENTITY.fullmatch(identity)
     if not match or f"{match[1]}:{match[2]}" != scope:
-        return None
+        return "UNKNOWN", None
     pid = int(match[3])
     try:
         state, _, start = process_stat(pid)
+    except (FileNotFoundError, ProcessLookupError):
+        return "STOPPED", None
     except (IndexError, OSError, ValueError):
-        return None
-    return pid if state not in {"Z", "X", "x"} and start == match[4] else None
+        return "UNKNOWN", None
+    if state in {"Z", "X", "x"} or start != match[4]:
+        return "STOPPED", None
+    return ("PAUSED" if state in {"T", "t"} else "RUNNING"), pid
+
+
+def live_pid(identity, scope):
+    return process_observation(identity, scope)[1]
 
 
 def is_ancestor(pid):

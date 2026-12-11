@@ -6,7 +6,7 @@ restore. QIV is a consumer-local alias, not an external standard.
 Distributed under the accompanying MIT license.
 """
 from __future__ import annotations
-import argparse,contextlib,fcntl,hashlib,io,json,lzma,os,stat,sys,tarfile
+import argparse,base64,contextlib,fcntl,hashlib,io,json,lzma,os,stat,sys,tarfile
 from pathlib import Path,PurePosixPath
 sys.dont_write_bytecode=True
 from ad_common import Refusal,below,digest,encoded,lexical,now,process_identity,safe_name
@@ -23,9 +23,12 @@ MAX_ENTRIES=128
 MAX_EVENTS=4096
 MAX_LOG=16*MIB
 PRESET=6|lzma.PRESET_EXTREME
+SUPPLEMENTARY_METADATA='visible-xattrs-v1'
+MAX_XATTR_BYTES=4096
+SUPPORTED_NATIVE_XATTRS=frozenset(('com.apple.provenance','com.apple.lastuseddate#PS'))
 LIMITS=[
     'Explicit authorized regular single-link files; same filesystem only; no recursive selection.',
-    'Supported exactly preserved metadata: mode, uid, gid, mtime_ns. atime is observed/best effort only: reads/relatime/mounted filesystems can change it despite O_NOATIME. ctime/inode are identity evidence, not reproducible metadata. ACLs/xattrs/birthtime/flags are outside this initial contract.',
+    'Exactly preserved metadata: mode, uid, gid, mtime_ns. Opt-in visible-xattrs-v1 also preserves supported visible user and selected native provenance attributes. ACLs, other attributes, birthtime and flags are outside this contract. atime is best effort; ctime/inode are identity evidence.',
     'Requires quiescent selected inputs and cooperating batch writers; no kernel isolation against a privileged concurrent filesystem owner.',
     'Only explicit lookup/reference events and named finite workload receipts are observed; uninstrumented readers and failed OS opens remain unknown.',
     'Resource estimates and shared capacity points are not reservations, running quotas, physical ownership or reclaim estimates.',
@@ -59,6 +62,37 @@ def snapshot(s):
 def stable(s):return {k:v for k,v in s.items() if k!='atime_ns'}
 
 
+def same_stat(s,pin):
+    """A final no-follow pathname stat has no descriptor-based attribute fields."""
+    return stable(s)=={k:v for k,v in stable(pin).items() if k!='xattrs'}
+
+
+def validate_xattr_name(name):
+    if not isinstance(name,str) or not (name.startswith('user.') or name in SUPPORTED_NATIVE_XATTRS):
+        raise Refusal('Unsupported extended attribute namespace or name')
+    if not name.isascii() or not all(33<=ord(c)<=126 for c in name):
+        raise Refusal('Unsupported extended attribute name')
+
+
+def supplementary_attributes(fd):
+    """Capture a bounded allowlist without touching privileged attribute namespaces."""
+    if not all(hasattr(os,operation) for operation in ('listxattr','getxattr','setxattr','removexattr')):
+        raise Refusal('Visible extended attributes unavailable')
+    if getattr(os.fstat(fd),'st_flags',0):raise Refusal('Nonzero native flags unsupported')
+    found={};total=0
+    for name in sorted(os.listxattr(fd)):
+        validate_xattr_name(name)
+        data=os.getxattr(fd,name)
+        total+=len(name)+len(data)
+        if total>MAX_XATTR_BYTES:raise Refusal('Extended attribute bound exceeded')
+        found[name]=base64.b64encode(data).decode('ascii')
+    return found
+
+
+def uses_supplementary(manifest):
+    return manifest.get('supplementary_metadata')==SUPPLEMENTARY_METADATA
+
+
 def input_digest(core):
     value=json.loads(json.dumps({k:v for k,v in core.items() if k!='input_sha256'}))
     value['source_metadata']={k:stable(v) for k,v in value['source_metadata'].items()}
@@ -73,11 +107,12 @@ def equal_proof(a,b):
 def same(s,pin,initial=False,links=None):
     keys=['dev','ino','size','mode','uid','gid','mtime_ns']
     if initial:keys+=['ctime_ns','nlink']
-    return all(s[k]==pin[k] for k in keys) and (links is None or s['nlink'] in links)
+    return (all(s[k]==pin[k] for k in keys) and (links is None or s['nlink'] in links)
+            and s.get('xattrs')==pin.get('xattrs'))
 
 
 @contextlib.contextmanager
-def file_fd(path,ex=(),scope=None,links=(1,)):
+def file_fd(path,ex=(),scope=None,links=(1,),*,capture_supplementary=False):
     path=route(path,ex,scope)
     _,parent=open_directory(path.parent,ex,scope)
     fd=None
@@ -88,8 +123,11 @@ def file_fd(path,ex=(),scope=None,links=(1,)):
         s=snapshot(os.fstat(fd))
         if not stat.S_ISREG(s['mode']) or s['nlink'] not in links:raise Refusal('Regular file with expected link count required')
         if stable(snapshot(os.stat(path.name,dir_fd=parent,follow_symlinks=False)))!=stable(s):raise Refusal('File identity changed during open')
+        if capture_supplementary:s['xattrs']=supplementary_attributes(fd)
         yield fd,s,parent
-        if stable(snapshot(os.fstat(fd)))!=stable(s) or stable(snapshot(os.stat(path.name,dir_fd=parent,follow_symlinks=False)))!=stable(s):
+        if capture_supplementary and supplementary_attributes(fd)!=s['xattrs']:
+            raise Refusal('Extended attributes changed during read')
+        if not same_stat(snapshot(os.fstat(fd)),s) or not same_stat(snapshot(os.stat(path.name,dir_fd=parent,follow_symlinks=False)),s):
             raise Refusal('File changed during read')
     finally:
         if fd is not None:os.close(fd)
@@ -111,8 +149,8 @@ def read_json(path,limit=MAX_JSON,private=False,with_proof=False):
         return (value,{'sha256':digest(raw),'bytes':len(raw),'metadata':s}) if with_proof else value
 
 
-def raw_hash(path,ex=(),scope=None,limit=10**15,links=(1,)):
-    with file_fd(path,ex,scope,links) as (fd,s,_):
+def raw_hash(path,ex=(),scope=None,limit=10**15,links=(1,),*,capture_supplementary=False):
+    with file_fd(path,ex,scope,links,capture_supplementary=capture_supplementary) as (fd,s,_):
         if s['size']>limit:raise Refusal('File exceeds declared byte bound')
         h=hashlib.sha256();n=0
         while True:
@@ -171,6 +209,8 @@ def normalize(m):
               'source_edition','configuration_identity','codec','budget','required_workloads','coverage_limitations',
               'retention_mode','archive_layout','archive_only_authority')
     if any(k not in m for k in required):raise Refusal('Incomplete manifest')
+    if 'supplementary_metadata' in m and not uses_supplementary(m):
+        raise Refusal('Unsupported supplementary_metadata mode')
     safe_name(m['batch_id'])
     if m['retention_mode']!='archive-only' or m['archive_layout']!='one-entry-per-archive':raise Refusal('Only explicit archive-only, one-entry-per-archive mode is supported')
     workspace=text(m['workspace'],'workspace')
@@ -185,7 +225,9 @@ def normalize(m):
     ex=lists['excluded_paths'];control=workspace/rel(m['control_root'],'control_root')
     # Entire path selection is checked lexically before any filesystem probe.
     for p in [workspace,control,*lists['source_roots']]:route(p,ex,workspace)
-    if any(below(control,p) or below(p,control) for p in lists['source_roots']):raise Refusal('Control and source roots must be disjoint')
+    if (any(below(p,control) for p in lists['source_roots'])
+            or (any(below(control,p) for p in lists['source_roots']) and control not in lists['protected_paths'])):
+        raise Refusal('Control cannot contain a source root; a contained control must be explicitly protected')
     entries=m['entries']
     if not isinstance(entries,list) or not 1<=len(entries)<=MAX_ENTRIES:raise Refusal('Explicit 1..128 entries required')
     ids=set();sources=set();members=set()
@@ -303,7 +345,7 @@ def planned(m):
     control_pin=directory_pin(c,ex,w,True)
     pins={};total=0;classes=[];identities=set()
     for e in m['entries']:
-        with file_fd(w/e['source'],ex,w) as (_,s,_):
+        with file_fd(w/e['source'],ex,w,capture_supplementary=uses_supplementary(m)) as (_,s,_):
             if s['dev']!=control_pin['dev']:raise Refusal('Same-filesystem source and control required')
             if (s['dev'],s['ino']) in identities:raise Refusal('Aliased input identity')
             identities.add((s['dev'],s['ino']));pins[e['id']]=s;total+=s['size']
@@ -331,7 +373,10 @@ class HashReader:
         b=os.read(self.fd,min(n,BUFFER));self.h.update(b);self.n+=len(b);return b
 
 
-def metadata(s):return {k:s[k] for k in ('mode','uid','gid','mtime_ns')}
+def metadata(s):
+    exact={k:s[k] for k in ('mode','uid','gid','mtime_ns')}
+    if 'xattrs' in s:exact['xattrs']=s['xattrs']
+    return exact
 
 
 def decimal_ns(n):return str(n//10**9)+'.'+str(n%10**9).zfill(9)
@@ -376,8 +421,23 @@ def pax_fields(raw):
 def restore_metadata(fd,s):
     actual=os.fstat(fd)
     if (actual.st_uid,actual.st_gid)!=(s['uid'],s['gid']):os.fchown(fd,s['uid'],s['gid'])
-    os.fchmod(fd,stat.S_IMODE(s['mode']));os.utime(fd,ns=(s['atime_ns'],s['mtime_ns']));os.fsync(fd)
-    if metadata(snapshot(os.fstat(fd)))!=metadata(s):raise Refusal('Supported restored metadata does not match')
+    os.fchmod(fd,stat.S_IMODE(s['mode']))
+    if 'xattrs' in s:
+        expected={};total=0
+        for name,value in s['xattrs'].items():
+            validate_xattr_name(name)
+            data=base64.b64decode(value,validate=True)
+            total+=len(name)+len(data)
+            if total>MAX_XATTR_BYTES:raise Refusal('Extended attribute bound exceeded')
+            expected[name]=data
+        before=supplementary_attributes(fd)
+        for name in before.keys()-expected.keys():os.removexattr(fd,name)
+        for name,data in expected.items():
+            if before.get(name)!=s['xattrs'][name]:os.setxattr(fd,name,data)
+    os.utime(fd,ns=(s['atime_ns'],s['mtime_ns']));os.fsync(fd)
+    restored=snapshot(os.fstat(fd))
+    if 'xattrs' in s:restored['xattrs']=supplementary_attributes(fd)
+    if metadata(restored)!=metadata(s):raise Refusal('Supported restored metadata does not match')
 
 
 def verify_archive(batch,core,receipt,restore):
@@ -424,7 +484,7 @@ def verify_archive(batch,core,receipt,restore):
     sync_dir(restore)
     # Independently re-read every plain restored file, rather than only the decode stream.
     for e in restored:
-        p=raw_hash(w/e['restore'],ex,w,e['bytes'])
+        p=raw_hash(w/e['restore'],ex,w,e['bytes'],capture_supplementary='xattrs' in e['metadata'])
         if p['sha256']!=e['sha256'] or metadata(p['metadata'])!=e['metadata']:raise Refusal('Plain restored byte/metadata roundtrip failed')
     return {'archive':proof,'restored':restored,'complete_member_set':True,'full_plain_byte_roundtrip':True,'mapping_checked':True}
 
@@ -485,12 +545,13 @@ def batch_lock(batch,readonly=False):
     finally:os.close(fd)
 
 
-def load_batch(path):
+def load_batch(path,*,additional_source_pins=()):
     batch=route(path);directory_pin(batch,[],batch,True);core=read_json(batch/'batch.json',private=True);m,w,c,ex=normalize(core['manifest'])
     if batch!=c/m['batch_id']:raise Refusal('Batch path/mapping differs')
     check={k:v for k,v in core.items() if k!='input_sha256'}
     if input_digest(check)!=core['input_sha256']:raise Refusal('Input/control pins changed')
-    if core['helper_source_pins']!=source_pins():raise Refusal('Helper/common source edition changed; use the pinned source for recovery')
+    if core['helper_source_pins'] not in (source_pins(),*additional_source_pins):
+        raise Refusal('Helper/common source edition changed; use the pinned source for recovery')
     if directory_pin(c,ex,w,True)!=core['control_pin']:raise Refusal('Control root identity changed')
     for root,pin in core['source_root_pins'].items():
         if directory_pin(w/root,ex,w)!=pin:raise Refusal('Source root identity changed')
@@ -540,14 +601,15 @@ def retire_generated(batch,core,path,proof,operation):
     """Only exact fresh probe/staging files created by this operation; no selector."""
     w=Path(core['manifest']['workspace']);ex=[str(w/p) for p in core['manifest']['excluded_paths']]
     if path.parent.parent!=batch/'restore':raise Refusal('Generated retirement outside exact owned restore area')
-    actual=raw_hash(path,ex,w,proof['bytes'])
+    attributes='xattrs' in proof['metadata']
+    actual=raw_hash(path,ex,w,proof['bytes'],capture_supplementary=attributes)
     if not equal_proof(actual,proof):raise Refusal('Fresh generated probe identity/bytes changed')
     append(batch,'journal.jsonl',{'event':'scratch-intent','operation':operation,'path':str(path.relative_to(w)),'proof':proof})
-    with file_fd(path,ex,w) as (fd,s,parent):
+    with file_fd(path,ex,w,capture_supplementary=attributes) as (fd,s,parent):
         if stable(s)!=stable(proof['metadata']):raise Refusal('Fresh probe changed before retirement')
     _,parent=open_directory(path.parent,ex,w)
     try:
-        if stable(snapshot(os.stat(path.name,dir_fd=parent,follow_symlinks=False)))!=stable(proof['metadata']):raise Refusal('Fresh probe changed before unlink')
+        if not same_stat(snapshot(os.stat(path.name,dir_fd=parent,follow_symlinks=False)),proof['metadata']):raise Refusal('Fresh probe changed before unlink')
         os.unlink(path.name,dir_fd=parent);os.fsync(parent)
     finally:os.close(parent)
     append(batch,'journal.jsonl',{'event':'scratch-complete','operation':operation,'path':str(path.relative_to(w)),'sha256':proof['sha256']})
@@ -568,7 +630,7 @@ def pack(core,preflight):
                 with os.fdopen(fd,'wb') as raw:
                     with lzma.LZMAFile(raw,'w',format=lzma.FORMAT_XZ,preset=PRESET) as compressed:
                         with tarfile.open(fileobj=compressed,mode='w|',format=tarfile.PAX_FORMAT) as archive:
-                            with file_fd(w/e['source'],ex,w) as (source,s,_):
+                            with file_fd(w/e['source'],ex,w,capture_supplementary=uses_supplementary(m)) as (source,s,_):
                                 if not same(s,saved,True):raise Refusal('Source changed after plan')
                                 t=tarfile.TarInfo(e['member']);t.size=s['size'];t.mode=stat.S_IMODE(s['mode']);t.uid=s['uid'];t.gid=s['gid'];t.mtime=s['mtime_ns']//10**9
                                 t.pax_headers={'mtime':decimal_ns(s['mtime_ns']),'wb.metadata':json.dumps(metadata(s),sort_keys=True,separators=(',',':'))}
@@ -586,7 +648,7 @@ def pack(core,preflight):
                 append(batch,'maintenance.jsonl',{'event':'unit-verified','id':e['id'],'proof':unit,'access_classification':'internal-manifest-bound-integrity-and-private-restoration-QA'});units[e['id']]=unit
                 # All decoded bytes and full plain metadata are durably proved before
                 # retiring only this exact operation-created materialization.
-                fresh=raw_hash(restore/e['id'],ex,w,saved['size'])
+                fresh=raw_hash(restore/e['id'],ex,w,saved['size'],capture_supplementary=uses_supplementary(m))
                 retire_generated(batch,core,restore/e['id'],fresh,'verified-probe-retirement')
             index={'schema':VERSION,'input_sha256':core['input_sha256'],'items':[index_item(core,e,units[e['id']]) for e in m['entries']]}
             store(batch/'index.json',index)
@@ -609,7 +671,7 @@ def failure(batch,core,exc,vhash):
 
 def source_proof(core,e,links=(1,)):
     w=Path(core['manifest']['workspace']);ex=[str(w/p) for p in core['manifest']['excluded_paths']]
-    try:return raw_hash(w/e['source'],ex,w,core['source_metadata'][e['id']]['size'],links)
+    try:return raw_hash(w/e['source'],ex,w,core['source_metadata'][e['id']]['size'],links,capture_supplementary=uses_supplementary(core['manifest']))
     except FileNotFoundError:return None
 
 
@@ -647,14 +709,14 @@ def detach_raw(batch,core,e,v,state,expected,slot=None):
         finally:os.close(parent);os.close(dest)
     else:directory_pin(slot,ex,w,True)
     detached=slot/'raw'
-    proof=raw_hash(detached,ex,w,max(expected['bytes'],core['source_metadata'][ident]['size']))
+    proof=raw_hash(detached,ex,w,max(expected['bytes'],core['source_metadata'][ident]['size']),capture_supplementary=uses_supplementary(m))
     append(batch,'journal.jsonl',{'event':'detached','operation':'isolate','id':ident,'slot':str(detached.relative_to(w)),'actual':proof})
     if proof['sha256']!=expected['sha256'] or not same(proof['metadata'],expected['metadata'],links=(1,)):
         raise Refusal('Detached bytes/identity mismatch; preserve private slot and any new original-path data: '+str(detached))
     verification(batch,core,state,[ident]);authority(m)
     _,parent=open_directory(slot,ex,w)
     try:
-        if stable(snapshot(os.stat('raw',dir_fd=parent,follow_symlinks=False)))!=stable(proof['metadata']):raise Refusal('Private detached identity changed before retirement')
+        if not same_stat(snapshot(os.stat('raw',dir_fd=parent,follow_symlinks=False)),proof['metadata']):raise Refusal('Private detached identity changed before retirement')
         os.unlink('raw',dir_fd=parent);os.fsync(parent)
     finally:os.close(parent)
     append(batch,'journal.jsonl',{'event':'complete','operation':'isolate','id':ident,'archive_sha256':v['units'][ident]['receipt']['archive_sha256']})
@@ -672,7 +734,7 @@ def isolate(batch,core,v,state):
             expected_parent=batch/'detached'
             if slot.parent.parent!=expected_parent or slot.name!='raw':raise Refusal('Journaled private detachment mapping changed')
             try:
-                proof=raw_hash(slot,ex,w,core['source_metadata'][e['id']]['size'])
+                raw_hash(slot,ex,w,core['source_metadata'][e['id']]['size'],capture_supplementary=uses_supplementary(m))
                 pending[e['id']]=(slot.parent,intent['expected'])
             except FileNotFoundError:
                 if not p:
@@ -710,14 +772,15 @@ def publish_restored(batch,core,e,v,staging,fresh,present=False):
     try:
         if not present:
             os.link(e['id'],source.name,src_dir_fd=stagefd,dst_dir_fd=parent,follow_symlinks=False);os.fsync(parent)
-        published=raw_hash(source,ex,w,fresh['bytes'],(2,));kept=raw_hash(staging/e['id'],ex,w,fresh['bytes'],(2,))
+        published=raw_hash(source,ex,w,fresh['bytes'],(2,),capture_supplementary=uses_supplementary(m))
+        kept=raw_hash(staging/e['id'],ex,w,fresh['bytes'],(2,),capture_supplementary=uses_supplementary(m))
         if not equal_proof(published,kept) or published['sha256']!=fresh['sha256'] or not same(published['metadata'],fresh['metadata'],links=(2,)):
             raise Refusal('Restored published identity/bytes differ')
         append(batch,'journal.jsonl',{'event':'published','operation':'rollback','id':e['id'],'source':e['source'],'proof':published,'staging':str((staging/e['id']).relative_to(w))})
-        if stable(snapshot(os.stat(e['id'],dir_fd=stagefd,follow_symlinks=False)))!=stable(kept['metadata']):raise Refusal('Fresh staging name changed before unlink')
+        if not same_stat(snapshot(os.stat(e['id'],dir_fd=stagefd,follow_symlinks=False)),kept['metadata']):raise Refusal('Fresh staging name changed before unlink')
         os.unlink(e['id'],dir_fd=stagefd);os.fsync(stagefd);os.fsync(parent)
     finally:os.close(stagefd);os.close(parent)
-    final=raw_hash(source,ex,w,fresh['bytes'])
+    final=raw_hash(source,ex,w,fresh['bytes'],capture_supplementary=uses_supplementary(m))
     append(batch,'journal.jsonl',{'event':'complete','operation':'rollback','id':e['id'],'destination_proof':final})
 
 
@@ -735,7 +798,7 @@ def rollback(batch,core,v,state,ids):
                 record=read_json(stage.parent/'verified.json');fresh=record['proof']
                 if record['id']!=e['id'] or record['archive_sha256']!=v['units'][e['id']]['receipt']['archive_sha256']:raise Refusal('Prepared restoration proof changed')
                 if p['sha256']==fresh['sha256'] and same(p['metadata'],fresh['metadata'],links=(1,2)):
-                    try:held=raw_hash(stage,ex,w,fresh['bytes'],(2,))
+                    try:held=raw_hash(stage,ex,w,fresh['bytes'],(2,),capture_supplementary=uses_supplementary(m))
                     except FileNotFoundError:held=None
                     if held and equal_proof(held,p):recover.append((e,stage.parent,fresh,True));continue
                     if held is None and p['metadata']['nlink']==1:recover.append((e,stage.parent,fresh,False));continue
@@ -754,7 +817,7 @@ def rollback(batch,core,v,state,ids):
         append(batch,'journal.jsonl',{'event':'intent','operation':'rollback','id':e['id'],'staging':str((staging/e['id']).relative_to(w)),
                                       'archive_sha256':v['units'][e['id']]['receipt']['archive_sha256'],'authority':core['authority']})
         verify_archive(batch,core,v['units'][e['id']]['receipt'],staging)
-        fresh=raw_hash(staging/e['id'],ex,w,core['source_metadata'][e['id']]['size'])
+        fresh=raw_hash(staging/e['id'],ex,w,core['source_metadata'][e['id']]['size'],capture_supplementary=uses_supplementary(m))
         store(staging/'verified.json',{'id':e['id'],'proof':fresh,'archive_sha256':v['units'][e['id']]['receipt']['archive_sha256']})
         publish_restored(batch,core,e,v,staging,fresh)
     complete=ids=={e['id'] for e in m['entries']} and all(source_exists(core,e) for e in m['entries']);final_state='RESTORED' if complete else 'HOLD'

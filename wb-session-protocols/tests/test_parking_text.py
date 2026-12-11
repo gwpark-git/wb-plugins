@@ -78,7 +78,7 @@ class TextNoticeTests(unittest.TestCase):
         saved = core.save(self.root, self.config, "synthetic-thread", "body.org", "Fixture")
         checks = {"verification": {"owner_links_checked": True, "task_jobs_accounted_for": True,
             "startup_guide_available": True}, "blocking_issues": [],
-            "evidence_paths": [saved["handoff_path"]], "ui_closure_requested": False}
+            "evidence_paths": [saved["handoff_path"]], "ui_closure_requested": True}
         core.write_json(self.root / "checks.json", checks)
         output = self.root / "notice.txt"
         args = ("--receipt", str(self.root / saved["receipt"]), "--output", str(output),
@@ -99,6 +99,42 @@ class TextNoticeTests(unittest.TestCase):
         rejected = self.run_cli("--receipt", str(self.root / saved["receipt"]))
         self.assertNotEqual(0, rejected.returncode)
         self.assertNotIn("PARKED", rejected.stdout)
+
+    def test_notice_requires_explicit_closing_intent(self):
+        thread = "synthetic-thread"
+        core.bind(self.root, self.config, thread, "alpha", "Synthetic explicit choice", True)
+        (self.root / "body.org").write_text("* Decisions\nContinuing Conversation.\n")
+        saved = core.save(self.root, self.config, thread, "body.org", "Transition fixture")
+        checks = {
+            "verification": {"owner_links_checked": True, "task_jobs_accounted_for": True,
+                             "startup_guide_available": True},
+            "blocking_issues": [],
+            "evidence_paths": [saved["handoff_path"]],
+            "ui_closure_requested": False,
+        }
+        core.write_json(self.root / "checks.json", checks)
+        core.park(self.root, self.config, thread, saved["receipt"], "checks.json")
+        receipt_path = self.root / saved["receipt"]
+        parked = json.loads(receipt_path.read_text())
+        for index, closure in enumerate((parked["ui_closure"], None, {}, {"requested": 1})):
+            with self.subTest(closure=closure):
+                receipt = dict(parked)
+                if closure is None:
+                    del receipt["ui_closure"]
+                else:
+                    receipt["ui_closure"] = closure
+                core.write_json(receipt_path, receipt)
+                output = self.root / f"notice-{index}.txt"
+                result = self.run_cli("--receipt", str(receipt_path), "--output", str(output))
+                self.assertNotEqual(0, result.returncode)
+                self.assertIn("closing intent", result.stderr)
+                self.assertEqual("", result.stdout)
+                self.assertFalse(output.exists())
+
+        core.write_json(receipt_path, parked)
+        recovery = core.startup(self.root, self.config, thread)
+        self.assertEqual("alpha", recovery["profile"])
+        self.assertEqual("PARKED", recovery["record_state"])
 
     def test_excluded_and_outside_outputs_are_rejected_without_writes(self):
         for output in (self.root / "excluded/notice.txt", self.root.parent / "outside-notice.txt"):

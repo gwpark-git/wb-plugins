@@ -1,6 +1,6 @@
 #+title: Active Development — operating and evidence contract
 #+language: en
-#+version: 0.2.5
+#+version: 0.2.6
 
 * Owners and authority
 This capability coordinates existing native agents; it does not replace their
@@ -60,12 +60,17 @@ build/regression/integration checks. Separate QA then checks the original
 workflow and related regressions. Preserve failures, source pins, exact commands
 and evidence. No absence of evidence becomes a defect by itself.
 
-Track implementation, integration, automated verification, independent workflow
-verification and researcher acceptance separately. A task ID or AI report is
-not a passing test. After a verified task, the Manager reassesses and selects the
-next meaningful investigation without another user instruction. Do not fabricate
-work or repeat unchanged checks indefinitely; use finite idle/reinspection and
-explicit runtime/time/context limits.
+Track assessment, candidate implementation, verification of the candidate,
+integration into the intended path, independent workflow verification and
+researcher acceptance separately. An instruction to implement requires the
+authorized change, applicable verification and the requested integration.
+An inventory or proposal records findings or intended work. A progress report
+or checkpoint preserves visibility while the Manager continues authorized work.
+After a verified task, reassess and select the next meaningful investigation
+without another user instruction. Suspend at the applicable run boundary and
+record the exact reason. Use deterministic checks for inventory, hashing,
+receipt collection and unchanged state. Use inference where new evidence or
+decisions require judgment. Recheck affected evidence at consequential changes.
 
 * Documentation freshness at change and completion
 :PROPERTIES:

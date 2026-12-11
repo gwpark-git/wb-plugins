@@ -13,7 +13,7 @@ not a second maintained copy of the public text.
 [[file:wb-periodic-audit/README.md][Periodic Audit and its Phase I–VI references]] and
 [[file:wb-multiagent-system/README.md][Multiagent System Case coordination]].
 
-[[file:USAGE_GUIDE.html][English plugin guide]], [[file:SUMMARY.html][Summary slides]], [[file:SUMMARY.pdf][PDF summary]]
+[[file:USAGE_GUIDE.md][Current English plugin guide]], [[file:CHANGES-2026-12.md][Changes since the November edition]], [[file:USAGE_GUIDE.html][Earlier browser guide]], [[file:SUMMARY.html][Summary slides]], [[file:SUMMARY.pdf][PDF summary]]
 
 * Documentation provenance
 [[file:DOCUMENTATION_PROVENANCE.json][Collection provenance and authorship]]

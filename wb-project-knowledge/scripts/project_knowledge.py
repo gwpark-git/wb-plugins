@@ -60,7 +60,7 @@ def local(root, rel):
     return checked(Path(root) / relative(rel))
 
 
-def read(path):
+def read(path, limit=MAX_FILE):
     path = checked(path)
     directory = os.open("/", os.O_RDONLY | os.O_DIRECTORY)
     try:
@@ -73,10 +73,10 @@ def read(path):
         os.close(directory)
     try:
         info = os.fstat(fd)
-        require(stat.S_ISREG(info.st_mode) and info.st_size <= MAX_FILE, "Expected bounded regular file")
+        require(stat.S_ISREG(info.st_mode) and info.st_size <= limit, "Expected bounded regular file")
         with os.fdopen(fd, "rb", closefd=False) as stream:
-            data = stream.read(MAX_FILE + 1)
-        require(len(data) <= MAX_FILE, "File exceeds limit")
+            data = stream.read(limit + 1)
+        require(len(data) <= limit, "File exceeds limit")
         return data
     finally:
         os.close(fd)

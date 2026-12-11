@@ -52,6 +52,29 @@ Use specialists or prompt synthesis only where a material uncertainty could chan
 
 Implement authorized actions promptly. Validate the changed contract and relevant failure boundary; reuse unchanged evidence only when its material inputs, sources and environment still match. Do not add broad suites or repeated reviews merely to produce a larger pass count. Stop a blocked operation at the actual boundary while continuing useful independent work within scope.
 
+** Keep ownership through an interruption
+:PROPERTIES:
+:CUSTOM_ID: interruption-and-resume
+:END:
+Compare the delivered result with the user's completion condition, including the
+intended environment. If any required step remains, keep the same request open.
+A final response that merely lists remaining work leaves the request interrupted.
+Carry out the authorized steps still possible and safely retry recoverable failures.
+
+When access or information is genuinely unavailable, tell the user which
+operation is blocked and ask the smallest question or request the smallest action
+that would unblock it. For example, if only the Host can run a required command,
+ask the researcher to run the specific command or open an authorized Host
+execution channel and return the relevant result. Deliver the question in the
+live Conversation. Record its delivery, what result is needed and the open
+request ID. Continue independent work and wait for the reply. A timeout does
+not supply an answer or close the request.
+
+On reply, resume against the same request and verify the actual target. An
+explicit user decision to pause, cancel or narrow the scope has its own
+disposition. A verified subtask, a workaround or a handoff may be recorded
+while the original outcome is still pending.
+
 * Return feedback where the user commented
 Maintain the requested technical report separately in its agreed language. After outcomes are available, save a clearly agent-authored feedback file in the chosen =user_comments= area; do not append AI text to the user-only request or frozen snapshot. Use each comment's language for its explanation. Retain stable IDs, paths and necessary technical terms; a mixed-language comment may need matching segments. Do not silently replace this feedback with an English technical report or a short chat acknowledgement.
 

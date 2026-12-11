@@ -275,20 +275,151 @@ class Store:
                 "master_version": master_version, "replayed": replayed, "revision": receipt,
                 "edition_path": str(self.root / name / "master" / f"v{revision_version:06d}.json")}
 
+    def observe_assignment(self, name, ident):
+        """Persist the effective owner revision in the same transaction as the transition."""
+        try:
+            policy = self.safe(self.root / "workflow-observation.json")
+            if not policy.is_file() or self.read_input(policy) != {"schema": "wb.assignment-observation.v1", "enabled": True}:
+                return
+        except (OSError, ValueError):
+            print("Workflow observation policy unavailable; assignment processing continues.", file=sys.stderr)
+            return
+        self.db.execute("CREATE TABLE IF NOT EXISTS assignment_observations_v1 ("
+                        "name TEXT, instance INTEGER, revision INTEGER, metadata TEXT NOT NULL, "
+                        "PRIMARY KEY(name,instance,revision), FOREIGN KEY(name,instance) REFERENCES instances(name,id))")
+        row = self.instance(name, ident)
+        last = self.db.execute("SELECT revision,metadata FROM assignment_observations_v1 "
+                               "WHERE name=? AND instance=? ORDER BY revision DESC LIMIT 1", (name, ident)).fetchone()
+        seq = last["revision"] + 1 if last else 1
+        assignment = f"{name}.{ident}"
+        info = {"owner": "agent-profiles", "kind": "assignment", "id": f"{assignment}.{seq}",
+                "assignment_id": assignment, "at": row["updated_utc"], "status": row["state"],
+                "source_edition": digest(json.loads(row["snapshot"])), "clock": "owner_transition_utc",
+                "source_revision": str(row["generation"]),
+                "scope_id": digest(row["caller"])}
+        handle = row["runtime_agent"]
+        if handle and re.fullmatch(r"[A-Za-z0-9_.:/-]{1,160}", handle):
+            info["recipient"] = handle
+            if re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", handle):
+                info["thread"] = handle
+        if last:
+            old = json.loads(last["metadata"])
+            if (old["status"], old.get("recipient"), old["source_revision"]) == (info["status"], info.get("recipient"), info["source_revision"]):
+                return
+            info["relations"] = [{"type": "supersedes", "owner": "agent-profiles", "id": old["id"]}]
+        self.db.execute("INSERT INTO assignment_observations_v1 VALUES (?,?,?,?)", (name, ident, seq, encoded(info)))
+
+    def observations(self, name, ident, caller):
+        self.instance(name, ident, caller)
+        present = self.db.execute("SELECT 1 FROM sqlite_schema WHERE type='table' AND name='assignment_observations_v1'").fetchone()
+        events = []
+        if present:
+            events = [json.loads(row[0]) for row in self.db.execute("SELECT metadata FROM assignment_observations_v1 "
+                      "WHERE name=? AND instance=? ORDER BY revision", (name, ident))]
+        return {"schema": "wb.monitor-evidence.v1", "events": events}
+
+    def _allocate(self, name, master, caller, task, runtime_agent):
+        ident = master["next_id"]
+        stamp = now()
+        self.db.execute("UPDATE masters SET next_id=next_id+1 WHERE name=?", (name,))
+        self.db.execute("INSERT INTO instances VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                        (name, ident, caller, runtime_agent, task, "ACTIVE", 1, 0, 0,
+                         master["document"], "[]", stamp, stamp))
+        self.observe_assignment(name, ident)
+        return ident
+
+    def _project_allocated(self, name, ident):
+        with self.transaction():
+            row = self.instance(name, ident)
+            self.project_instance(row)
+        return self.public_instance(row) | {"instance_path": str(self.root / name / "instances" / f"{ident:06d}")}
+
     def invoke(self, name, caller, task, runtime_agent=None):
         text_field(caller, "Caller")
         text_field(task, "Task")
         if runtime_agent is not None:
             text_field(runtime_agent, "Runtime agent")
         with self.transaction():
+            ident = self._allocate(name, self.master(name), caller, task, runtime_agent)
+        return self._project_allocated(name, ident)
+
+    def invoke_bound(self, name, caller, task, runtime_agent, *, operation, subject_sha256, snapshot_sha256):
+        """Allocate one Global instance for a trusted caller's exact managed reservation."""
+        for value in (caller, task, runtime_agent, operation):
+            text_field(value, "Bound invocation input")
+        for value in (subject_sha256, snapshot_sha256):
+            if not isinstance(value, str) or not re.fullmatch("[a-f0-9]{64}", value):
+                raise ValueError("Expected a pinned binding and foundation")
+        request = digest([name, caller, task, runtime_agent, operation, subject_sha256, snapshot_sha256])
+        with self.transaction():
             master = self.master(name)
-            ident = master["next_id"]
-            stamp = now()
-            self.db.execute("UPDATE masters SET next_id=next_id+1 WHERE name=?", (name,))
-            self.db.execute("INSERT INTO instances VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)", (name, ident, caller, runtime_agent, task, "ACTIVE", 1, 0, 0, master["document"], "[]", stamp, stamp))
-        # An interrupted projection leaves a committed unique ID, never a reused ID.
-        self.project_instance(self.instance(name, ident))
-        return self.public_instance(self.instance(name, ident)) | {"instance_path": str(self.root / name / "instances" / f"{ident:06d}")}
+            if digest(json.loads(master["document"])) != snapshot_sha256:
+                raise ValueError("Current Global foundation differs from the authorized edition")
+            # Existing v1 masters, editions and instances retain their format.
+            self.db.execute("CREATE TABLE IF NOT EXISTS managed_global_receipts_v1 ("
+                            "caller TEXT PRIMARY KEY, operation TEXT NOT NULL, request TEXT NOT NULL, "
+                            "name TEXT NOT NULL, id INTEGER NOT NULL, subject TEXT NOT NULL, settlement TEXT, "
+                            "UNIQUE(name,id), FOREIGN KEY(name,id) REFERENCES instances(name,id))")
+            known = self.db.execute("SELECT id, request FROM managed_global_receipts_v1 WHERE caller=?",
+                                    (caller,)).fetchone()
+            if known:
+                if known["request"] != request:
+                    raise ValueError("Global caller already belongs to another managed reservation")
+                ident = known["id"]
+            else:
+                ident = self._allocate(name, master, caller, task, runtime_agent)
+                self.db.execute("INSERT INTO managed_global_receipts_v1 VALUES (?,?,?,?,?,?,NULL)",
+                                (caller, operation, request, name, ident, subject_sha256))
+        return self._project_allocated(name, ident)
+
+    def _bound_receipt(self, name, ident, caller, subject_sha256):
+        exists = self.db.execute("SELECT 1 FROM sqlite_schema WHERE type='table' AND name='managed_global_receipts_v1'").fetchone()
+        if not exists:
+            raise ValueError("No managed Global assignment")
+        receipt = self.db.execute("SELECT settlement FROM managed_global_receipts_v1 "
+                                  "WHERE caller=? AND subject=? AND name=? AND id=?",
+                                  (caller, subject_sha256, name, ident)).fetchone()
+        if receipt is None:
+            raise ValueError("Different Global assignment")
+        return receipt
+
+    def instance_bound(self, name, ident, caller, *, subject_sha256):
+        """Read the actual caller-owned instance under its original managed binding."""
+        self._bound_receipt(name, ident, caller, subject_sha256)
+        return self.instance(name, ident, caller)
+
+    def settle_bound(self, name, ident, caller, *, subject_sha256, generation, operation, body, evidence):
+        """Commit the exact original checked outcome, one memory entry and DONE together."""
+        for value in (operation, body):
+            text_field(value, "Bound settlement input")
+        if not isinstance(evidence, list) or not 1 <= len(evidence) <= 8:
+            raise ValueError("Expected bounded terminal evidence")
+        for value in evidence:
+            text_field(value, "Bound settlement evidence")
+        integer(generation, "Generation")
+        receipt = digest([subject_sha256, generation, operation, body, evidence])
+        with self.transaction():
+            row = self.instance(name, ident, caller)
+            gate = self._bound_receipt(name, ident, caller, subject_sha256)
+            if row["generation"] != generation:
+                raise ValueError("Different Global assignment or generation")
+            if gate["settlement"] is not None:
+                if gate["settlement"] != receipt or row["state"] != "DONE":
+                    raise ValueError("Different Global settlement or later lifecycle")
+            else:
+                if row["state"] != "ACTIVE":
+                    raise ValueError("Settle the exact active Global assignment")
+                memory = json.loads(row["memory"])
+                if len(memory) >= 256:
+                    raise ValueError("Instance memory limit reached")
+                stamp = now()
+                memory.append(dict(sequence=len(memory)+1, generation=generation, body=body,
+                                   evidence=evidence, saved_utc=stamp))
+                self.db.execute("UPDATE instances SET state='DONE',memory=?,updated_utc=? WHERE name=? AND id=?",
+                                (encoded(memory), stamp, name, ident))
+                self.observe_assignment(name, ident)
+                self.db.execute("UPDATE managed_global_receipts_v1 SET settlement=? WHERE caller=?", (receipt, caller))
+        return self._project_allocated(name, ident)
 
     def note(self, name, ident, caller, body, evidence):
         text_field(body, "Memory body")
@@ -321,6 +452,7 @@ class Store:
                 raise ValueError("Save completion memory before DONE")
             generation = row["generation"] + (row["state"] == "DONE" and state == "ACTIVE")
             self.db.execute("UPDATE instances SET state=?,generation=?,archived=?,runtime_agent=?,updated_utc=? WHERE name=? AND id=?", (state, generation, 0 if state == "ACTIVE" else row["archived"], runtime_agent if runtime_agent is not None else row["runtime_agent"], now(), name, ident))
+            self.observe_assignment(name, ident)
         self.project_instance(self.instance(name, ident))
         return self.public_instance(self.instance(name, ident))
 
@@ -407,7 +539,7 @@ def main(argv=None):
     invoke.add_argument("--caller", required=True)
     invoke.add_argument("--task", required=True)
     invoke.add_argument("--runtime-agent")
-    for command in ("instance-status", "note", "state", "resume"):
+    for command in ("observations", "instance-status", "note", "state", "resume"):
         p = sub.add_parser(command)
         p.add_argument("--name", required=True)
         p.add_argument("--id", required=True, type=int)
@@ -434,6 +566,8 @@ def main(argv=None):
             result = store.revise(args.name, store.read_input(args.proposal_file, unique_keys=True))
         elif args.command == "invoke":
             result = store.invoke(args.name, args.caller, args.task, args.runtime_agent)
+        elif args.command == "observations":
+            result = store.observations(args.name, args.id, args.caller)
         elif args.command == "instance-status":
             result = store.public_instance(store.instance(args.name, args.id, args.caller))
         elif args.command == "note":

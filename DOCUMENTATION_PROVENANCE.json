@@ -3,8 +3,20 @@
   "project_author": "Gunwoo Park",
   "project_role": "Project Director",
   "disclosure": "AI assisted with drafting and editing this collection documentation under the direction of Gunwoo Park.",
-  "scope": "Maintained Markdown and Org documentation, Quarto sources, and current HTML and PDF views in this collection edition.",
+  "scope": "Current repository-native documents and selected component references. Retained HTML, slides and PDF preserve earlier editions.",
   "documents": [
+    {
+      "path": "CHANGES-2026-12.md",
+      "sha256": "21c9342036a06788bc493eb7bb3ed35ffa0051f55e4ea4e607e261dad13508ee",
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded."
+    },
+    {
+      "path": "CITATION.cff",
+      "sha256": "d25f5c7c67f3b6a390d9b11ad32e3da1d5e7ad25f86085868b61043ea29b6703",
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded."
+    },
     {
       "path": "COMMUNICATION.org",
       "sha256": "6f717efd667d9fdd98183b5c107f4661a5a3d271d2dac4d4a15d6e1577755323"
@@ -19,93 +31,93 @@
     },
     {
       "path": "PACKAGING.org",
-      "sha256": "db673b8ec661f834efb93ca9195f80484aeaa33b4079bc98789101f1e677509f",
+      "sha256": "dda0556fd06371ba601474ce90ec648df73348cbaf80274295f937c4aae69d3b",
       "original_generation_model": null,
       "original_generation_status": "unrecorded per file",
       "revision_model": null,
-      "revision_model_status": "OpenAI Codex. Exact per-file model unverified.",
-      "revision_date": "2026-11-30",
-      "earlier_recorded_sha256": "4e61c68f1dc749d60fd80dbcbd45697178d9280b8c5d2df6b7794cf3241f8a59"
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded.",
+      "revision_date": "2026-12-11",
+      "earlier_recorded_sha256": "c5e62265bc8f2439f86bcda121f4ea9d56b926d43db394db92afcfb7e92a55a3"
     },
     {
       "path": "PUBLIC_CHECKS.org",
-      "sha256": "3d478bb86211539b6e089b417adc64c596fb23546a5b5d775290e1e2b72947d1",
+      "sha256": "4c4685ddc8c3644096f1d2a9d30ce03f5d05eee1f92332a11f66937958229aea",
       "original_generation_model": null,
       "original_generation_status": "unrecorded per file",
       "revision_model": null,
-      "revision_model_status": "OpenAI Codex. Exact per-file model unverified.",
-      "revision_date": "2026-11-30",
-      "earlier_recorded_sha256": "f45e90bf06b3dcf2c64d2957c15cdf7e610b7a9b2e24f78f5aa761316a52710b"
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded.",
+      "revision_date": "2026-12-11",
+      "earlier_recorded_sha256": "c5bf1dd3d507beb606289317bb4fccee81e2295d283917b2caade2aea39d08e1"
     },
     {
       "path": "README.de.md",
-      "sha256": "d76e9263bc0706148370b0852397d1acb9daecb85d0ab8cdd5c8057087b1adde",
+      "sha256": "e9732c5777ea6c28342ff902153d4dfe9c793689f6aef1edda8236c8b1da2083",
       "original_generation_model": null,
       "original_generation_status": "unrecorded per file",
       "revision_model": null,
-      "revision_model_status": "OpenAI Codex. Exact per-file model unverified.",
-      "revision_date": "2026-11-30",
-      "earlier_recorded_sha256": "2d7b4de0945dc7b502718676c31ba51661b766a5c183131fb5b854889d153c07"
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded.",
+      "revision_date": "2026-12-11",
+      "earlier_recorded_sha256": "9a9e01c5328ca53d0a254a34de7f40d8fbaa7288fcc2ccb18bcd2c9f5309b31b"
     },
     {
       "path": "README.ko.md",
-      "sha256": "5a49878b100a3df8b51f4c82ba3072df11f03179aefd54a29d594ab72d1e5d8f",
+      "sha256": "34ca9b40ca056d7ea98b4abb7f0bd8ca6ca4467197a21370cf326ac626124f3f",
       "original_generation_model": null,
       "original_generation_status": "unrecorded per file",
       "revision_model": null,
-      "revision_model_status": "OpenAI Codex. Exact per-file model unverified.",
-      "revision_date": "2026-11-30",
-      "earlier_recorded_sha256": "26f601ea8c888198e2495ac4b0fbe6d858d32615beb4c7efa872ba1a88154655"
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded.",
+      "revision_date": "2026-12-11",
+      "earlier_recorded_sha256": "46cc257dc5682741cb2496230507454784ccba77a1123567f4f0184e782bb32d"
     },
     {
       "path": "README.md",
-      "sha256": "8a75b860918f13eef7f5696ddb4d0e46f0264100a860958c037eed8db13f2b69",
+      "sha256": "190193d5fe84d0a9eaba8fd3ead2f6d691de69fe901752c475913823901e326c",
       "original_generation_model": null,
       "original_generation_status": "unrecorded per file",
       "revision_model": null,
-      "revision_model_status": "OpenAI Codex. Exact per-file model unverified.",
-      "revision_date": "2026-11-30",
-      "earlier_recorded_sha256": "5870ba0c3ec7945cb1c6ae25c2fcab938074f79e5cac855a7f335628cfb121bb"
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded.",
+      "revision_date": "2026-12-11",
+      "earlier_recorded_sha256": "c9a0539c1af8ac8f7b6666667a562c000ef8136bd5608d877bbe89b503389417"
     },
     {
       "path": "README.org",
-      "sha256": "a46b74553bb42f711eeb9b305ac65b375527e15fbb60fc445a9ec2f642b1ed19",
+      "sha256": "aacf4efd937fd0726dd95be539b55e552cc48435fb4739d4ac6f40c558e40949",
       "original_generation_model": null,
       "original_generation_status": "unrecorded per file",
       "revision_model": null,
-      "revision_model_status": "OpenAI Codex. Exact per-file model unverified.",
-      "revision_date": "2026-11-30",
-      "earlier_recorded_sha256": "bc14c2ec21d00ed700bc52c9199d4285d63a1a36e16a766e8b9d6fabe033a97d"
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded.",
+      "revision_date": "2026-12-11",
+      "earlier_recorded_sha256": "a46b74553bb42f711eeb9b305ac65b375527e15fbb60fc445a9ec2f642b1ed19"
     },
     {
       "path": "SUMMARY.html",
-      "sha256": "c985ae3bb2597de87521965f246f60c06c03e81a9e6f1cde1a61ad6b0b722b19",
+      "sha256": "b694809b7a9f1151a7e29663e7e0d007a697600b8d7130fa0acb31ec48c667e5",
       "original_generation_model": null,
       "original_generation_status": "unrecorded per file",
       "revision_model": null,
-      "revision_model_status": "OpenAI Codex. Exact per-file model unverified.",
-      "revision_date": "2026-11-30",
-      "earlier_recorded_sha256": "cf0344d0cd39ff097cd031f9a2b2e34c4859dafb0a81470f21c9147fdcc50637"
+      "revision_model_status": "OpenAI Codex prepared this collection edition under the direction of Gunwoo Park. Exact per-file model unverified.",
+      "revision_date": "2026-12-03",
+      "earlier_recorded_sha256": "c985ae3bb2597de87521965f246f60c06c03e81a9e6f1cde1a61ad6b0b722b19"
     },
     {
       "path": "SUMMARY.pdf",
-      "sha256": "4aa9bd3d284456011876e94ad80656e88638874e16aea78b0823a1ca42f61ae4",
+      "sha256": "c486e588b01f663c4dff9ed0217ee4040feb87649aff87f5e8e5c95aeec500e3",
       "original_generation_model": null,
       "original_generation_status": "unrecorded per file",
       "revision_model": null,
-      "revision_model_status": "OpenAI Codex. Exact per-file model unverified.",
-      "revision_date": "2026-11-30",
-      "earlier_recorded_sha256": "095273f662b477321c475cffa33820fc3b8991c0b5790bbff60fb485eee27fee"
+      "revision_model_status": "OpenAI Codex prepared this collection edition under the direction of Gunwoo Park. Exact per-file model unverified.",
+      "revision_date": "2026-12-03",
+      "earlier_recorded_sha256": "4aa9bd3d284456011876e94ad80656e88638874e16aea78b0823a1ca42f61ae4"
     },
     {
       "path": "SUMMARY.qmd",
-      "sha256": "755827a06d99c3f7b132e701fbc1a2178524388559239eaa6f9fdc3261aa5e52",
+      "sha256": "6451b0a2a0e2654eddd03a3f2051592f885d2eefd10b18d84ac4bec76627c55b",
       "original_generation_model": null,
       "original_generation_status": "unrecorded per file",
       "revision_model": null,
-      "revision_model_status": "OpenAI Codex. Exact per-file model unverified.",
-      "revision_date": "2026-11-30",
-      "earlier_recorded_sha256": "4121f68bc8e899c00f56b1675161fb4a7f66eabb2d553a4d5c1cfcbb945d09d1"
+      "revision_model_status": "OpenAI Codex prepared this collection edition under the direction of Gunwoo Park. Exact per-file model unverified.",
+      "revision_date": "2026-12-03",
+      "earlier_recorded_sha256": "755827a06d99c3f7b132e701fbc1a2178524388559239eaa6f9fdc3261aa5e52"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -113,23 +125,23 @@
     },
     {
       "path": "USAGE_GUIDE.html",
-      "sha256": "70667b901c5a58242b3d04117e28c8489f79d4ed52a59972f56bc3e18408cc49",
+      "sha256": "42c3648a07a33aba2fac7bba4c3f50e939775228e5a76b45f1163192460bdb30",
       "original_generation_model": null,
       "original_generation_status": "unrecorded per file",
       "revision_model": null,
-      "revision_model_status": "OpenAI Codex. Exact per-file model unverified.",
-      "revision_date": "2026-11-30",
-      "earlier_recorded_sha256": "3669354dc0c4986a1df7a9ccd13c0622ee74385be3af698cbac3b5e761802f00"
+      "revision_model_status": "OpenAI Codex prepared this collection edition under the direction of Gunwoo Park. Exact per-file model unverified.",
+      "revision_date": "2026-12-03",
+      "earlier_recorded_sha256": "70667b901c5a58242b3d04117e28c8489f79d4ed52a59972f56bc3e18408cc49"
     },
     {
       "path": "USAGE_GUIDE.md",
-      "sha256": "e2edc930aef383b214fbcaaf49b5d4b5bb602bdc8db5e565c3e2d4055470da4b",
+      "sha256": "3ec6e9354acfad2516ea92cc59e898e629235e2654163329dc6442527c889da6",
       "original_generation_model": null,
       "original_generation_status": "unrecorded per file",
       "revision_model": null,
-      "revision_model_status": "OpenAI Codex. Exact per-file model unverified.",
-      "revision_date": "2026-11-30",
-      "earlier_recorded_sha256": "18703f9c5555ab7275f65c07df6f41750512af9ff6751dcd5526ba72363ac14a"
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded.",
+      "revision_date": "2026-12-11",
+      "earlier_recorded_sha256": "20110a53c042db9f0d19253259db16569cd0940773f1144ef98be2043a264255"
     },
     {
       "path": "wb-active-development/INSTALLATION.org",
@@ -137,39 +149,73 @@
     },
     {
       "path": "wb-active-development/README.org",
-      "sha256": "c018dfc0aa0d3e4ef04a4245f72d97dd3d7afe723d768837a0729818bc4f4526"
+      "sha256": "f912f124b12e5e6304f9bb6c217d0e3b34be641c813867477eaecaaa0a34b53c",
+      "earlier_recorded_sha256": "e240f20b211c1262bba15059637317d1a1bc913fe62b3240268f0e103e75f4be",
+      "original_generation_model": null,
+      "original_generation_status": "unrecorded per file",
+      "revision_model": null,
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded."
     },
     {
       "path": "wb-active-development/RESOURCE_CONTRACT.org",
-      "sha256": "615b8f27b4af4ab0c18a02f90a489f86253bd0f43c54c71f93ed7a8e5bfbe733"
+      "sha256": "98327a262aa668bec68e8c1530bc8da16877ceee77c15e61b54d3cb0cc2120e4",
+      "earlier_recorded_sha256": "615b8f27b4af4ab0c18a02f90a489f86253bd0f43c54c71f93ed7a8e5bfbe733",
+      "original_generation_model": null,
+      "original_generation_status": "unrecorded per file",
+      "revision_model": null,
+      "revision_date": null,
+      "revision_model_status": "Original authoring edition not verified for these selected source bytes."
+    },
+    {
+      "path": "wb-active-development/references/logical-refactoring.org",
+      "sha256": "71ee1b70b4d72622a2a721cb4c8d9f3da6168009b2a9eb8ac6519724eea2778a",
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded."
     },
     {
       "path": "wb-active-development/references/protocol.org",
-      "sha256": "76f2a6c54642f57ef1fa332858ee2769047543f328fdffaf73e696fcf4165255"
+      "sha256": "cbfe038ecf4394b93fea0f234ebeacc89b5dbbba06fcf48146db1d808c0f4b53"
     },
     {
       "path": "wb-active-development/skills/active-development/SKILL.md",
-      "sha256": "3fd3d491387bb5f2e8c315d4bd8a083fa11781c68f9c87bbcfa311e1fceff307"
+      "sha256": "0a81180847627a18f8d33a757edd2522118e8ba2d2956a314df0fbdc8f976d64",
+      "earlier_recorded_sha256": "b732e3b4ded63fb34793ffe95b8938c726f492e898ca4f2be97306d6201976b5",
+      "original_generation_model": null,
+      "original_generation_status": "unrecorded per file",
+      "revision_model": null,
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded."
     },
     {
       "path": "wb-agent-profiles/INSTALLATION.org",
-      "sha256": "8f3f2b6a662aa012617059fd4d52625fbfeaabc15000c7283d0832f9da26124e",
+      "sha256": "2af286b5c229a719289d0c34e02570e8ab380e13fe3bbf01185ae15af0ea76dd",
       "original_generation_model": null,
       "original_generation_status": "unrecorded per file",
       "revision_model": null,
-      "revision_model_status": "OpenAI Codex. Exact per-file model unverified.",
-      "revision_date": "2026-11-30",
-      "earlier_recorded_sha256": "e376e75e4013f5c69a92b2ad4a2860c901fcc227589111b1c4f90bc916e816b8"
+      "revision_model_status": "Original authoring edition not verified for these selected source bytes.",
+      "revision_date": null,
+      "earlier_recorded_sha256": "8f3f2b6a662aa012617059fd4d52625fbfeaabc15000c7283d0832f9da26124e"
     },
     {
       "path": "wb-agent-profiles/README.md",
-      "sha256": "f62cf6f48c64b474fddd05ca8f412e900c4caac9e0afbd3da5de9979a59024b3",
+      "sha256": "2f292a6548d8bca6a5e33ba2b6d60d533e2e579bd86992568de30a4b83b6b671",
       "original_generation_model": null,
       "original_generation_status": "unrecorded per file",
       "revision_model": null,
-      "revision_model_status": "OpenAI Codex. Exact per-file model unverified.",
-      "revision_date": "2026-11-30",
-      "earlier_recorded_sha256": "5df930d272d0346e41d8385493974e69306419efdb1d8aab6ca9113bbcf98324"
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded.",
+      "revision_date": "2026-12-11",
+      "earlier_recorded_sha256": "6559dbf7d7a8042751274373b88008ae64abe37d1d5cee955e09c8f596d7247b"
+    },
+    {
+      "path": "wb-agent-profiles/references/affiliations.org",
+      "sha256": "2076448804374cce0c02741f4e552faf28130e09d89120f97fc1e0ac04e17c14",
+      "original_generation_model": null,
+      "original_generation_status": "unrecorded per file",
+      "revision_model": null,
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded.",
+      "earlier_recorded_sha256": "64b442132979a626c92d2e90e07fcd72e7ef17f316013d6510ce62d271c1e0e3"
     },
     {
       "path": "wb-agent-profiles/references/feedback-to-execution.org",
@@ -183,23 +229,56 @@
     },
     {
       "path": "wb-agent-profiles/references/protocol.org",
-      "sha256": "a8be539d89f16af4810d1f1e74a20f8053f06bea637ae21adfa0b280ea49e84a",
+      "sha256": "d1999d72e3ec7a442b163d8a91b9242237e0e24b54d0da8d9d1d6088d08afa94",
       "original_generation_model": null,
       "original_generation_status": "unrecorded per file",
       "revision_model": null,
-      "revision_model_status": "OpenAI Codex. Exact per-file model unverified.",
-      "revision_date": "2026-11-30",
-      "earlier_recorded_sha256": "d6f409af8279829a5b330d6a16805cd5fcfd3f7e50f702bc1b9c0ee6194db76d"
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded.",
+      "revision_date": "2026-12-11",
+      "earlier_recorded_sha256": "ac2a4fdfe6662cf605d4c361ca0a51f650edbc67af9ee796f6f921def3b89c3d"
+    },
+    {
+      "path": "wb-agent-profiles/references/visits.org",
+      "sha256": "27df3f0f6f546eac8c0d81802e381945df6f20263ef6e268cb4bcfd991d83c86",
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded."
     },
     {
       "path": "wb-agent-profiles/skills/agent-profiles/SKILL.md",
-      "sha256": "7948d58c0dae822a258e870a7b285b0f71839442c7f1bdcc3671f144b0cc7076",
+      "sha256": "5aa7d36ea42752f3c229b372d73278c66f8a945aa434b95fa671c7d454bc820a",
       "original_generation_model": null,
       "original_generation_status": "unrecorded per file",
       "revision_model": null,
-      "revision_model_status": "OpenAI Codex. Exact per-file model unverified.",
-      "revision_date": "2026-11-30",
-      "earlier_recorded_sha256": "23275f2499a90af0bc5f87562e831b05ee82efbfe671eb241c7895559690d12a"
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded.",
+      "revision_date": "2026-12-11",
+      "earlier_recorded_sha256": "90be1cfbff09ae792b2c7dacc0232eb4762f3fb5a7d170e36a7c77bab89f1113"
+    },
+    {
+      "path": "wb-docker-migration/README.md",
+      "sha256": "6176257f2a5e225faa4ff34a49c652042c149e189322fde892d3d741e73ee71c",
+      "original_generation_model": null,
+      "original_generation_status": "unrecorded per file",
+      "revision_model": null,
+      "revision_date": null,
+      "revision_model_status": "Original authoring edition not verified for these selected source bytes."
+    },
+    {
+      "path": "wb-docker-migration/references/protocol.org",
+      "sha256": "ccb4c46f965705e8905014f930e37e2a9f0abcf66afac24c9c6fbfc1593c3d86",
+      "original_generation_model": null,
+      "original_generation_status": "unrecorded per file",
+      "revision_model": null,
+      "revision_date": null,
+      "revision_model_status": "Original authoring edition not verified for these selected source bytes."
+    },
+    {
+      "path": "wb-docker-migration/skills/docker-migration/SKILL.md",
+      "sha256": "325237fa5248f100c7de2427b818009aec105fc064bc40b10d87d90c82e4c580",
+      "original_generation_model": null,
+      "original_generation_status": "unrecorded per file",
+      "revision_model": null,
+      "revision_date": null,
+      "revision_model_status": "Original authoring edition not verified for these selected source bytes."
     },
     {
       "path": "wb-fem-model-extraction/NOTICE.md",
@@ -219,7 +298,10 @@
     },
     {
       "path": "wb-multiagent-system/README.md",
-      "sha256": "a9c3c54edf537e94e0c2542660021ce74ce4e5b0e72266bd1517887bc5bdfd1b"
+      "sha256": "d76b8d77eb191ea222bb0f51d0030f4bafadd562cd14be67ed3937a542cbe528",
+      "earlier_recorded_sha256": "a9c3c54edf537e94e0c2542660021ce74ce4e5b0e72266bd1517887bc5bdfd1b",
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded."
     },
     {
       "path": "wb-multiagent-system/assets/handoff.org",
@@ -241,13 +323,13 @@
     },
     {
       "path": "wb-multiagent-system/references/protocol.org",
-      "sha256": "27b0e280f3061c7579af577e9f238b8e1b668ea43136d99a327dba02cc263f19",
+      "sha256": "80b59de70116a17b50c3eaf482fff9cede3a603ec691b6f968e1ae9bba1fae99",
       "original_generation_model": null,
       "original_generation_status": "unrecorded per file",
       "revision_model": null,
-      "revision_model_status": "OpenAI Codex. Exact per-file model unverified.",
-      "revision_date": "2026-11-30",
-      "earlier_recorded_sha256": "582109943ab4d70916f048f62cddc8d9da01277d60947873492669e6c234b98e"
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded.",
+      "revision_date": "2026-12-11",
+      "earlier_recorded_sha256": "27b0e280f3061c7579af577e9f238b8e1b668ea43136d99a327dba02cc263f19"
     },
     {
       "path": "wb-multiagent-system/references/runtime-boundaries.org",
@@ -275,12 +357,13 @@
     },
     {
       "path": "wb-periodic-audit/INSTALLATION.org",
-      "sha256": "46d2a2ec5366a6f32bbf33c753b2d7c1d42b6f1e16a521f9ee6a59fd9748c7df",
+      "sha256": "9288d7220b495321101b0b0d64d17713a636db87d5fed808bfd135de758d15c2",
       "original_generation_model": null,
       "original_generation_status": "unrecorded per file",
       "revision_model": null,
-      "revision_model_status": "OpenAI Codex. Exact per-file model unverified.",
-      "revision_date": "2026-11-30"
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded.",
+      "revision_date": "2026-12-11",
+      "earlier_recorded_sha256": "46d2a2ec5366a6f32bbf33c753b2d7c1d42b6f1e16a521f9ee6a59fd9748c7df"
     },
     {
       "path": "wb-periodic-audit/NOTICE.md",
@@ -293,12 +376,13 @@
     },
     {
       "path": "wb-periodic-audit/README.md",
-      "sha256": "3d58cbc73218dd331c55ba7312cc1ea63013a9a82eb30d1bad26217351ff3a52",
+      "sha256": "d7681fb6c3b54e32bcf994152cd98559821d5b719e020cf1785915ab2a57d7ae",
       "original_generation_model": null,
       "original_generation_status": "unrecorded per file",
       "revision_model": null,
-      "revision_model_status": "OpenAI Codex. Exact per-file model unverified.",
-      "revision_date": "2026-11-30"
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded.",
+      "revision_date": "2026-12-11",
+      "earlier_recorded_sha256": "3d58cbc73218dd331c55ba7312cc1ea63013a9a82eb30d1bad26217351ff3a52"
     },
     {
       "path": "wb-periodic-audit/examples/three-perspectives.org",
@@ -356,12 +440,13 @@
     },
     {
       "path": "wb-periodic-audit/references/phase-ii.org",
-      "sha256": "3393741ce424746b94a930ced1843e81c83141ba11eeee836c9a41dae96b0e38",
+      "sha256": "bc9faf6c8de38d8309238078ccbd7bad3a5777535de791b30b47bcafe6603774",
       "original_generation_model": null,
       "original_generation_status": "unrecorded per file",
       "revision_model": null,
-      "revision_model_status": "OpenAI Codex. Exact per-file model unverified.",
-      "revision_date": "2026-11-30"
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded.",
+      "revision_date": "2026-12-11",
+      "earlier_recorded_sha256": "3393741ce424746b94a930ced1843e81c83141ba11eeee836c9a41dae96b0e38"
     },
     {
       "path": "wb-periodic-audit/references/phase-iii.org",
@@ -444,11 +529,17 @@
     },
     {
       "path": "wb-project-knowledge/INSTALLATION.org",
-      "sha256": "b741b1bef9f294d2f0006ec9439b6997ae8d43259c88e9717a76fc5b95a4f605"
+      "sha256": "64ea068a08e2e023ec6921f92ec47cc8ef23b3eacdc4bf89466297899ba58355",
+      "earlier_recorded_sha256": "b741b1bef9f294d2f0006ec9439b6997ae8d43259c88e9717a76fc5b95a4f605",
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded."
     },
     {
       "path": "wb-project-knowledge/README.md",
-      "sha256": "feee52f049ecf1b4516944ec55bcfa10c907791352413558ad50b60995cb016f"
+      "sha256": "afc192a15bc8bd2152e2c8ece61f8682fea88ac7090e72b524dbc2be3beeb0f4",
+      "earlier_recorded_sha256": "feee52f049ecf1b4516944ec55bcfa10c907791352413558ad50b60995cb016f",
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded."
     },
     {
       "path": "wb-project-knowledge/assets/context-template.org",
@@ -456,7 +547,10 @@
     },
     {
       "path": "wb-project-knowledge/references/local-files.org",
-      "sha256": "f87734ff07fdd8c0fb6883a23d3aa5df5112c4f611f1654e5191d27966333df0"
+      "sha256": "e6965a39a80aa86ad092ca8b7239831ed49cc6b22f823fc560c5ea6784d9b785",
+      "earlier_recorded_sha256": "f87734ff07fdd8c0fb6883a23d3aa5df5112c4f611f1654e5191d27966333df0",
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded."
     },
     {
       "path": "wb-project-knowledge/references/protocol.org",
@@ -464,7 +558,10 @@
     },
     {
       "path": "wb-project-knowledge/skills/cross-project-update/SKILL.md",
-      "sha256": "aa1659ae02d1e060d919df1b05b78e0b75a34c6afdf5544f08d8355b697908c7"
+      "sha256": "6ff8eb26515038161a8207b9d2f513c1b4243666c3b7024a72dac9ab616d838e",
+      "earlier_recorded_sha256": "aa1659ae02d1e060d919df1b05b78e0b75a34c6afdf5544f08d8355b697908c7",
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded."
     },
     {
       "path": "wb-project-knowledge/skills/project-migration/SKILL.md",
@@ -492,8 +589,8 @@
     },
     {
       "path": "wb-publication-support/INSTALLATION.org",
-      "sha256": "9c3070a9445d15f04de43601c510534c7e869a8bd8fea332675fceacdf0ee11a",
-      "earlier_recorded_sha256": "a00570a3c4cb13386d767f8c196038ad1c482d7f2ab300459b7e4b2f12dc06c6",
+      "sha256": "f9714bc2253883350f02e12c24a14a37b0fbdcfa7917ce9dec4e4ca784d01318",
+      "earlier_recorded_sha256": "9c3070a9445d15f04de43601c510534c7e869a8bd8fea332675fceacdf0ee11a",
       "revision_model": null,
       "revision_date": "2026-11-30",
       "revision_model_status": "OpenAI Codex. Exact per-file model unverified."
@@ -504,40 +601,40 @@
     },
     {
       "path": "wb-publication-support/README.de.md",
-      "sha256": "460ceb0be98cfbb53f9cf2dc70015a61e2114c7507ae4e69c365bd5ea302d429",
-      "earlier_recorded_sha256": "eca4b0e459a1a0b8a97a06d7186b62fce30d9f7c5c1e8411e54ca7e92f7dd45a",
+      "sha256": "01e4beaa5521ae38c23110dafc41304101c9f09e9be4bf0359b1ab878298d995",
+      "earlier_recorded_sha256": "460ceb0be98cfbb53f9cf2dc70015a61e2114c7507ae4e69c365bd5ea302d429",
       "revision_model": null,
       "revision_date": "2026-11-30",
       "revision_model_status": "OpenAI Codex. Exact per-file model unverified."
     },
     {
       "path": "wb-publication-support/README.ko.md",
-      "sha256": "de2d1b8331922a89073bf07cd4c4d39a1337d9353ea02098cfd2d49d3b63eac9",
-      "earlier_recorded_sha256": "90dd241d95822e4c1325a35670791fb6131eb8a8294ed0d5ef574fa5fb61aa27",
+      "sha256": "952ce672d57904e1f8c045ef2599344e7ecd91edb557ec55c1087db63276de02",
+      "earlier_recorded_sha256": "de2d1b8331922a89073bf07cd4c4d39a1337d9353ea02098cfd2d49d3b63eac9",
       "revision_model": null,
       "revision_date": "2026-11-30",
       "revision_model_status": "OpenAI Codex. Exact per-file model unverified."
     },
     {
       "path": "wb-publication-support/README.md",
-      "sha256": "938699c87144cb9c6261f702f8ccd2dbba71f59be949b8aa9ab8d8c467fbbf14",
-      "earlier_recorded_sha256": "805f3f73856325f2dde2b3454366a42aacab6e2cbb599c7b41ba1ccbd142120b",
+      "sha256": "35abe9334299f788b077bf4231d888abc917413b09ff5c30984feb6c825327c7",
+      "earlier_recorded_sha256": "938699c87144cb9c6261f702f8ccd2dbba71f59be949b8aa9ab8d8c467fbbf14",
       "revision_model": null,
       "revision_date": "2026-11-30",
       "revision_model_status": "OpenAI Codex. Exact per-file model unverified."
     },
     {
       "path": "wb-publication-support/README.org",
-      "sha256": "0ce653ae140fc1eeb1f130a1bacd0df0d1ba492457d87a04f3f0c0e93c63a093",
-      "earlier_recorded_sha256": "c060cb5b9b666c1924b6237973a54f3c64a3d033626f9a41e4624accc5ea34cb",
+      "sha256": "3192769e966f71d9ed8363e8b3d42e39b628f556fcfae8b5b7fa12ef6eb3a994",
+      "earlier_recorded_sha256": "0ce653ae140fc1eeb1f130a1bacd0df0d1ba492457d87a04f3f0c0e93c63a093",
       "revision_model": null,
       "revision_date": "2026-11-30",
       "revision_model_status": "OpenAI Codex. Exact per-file model unverified."
     },
     {
       "path": "wb-publication-support/assets/publication-record.org",
-      "sha256": "c81b4558e648437a8b239f573cdc7368981cd29d59285ed70aba49fddbd16c03",
-      "earlier_recorded_sha256": "cc770d6e6cfdcdb7c4d63f9e62f63bfb712a86a84fb879f1f3085e7f66747fbc",
+      "sha256": "eec45e511b9a8e5fbf9e5d5ac6e9cbdc2a670b6628638c72bcc5bf816a9b3b59",
+      "earlier_recorded_sha256": "c81b4558e648437a8b239f573cdc7368981cd29d59285ed70aba49fddbd16c03",
       "revision_model": null,
       "revision_date": "2026-11-30",
       "revision_model_status": "OpenAI Codex. Exact per-file model unverified."
@@ -568,8 +665,8 @@
     },
     {
       "path": "wb-publication-support/references/protocol.org",
-      "sha256": "b8728a3459ce07e4d21b22427e511936284f513e69bf29d75c59e0a0075c557c",
-      "earlier_recorded_sha256": "6ad6131cb16bf3f7e5014e079632be72180ed84ae2e2f5be738147f4b3af3693",
+      "sha256": "c2b2a549765b671c3786c15745dee8f3931b16f8a428eddd00772231c88d5691",
+      "earlier_recorded_sha256": "b8728a3459ce07e4d21b22427e511936284f513e69bf29d75c59e0a0075c557c",
       "revision_model": null,
       "revision_date": "2026-11-30",
       "revision_model_status": "OpenAI Codex. Exact per-file model unverified."
@@ -584,8 +681,8 @@
     },
     {
       "path": "wb-publication-support/skills/publication-support/SKILL.md",
-      "sha256": "f11b7ff5c0dc5f26af2018875b7d10301412238b3766a09d4f18c3721f8ccd7f",
-      "earlier_recorded_sha256": "d6e3cf617ac5008ded9b65d4c0c5610fc886f3b049ebba52fd2c3280db8e4abf",
+      "sha256": "ab27a47f750438705ca21970f39cf9eafa02b4bb8d839caade82c58a7eb94f40",
+      "earlier_recorded_sha256": "f11b7ff5c0dc5f26af2018875b7d10301412238b3766a09d4f18c3721f8ccd7f",
       "revision_model": null,
       "revision_date": "2026-11-30",
       "revision_model_status": "OpenAI Codex. Exact per-file model unverified."
@@ -596,7 +693,10 @@
     },
     {
       "path": "wb-research-audit/README.md",
-      "sha256": "ccf5945fc76c226636fc779f55a2f86a8bf3c3c7f4ee673c1100764ffd6b1498"
+      "sha256": "c6746adb82bfa022b85093cd0ca9b725b0c0143d4c1a04e03b16f3cdbe4ddfa2",
+      "earlier_recorded_sha256": "ccf5945fc76c226636fc779f55a2f86a8bf3c3c7f4ee673c1100764ffd6b1498",
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded."
     },
     {
       "path": "wb-research-audit/examples/README.org",
@@ -703,24 +803,86 @@
       "sha256": "a2692e8d6c323e71fa557ad5751cbd3be65d1bc283fca416dbf73f671a9b8280"
     },
     {
+      "path": "wb-session-protocols/ADMINISTRATION.org",
+      "sha256": "64dc2588df7c5369fb63ed55f4194935fc759aed926121f3e80cfca48342f8a4",
+      "original_generation_model": null,
+      "original_generation_status": "unrecorded per file",
+      "revision_model": null,
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded.",
+      "earlier_recorded_sha256": "fe1bbb44ab97d3ab56c60d31504f22bd7c317d256e6c624d9c4ea13f547f62a4"
+    },
+    {
+      "path": "wb-session-protocols/DERIVED_PROFILES.org",
+      "sha256": "d68f1259e6db5f397d69baf7155611b80cb8841b73525c46ab564ec058d366d2",
+      "revision_date": "2026-12-01",
+      "revision_model_status": "OpenAI Codex under the direction of Gunwoo Park. Independent reader review recorded for the new Profile guide."
+    },
+    {
       "path": "wb-session-protocols/INSTALLATION.org",
-      "sha256": "b3f816fdbeaaf4e52e7aa58484e57be6bd4bd4054c77bfdf34a376c3e72637a6"
+      "sha256": "dc2929c8881d518f82acf99f45bfcd9eda5b2ef5dfc3b9211c1fc8c7a4620f95",
+      "earlier_recorded_sha256": "63c095164d018e39b90424a5073edf96682c31ca8fb92741a7f9f30cc551493c",
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded.",
+      "original_generation_model": null,
+      "original_generation_status": "unrecorded per file",
+      "revision_model": null
+    },
+    {
+      "path": "wb-session-protocols/MAIN_AUTHORITY.org",
+      "sha256": "4227eb51f01da913597ccdd761f63f0b59e78e4d075f3e9b17a2c42a31d6bf4c",
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded."
+    },
+    {
+      "path": "wb-session-protocols/MANAGED_THREADS.org",
+      "sha256": "d8af8ebb63644ff63436ab8922e7ec4c9e6f9a28dd7713f552e59fe4226621f1",
+      "original_generation_model": null,
+      "original_generation_status": "unrecorded per file",
+      "revision_model": null,
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded.",
+      "earlier_recorded_sha256": "514de2973471a41bcbcbb87d4c44dbec98d4a62a57d454dbaf25be0f18b86e69"
     },
     {
       "path": "wb-session-protocols/OPTIMIZATION.org",
-      "sha256": "e0c47a996352769f9005ade684279818fb53281cc2eb74ad0d4a97a732719329"
+      "sha256": "916ae935bfef4165119df7607fcaeafe9d3460c0f9e441a7ff19176a2d87d345",
+      "earlier_recorded_sha256": "e0c47a996352769f9005ade684279818fb53281cc2eb74ad0d4a97a732719329",
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded."
     },
     {
       "path": "wb-session-protocols/PROFILE_SWITCH.org",
-      "sha256": "7eab96ab1a403298f4876eaa9640ca2c789815fca978ecb31e4f90d43d296594"
+      "sha256": "6b5338e9288f1d1c362561a80eccff8e07a08065a89903feef39db34a6fa58c9",
+      "earlier_recorded_sha256": "bcd6d44daf17b081195b67b81aabb65dd2acfc14a5a3a1545b4f4f39003164dd",
+      "original_generation_model": null,
+      "original_generation_status": "unrecorded per file",
+      "revision_model": null,
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded."
+    },
+    {
+      "path": "wb-session-protocols/README.md",
+      "sha256": "cd0d69d8cd53ee7a8ac1322b13ef70693df72748894bad132cf8cca6a5cb80f1",
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded."
     },
     {
       "path": "wb-session-protocols/README.org",
-      "sha256": "a900350828d5862a221129c6ec9fe547cf86855a8fe7ac2446782d6ab6d26c41"
+      "sha256": "0d601b650c1dc0d83eeca22a4e0124291690bbc4dc22bcdc097b675e5051554e",
+      "earlier_recorded_sha256": "6dc15ec77862c3dba74aeb54fe7ba8637a0b46fc3934d26503fb25c456357ae5",
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded.",
+      "original_generation_model": null,
+      "original_generation_status": "unrecorded per file",
+      "revision_model": null
     },
     {
       "path": "wb-session-protocols/RESOURCE_RECORDING.org",
-      "sha256": "33e58e41a2683c2293ad8bbf11a0e5f9ba3e3dee64fcb17063f1dc3ac8d010a9"
+      "sha256": "8335aa370232d277fc5e1d997e724a3e8860a260ac9f2ee3a6d52fe4bbee7176",
+      "earlier_recorded_sha256": "33e58e41a2683c2293ad8bbf11a0e5f9ba3e3dee64fcb17063f1dc3ac8d010a9",
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded."
     },
     {
       "path": "wb-session-protocols/STARTUP_FIX.org",
@@ -728,23 +890,53 @@
     },
     {
       "path": "wb-session-protocols/STARTUP_GUIDE.org",
-      "sha256": "e6b5e267e76d98c9e23598e7309c8332342580e30bbe83282fb3057a214c3fc9"
+      "sha256": "8b265cb2fcb06866b0838ab7d9d3066912e3dbb777a4e6681b7875b5c488a744",
+      "earlier_recorded_sha256": "e6b5e267e76d98c9e23598e7309c8332342580e30bbe83282fb3057a214c3fc9",
+      "original_generation_model": null,
+      "original_generation_status": "unrecorded per file",
+      "revision_model": null,
+      "revision_date": null,
+      "revision_model_status": "Original authoring edition not verified for these selected source bytes."
     },
     {
       "path": "wb-session-protocols/TERMINOLOGY.org",
-      "sha256": "c6d2f66b30d6e76643933f1b0848c5b953f85f913ff78b856d8f8228f90d013a"
+      "sha256": "6e7e93bb01478422877379db25c5183edb3e26d035419ad95269bdffb26663c4",
+      "earlier_recorded_sha256": "c6d2f66b30d6e76643933f1b0848c5b953f85f913ff78b856d8f8228f90d013a",
+      "original_generation_model": null,
+      "original_generation_status": "unrecorded per file",
+      "revision_model": null,
+      "revision_date": null,
+      "revision_model_status": "Original authoring edition not verified for these selected source bytes."
     },
     {
       "path": "wb-session-protocols/USER_STATE.org",
       "sha256": "f561431f08b412d50b8b58361b4d6400ee408485ffa8ce1cc328d3f89ec25d68"
     },
     {
+      "path": "wb-session-protocols/accounting/WORKFLOW-MONITORING.org",
+      "sha256": "8b60bd3b88d22363b55560077a5e164174ca52355618b72ae09a6e3b5da9a965",
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded."
+    },
+    {
       "path": "wb-session-protocols/skills/session-lifecycle/SKILL.md",
-      "sha256": "af3e376a9dbc3ac9d77a8a2f7ef10de202df1d28fa153779947c440df8a9bc5d"
+      "sha256": "dcb1bf82a170428e5b76b57f1460093a7c1b79ae61143594aa7dd5bff469247c",
+      "earlier_recorded_sha256": "d98d00b0ce355ef951faa9a65c65a846e44f5afeadc4b34e0c58b339b7343b8b",
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded.",
+      "original_generation_model": null,
+      "original_generation_status": "unrecorded per file",
+      "revision_model": null
     },
     {
       "path": "wb-session-protocols/skills/setup/SKILL.md",
-      "sha256": "4c5d96c0387f96005a1f806f902b1d4f4f2c3cad6b70909d6fa949e79456d3d5"
+      "sha256": "9906f32d9cf865cc71a18fd276968e75ced82c81a9296aab631aefa7ee496226",
+      "earlier_recorded_sha256": "4c5d96c0387f96005a1f806f902b1d4f4f2c3cad6b70909d6fa949e79456d3d5",
+      "original_generation_model": null,
+      "original_generation_status": "unrecorded per file",
+      "revision_model": null,
+      "revision_date": null,
+      "revision_model_status": "Original authoring edition not verified for these selected source bytes."
     },
     {
       "path": "wb-session-protocols/skills/user-state/SKILL.md",
@@ -752,11 +944,17 @@
     },
     {
       "path": "wb-test-protocols/INSTALLATION.org",
-      "sha256": "9865d03362fae7408db0c173b51d115f0591cf7388ebc147db1b99d91b1cdd4e"
+      "sha256": "9767a7c3df43d31084bc35c4a759a976ad52826b4a6db5230ce197fbd900ff5e",
+      "earlier_recorded_sha256": "930e1e11bf880907da3596880a9d5753df0f111b295ca388a776dc42b9799f69",
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded."
     },
     {
       "path": "wb-test-protocols/README.md",
-      "sha256": "ba7c028bbbac1fd607a0abfe7bf3532bd0271077adfe1f09f2ad507cfc4b90b2"
+      "sha256": "b8d10468e36acdb8190f5c0937a83353b9e4dff7d7a4c64361a5dd6cdae4bdc1",
+      "earlier_recorded_sha256": "09631a950c99707728a021e862c70f5a4ebfffcd24fff999607e857fd6b63f89",
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded."
     },
     {
       "path": "wb-test-protocols/assets/inspection-record.org",
@@ -768,7 +966,10 @@
     },
     {
       "path": "wb-test-protocols/references/evidence.org",
-      "sha256": "0f02f652b4b28748d12858dd357f460ddddce1542d68dde2c56ba7f277e96df9"
+      "sha256": "0ab486d64d4164b3a052c493ecaa185c575c0b13769e1bab105ebb8c60048d26",
+      "earlier_recorded_sha256": "0f02f652b4b28748d12858dd357f460ddddce1542d68dde2c56ba7f277e96df9",
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded."
     },
     {
       "path": "wb-test-protocols/references/inspector.org",
@@ -780,31 +981,52 @@
     },
     {
       "path": "wb-test-protocols/references/protocol.org",
-      "sha256": "2b94a1e4a70787f24118573cad13e832819ad6d9d46940ba9cb70df64280a4c8"
+      "sha256": "f8bf7dc321f97687739fd7621eb33002d4ff94b3517069c33fcfa8e250fd187e",
+      "earlier_recorded_sha256": "0383bd002a9698e4410714afe06b579c1c5d83a0b13756ca34ba3bed871eecf2",
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded."
     },
     {
       "path": "wb-test-protocols/skills/test-protocols/SKILL.md",
-      "sha256": "d979f308a71dec24386435f3a0639f1557bbbc9675cd1501d18bdd4446e1960e"
+      "sha256": "d020a53a64147827d94bc3f206eda9a0f14c7ba3affdf4828364ce81dc3d15cb",
+      "earlier_recorded_sha256": "d979f308a71dec24386435f3a0639f1557bbbc9675cd1501d18bdd4446e1960e",
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded."
     },
     {
       "path": "wb-user-in-loop-review/INSTALLATION.org",
-      "sha256": "08fb085f40ae8625a74c8dd2893321ec56747d2af90dcc17df4b53831bd89131"
+      "sha256": "45639639d042cec5f95141fb4149c5fcce0317cb4c3228c8bc780f7411f86e3b",
+      "earlier_recorded_sha256": "08fb085f40ae8625a74c8dd2893321ec56747d2af90dcc17df4b53831bd89131",
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded."
     },
     {
       "path": "wb-user-in-loop-review/README.de.md",
-      "sha256": "ab954362ee5d17b44f7431d75d2900845dd9a6c0fba32cabb70360507ef039ee"
+      "sha256": "980cee6daf0f97e5482419d399babeff3b74a69f8e1db40dbe968ea1cc70aa2b",
+      "earlier_recorded_sha256": "ab954362ee5d17b44f7431d75d2900845dd9a6c0fba32cabb70360507ef039ee",
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded."
     },
     {
       "path": "wb-user-in-loop-review/README.ko.md",
-      "sha256": "7b5b8316de7a7a135ee57103bcd35be36d423fec84e727aaf91fba25124d2dd0"
+      "sha256": "e9c6cb9018f2bf43e9212666cff83e59b3c3e36a7bd0127fc80298d0cd87a89f",
+      "earlier_recorded_sha256": "7b5b8316de7a7a135ee57103bcd35be36d423fec84e727aaf91fba25124d2dd0",
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded."
     },
     {
       "path": "wb-user-in-loop-review/README.md",
-      "sha256": "310d0fd721717f988e57ce5773d16fad55a5fd0c16419ca5fe5d1c7b96f05845"
+      "sha256": "b8368a9aae1b1b0d7307c95864fcf48bbac82248ec4ffb8e4dbf7b7730a015a9",
+      "earlier_recorded_sha256": "310d0fd721717f988e57ce5773d16fad55a5fd0c16419ca5fe5d1c7b96f05845",
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded."
     },
     {
       "path": "wb-user-in-loop-review/README.org",
-      "sha256": "0e5cb585a251262b768d9b5446c5d28315cc9bfbd1be3113f623b911070b9239"
+      "sha256": "cee3a07f93595fe7f3dd34688979dacd00323b0363084460b14f7804b89414ab",
+      "earlier_recorded_sha256": "0e5cb585a251262b768d9b5446c5d28315cc9bfbd1be3113f623b911070b9239",
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded."
     },
     {
       "path": "wb-user-in-loop-review/assets/README.org",
@@ -816,15 +1038,60 @@
     },
     {
       "path": "wb-user-in-loop-review/references/protocol.org",
-      "sha256": "0293e83c6079f8cf10692239676d2bb379d696ac649f40f1197e03cd74bd56fe"
+      "sha256": "824bd1a84bdd2cf91c1c2d4db7c081658b5dd928dbde94901ad5cb322646712b",
+      "earlier_recorded_sha256": "0293e83c6079f8cf10692239676d2bb379d696ac649f40f1197e03cd74bd56fe",
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded."
     },
     {
       "path": "wb-user-in-loop-review/references/request-records.org",
-      "sha256": "456d3b7fb13fc8affe8d697328c30e688ea05d33d1a33b7bd61c906f17ea6de9"
+      "sha256": "a68f160d2669ec17f5e94bdf6737bac77935a353dd9a82f700dc0d6bfe8769c9",
+      "earlier_recorded_sha256": "456d3b7fb13fc8affe8d697328c30e688ea05d33d1a33b7bd61c906f17ea6de9",
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded."
     },
     {
       "path": "wb-user-in-loop-review/skills/user-in-loop-review/SKILL.md",
-      "sha256": "d18c439f4d6e1846868a607a67d813c5156ac928830c687d19c1dcddb1b336ef"
+      "sha256": "4e6ac29cab14766455b7f76af7c5d09b69224919496dfef984b1b8dceb69b35d",
+      "earlier_recorded_sha256": "d18c439f4d6e1846868a607a67d813c5156ac928830c687d19c1dcddb1b336ef",
+      "revision_date": "2026-12-11",
+      "revision_model_status": "Public source selection, technical editing or review assisted by OpenAI Codex under Gunwoo Park’s direction. No separate human line-by-line approval recorded."
+    },
+    {
+      "path": "wb-user-profile/INSTALLATION.org",
+      "sha256": "a22b4d95ac45e6f66de46ff38c7a2b715811356909a90f693ea67a2c3eedce75",
+      "original_generation_model": null,
+      "original_generation_status": "unrecorded per file",
+      "revision_model": null,
+      "revision_date": null,
+      "revision_model_status": "Original authoring edition not verified for these selected source bytes."
+    },
+    {
+      "path": "wb-user-profile/README.md",
+      "sha256": "768970e8a65772d91a7e667184f0dc23e9d97649024d45afdfbdc9a123b220cb",
+      "original_generation_model": null,
+      "original_generation_status": "unrecorded per file",
+      "revision_model": null,
+      "revision_date": null,
+      "revision_model_status": "Original authoring edition not verified for these selected source bytes."
+    },
+    {
+      "path": "wb-user-profile/references/protocol.org",
+      "sha256": "194d327396649568b01e31fe537a8cee71a26970ef8fc75098da3ba1c97da619",
+      "original_generation_model": null,
+      "original_generation_status": "unrecorded per file",
+      "revision_model": null,
+      "revision_date": null,
+      "revision_model_status": "Original authoring edition not verified for these selected source bytes."
+    },
+    {
+      "path": "wb-user-profile/skills/user-profile/SKILL.md",
+      "sha256": "d3dd825107a4f14b0a13d65ac48559652f65a521eccf4e999fa75f80eb660c76",
+      "original_generation_model": null,
+      "original_generation_status": "unrecorded per file",
+      "revision_model": null,
+      "revision_date": null,
+      "revision_model_status": "Original authoring edition not verified for these selected source bytes."
     }
   ]
 }

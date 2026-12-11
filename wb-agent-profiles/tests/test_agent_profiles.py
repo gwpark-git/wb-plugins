@@ -25,6 +25,19 @@ class Lifecycle(unittest.TestCase):
         self.addCleanup(self.store.close)
         self.store.create("P-Test", {"purpose": "Inspect numerical evidence", "limits": "No approval authority"})
 
+    def test_selected_assignment_history_survives_reuse(self):
+        inst = self.invoke()
+        self.assertEqual(self.store.observations("P-Test", inst["id"], "thread-a")["events"], [])
+        (self.root / "workflow-observation.json").write_text(json.dumps({"schema":"wb.assignment-observation.v1","enabled":True}))
+        self.store.set_state("P-Test", inst["id"], "thread-a", "IDLE")
+        self.store.set_state("P-Test", inst["id"], "thread-a", "ACTIVE", "new-worker")
+        self.store.set_state("P-Test", inst["id"], "thread-a", "ACTIVE", "new-worker")
+        observed = self.store.observations("P-Test",inst["id"],"thread-a")["events"]
+        self.assertEqual([x["status"] for x in observed], ["IDLE","ACTIVE"])
+        self.assertEqual(observed[1]["relations"][0]["id"], observed[0]["id"])
+        with self.assertRaises(ValueError):
+            self.store.observations("P-Test",inst["id"],"other-caller")
+
     def invoke(self, caller="thread-a"):
         return self.store.invoke("P-Test", caller, "Bounded inspection")
 
@@ -43,6 +56,67 @@ class Lifecycle(unittest.TestCase):
                 "persona": {"purpose": "Inspect units and uncertainty", "limits": "No approval authority"},
                 "revised_by": "Profile owner", "revision_basis": "Reviewed the role's observed responsibilities",
                 "evidence": ["test-log:role-review"]} | changes
+
+    def test_managed_invocation_replay_repairs_projection_and_checks_original_subject(self):
+        ordinary = self.invoke()
+        subject = m.digest(["fixture", "sub"])
+        edition = m.digest(json.loads(self.store.master("P-Test")["document"]))
+        keys = dict(operation="reservation", subject_sha256=subject, snapshot_sha256=edition)
+        def invoke(store, **changes):
+            return store.invoke_bound("P-Test", "sub-session", "Isolated task", "native-thread", **(keys | changes))
+        with mock.patch.object(self.store, "project_instance", side_effect=OSError("interrupted projection")):
+            with self.assertRaises(OSError):
+                invoke(self.store)
+        def concurrent_call(_):
+            store = m.Store(self.root)
+            try:
+                return invoke(store)
+            finally:
+                store.close()
+        with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+            rows = list(pool.map(concurrent_call, range(3)))
+        self.assertEqual(len({r["id"] for r in rows}), 1)
+        ident = rows[0]["id"]
+        self.assertNotEqual(ordinary["id"], ident)
+        self.assertEqual(json.loads((Path(rows[0]["instance_path"]) / "snapshot.json").read_text())["version"], 1)
+        for changes in (dict(operation="different"), dict(subject_sha256="b"*64), dict(snapshot_sha256="a"*64)):
+            with self.assertRaises(ValueError):
+                invoke(self.store, **changes)
+        with self.assertRaises(ValueError):
+            self.store.instance_bound("P-Test", ident, "sub-session", subject_sha256="b"*64)
+        self.assertEqual(self.store.instance_bound("P-Test", ident, "sub-session", subject_sha256=subject)["runtime_agent"],
+                         "native-thread")
+        self.assertEqual(self.store.status("P-Test")["next_instance_id"], 3)
+        self.assertEqual(self.store.db.execute("PRAGMA user_version").fetchone()[0], 1)
+
+    def test_managed_settlement_requires_exact_original_receipt_and_commits_one_terminal_note(self):
+        subject = m.digest(["fixture", "sub"])
+        edition = m.digest(json.loads(self.store.master("P-Test")["document"]))
+        ordinary = self.invoke()
+        proof = dict(subject_sha256=subject, generation=1, operation="retire", body="Completed",
+                     evidence=["completion-file", "completion-file-digest", "worker-closed"])
+        with self.assertRaises(ValueError):
+            self.store.settle_bound("P-Test", ordinary["id"], "thread-a", **proof)
+        ident = self.store.invoke_bound("P-Test", "sub", "Investigation", "native-thread", operation="open",
+                                        subject_sha256=subject, snapshot_sha256=edition)["id"]
+        def settle(**changes):
+            return self.store.settle_bound("P-Test", ident, "sub", **(proof | changes))
+        for changes in (dict(generation=2), dict(subject_sha256="d"*64)):
+            with self.assertRaises(ValueError):
+                settle(**changes)
+        with mock.patch.object(self.store, "project_instance", side_effect=OSError("after commit")):
+            with self.assertRaises(OSError):
+                settle()
+        repaired = settle()
+        self.assertEqual(repaired["state"], "DONE")
+        with self.assertRaises(ValueError):
+            settle(evidence=["changed"])
+        actual = json.loads((Path(repaired["instance_path"]) / "memory.json").read_text())
+        self.assertEqual([entry["evidence"] for entry in actual], [proof["evidence"]])
+        self.assertEqual(self.store.instance("P-Test", ordinary["id"])["state"], "ACTIVE")
+        self.store.set_state("P-Test", ident, "sub", "ACTIVE")
+        with self.assertRaises(ValueError):
+            settle()
 
     def test_snapshot_and_independent_memory(self):
         first, second = self.invoke(), self.invoke("thread-b")

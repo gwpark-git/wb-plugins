@@ -22,6 +22,17 @@ class RequestRecordsTests(unittest.TestCase):
         self.root = self.work / 'ledger'
         self.serial = 0
 
+    def test_observation_is_optional_and_preserves_original(self):
+        first,_,_=self.capture()
+        self.assertEqual(self.call('observations','--id',first['id'])['events'],[])
+        (self.root/'workflow-observation.json').write_text(json.dumps({'schema':'wb.request-observation.v1','enabled':True}))
+        second,_,original=self.capture(key='second-observed')
+        self.event(second['id'],status='in_progress',correlation={'operation':'fixture-check'})
+        observed=self.call('observations','--id',second['id'])['events']
+        self.assertEqual([v['status'] for v in observed],['received','in_progress'])
+        self.assertEqual(observed[-1]['operation'],'fixture-check')
+        self.assertEqual(Path(original).read_bytes(),(self.root/'requests'/second['id']/'original.txt').read_bytes())
+
     def call(self, *arguments, expected=0, extra=()):
         env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1')
         result = subprocess.run([sys.executable, '-B', str(HELPER), '--root', str(self.root),
@@ -109,6 +120,27 @@ class RequestRecordsTests(unittest.TestCase):
         self.assertEqual(row['latest']['evidence'][0]['kind'], 'artifact')
         self.assertFalse(row['latest']['notification']['delivered'])
         self.assertEqual(self.call('verify')['records'], 1)
+
+    def test_host_input_interrupts_and_resumes_the_same_request(self):
+        first, _, _ = self.capture(raw=b'Apply the change on the actual target.')
+        identity = first['id']
+        pending = dict(actor='operator', status='blocked', treatment='Wait for the Host command.',
+                       incomplete_reason='Only the researcher can run the Host command.',
+                       outcome='The local check passed.', evidence=[{'kind': 'behavior', 'locator': 'local/result'}],
+                       response={'language': 'en', 'text': 'Can you run the Host command and return its result?'},
+                       notification={'delivered': True, 'locator': 'synthetic conversation / question 1'})
+        self.event(identity, **pending)
+        refused = self.input('premature.json', dict(pending, status='completed'))
+        self.assertEqual(self.call('event', '--id', identity, '--event', refused, expected=2)['error']['code'],
+                         'incomplete_reason')
+        self.assertEqual(self.manifest()['records'][0]['status'], 'blocked')
+        self.event(identity, treatment='Received the Host reply and resumed the requested operation.')
+        self.event(identity, status='completed', treatment='Checked the actual target.',
+                   outcome='The target reported the requested state.',
+                   evidence=[{'kind': 'behavior', 'locator': 'target/result'}],
+                   response={'language': 'en', 'text': 'The target confirmed the change.'})
+        row, = self.manifest()['records']
+        self.assertEqual((row['id'], row['status'], row['latest']['seq']), (identity, 'completed', 4))
 
     def test_missing_original_and_historical_are_not_running(self):
         metadata = self.input('missing.json', {'source': {'key': 'missing', 'kind': 'unavailable_user_source',

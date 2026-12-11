@@ -14,9 +14,58 @@ Start with one task. If you are returning to work tomorrow, start with [Session 
 
 The examples use fictional work and names. Actual options depend on the installed edition and your workspace configuration. The technical links at the end of each section explain setup and limits.
 
+## Trace a research operation
+
+A Session Profile owns saved work and its handoffs. A Thread is a particular conversation. A managed Main has an identity and activation selected by the Session owner. A Sub is an execution instance with a bounded task and its own lifecycle. A Branch can retain a separate line of work under its own binding. A Branch name alone creates no managed worker. A local handoff helps the next reader recover the work. On a managed route, the owner can additionally match a returned packet to the actual recipient.
+
+```text
+researcher chooses a Profile → Session owner admits a Main and a scoped Sub
+  Sub completes work → writer released → frozen return awaits the Main
+  Main receives matching input → Turn completes → owner recognizes retirement
+
+source enrolls an individual → host receives an affiliation → host invites a visitor
+  visitor answers its host → explicit return sends cleared experience to the source
+```
+
+A model can choose the next question, interpret a failure and draft a handoff. The deterministic owner checks the binding, original operation, grant and receipt before it records an effect. If a reply is lost, inspect the original operation. A new submission creates a different question about state. A withdrawn grant can prevent further reads even when an old receipt exists. Only the receiver can establish what arrived. [Managed Threads](wb-session-protocols/MANAGED_THREADS.org) · [Individual registration and affiliation](wb-agent-profiles/references/affiliations.org) · [Visiting and returning](wb-agent-profiles/references/visits.org)
+
+### Read three selected passages
+
+From the repository root, create a temporary synthetic Org file and an owner selection. This example needs Python 3 and write access to the temporary directory. It uses no Profile, provider or index.
+
+```sh
+study=$(mktemp -d)
+python3 - "$study" <<'PY'
+import hashlib, json, pathlib, sys
+root = pathlib.Path(sys.argv[1])
+content = b"* Method\nCount each preparation once.\n* Units\nLength in nm.\n* Limits\nTwo preparations.\n"
+(root / "study.org").write_bytes(content)
+source = {"id": "study", "owner": "example", "path": "study.org",
+          "sha256": hashlib.sha256(content).hexdigest(), "related": []}
+(root / "selection.json").write_text(json.dumps(
+    {"schema": "wb.knowledge-selection.v1", "sources": [source]}))
+PY
+python3 wb-project-knowledge/scripts/resolve_knowledge.py \
+  --root "$study" --selection "$study/selection.json" --batch <<'JSON'
+[{"source":"study","mode":"section","query":"Method"},{"source":"study","mode":"section","query":"Units"},{"source":"study","mode":"section","query":"Limits"}]
+JSON
+```
+
+The packet contains three ordered results with their source edition and line coordinates. Change the second query to an absent heading and the two other results remain available. A partial packet exits with status 3. Editing the file changes its digest. Review it before issuing a replacement selection. For a dependent question, read the first answer before submitting the next. [Resolver contract](wb-project-knowledge/references/local-files.org)
+
+### Recover a grouped check
+
+Suppose the assigned specialist knows two independent checks in advance, one for units and one for the count of independent preparations. In an authorized active step, the specialist records both items in one plan and uses the controller's `check-unit` command with the operation ID and plan file. A declared prerequisite allows a dependent item to run after an expected result. The receipt carries the step, plan digest, status of each item and first error. Use `unit-result` under the same step and operation after an interrupted response. Changed inputs require a new decision. An unexpected exit, a skipped dependent item and an interrupted item have different implications for the reviewer. Select a scientific follow-up only after interpreting the observations. The package reference supplies the full Python invocation and the plan schema. [Check Unit procedure](wb-active-development/references/logical-refactoring.org)
+
+Fresh Session Protocols 0.12.1 workspaces designate one ordinary Main. If the legacy Active Development launcher attempts to bind its specialist as a second ordinary Thread, the owner returns `REUSE_MAIN` before task delivery. Preserve the existing Main. An upgraded receiver that retained the earlier ordinary binding policy can admit that legacy assignment. Protected Main/Sub execution uses its separately enrolled broker. [Main authority](wb-session-protocols/MAIN_AUTHORITY.org) · [Active Development](wb-active-development/README.org)
+
+### Decide what a successful check establishes
+
+A verifier comparing a regression run first names the claim, inputs, oracle, dependencies, environment and audience. With matched evidence the shadow comparator may return `reuse-candidate`. A changed dependency or expired validity can yield `rerun`. Run the applicable checks and obtain the receiving evidence required for the claim. Two observations of one operation can document different stages of the same effect. The optional local workflow reader keeps identities and missing information visible. It cannot infer a provider charge or scientific validity from an execution record. [Evidence contract](wb-test-protocols/references/evidence.org) · [Workflow monitoring](wb-session-protocols/accounting/WORKFLOW-MONITORING.org)
+
 ## wb-session-protocols
 
-**Source 0.6.1, Resume a workstream with its saved decisions**
+**Source 0.12.1, Resume a workstream with its saved decisions**
 
 Use Session Protocols when a project lasts across more than one chat. A **Session Profile** is a named set of work records for one workstream. The agent can recover its saved decisions, completed checks and next steps from the latest verified handoff. This is the workbench Profile, distinct from a chat or a sandbox connection.
 
@@ -32,9 +81,11 @@ Use Session Protocols when a project lasts across more than one chat. A **Sessio
 
 [Setup and package entry](wb-session-protocols/README.org), [Term definitions](wb-session-protocols/TERMINOLOGY.org)
 
+**Initialize a workspace.** Use the [Session setup](wb-session-protocols/INSTALLATION.org) to establish the management Profile and the [User Profile procedure](wb-user-profile/INSTALLATION.org) to record the first human Admin. Before selecting protected administration or managed Threads, verify the Admin signing identity, operating-system-isolated writer and native endpoint on that receiver.
+
 ## wb-agent-profiles
 
-**Source 0.3.0, Give a specialist a clear, resumable assignment**
+**Source 0.7.1, Give a specialist a clear, resumable assignment**
 
 Use an **Agent Profile** for a recurring specialty, such as checking model assumptions, reviewing documentation or assessing a test. A profile keeps the specialist’s method and limits. Each assignment takes a snapshot of that profile and has its own numbered record, so findings for different jobs remain attributable to the right work.
 
@@ -54,7 +105,7 @@ Use an **Agent Profile** for a recurring specialty, such as checking model assum
 
 ## wb-multiagent-system
 
-**Source 0.1.2, Hand off work through a shared Case**
+**Source 0.1.5, Hand off work through a shared Case**
 
 An independent reviewer can accept a defined assignment, return an artifact and record evidence for the receiver. Give the reviewer a fixed document edition and the acceptance check. Use the receiving runtime to launch the assignment. In the Case, verify who accepted and returned it, which bytes they checked, and the receiver's final disposition. Periodic Audit uses this Case helper for snapshot and progression checks.
 
@@ -110,19 +161,19 @@ Use Protocol to Plugin when a successful local practice is worth using across pr
 
 ## wb-periodic-audit
 
-**Source 0.1.2, Recover useful knowledge and verify that a new receiver can use it**
+**Source 0.1.4, Recover useful knowledge and verify that a new receiver can use it**
 
 **Start or resume an audit.** Use Phase I to establish the project scope, baseline and two maintained protocol layers. For a previously audited project, compare the current baseline with the last verified one and confirm the actual Monitor and Historian assignments. Each authorized cycle then proceeds through Phases II–VI in fifteen separate stages. Generate, reconcile and execute a prompt with verification in each phase.
 
 **Audit a calibration workflow.** Investigate a changed output unit, a superseded quickstart and an unchanged note that points to a prior validation gap. Record each of the three perspectives in Phase II. Later, ask an independent receiver to discover and run the consolidated method. Check the resulting evidence and recheck any corrected deficiency.
 
-**Check a detached copy.** The package tests exercise the stage guard with the wb Multiagent System 0.1.2 Case helper. Agent Profiles 0.3.0 supports revising an existing Monitor or Historian while preserving its identity. The receiving runtime activates the roles, and their distinct stage evidence establishes actual participation.
+**Check a detached copy.** The package tests exercise the stage guard with the wb Multiagent System 0.1.2 Case helper. Agent Profiles supports revising an existing Monitor or Historian while preserving its identity. The receiving runtime activates the roles, and their distinct stage evidence establishes actual participation.
 
 [Package entry](wb-periodic-audit/README.md), [Phase I foundation](wb-periodic-audit/references/phase-i.org), [Worked calibration example](wb-periodic-audit/examples/three-perspectives.org)
 
 ## wb-publication-support
 
-**Source 0.5.6, Give a reader a usable manual, summary or presentation**
+**Source 0.5.7, Give a reader a usable manual, summary or presentation**
 
 Use Publication Support to explain a project to readers who did not help build it. Start with what they need to do and the source that supports it. Deliver the chosen formats with clear provenance and checks appropriate to each one.
 
@@ -140,7 +191,7 @@ Use Publication Support to explain a project to readers who did not help build i
 
 ## wb-test-protocols
 
-**Source 0.1.0, Design a check that can catch the wrong behavior**
+**Source 0.1.5, Design a check that can catch the wrong behavior**
 
 Use Test Protocols when “the script ran” leaves your actual question unanswered. The package helps specify an observable result, explain what counts as evidence and retain exactly what was checked.
 
@@ -156,7 +207,7 @@ Use Test Protocols when “the script ran” leaves your actual question unanswe
 
 ## wb-project-knowledge
 
-**Source 0.1.0, Carry selected decisions to another workspace**
+**Source 0.1.2, Carry selected decisions to another workspace**
 
 Use Project Knowledge when a team or project needs a reusable handoff or an update to previously received material. It identifies what is transferred, which decisions the destination owns, and what remains unresolved.
 
@@ -197,7 +248,7 @@ and interpolation limits alongside the interface result.
 
 ## wb-research-audit
 
-**Source 0.1.2, Check both attribution and permission for a specific use**
+**Source 0.1.3, Check both attribution and permission for a specific use**
 
 Use Research Audit when you depend on a paper, dataset, library or figure and need to explain where it came from and what use the evidence supports.
 
@@ -229,7 +280,7 @@ Use FEM Model Extraction when a legacy model is spread across input files, expor
 
 ## wb-user-in-loop-review
 
-**Source 0.2.1, See how your requests and annotations were handled**
+**Source 0.2.3, See how your requests and annotations were handled**
 
 Use User-in-Loop Review when one task produces several comments, corrections or decisions. It preserves what you actually said and gives each request a visible status, result and evidence.
 
@@ -267,7 +318,7 @@ include a legend, and return the Python source for review.
 
 ## wb-active-development
 
-**Source 0.2.5, Follow a bounded development task from change to verification**
+**Source 0.2.10, Follow a bounded development task from change to verification**
 
 Use Active Development to coordinate a software task with a named Manager and separately attributable developer and QA work. You can see what was proposed, what changed, what was checked and what still needs a decision.
 
@@ -281,13 +332,31 @@ Use Active Development to coordinate a software task with a named Manager and se
 
 [Package entry](wb-active-development/README.org), [Development procedure](wb-active-development/references/protocol.org)
 
+## wb-user-profile
+
+**Source 0.1.0, Record the first human administrator**
+
+Choose a single consumer-owned record for the initial human Admin. The human confirms the stable User ID and assignments. Supply the decision and its digest to the bootstrap helper, then read the record back. On an existing workspace, the helper accepts an identical repeat and refuses a conflicting assignment. A protected deployment needs its own authenticated administrator and isolated writer.
+
+**Start a lab workspace.** Copy the inert example outside the package and fill in the lab director’s confirmed identity and decision. The helper creates the first Admin record. **Retry after an interruption.** Submit the same evidence and inspect the existing record before recording completion.
+
+[Initial Admin setup](wb-user-profile/INSTALLATION.org), [Identity and governance](wb-user-profile/references/protocol.org)
+
+## wb-docker-migration
+
+**Source 0.1.2, Compare two environments before accepting a migration**
+
+Select a fixed catalog of checks and retain the digest of the first report. Run those checks again on the proposed replacement. The comparison helper shows each result and flags changed procedures, missing evidence and regressions.
+
+**Replace a computation Sandbox.** Run the same synthetic calculation on each system. Inspect a numerical failure alongside the former pass. **Check a missing UI service.** Record the blocked probe in the new report so that the comparison leaves preservation unresolved until the operator can repeat it.
+
+[Package entry](wb-docker-migration/README.md), [Migration and comparison procedure](wb-docker-migration/references/protocol.org)
+
 ## Documentation provenance
 
 **Project Director:** Gunwoo Park
 
-Reader edition 5, 2026-11-30. The integrating agent held the Communication Agent
-role. The Periodic Audit, Case and Profile walkthroughs were compared with the maintained source editions.
-Examples are illustrative and were reviewed as documentation.
+Reader edition 6, 2026-12-03. The integrating agent held the Communication Agent role. Publication Support reviewed the selected source packages, reader routes and detached test results. The examples describe use on a configured receiver.
 See [collection provenance](DOCUMENTATION_PROVENANCE.json).
 
 The browser manual is rendered from this Markdown source. The Reveal.js and PDF overviews use the same [summary source](SUMMARY.qmd). Package versions in the guide describe the packaged source.

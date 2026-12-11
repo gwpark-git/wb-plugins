@@ -6,7 +6,7 @@
 * Select the receiver
 Choose the actual runtime, an authorized target scope and a reviewed package edition. Source reading only needs the package's relative references. A compatible native client discovers the skill through its supported plugin registration and installation flow. On Codex, use a reviewed marketplace containing the local source entry or the client's supported equivalent. Choose wb Security Intake and wb Plugin Installer or an equivalent review, installation and rollback procedure when installing. Preserve the edition, reviewed paths and renderer/runtime discovery receipts in the consumer.
 
-The stage gate requires Python 3.11+, local POSIX locking, =/dev/fd= support and the selected wb Multiagent System =coordinate.py= interface. The companion source edition is wb Multiagent System 0.1.2. The disposable
+The stage gate requires Python 3.11+, local POSIX locking, =/dev/fd= support and the selected wb Multiagent System =coordinate.py= interface. The companion source edition is wb Multiagent System 0.1.5. The disposable
 fixtures find the sibling =wb-multiagent-system/scripts/coordinate.py= by
 default. Set =WB_CASE_HELPER= to a reviewed compatible helper's absolute path
 to select another location for testing. For actual Case commands, give the
@@ -14,7 +14,7 @@ guard the exact helper and pinned consumer inputs described in the command
 reference. Review both executable sources and confirm the admitted roots and
 exclusions.
 
-Use wb Agent Profiles 0.3.0 for =revise= when an existing role's master
+Use wb Agent Profiles 0.7.1 for =revise= when an existing role's master
 needs an identity-preserving change, or use the consumer's equivalent
 lifecycle with verified identity, snapshots, invocation ownership and a
 native observer. See [[file:references/agent-profiles.org][profile continuity]] for case-specific choices.

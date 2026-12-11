@@ -7,6 +7,8 @@ using one agreed handoff and the existing Workbench authorities. A Manager
 can prepare a task for an independently operated environment even when it
 cannot invoke that environment.
 
+For a completed calibration review, inspect the Case task acceptance, the reviewer’s actual result and the source owner’s integration separately. A managed Sub return also needs its receiving Main’s acknowledgement. The [receiving procedure](references/protocol.org) describes the original-operation readback.
+
 Start with the [coordination protocol](references/protocol.org) and the
 [handoff worksheet](assets/handoff.org). For example, ask an independent
 reviewer to check a bounded document against an explicit acceptance test.

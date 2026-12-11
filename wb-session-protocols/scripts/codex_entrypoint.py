@@ -11,11 +11,14 @@ import shutil
 import sys
 import tempfile
 
+from managed_main_entry import checked_registration, ordinary_recovery, registration_fields, route_digest, selected_route
 from session_protocols import atomic, now, write_json
 
 
 RUNTIME_FILES = ("codex_entrypoint.py", "launch_codex.py", "render_startup_guide.py", "session_protocols.py",
-                 "profile_activity.py", "codex_loaded_threads.py")
+                 "profile_activity.py", "codex_loaded_threads.py", "managed_main_entry.py",
+                 "managed_sessions.py", "derived_profiles.py", "resume_display.py",
+                 "main_authority.py", "native_startup.py")
 SCHEMA = "agent-plugins.codex-entrypoint.v1"
 
 
@@ -68,7 +71,7 @@ def plan_integration(workspace, mode="auto", entry=None, storage=None, native=No
     before = (state or {}).get("workspaces", {}).get(str(workspace))
     updated = dict(state or {"schema": SCHEMA, "entrypoint": str(entry), "original_link_target": link,
                             "native_executable": native, "sandbox_name": os.environ.get("SANDBOX_NAME", ""), "workspaces": {}})
-    updated["workspaces"] = {**updated["workspaces"], str(workspace): {"runtime": str(runtime)}}
+    updated["workspaces"] = {**updated["workspaces"], str(workspace): {**(before or {}), "runtime": str(runtime)}}
     updated["dispatcher_sha256"] = sha(dispatcher.encode())
     return {"mode": "sandbox", "status": "PENDING_ACTIVATION", "entrypoint": str(entry),
             "entry_before_link": link, "storage": str(storage), "native_executable": native,
@@ -175,19 +178,75 @@ def restore(receipt_path):
 
 # Pass the recognized interactive workspace to the reviewed native launcher and preserve other command forms.
 def dispatch(state_path, arguments):
-    from launch_codex import interactive_target
+    from launch_codex import interactive_arguments, selects_main
     state = json.loads(Path(state_path).read_text())
     native = state["native_executable"]
-    target = interactive_target(arguments, Path.cwd())
+    parsed = interactive_arguments(arguments, Path.cwd())
+    target = parsed[0] if parsed else None
     candidates = []
     if target and os.environ.get("SANDBOX_NAME", "") == state["sandbox_name"]:
         candidates = [root for root in state["workspaces"] if target.is_relative_to(Path(root))]
     if candidates:
         workspace = max(candidates, key=len)
-        runtime = state["workspaces"][workspace]["runtime"]
+        row = state["workspaces"][workspace]
+        runtime = row["runtime"]
+        managed_args = []
+        if sys.stdin.isatty() and sys.stdout.isatty():
+            try:
+                kind, registration = selected_route(row)
+                if kind and selects_main(parsed, kind, registration):
+                    checked_registration(state_path, Path(workspace))
+                    managed_args = ["--selected-registration", str(state_path), "--expected-route", route_digest(row)]
+            except (OSError, TypeError, ValueError) as exc:
+                raise SystemExit(f"Codex startup refused: {exc}") from None
         os.execv(sys.executable, [sys.executable, str(Path(runtime) / "launch_codex.py"),
-                 "--workspace", workspace, "--native-codex", native, "--", *arguments])
+                 "--workspace", workspace, "--native-codex", native, *managed_args, "--", *arguments])
     os.execv(native, [native, *arguments])
+
+
+def update_selection(state_path, workspace, kind, selection, expected_thread=None, clear=False):
+    workspace = Path(workspace).resolve()
+    state_path = Path(state_path)
+    checked_registration(state_path, workspace)
+    if kind == "managed_main":
+        registration_fields(selection)
+    with (state_path.parent / ".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        state = json.loads(state_path.read_text(encoding="utf-8"))
+        if state.get("schema") != SCHEMA:
+            raise ValueError("Unexpected operator entrypoint registration schema")
+        row = state["workspaces"][str(workspace)]
+        if not (Path(row["runtime"]) / "managed_main_entry.py").is_file():
+            raise ValueError("Activate the selected-entry launcher for this workspace first")
+        old_kind, previous = selected_route(row)
+        previous_thread = previous.get("thread") if previous is not None else None
+        if clear:
+            if kind != "ordinary_main" or old_kind != kind or previous != selection:
+                raise ValueError("The current ordinary Main differs from the selection to clear")
+            del row[kind]
+        else:
+            if kind == "ordinary_main":
+                if old_kind == "managed_main":
+                    raise ValueError("A managed Main cannot be downgraded to ordinary entry")
+                ordinary_recovery(workspace, selection)
+            if old_kind == kind and all(previous.get(key) == value for key, value in selection.items()):
+                return previous
+            if expected_thread != previous_thread:
+                raise ValueError("The registered Main differs from --expected-thread")
+            if old_kind == "managed_main":
+                registration_fields(previous)
+                history = set(previous.get("previous_threads", [])) | {previous_thread}
+                history.discard(selection["thread"])
+                if history:
+                    selection["previous_threads"] = sorted(history)
+            if old_kind == "ordinary_main" and kind == "managed_main":
+                if previous_thread != selection["thread"] or previous["profile"] != selection["profile"]:
+                    raise ValueError("Promote only the exact selected ordinary Main Profile and Thread")
+                del row[old_kind]
+            row[kind] = selection
+        write_json(state_path, state)
+        state_path.chmod(0o644)
+        return {"state": "ORDINARY_SELECTION_CLEARED"} if clear else selection
 
 
 def main():
@@ -198,9 +257,32 @@ def main():
     part.add_argument("--approval", type=Path, required=True)
     part = sub.add_parser("restore")
     part.add_argument("--receipt", type=Path, required=True)
+    for action in ("select-main", "select-ordinary-main", "clear-ordinary-main"):
+        part = sub.add_parser(action)
+        part.add_argument("--state", type=Path, required=True)
+        part.add_argument("--workspace", type=Path, required=True)
+        part.add_argument("--profile", required=True)
+        part.add_argument("--thread", required=True)
+        if action == "select-main":
+            part.add_argument("--socket", required=True)
+            part.add_argument("--peer-uid", type=int, required=True)
+        else:
+            part.add_argument("--session", required=True)
+        if action != "clear-ordinary-main":
+            part.add_argument("--expected-thread", help="Previous selected UUID when updating a registration")
     args = parser.parse_args()
     try:
-        result = activate(args.plan, args.approval) if args.action == "apply" else restore(args.receipt)
+        if args.action == "select-main":
+            selection = {"profile": args.profile, "thread": args.thread, "socket": args.socket, "peer_uid": args.peer_uid}
+            result = update_selection(args.state, args.workspace, "managed_main", selection, args.expected_thread)
+        elif args.action in ("select-ordinary-main", "clear-ordinary-main"):
+            selection = {"profile": args.profile, "thread": args.thread, "session": args.session}
+            result = update_selection(args.state, args.workspace, "ordinary_main", selection,
+                                      getattr(args, "expected_thread", None), clear=args.action == "clear-ordinary-main")
+        elif args.action == "apply":
+            result = activate(args.plan, args.approval)
+        else:
+            result = restore(args.receipt)
         print(json.dumps(result, indent=2))
     except (OSError, ValueError, KeyError, TypeError) as exc:
         parser.exit(1, f"Entrypoint setup incomplete: {exc}\n")

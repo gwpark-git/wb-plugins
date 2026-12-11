@@ -137,6 +137,14 @@ outcome/evidence/same-language response and no remaining requested work reason.
 Blocked/deferred need their actual incomplete reason. Missing-source records
 cannot claim implemented/verified/completed through this helper.
 
+Use the existing =blocked= event for an external prerequisite and record the
+actual question, delivery locator and expected reply. Keep the request open.
+When the prerequisite is supplied, append =in_progress= on the same ID, perform
+the dependent work and check the user's completion condition. The agent owns
+the live question and continuation under the [[file:protocol.org::#interruption-and-resume][interruption procedure]].
+The helper validates recorded fields. Delivery of the question and verification
+of a real-world outcome require evidence from their respective channels.
+
 Queue order/dependencies describe the actual plan and can change with an explicit
 event. They do not imply strict serial execution or start a worker. Preserve
 independent/concurrent work truthfully; unknown/self/cyclic dependencies refuse.
@@ -163,3 +171,6 @@ continuous monitor, new database or universal installation guarantee. The caller
 must capture every live request and communicate its actual receipt/order/status.
 
 Project direction and MIT scope follow the package README and LICENSE.
+
+* Optional workflow-event correlation
+A consumer can select metadata on future live request admissions and disposition changes using =workflow-observation.json= in the ledger root with schema =wb.request-observation.v1= and boolean =enabled=true=. The existing event persists a bounded correlation entry under its original hash chain. It records the request identity and available native writer Thread/Turn. A status writer may supply an optional =correlation= object with operation, assignment_id, config_id, target_edition, oracle_edition, reason, level, category and writer turn when known. The original task Thread and the writer observing a later effect can differ. Verification requires its original outcome evidence independently of these labels. Older exact originals and history stay intact. The optional marker yields to a full evidence list. Use =observations --id REQUEST_ID= to export a verified metadata projection and pass it to =wb-usage snapshot --evidence FILE=. Unselected ledgers and historical captures keep their previous behavior.

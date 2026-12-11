@@ -1,6 +1,6 @@
 {
   "name": "wb-periodic-audit",
-  "version": "0.1.2",
+  "version": "0.1.4",
   "description": "Recover, integrate and independently verify project knowledge and capabilities through an authorized audit cycle.",
   "skills": "./skills/",
   "interface": {

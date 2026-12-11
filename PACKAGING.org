@@ -63,12 +63,14 @@ private Workbench operations or claiming official client affiliation.
 | wb-periodic-audit | periodic-audit |
 | wb-publication-support | publication-support; documentation-system |
 | wb-test-protocols | test-protocols |
+| wb-docker-migration | docker-migration |
 | wb-project-knowledge | project-migration; cross-project-update |
 | wb-scientific-modernization | scientific-modernization |
 | wb-research-audit | citation-audit; license-audit |
 | wb-fem-model-extraction | fem-model-extraction |
 | wb-agent-profiles | agent-profiles |
 | wb-multiagent-system | multiagent-system |
+| wb-user-profile | user-profile |
 | wb-user-in-loop-review | user-in-loop-review |
 | wb-scientific-plotting | scientific-plotting |
 | wb-active-development | active-development |
@@ -252,3 +254,32 @@ selected behavior, subject to installation and execution authority.
 The package's README and procedure own any package-specific metadata.
 Keep strict JSON keys accepted by each consumer and place explanations
 in this companion and the package guide.
+
+* Selected public package editions
+
+The public parent was =b10b1223ac9564fe7dfcaaee01c6b7dcc3405d1f=. The [[file:PUBLIC_MANIFEST.json][payload inventory]] names the 18 selected editions. Preserve the package’s hidden discovery files, license and relative directory structure. Pin the actual source and keep the original receipt and previous installation during an upgrade.
+
+| Package | Parent | This edition | Receiver task and owner |
+|---------+--------+--------------+-------------------------|
+| wb-session-protocols | 0.6.1 | 0.12.1 | Select, save and recover a Profile, or reconcile a separately enrolled Main by its original operation. [[file:wb-session-protocols/MAIN_AUTHORITY.org][Main writer and activation]] |
+| wb-agent-profiles | 0.3.0 | 0.7.1 | Allocate a caller-bound role or invite an authorized individual, then verify both recipients on return. [[file:wb-agent-profiles/references/visits.org][Host and source contract]] |
+| wb-multiagent-system | 0.1.2 | 0.1.5 | Distinguish a Case assignment, its execution and the source owner's integration. [[file:wb-multiagent-system/references/protocol.org][Coordination]] |
+| wb-active-development | 0.2.5 | 0.2.10 | Recover an interrupted Check Unit and review the first failed item. Read the receiver compatibility limits before launching a specialist. [[file:wb-active-development/README.org][Requirements and recovery]] |
+| wb-project-knowledge | 0.1.0 | 0.1.2 | Resolve independent Org passages under one pinned selection. [[file:wb-project-knowledge/references/local-files.org][Resolver and migration contracts]] |
+| wb-test-protocols | 0.1.0 | 0.1.5 | Inspect a frozen claim, current dependencies and expiry in shadow. [[file:wb-test-protocols/references/evidence.org][Evidence contract]] |
+| wb-periodic-audit | 0.1.2 | 0.1.4 | Review the calibration example and optional architecture questions under an authorized audit. [[file:wb-periodic-audit/README.md][Stage gates and worked review]] |
+| wb-user-in-loop-review | 0.2.1 | 0.2.3 | Preserve original requests, their separately authored responses and optional owner events. [[file:wb-user-in-loop-review/references/request-records.org][Ledger and observed event]] |
+| wb-publication-support | 0.5.6 | 0.5.7 | Verify a claim in a local candidate, trace its guide to the underlying source, and keep later release verification under the publisher. [[file:wb-publication-support/references/protocol.org][Review and publication]] |
+| wb-user-profile | new | 0.1.0 | Bootstrap and verify the explicitly confirmed human Admin with the inert example. [[file:wb-user-profile/INSTALLATION.org][Identity setup]] |
+| wb-docker-migration | new | 0.1.2 | Compare candidate and retained host reports and locate a regression. The destination operator verifies actual capabilities. [[file:wb-docker-migration/README.md][Report comparison]] |
+| wb-research-audit | 0.1.2 | 0.1.3 | Read the corrected synthetic inventory and verify its bundled evidence. The report now prints this edition. [[file:wb-research-audit/README.md][Worked check]] |
+| wb-security-intake | 0.2.2 | 0.2.2 | Review an instruction change and confirm the receiving boundaries after integration. [[file:wb-security-intake/README.org][Intake]] |
+| wb-plugin-installer | 0.2.3 | 0.2.3 | Stage reviewed packages, check native selection and exercise the installed entries. [[file:wb-plugin-installer/INSTALLATION.org][Install and remove]] |
+| wb-protocol-to-plugin | 0.2.2 | 0.2.2 | Inspect a generated scaffold before native registration. [[file:wb-protocol-to-plugin/README.org][Extraction and intake]] |
+| wb-scientific-modernization | 0.2.0 | 0.2.0 | Compare a documented changed operation with the corresponding reference inputs. See the companion wb-templates pressure-inlet check and level-specific BD–MC examples. [[file:wb-scientific-modernization/references/code-modernization.org][Verification levels]] |
+| wb-scientific-plotting | 0.2.0 | 0.2.0 | Use =wb-plot-styles= 0.2.0 and =wb-scientific-io= 0.1.1 from wb-templates. Request code or a rendered figure from selected columns. [[file:wb-scientific-plotting/INSTALLATION.org][Python and font dependencies]] |
+| wb-fem-model-extraction | 0.1.0 | 0.1.0 | Inspect an opaque model file, identify the available labels, and keep any unresolved solver claim explicit. [[file:wb-fem-model-extraction/README.md][Inspection and synthetic checks]] |
+
+The optional =wb-session-accounting= 1.2.0 Python distribution is built separately from =wb-session-protocols/accounting=. Native plugin activation does not provision its Python environment. [[file:wb-session-protocols/accounting/WORKFLOW-MONITORING.org][Install, run and recover a scoped map]]
+
+Ordinary Profile recovery uses Session Protocols alone. Managed assignment and host visits also need a compatible installed wb-python SDK, individually authorized principals and a commissioned receiver. For this collection's tested pair use wb-python 0.9.0 from wb-templates with Session Protocols 0.12.1 and Agent Profiles 0.7.1. The receiver owns its OS boundaries, store, native access and accepted audience. [[file:USAGE_GUIDE.md][Task guide]]

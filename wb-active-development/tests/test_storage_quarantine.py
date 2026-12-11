@@ -1,5 +1,5 @@
 """Known-byte lifecycle tests; retained tiny fixtures, no real historical data."""
-import copy,hashlib,json,os,sys,time,unittest
+import base64,copy,hashlib,json,os,sys,time,unittest
 from pathlib import Path
 from unittest.mock import patch
 import storage_quarantine as q
@@ -101,6 +101,65 @@ class Quarantine(unittest.TestCase):
         with self.assertRaises(Refusal):q.planned(self.m)
     def plain(self,p):
         with q.file_fd(p) as (fd,info,_):return os.read(fd,info['size']+1)
+    def test_opt_in_xattr_roundtrip_and_collision(self):
+        source=self.w/'old'/'a.sqlite3'
+        attrs={'user.wb-provenance':b'\x00\xfforiginal','user.wb-empty':b''}
+        for name,value in attrs.items():os.setxattr(source,name,value)
+        original_attrs={name:os.getxattr(source,name) for name in os.listxattr(source)}
+        before=q.raw_hash(source,capture_supplementary=True)
+        self.m['supplementary_metadata']=q.SUPPLEMENTARY_METADATA
+        self.save()
+
+        self.packed()
+        self.assertEqual(self.transition('isolate')['state'],'ISOLATED')
+        self.assertFalse(source.exists())
+        lookup=self.reference(item=before['sha256'])
+        recorded=lookup['mapping']['matches'][0]['metadata']
+        expected={name:base64.b64encode(value).decode('ascii') for name,value in original_attrs.items()}
+        self.assertEqual({name:original_attrs[name] for name in attrs},attrs)
+        self.assertEqual(recorded['xattrs'],expected)
+        self.assertEqual(q.metadata(before['metadata']),recorded)
+
+        source.write_bytes(b'new current file')
+        os.setxattr(source,'user.wb-provenance',b'new current value')
+        with self.assertRaises(Refusal):self.transition('rollback',item_ids=['a'])
+        self.assertEqual(source.read_bytes(),b'new current file')
+        self.assertEqual(os.getxattr(source,'user.wb-provenance'),b'new current value')
+        source.rename(self.w/'current-newly-written')
+
+        self.assertEqual(self.transition('rollback')['state'],'RESTORED')
+        self.assertEqual(source.read_bytes(),self.a)
+        self.assertEqual(q.metadata(q.raw_hash(source,capture_supplementary=True)['metadata']),recorded)
+        self.assertEqual({name:os.getxattr(source,name) for name in os.listxattr(source)},original_attrs)
+
+    def test_opt_in_rejects_changed_or_unsupported_xattrs(self):
+        source=self.w/'old'/'a.sqlite3'
+        self.m['supplementary_metadata']=q.SUPPLEMENTARY_METADATA
+        self.save()
+        with patch.object(q.os,'listxattr',return_value=['security.capability']):
+            with self.assertRaisesRegex(Refusal,'Unsupported extended attribute'):q.planned(self.m)
+        self.assertFalse(self.batch.exists())
+
+        os.setxattr(source,'user.wb-provenance',b'original')
+        self.packed()
+        os.setxattr(source,'user.wb-provenance',b'changed after verification')
+        with self.assertRaises(Refusal):self.transition('isolate')
+        self.assertEqual(source.read_bytes(),self.a)
+        self.assertEqual(os.getxattr(source,'user.wb-provenance'),b'changed after verification')
+        self.assertTrue((self.batch/'archives'/'a.tar.xz').is_file())
+
+    def test_contained_control_must_be_explicitly_protected(self):
+        self.m['control_root']='old/private-control'
+        (self.w/self.m['control_root']).mkdir(mode=0o700)
+        with self.assertRaisesRegex(Refusal,'contained control'):q.normalize(self.m)
+        self.m['protected_paths'].append(self.m['control_root'])
+        with patch.object(q,'resource_gate',side_effect=self.gate):
+            core,_,_=q.planned(self.m)
+        self.assertEqual(set(core['source_metadata']),{'a','b'})
+        forbidden=self.m['control_root']+'/private-file'
+        self.m['entries'][0].update(source=forbidden,member=forbidden)
+        with self.assertRaisesRegex(Refusal,'Protected source'):q.normalize(self.m)
+
     def test_full_archive_and_plain_roundtrip_metadata(self):
         original={e['id']:q.raw_hash(self.w/e['source']) for e in self.m['entries']}
         self.packed();v=q.read_json(self.batch/'verification.json')

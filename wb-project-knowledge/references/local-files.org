@@ -91,3 +91,27 @@ Export HEAD to the source only after byte checks and review, with any unresolved
 semantic decisions explicitly recorded. Keep all real receipts consumer-local.
 
 MIT LICENSE applies to project-owned material.
+
+* Local source retrieval
+:PROPERTIES:
+:CUSTOM_ID: local-retrieval
+:END:
+Use =python3 scripts/resolve_knowledge.py --root DIR --selection POLICY --source ID --mode section --query TITLE_OR_ID=. The local operator selects the root and a current owner-issued policy for the reader. A caller-supplied policy has no authority in a remote service. This CLI assumes trusted local owner directories. It opens only selected nonsymlink Org files, checks the pinned byte edition and rechecks the selection before output. It does not execute blocks or follow document links. Direct source access and existing migration operations remain independent.
+
+Policy shape: ={"schema":"wb.knowledge-selection.v1","sources":[{"id":"guide","owner":"docs","path":"guide.org","sha256":"<64 lowercase hex>","related":[]}]}=. Keep this policy within the same audience. Remove an entry to revoke it. Give a re-edited source a new authorized digest after review. Update a relocated source path only after owner reconciliation. Unselected peers never appear in related results. An unknown ID and a withdrawn ID both refuse. Query modes are metadata, related, outline, section, search (first 100 literal matching line numbers) and original. A subtree includes nested definitions and source blocks. Missing or ambiguous headings refuse. Current scope is direct selected files, with no background index.
+
+* Discover and compose selected reads
+:PROPERTIES:
+:CUSTOM_ID: grouped-retrieval
+:END:
+From the package root, use =python3 scripts/resolve_knowledge.py --root DIR --selection POLICY --discover OWNER_OR_ID= for exact, case-sensitive matches. The owner name refers to the source selection. Returned rows carry file identity and a verified digest. A missing, changed, unreadable or withdrawn source produces no discovery entry. Installation and active runtime status require their separate owner receipts.
+
+For known independent queries run the same command with =--batch= and send a UTF-8 JSON array on standard input. Example input for the generated Studio workspace:
+
+#+begin_example
+[{"source":"welcome","mode":"section","query":"synthetic-purpose"},{"source":"welcome","mode":"section","query":"Review a passage"}]
+#+end_example
+
+Results correspond to input order. Each successful item contains the ordinary single-source result. Unavailable sources share one opaque disposition. Missing or ambiguous sections, invalid source text and oversized individual replies are unresolved items. A mixed or wholly unsuccessful packet exits 3 with status partial. Invalid requests, an oversized total response or a changed selection exit 2 with no items. Complete success exits 0. Supply at most 16 queries and 16 KiB of input. The JSON result body is limited to 256 KiB. Choose a smaller structural unit or split the request after a size refusal. A source must fit 2 MiB. Discovery may verify up to the selection limit of 128 matching rows.
+
+Only one invocation shares verified source bytes and parsed headings. At delivery the helper rechecks the owner selection. Use the existing trusted local/quiescent-input contract. A remote client cannot choose the selection or root. A dependent question discovered in the first result belongs to a later call. Resolve a moved source by updating its owner selection and verifying its edition. Default single-source output and v1 selections remain compatible.

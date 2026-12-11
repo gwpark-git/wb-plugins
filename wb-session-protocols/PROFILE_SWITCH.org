@@ -77,9 +77,10 @@ actually done, not an automatic authorization or proof of semantic completeness.
   claimed Thread changes. Historical read validation never grants write authority.
   Owner documents may gain normal links without rewriting old receipt bytes.
 
-The ordinary close renderer additionally requires the current Profile. It does
-not rerender an old source closing notice after a switch. Transition Parking
-uses the distinct continuing-Conversation explanation above.
+The ordinary close renderer requires the current Profile and
+=ui_closure.requested=true= in the verified receipt. Transition Parking retains
+its ordinary recovery and uses the continuing-Conversation explanation above.
+Keep the consumer's explicit receipt check when using an older renderer.
 
 * Limits, effects and upgrades
 Switching adds local intent/record/binding/history writes, not network calls,
@@ -103,3 +104,12 @@ effects require their own checks in the consumer.
 License and copyright notice: [[file:LICENSE][MIT LICENSE]]; provided AS IS.
 
 Project direction and license are stated centrally in the collection.
+
+* Entering a Profile with a designated Main
+
+When single-Main authority is enabled, an occupied target returns =REUSE_MAIN=
+from preparation with the current Thread and Session. Continue in that
+Conversation using the approved native route. Source Parking and same-Thread
+switching are available for an unoccupied target; the binding change, release
+of the source slot and assignment of the new activation publish together.
+[[file:MAIN_AUTHORITY.org][Main authority procedure]]

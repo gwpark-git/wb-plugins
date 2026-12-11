@@ -3,7 +3,7 @@
 #+language: en
 
 * Package and dependencies
-=wb-project-knowledge= 0.1.0 owns two skills, shared Org contracts, a context
+=wb-project-knowledge= 0.1.2 owns two skills, shared Org contracts, a context
 template, synthetic selection and optional standard-library Python 3.11+/POSIX
 adapter. No mandatory companion-plugin runtime dependency. No hooks, native
 entrypoint changes, external services, background execution or installation

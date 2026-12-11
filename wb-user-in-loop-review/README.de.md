@@ -3,12 +3,14 @@
 [English](README.md), [Deutsch](README.de.md), [한국어](README.ko.md)
 
 Teil von Workbench (`wb`), einem Projekt von Gunwoo Park. Paketkennung:
-`wb-user-in-loop-review`; Quellversion **0.2.1**. Diese Ausgabe erweitert das
+`wb-user-in-loop-review`; Quellversion **0.2.3**. Diese Ausgabe erweitert das
 bestehende Verfahren zur Prüfung von Anmerkungen auf jede aktuelle
 Benutzeranfrage in den ausgewählten Projekten. Sie bewahrt das tatsächliche
 Original und erfasst Eingang, Bearbeitungsreihenfolge/Abhängigkeiten, Status,
 Behandlung, Ergebnis, Belege, offene Gründe und eine getrennte Antwort in der
 Originalsprache.
+
+Wenn der Eigentümer Beobachtungen aktiviert, lassen sich ein fiktiver Auftrag und seine spätere Prüfung anhand der ursprünglichen Ereigniskennungen zuordnen. Das Ergebnis des ursprünglichen Vorgangs belegt den Ausgang. [Ereigniszuordnung, Englisch](references/request-records.org)
 
 ## Verwendung und Quellenverantwortung
 

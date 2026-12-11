@@ -38,3 +38,5 @@ Its `CONSISTENT` result does not establish semantic correctness, factual truth o
 attestations, actual execution, release readiness or permission to publish.
 Report checked behaviors, evidence paths, a brief summary and material gaps.
 Test totals may be an inventory; they are never the completion argument.
+
+For a logical refactoring case comparing a prior claim with current pins, use the optional shadow validity comparison in [the evidence contract](../../references/evidence.org). A reuse candidate leaves the existing required tests and independent acceptance in force.

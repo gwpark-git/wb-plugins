@@ -8,6 +8,21 @@ Non-English instructions retain English labels; see [[file:TERMINOLOGY.org][cano
 the recorded communication correction]]. Do not use "session start" without
 identifying which startup and display result is meant.
 
+Source 0.7.1 introduced the independent task recovery route in the
+[[file:README.org::#independent-task-and-campaign-continuity][Session continuity procedure]].
+Source 0.7.2 requires recorded closing intent in the notice renderer. These
+editions retain the existing helper and hook contracts. Review the
+actual receiving edition and runtime separately when activating an update.
+
+* Optional derived Profile policy in 0.8.0
+
+Add =--enable-derived-profiles= to the selected plan to initialize an empty
+workspace policy. Keep the workspace ID and enroll only the actual destination,
+principal, Thread and permitted scientific sources. The [[file:DERIVED_PROFILES.org][operator guide]] covers
+the policy fields, independent Duplicate workflow, Mode A Branch admission and
+recovery. Operators verify the installed helper edition and qualify the actual
+writer processes before enabling Branch research.
+
 * Execution environment and pre-input guide
 This project runs *Codex CLI inside a Docker sandbox (Linux/POSIX)*. Different
 environments can require different launch commands, binary paths, terminal
@@ -50,13 +65,13 @@ other task guidance. This does not reorder native client banners or turn hook
 context into a rendered assistant message. See [[file:STARTUP_FIX.org][repair and end-to-end acceptance]].
 
 * Review and ask before changing the environment
-Source 0.4.3 initializes =wb_plugins_management= on a first installation when
-the configured registry has no profiles. Its registry entry and minimal owner
-guide are included in the reviewed plan and created only on apply. The user
-does not need to supply a first profile name. Existing profiles and thread
-bindings are preserved; upgrades do not seed a profile. Initialization does not
-bind the installation conversation, fabricate a handoff or grant hook trust.
-Unbound conversations still select a profile before work.
+Setup registers session_management as the default management Profile. If the
+configured registry already contains that name, setup verifies and preserves
+its owner. A reviewed upgrade can add the missing owner while keeping ordinary
+Profiles, the older wb_plugins_management identity, bindings and saved history.
+An unregistered directory or conflicting management owner requires reconciliation.
+The new record starts unbound. The researcher selects a Profile before work.
+Protected administration uses the deployment's authenticated operator entry.
 
 Inspect the package, manifests, selected hooks and the user's existing records.
 Explain workspace scope: the policy applies to chats under the configured
@@ -94,7 +109,9 @@ reviews/trusts each selected hook using the supported individual-item UI and
 records the fresh runtime result.
 
 * Prepare a concrete plan
-Resource accounting and periodic semantic checkpoints are currently a
+For retrospective reports and frozen maps install the separate [[file:accounting/WORKFLOW-MONITORING.org][accounting 1.2.0 CLI]]. Enrollment and active collection require their own owner configuration.
+
+Automatic resource-event collection and periodic semantic checkpoints are described in a
 [[file:RESOURCE_RECORDING.org][proposed opt-in extension]], with a concrete Off / metrics-only /
 metrics-plus-checkpoints installation question. They are not implemented 0.4.x
 feature flags. A later implementation must obtain that separate explicit choice
@@ -113,6 +130,11 @@ Existing installations can instead pass =--registry=, =--registry-format org=,
 =--bindings=, =--profiles-root= and repeated =--exclude= paths. Org registry
 support preserves an existing named-profile table and explicit bindings;
 it does not crawl researcher trees.
+For independent Sessions, optionally pass =--runtime-work-root RELATIVE_DIR=.
+The directory must already exist and be separately owned for this purpose.
+The plan records it in workspace settings after checking its path and overlap
+with managed records. Applying a plan rechecks the directory. A known root
+continues on upgrades and moving it requires reconciling existing ownership.
 Use =--startup-guide RELATIVE_JSON= for a custom curated overview and optionally
 =--native-codex /actual/native/codex= for its launch target. The guide is seeded
 only when absent and retained on upgrade/restore. Edited project launchers are
@@ -123,6 +145,14 @@ returned after staging as =next_entrypoint_commands=; run it as part of setup.
 command. Explain its different startup route before selection. Use
 =--codex-entrypoint= and =--entrypoint-root= only for inspected, reviewed custom
 paths; regular executables and unowned launchers need explicit integration.
+To reopen a known ordinary Conversation by default, register its existing
+confirmed Profile, Thread and native Session with the operator's
+=select-ordinary-main= command. See the [[file:MANAGED_THREADS.org::#ordinary-main-entry][ordinary sbx entry and restoration procedure]].
+For an explicitly selected managed Main on the normal sbx route, an operator
+installs this launcher and then registers the chosen Linux Unix gateway and
+Thread under the private dispatcher administration path. See the [[file:MANAGED_THREADS.org::#native-main-entry][operator command,
+researcher commands, rotation and PTY check]]. The workspace package and guide
+can be staged before making that selection.
 With no profiles, the default is stored under the configured =--profiles-root=
 and registered in the selected JSON or Org registry. Empty JSON registry metadata
 and existing Org text are preserved. An existing unregistered default-profile
@@ -330,3 +360,20 @@ closing notice. Preserve historical transition compatibility during any rollback
 - [[https://developers.openai.com/codex/hooks][Hook events, trust and output semantics]].
 - Installed =codex plugin add --help= establishes native command availability;
   runtime version and observed support must accompany actual installation claims.
+
+* Commission the management entry
+See [[file:ADMINISTRATION.org][human Admin bootstrap, signed changes and readback]]
+for protected installations, including a workspace with zero managed research Profiles.
+
+* Single Main and native startup qualification
+
+Fresh workspace setup records =single_main=true=. Existing setup preserves the
+current policy. Plan an explicit =--enable-single-main= upgrade for an older
+workspace, verify the existing bindings, and designate its selected Native
+Thread before treating it as a writer. Plan =--qualify-native-startup= with
+=startup_summary= and a direct, operator-selected =--native-codex= executable
+to qualify inline display in an isolated PTY when its identity changes.
+Verify the actual Connection session path after changing sbx or the Codex
+installation. If a package manager inserts a new binary earlier on PATH,
+reconcile the ordinary entrypoint with the registered dispatcher and test
+the invocation used by the receiver. [[file:MAIN_AUTHORITY.org][Main authority and recovery]]

@@ -1,0 +1,26 @@
+{
+  "schema": "wb.user-profile.v1",
+  "account": {
+    "user_id": "user-EXAMPLE",
+    "participant_type": "human",
+    "status": "enabled",
+    "administrative_authority": "highest"
+  },
+  "profile": {
+    "personal_identifier": "EXAMPLE",
+    "annotation_prefix": "#EXAMPLE:"
+  },
+  "project_roles": [
+    {
+      "project_id": "example-project",
+      "role": "project-director"
+    }
+  ],
+  "bootstrap": {
+    "confirmed": false,
+    "confirmed_by": "user-EXAMPLE",
+    "actor_type": "human",
+    "source_ref": "REPLACE_WITH_ACTUAL_HUMAN_CONFIRMATION_LOCATOR",
+    "source_sha256": "REPLACE_WITH_ACTUAL_SHA256"
+  }
+}

@@ -1,6 +1,9 @@
 #+title: wb Active Development
 #+language: en
-#+version: 0.2.5
+#+version: 0.2.10
+
+* Logical refactoring
+Read the [[file:references/logical-refactoring.org][optional case method]] to investigate an existing capability. Its operating section describes fixed check units and receipt recovery in an authorized specialist step. Design review can use the method directly.
 
 * Purpose
 An active native Manager inspects an explicitly authorized software project,
@@ -26,6 +29,12 @@ different package. An upgrade reviews the whole selected source delta, not merel
 this paragraph. Existing consumer masters/snapshots are not overwritten by a
 source-template edit. Source preparation is not native installation or observed
 workflow enforcement.
+
+* Development evidence (0.2.6 source)
+The [[file:references/protocol.org::*Active cycle][active cycle]] clarifies the observable stages from finding to integrated
+behavior and keeps progress reporting separate from execution control.
+Use deterministic processing for inventory, hashes and receipts. The native
+controller, task record formats and prerequisites retain their current contracts.
 
 * Excluded-reference path guards (0.2.4–0.2.5 source corrections)
 The local =ad_common.checked= helper now rejects an =external_references= path
@@ -54,6 +63,12 @@ consumer master/snapshot or prove universal OS access enforcement. Preserve the
 reviewed full source delta and its actual refusal/regression evidence on upgrade.
 
 * Requirements and supported environment
+
+When testing native caches installed in versioned directories, set =WB_AGENT_PROFILES_HELPER= to the installed companion’s =scripts/agent_profiles.py=. The source checkout uses its sibling package. Frozen reader tests accept =WB_LEGACY_READER_DIR= for the original reader bundle and =WB_LEGACY_ADMISSION_HELPER= for the historical 0.1.2 admission script. An absent historical input is recorded as a skip.
+
+Adapt =policy_paths= in the example configurations to every applicable instruction source in the receiving workspace. The sample names =AGENTS.md= and =operator/study-policy.org=. An absent file refuses bootstrap. An omitted =policy_paths= in an old configuration retains the earlier two-path convention. The operator owns the sources, the inclusion decision and the allowed audience. Supply only the designated rules and confirm the worker received them.
+
+The 0.2.10 legacy specialist launcher binds a new worker Thread to the parent’s ordinary Session Profile. A receiver upgraded from an ordinary 0.9.9 configuration to 0.12.1 without opting into single Main delivered the specialist instructions in a new native Thread. Use the legacy launcher only on a compatible receiver that admits this binding. With Session Protocols 0.12.1 and the default single-Main policy the owner returns =REUSE_MAIN= before specialist task delivery. Preserve the existing Main and recover by its reported identity. For isolated Main/Sub assignments use a separately commissioned managed SDK/broker receiver and its admission and return procedure. An installed plugin or a passing step-local Check Unit does not qualify the legacy launcher on a single-Main Profile.
 - Linux/POSIX with Python3.11+, SQLite, /proc and process-group signalling.
 - Existing native Codex CLI with exec/resume, --no-daemon, JSON lifecycle events
   and --output-schema. Tested CLI editions belong in consumer execution evidence.
@@ -134,6 +149,8 @@ back into portable templates. Profile definitions, invocation IDs, native Thread
 task IDs and actual process lifetimes remain separate.
 
 * State, evidence and recovery
+
+For a specialist on its active step, group independent predefined commands under one stable operation. If a settings check fails, its dependent item is skipped while another independent item can still pass. Inspect the first error and its stderr receipt, then use =unit-result= with the same run, step, caller and operation after an interrupted response. Reading the result starts zero new checks. A question chosen after interpreting these results belongs to a later action. The existing per-item deadline, cancellation and evidence rules still apply. [[file:references/logical-refactoring.org][Plan format, worked commands and limits]]
 Run/task/step/check artifacts live under the allocated Manager invocation's
 active-development directory. run.json is its atomic current coordination record;
 tasks have stable local IDs. Native and check receipts, outcome files and source
@@ -338,20 +355,26 @@ physical/reclaimable quantities remain unknown. Cumulative counters and availabl
 capacity cannot claim resource wins. Fresh authorized progress start creates its
 own exact run/config/source/current-authority receipt before launch. Source-only; installation and real native workflow acceptance remain separate.
 
-** First-stage and second-stage quarantine (0.2.2 source/protocol)
+** First-stage and second-stage quarantine
+Source 0.2.7 adds the local grouped Stage 2 transition and the delegated Stage 1
+internal member restore. Source 0.2.8 extends Stage 2 compatibility to the
+single-file v1 layout, with mixed-lifecycle lookup, selected integrity
+maintenance, and separate exact recovery. It also adds opt-in support for
+capturing and restoring supported visible xattrs in new single-file archives.
+The older storage editions remain useful for the groups and batches that pin them.
 Read [[file:RESOURCE_CONTRACT.org::*Reversible quarantine and disposal evaluation][the quarantine lifecycle contract]] before selecting or using historical material.
 FIRST-STAGE QUARANTINE (1차격리) retains verified compressed information and one
 shared hot hash/member/archive/state/relationship catalogue, connected to ACTIVE
-alternatives. Default lookup is metadata-only. Archival/raw-retirement consent does
-not permit operational payload read/decode/restore/use; obtain distinct actual
-item/use-scoped authority. Internal integrity QA is separately scoped and logged.
-State/relationship discovery needs no release grant; an active alternative may be
-related-only or of unknown equivalence, not a proven historical/scientific substitute.
+alternatives. Default lookup is metadata-only. Necessary first-stage internal use
+can proceed through the verified permission route under a current delegation
+and the agent's recorded exact item, need and destination. Archive-only consent
+supplies no operational use grant. Internal integrity QA has its own scope and
+record. Preserve the actual equivalence status of any active alternative.
 
 Group related small files into useful independent units rather than one archive
 and document per file.20–100 units (or100–1000 sufficiently large units) are guidance,
-not quotas. Current targeted helper work supports coherent historical regular DB
-captures with one entry per archive in the unchanged v1 reader. The versioned
+not quotas. The single-file layout supports coherent historical regular DB
+captures with one entry per archive and separate batch controls. The versioned
 =storage_grouped.py= companion now supports explicitly complete historical-fixture
 trees as grouped units (at most two roots/unit, four units/live group), with a
 sequential codec and shared member chunks/hash-location metadata plus unit/root
@@ -360,13 +383,14 @@ a universal arbitrary-directory cleanup adapter.
 Co-packaging does not grant access to other members. Manager/QA/Development/CI/SAMEQA
 retain the contract's scope, source and verification responsibilities.
 
-SECOND-STAGE QUARANTINE (2차격리) records removal from the current working environment
-with retained locator/provenance, normally preserving an external archive. It is
-protocol-only here. Later permanent removal needs verified original-containing
-historical coverage and recovery, including intervening versions; a hash cannot
-recover lost data. No stage2 relocation, snapshot creation, deletion or backup change
-follows from this source update. Source0.2.2 does not upgrade native
-installed0.1.5 or establish helper implementation/CI/SAMEQA/real-data acceptance.
+SECOND-STAGE QUARANTINE (2차격리) removes ordinary working access and maintains
+location and provenance. A grouped v2 or single-file v1 archive may move to a
+designated internal preservation root on the same filesystem. The original catalogue and
+receipts provide metadata-only lookup. Recovery from a local second-stage
+archive needs its own member/use grant. Record external custody separately
+when the administrator verifies a handoff. Use the original control path and
+the current transition-aware helper to discover the actual archive locator.
+[[file:RESOURCE_CONTRACT.org::#storage-quarantine-cli][Current quarantine commands and limits]]
 
 Grouped CLI: =python3 scripts/storage_grouped.py COMMAND --request FILE=, default
 =plan=. =pack=, =isolate= and =restore= require =--execute=. Requests use
@@ -374,15 +398,23 @@ Grouped CLI: =python3 scripts/storage_grouped.py COMMAND --request FILE=, defaul
 =group=. Pack also pins =expected_input_sha256=. Manifests explicitly declare units,
 roots/owner/provenance/consumer assessment, protected/excluded paths, source/config,
 archival authority, capacity/RAM/metadata/member/depth bounds and reserve. Lookup
-uses =original_sha256= or exact =source= and stays metadata-only. Restore requires
+uses =original_sha256= or exact =source= and stays metadata-only. The frozen restore route requires
 =destinations={member_id: workspace-relative-new-path}= and separate
 =access_authority={path,sha256}=; its =wb.storage-grouped.access-authority.v2=
 record binds group/manifest/input, operations=[restore], exact destinations,
 archive_sha256_by_unit and actual approval_source. Only approved regular files
 are published into existing owned parents; no co-member/directory release follows.
 See the maintained contract for preservation, partial-root recovery and unsupported
-metadata behavior. No real-data authority follows from a source example.
+metadata behavior. Use the current delegated access interface when a Manager
+has verified an applicable first-stage delegation and scoped internal decision.
 
+*** First-stage and second-stage quarantine (0.2.2 source/protocol)
+The 0.2.2 edition added the grouped first-stage reader. Stage 2 was a protocol
+definition in that edition. Use the [[file:RESOURCE_CONTRACT.org::*Existing roles and support boundary][historical reader contract]]
+to interpret its controls and the [[file:RESOURCE_CONTRACT.org::#storage-quarantine-cli][current interface]]
+for groups with a later transition receipt.
+
+** Storage continuation and proportionate scope
 One cohort's success does not complete a project-wide storage task. Reassess the
 largest credible remaining families and explicit HOLDs; stop when marginal safe
 benefit is disproportionate to implementation/QA/restore/performance cost. Reuse
@@ -394,3 +426,9 @@ payload verification and endless small-item cleanup.
 Select the authorized workspace, source baseline, outcome and actual Manager/QA roles. Check the existing prerequisites before scheduling.
 Record source changes, local tests, independent verification and researcher acceptance separately.
 [[file:references/protocol.org][Maintained protocol]]
+
+* Documentation credit
+:PROPERTIES:
+:CUSTOM_ID: documentation-credit
+:END:
+Gunwoo Park directed the work. AI assisted in drafting and editing the optional logical refactoring reference.

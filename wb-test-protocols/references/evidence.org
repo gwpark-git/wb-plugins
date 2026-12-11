@@ -78,3 +78,23 @@ unique-file reads to 32 MiB; record lists are bounded. It has no hidden
 model/service dependency.
 For exact accepted fields and limits, consult the reviewed checker of the named
 package edition; changing executable validation requires affected unit tests.
+
+* Recognized operation and effect
+
+For every operation the tested entry point recognizes, exercise its normal
+authorized effect or its specified refusal and verify the resulting state.
+For example, compare the authoritative binding and native Thread IDs before
+and after concurrent Profile entry. On a stale assignment, confirm both the
+refusal and absence of an extra Thread, Turn or catalogue mutation. When a
+prerequisite is unavailable, name the exact entry point and missing dependency
+with the source edition. An advertised capability or mode label does not
+establish an effect. Keep the original operation identity across retries.
+
+* Notebook rule delivery
+
+Compare the saved ordered rule revision with each actual worker input. For eager delivery record the supplied bytes and document edition. For a tool read record the individual, operation, authorized resource, edition and returned span. Vary an interior scientific premise so that a correct result changes (for example reversing a paired difference). Repeat after editing or deactivating a rule, changing a document, changing recipients and resuming a worker. Check a denied recipient, a different notebook and a duplicate operation independently. A cell marker or a listed tool supplies storage or discovery evidence only.
+
+* Compare validity in shadow
+Use =python3 scripts/check_evidence.py --root DIR --manifest EVIDENCE --prior-validity PRIOR --current-validity CURRENT=. All three selected paths are relative to DIR. The original consistency checks cover the pinned manifest, source snapshots, logs, requirement links and PASS support. The additional output =validity.disposition= is =reuse-candidate= or =rerun=, with field-level reasons. Invalid evidence refuses; a candidate leaves acceptance and test selection with the actual verifier. Keep running the complete applicable suite during shadow evaluation.
+
+Each owner-attested validity record contains =manifest_sha256, claim, requirement, target, dependencies, config, environment, oracle, level, verifier, audience, validity, closure_complete=. Use the original evidence file digest, exact claim ID, source edition in the claim and its required environment map. Supply effective immutable editions for requirement/config/oracle/audience/validity and dep-name to edition map for dependencies (empty only for a known empty closure). The validity field identifies the current effective applicability decision, including renewal and expiry. The verifier must recheck it at use. An optional =valid_until= timezone-qualified ISO timestamp expires at comparison time. Set closure_complete to false for unknown inputs. Levels are source, installed, active and user-visible. Preserve substantive independent or live qualification. The comparator cannot authenticate the writer, derive a dependency graph, observe a live grant or override an oracle.

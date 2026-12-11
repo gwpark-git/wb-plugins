@@ -1,7 +1,7 @@
 #+title: wb User-in-Loop Review — navigation
 #+language: en
 
-Package =wb-user-in-loop-review=, source version =0.2.1=, part of Workbench (=wb=).
+Package =wb-user-in-loop-review=, source version =0.2.3=, part of Workbench (=wb=).
 The maintained public landing document is [[file:README.md][README.md (English)]],
 with complete manually maintained [[file:README.de.md][German]] and [[file:README.ko.md][Korean]] editions.
 This Org file is a navigation entry, not a second maintained procedure.

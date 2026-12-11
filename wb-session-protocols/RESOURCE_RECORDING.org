@@ -1,5 +1,5 @@
-#+title: Proposed opt-in resource accounting and incremental checkpoints
-#+date: 2026-11-12
+#+title: Resource accounting and proposed incremental checkpoints
+#+date: 2026-12-10
 #+language: en
 
 Use the [[file:TERMINOLOGY.org][canonical terminology]]: *Profile* is the persistent grouping of work
@@ -8,7 +8,59 @@ session* is a connection such as =sbx run=. Non-English instructions retain the
 English names. This proposal concerns Profile-owned recovery, not repeated
 snapshots merely because a sandbox connection was reopened.
 
-* Status and intended behavior
+* Installed reporting interface
+:PROPERTIES:
+:CUSTOM_ID: accounting
+:END:
+
+Session Protocols 0.12.1 distributes [[file:accounting/wb_usage.py][wb-usage 1.0]] as an optional Python command. Its inputs are existing records. Studio owns incremental observation and its live interface. Run =wb-usage= from the measured workspace for observed tokens, =wb-usage --view week= for ISO weeks, or =wb-usage --thread THREAD --view latest= for the last measured request and its matched input/window ratio. The command accepts =--since=, =--until= (UTC dates), and =--as-of= (timestamp with time zone). =--detail= writes machine-readable calls, Turn aggregates, instance links and source cutoffs to standard output. Save selected reports in a private location. =--view largest_uncached= ranks observed responses by uncached input.
+
+#+begin_example
+Codex index → exact active/archived rollout → response identity and numeric usage ─┐
+                         token_count → matched window and allowance observation   │
+Profile bindings → native/managed relationships → distinct Thread set             ├→ wb-usage → report
+Studio checkpoints → retained response IDs → overlap and separate historical rows │
+Registered wb-python journals → independent Responses API usage                  ─┘
+#+end_example
+
+The indexed workspace (optionally its child directories) is the default scope. Profile, agent, account, model, Thread and task are overlapping dimensions. The optional [[file:accounting/pyproject.toml][wheel]] uses Python 3.11+ and its standard library. The reporting process performs no model calls. The receiver can use the wb-studio creation kit's =resource-accounting.json= directly via =--policy= or install it at =.codex/resource-accounting.json=. =--runtime= selects the Codex home. =--bindings= explicitly selects a workspace-owned binding register. =--profile= uses its registered associations. A registered scope or working directory indicates where execution was observed. It does not identify a billed human.
+
+** Schema and counting rules
+
+| Record or output | Interpretation |
+|------------------+----------------|
+| Native =token_usage_record.usage= | One response per own Thread and response ID with Turn ID. Sum directly reported input and output. Cached input and reasoning output are subsets. The runtime's reported total is preserved. Uncached input uses paired observations only. Missing detail has a null or missing-call count. |
+| =turn_token_usage=, =thread_token_usage=, =token_count.info= | Cumulative values reconcile adjacent deltas. Repeated snapshots never create calls. An opening balance, discontinuity, malformed line, conflicting response or partial tail is diagnosed. Conflicting keyed responses are quarantined. |
+| =context_usage= in Studio | A checkpoint observer retains a bounded tail. With =--studio-db FILE --view studio=, compare verified keys and numeric fields against native rows. Studio-only calls are separately identified. Its cumulative totals overlap the native reports. |
+| Allowance | A matched =token_count.rate_limits= is an account-level observation sampled near a response. Preserve limit, primary/secondary slot, duration, reset, percentage, reported plan and credit flags/balance where present. =--view allowance= orders state changes and records repeated observations. Compare levels within one comparable window. No percentage-to-token conversion is defined. |
+| API journals | =--bindings FILE --view api= selects registered =openai-responses= journals. Match Session identity and de-duplicate terminal response IDs. Generation, errors and context-count requests have separate counts. SDK total can be reconstructed by its producer. Missing cache details have partial coverage. A reported balance or an SDK budget estimate does not identify the subscription plan or an invoice. |
+| Native Thread graph | =--thread ID= is direct. Adding =--descendants= walks evidenced parent links and aggregates each in-scope Thread once. =exclusive_roots= retains direct usage. Managed and native parent disagreements are exposed and the affected edge is omitted. |
+| Managed Sub | Its owner already records the child, frozen retirement and receiving Main Turn. =--retirement OP --bindings FILE --view instance= reads the recorded lifecycle state and joins original child usage with the receiving Turn, including after retirement. Missing raw measurements remain unknown. Entire receiving Turn usage includes the Main task. One batched Turn can receive multiple returns. Aggregating several instances requires the union of native response keys. |
+| Cross-Turn task and component | =--task FILE --view task= accepts ={"schema":"wb.accounting-task.v1","turns":[{"thread":"<uuid>","turn":"<turn>","stage":"finalization","component":"session-protocols"}]}=. Supply a workspace-owned manifest from an authorized task receipt. Repeated Turn membership refuses. Unseen Turns are counted in declared coverage. Stage and component are operator attribution for the entire Turn. |
+| Evidence and editions | =wb.session-accounting.v1= reports numeric source filename/byte cutoff, offsets, Thread/Turn/response keys, runtime model/settings when observed and UTC bounds. API and Studio records retain separate provenance. JSON consumers should tolerate additive fields and reject unsupported policy/major schema versions. |
+
+** Context, persistence and work quality
+
+Input tokens measure one request. A compatible adjacent window observation permits a request-size fraction. Exact effective occupancy, remaining capacity, per-document model tokens and underlying cache keys are unavailable. Comparing first, subsequent, post-compaction and changed-model requests identifies observed changes. =input_delta= is relative to the preceding observed request on the same Thread. Compactions before the next request are counted, even across a Turn boundary. A change in model or capacity affects interpretation.
+
+The activity projection measures emitted tool text and message content in UTF-8 bytes within owned Turns. Prefixes identify selected workspace guidance, skill catalog, environment and Profile recovery blocks heuristically. The latter fields are subsets of the role bytes. The base-instruction length comes from native metadata. A same-Turn scenario multiplies each recognized block's byte length by the number of subsequent observed inputs before the next compaction. These possible byte-exposures describe a persistence assumption. They do not measure transmission, tokenization, allocation to cache, or model attention. Tool definitions can have multiple serialized representations. Tool record counts and document-access bytes cannot prove exact per-file contributions. To evaluate a suspected component, pin its version/bytes and measure matched jobs with the same correctness and recovery oracle.
+
+Turn-completion duration is end-to-end wall time, including tool and wait time. Totals of overlapping Turns count concurrent time more than once. Call count covers identifiable responses. Native errors without a response-bearing Turn and server-side retries have limited attribution. Initialization, inheritance and finalization can be deterministic, mixed with substantive work, or separate model Turns. Classify them only with lifecycle receipts or declared task cuts. The accounting route never schedules, delays or changes Parking, checkpointing or parent recognition. A persistent native identifier can outlive a worker even when retention of its underlying raw history varies independently.
+
+** Installation, recovery and replay
+
+Build the accounting subdirectory into a wheel with the existing local Python build toolchain and install the wheel into a dedicated environment. Example for an offline build with setuptools and wheel already present:
+
+#+begin_src sh
+python3 -m pip wheel --no-index --no-deps --no-build-isolation ./accounting -w "$wheel_dir"
+python3 -m venv "$report_env"
+"$report_env/bin/python" -m pip install --no-index --no-deps "$wheel_dir/wb_session_accounting-1.0.0-py3-none-any.whl"
+"$report_env/bin/wb-usage" --workspace "$workspace" --view week
+#+end_src
+
+Run the build on a clean source copy to keep products outside the plugin. Verify the wheel module against the reviewed source and use the installed entry point with a synthetic appended record and an existing real source. The command writes reports only to stdout. The caller manages access to any redirected output. No schema migration touches history. Roll back by selecting the prior CLI or dropping the new launcher and restoring the previous workspace policy. Other packages and running Threads retain their configurations. Existing Studio installations can continue their own incremental observation independently. Routine inspection of a single Thread needs only that selected source. A historical workspace report replays the full selected sources on demand and records cutoffs separately per file. A subsequent run includes complete appended events and de-duplicates the original responses.
+
+* Prior proposal for hook collection and incremental semantic checkpoints
 This is a concrete design proposal for a later implementation, not an available
 0.4.x feature or a newly active hook. It extends the [[file:OPTIMIZATION.org][preservation-first plan]].
 The current installer does not accept new resource/checkpoint feature flags.
@@ -276,3 +328,6 @@ trust, metadata coverage and central-agent semantic application.
 - [[file:INSTALLATION.org][Current installation procedure and proposed extension boundary]].
 
 This proposal records candidate work. Installation and runtime use require their own evidence.
+
+* Optional workflow maps in the accounting distribution
+The [[file:accounting/WORKFLOW-MONITORING.org][operator guide]] describes the separately installable 1.2.0 CLI, owner projections, integrity checks, audit comparisons and private snapshot store. Existing accounting views remain available without building a map.

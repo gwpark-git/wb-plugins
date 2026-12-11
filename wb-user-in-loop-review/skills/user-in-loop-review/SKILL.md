@@ -26,6 +26,14 @@ original/metadata capture, append-only events and an atomic read-only UI
 projection. It requires Python 3.11+/POSIX stdlib and explicit input files; it
 does not capture automatically, execute queued work or prove source authenticity.
 
+Keep the live request open until its requested outcome is verified. Reporting
+remaining required work records an interruption. Continue any authorized steps
+you can perform. If only the user can supply a missing input or Host action,
+ask a concrete question in the active Conversation, record it against the open
+request and wait for the answer. Resume that same request on reply and check the
+real target before recording completion. A handoff or a test on a substitute
+environment only covers its stated scope. Respect an explicit pause or cancellation.
+
 Preserve exact request text, annotated snapshots, IDs and source/read order.
 Write agent interpretation and replies separately from user-only text. Map every
 comment to a result or an explicit unresolved disposition, including duplicates.

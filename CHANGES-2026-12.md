@@ -1,0 +1,30 @@
+# What changed since the November public edition?
+
+[Documentation provenance](DOCUMENTATION_PROVENANCE.json)
+
+The 30 November plugin edition at `b10b122` already supported saving a research Profile, assigning a reusable specialist role, testing a change and auditing a project. This edition adds ways to answer three questions that arise when work spans more than one agent or process. Who has authority to act? Which decisions can be made before execution? What evidence tells the researcher that the intended result reached its destination?
+
+| Area | November public edition | December development and what it changes for the user |
+| --- | --- | --- |
+| Session continuity | A named Profile, binding and verified handoff let the researcher resume a workstream. | An enrolled Profile can designate a managed Main and run separate Sub instances. An eligible Sub closes its writer and leaves an immutable return packet. The receiving Main's actual input and completed Turn establish recognition. A researcher can distinguish work still awaiting intake from work that has returned. |
+| Specialist identity | An Agent Profile supplied a reusable definition and could be invoked for a bounded task. | A source can register an individual with a particular edition and grant an affiliation. A direct Sub assignment has a parent. A visit has a host, an individual and a source. The host can consult two specialists independently and explicitly return selected experience to the source. Reading a definition grants no access. |
+| Context and recovery | Handoffs and cross-runtime cases preserved instructions and provenance. | Managed routes carry selected completed dialogue or a scoped return to a named receiver. A stored result, an input delivered to a worker and a result recognized by a parent are separately observable. The operator retains the original operation ID across a lost acknowledgement. |
+| Finding knowledge | Project Knowledge supported inventory, migration and explicit baseline-aware updates. | A reader can now select an exact document edition and heading, or issue several independent reads together. Results preserve order and individual failures. Revoked or stale sources must be reconciled by their owner. |
+| Running known checks | Active Development roles executed and recorded checks for a step. | A specialist can submit a fixed plan as a Check Unit. The controller records per-item outcomes and the first error. Read back the original operation after an interruption. Decide any follow-up that depends on the meaning of a result after reviewing it. |
+| Evaluating evidence | Test Protocols already required a claim, an oracle and attributable evidence. | A shadow comparison checks whether the claim, dependencies, environment, audience and oracle still match. An old passing fixture can become inapplicable after a dependency changes. The verifier retains the acceptance decision and the applicable suite still runs. |
+| Observing and improving a workflow | Audit and development supplied distinct review and implementation procedures. | Optional local accounting can reconcile observations by their source identities. A Logical Refactoring Case can test whether fewer steps preserve an existing guarantee. An audit can recommend such a case. Its finding alone authorizes no change. |
+| Installing and administering | The public marketplace contained 16 packages. | Two additional entries bring the selection to 18. User Profile supports explicit initial administration. Docker Migration helps a receiving operator compare two qualification reports before deciding whether to adopt a replacement environment. |
+
+## Following one result
+
+Suppose a specialist has finished checking a synthetic measurement. In a managed Sub, the worker can already be archived while its return is `AWAITING_PARENT`. The operator can inspect the frozen packet. Recognition requires the original Main, matching native input and its completed Turn. A visiting specialist uses a different route. Its host retains the task's answer, and explicit return sends the permitted experience back to its source. In both cases the researcher still has to decide whether the measurement supports the scientific conclusion. [Managed Threads](wb-session-protocols/MANAGED_THREADS.org) · [Affiliations](wb-agent-profiles/references/affiliations.org) · [Visits](wb-agent-profiles/references/visits.org)
+
+## Choosing the right receiver
+
+New Session Protocols installations designate one ordinary Main per Profile. A second ordinary binding returns `REUSE_MAIN` and points to the existing Main. This affects the legacy Active Development launcher, which attempts to bind a specialist to its parent’s ordinary Profile. On the new default it stops before the assignment reaches the specialist. Existing compatible receivers can retain their prior binding policy across an upgrade. Use the managed broker for a separately admitted Main/Sub deployment. [Main authority](wb-session-protocols/MAIN_AUTHORITY.org) · [Active Development](wb-active-development/README.org)
+
+## Using this edition
+
+Ordinary Profile recovery and single checks remain useful with their existing prerequisites. Managed execution additionally needs an authorized receiver, compatible owners, a pinned native runtime and grants for the particular operation. Optional accounting needs its own installation and selected local records. Copying these packages does not activate a service. Match the package manifests, dependencies and receiver to the route you intend to use. The companion template collection supplies research environments, an executable Python SDK and examples. A template, SDK, plugin and application retain different responsibilities regardless of which repository distributes them. [Reader guide](USAGE_GUIDE.md) · [Installation](wb-session-protocols/INSTALLATION.org) · [Package checks](PUBLIC_CHECKS.org)
+
+The change comparison uses the published parent recorded in this repository's history. Earlier browser and slide editions remain available as historical reading. The Markdown and Org sources describe the current package selection.

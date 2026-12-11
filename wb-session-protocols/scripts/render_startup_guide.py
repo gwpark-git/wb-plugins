@@ -12,7 +12,7 @@ import unicodedata
 
 from codex_loaded_threads import loaded_threads
 from profile_activity import activity, live_pid, process_scope, read_metadata
-from session_protocols import NAME, THREAD, configuration, local, owned_path, owner_record_index, profiles
+from session_protocols import NAME, THREAD, configuration, local, owned_path, owner_record_index, visible_profiles
 
 
 DEFAULT_GUIDE = ".session-protocols/startup-guide.json"
@@ -156,7 +156,7 @@ def render(workspace, color=False):
         raise ValueError("Guide profiles must be an object keyed by registered names")
     lines = [text(guide.get("title", "Profiles"), 160),
              text(guide.get("intro", "Select a profile in the chat to continue.")), ""]
-    known = profiles(root, config)
+    known = visible_profiles(root, config)
     if len(known) > 100:
         raise ValueError("Startup overview supports at most one hundred registered profiles")
     lines.extend(["All Profiles", ""])
@@ -174,7 +174,8 @@ def render(workspace, color=False):
             if checkpoint:
                 saved_at, state = checkpoint
                 recent[name] = saved_at
-                lines.append(f"  Latest indexed checkpoint: {format_utc(saved_at)} ({state})")
+                suffix = "" if config.get("hide_replayed_parking_notice") is True else f" ({state})"
+                lines.append(f"  Latest indexed checkpoint: {format_utc(saved_at)}{suffix}")
             else:
                 lines.append("  Latest indexed checkpoint: none.")
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
@@ -209,6 +210,11 @@ def render(workspace, color=False):
         lines.append("  Activity status incomplete.")
     elif not active:
         lines.append("  No observed open Profiles.")
+    guidance = guide.get("connection_guidance", [])
+    if not isinstance(guidance, list) or len(guidance) > 4:
+        raise ValueError("Connection guidance supports up to four plain-text lines")
+    if guidance:
+        lines.extend(["", *(text(line, 240) for line in guidance)])
     return "\n".join(lines) + "\n"
 
 

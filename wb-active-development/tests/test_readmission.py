@@ -8,10 +8,9 @@ from ad_native import agent
 from ad_recovery import readmit_verification
 import ad_run as run
 
-CODEX_ROOT = Path(os.environ.get('CODEX_HOME', Path.home() / '.codex'))
-CACHE = CODEX_ROOT / 'plugins/cache/local-plugin-workflows'
-HELPER=CACHE/'wb-agent-profiles/0.1.1/scripts/agent_profiles.py'
-ORIGINAL_ADMISSION=CACHE/'wb-active-development/0.1.2/scripts/ad_run.py'
+COLLECTION = Path(__file__).resolve().parents[2]
+HELPER = Path(os.environ.get("WB_AGENT_PROFILES_HELPER", COLLECTION / "wb-agent-profiles/scripts/agent_profiles.py"))
+ORIGINAL_ADMISSION = Path(os.environ["WB_LEGACY_ADMISSION_HELPER"]) if os.environ.get("WB_LEGACY_ADMISSION_HELPER") else None
 
 @unittest.skipUnless(HELPER.is_file(),'genuine existing helper not available; no automatic installation')
 class Readmission(unittest.TestCase):
@@ -63,7 +62,7 @@ class Readmission(unittest.TestCase):
         with patch.dict(os.environ,CODEX_THREAD_ID='parent'),patch('ad_recovery.dependency_check'):
             return readmit_verification(self.directory,self.task['id'],self.report)
 
-    @unittest.skipUnless(ORIGINAL_ADMISSION.is_file(), 'historical 0.1.2 admission helper is unavailable')
+    @unittest.skipUnless(ORIGINAL_ADMISSION is not None and ORIGINAL_ADMISSION.is_file(), 'historical 0.1.2 admission helper is unavailable')
     def test_original_installed_refusal_then_readmission_reopens_existing_delegate(self):
         spec=importlib.util.spec_from_file_location('original_admission',ORIGINAL_ADMISSION);original=importlib.util.module_from_spec(spec);spec.loader.exec_module(original)
         state=load(self.directory/'run.json');state['requested']='run';write(self.directory/'run.json',state)

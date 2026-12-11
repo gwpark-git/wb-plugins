@@ -27,6 +27,21 @@ LIMITS=['Only explicitly complete historical-fixture regular-single-link/directo
  'Lookup is hot metadata only; unknown/incomplete relationships remain explicit. Operational member/destination authority is separate from archival maintenance.',
  'No automatic use, permanent archive deletion, stage2, global database or whole-project completion claim.']
 
+# Exact canonical pre-Stage-2 reader that wrote compatible group controls.
+PREVIOUS_SOURCE_PINS={
+    'storage_quarantine.py':'34d68d6489fde229f7460fa624c4a24831c315a6498d1fad87be3bfeb902092e',
+    'ad_common.py':'1bacfc2792886471771dbe1d36206568df1e83cbb85bf02fded24c2446364511',
+    'ad_storage.py':'e12c342d6b29b82ded0ff8f0dce2d3092f0de14f591c642146988083e0650bb8',
+    'ad_resources.py':'4aa2d359400266f98e46f0976b45529234c4c60026a6196ced697b7123f652f6',
+    'ad_memory.py':'bd5927940920dd975f9ce37a80070552787fdc08e777f0bb3ab2c786f59c7ff1',
+    'storage_grouped.py':'2daf164d5313cb58766eb78034f39325bc6a3d3327bcec3ca994fb55cc5d5e4b',
+}
+
+# The first canonical Stage 2 grouped reader preceded the v1 metadata update.
+FIRST_STAGE2_SOURCE_PINS={**PREVIOUS_SOURCE_PINS,
+    'storage_grouped.py':'0062fc0672faa050777ef92da63321864e77123312a8942d41009a8039317f28',
+}
+
 
 def path(m,value):return route(Path(m['workspace'])/q.rel(value,'path'),[str(Path(m['workspace'])/p) for p in m['excluded_paths']],m['workspace'])
 def core(s):return {k:s[k] for k in ('mode','uid','gid','mtime_ns')}
@@ -288,9 +303,9 @@ def records(directory,index):
 
 def tar_meta(r):return {'core':core(r['metadata']),'attributes':r['attributes']}
 # Check declared group members and retain content and metadata verification at the archive boundary.
-def archive_proof(directory,receipt):
+def archive_proof(directory,receipt,*,archive_path=None):
     COUNTERS['archive_integrity_passes']+=1
-    p=q.raw_hash(directory/'payload.tar.xz',limit=receipt['archive_bound'])
+    p=q.raw_hash(archive_path if archive_path is not None else directory/'payload.tar.xz',limit=receipt['archive_bound'])
     if p['sha256']!=receipt['archive_sha256'] or p['bytes']!=receipt['archive_bytes']:raise Refusal('Grouped archive hash changed')
     return p
 
@@ -305,17 +320,19 @@ def apply_metadata(fd,r):
     if core(q.snapshot(os.fstat(fd)))!=core(r['metadata']) or attributes(fd,os.fstat(fd),{'bounds':{'max_xattr_bytes':16384}})['xattrs']!=expected:raise Refusal('Core/xattr restoration mismatch')
 
 
-def decode(directory,receipt,index,materialize=None,maintenance=False):
+def decode(directory,receipt,index,materialize=None,maintenance=False,*,archive_path=None):
     """Validate every header/byte; only materialize explicitly selected members.
     Unapproved co-members are mechanically streamed and never exposed.
     """
-    archive_proof(directory,receipt);proof=hashlib.sha256();count=0;decoded=0;probe_peak=0
+    if archive_path is None:archive_proof(directory,receipt)
+    else:archive_proof(directory,receipt,archive_path=archive_path)
+    proof=hashlib.sha256();count=0;decoded=0;probe_peak=0
     work=directory/'probe' if maintenance else materialize['staging']
     if maintenance:q.private_dir(work)
     checks=directory/'verification.jsonl' if maintenance else work/'restoration.jsonl'
     out=open(checks,'xb');os.chmod(checks,0o600)
     try:
-        with q.file_fd(directory/'payload.tar.xz') as (fd,_,_):
+        with q.file_fd(archive_path if archive_path is not None else directory/'payload.tar.xz') as (fd,_,_):
             stream=q.XZReader(fd,receipt['decoded_bound']);pax={}
             for r in records(directory,index):
                 header=stream.exact(512);t=tarfile.TarInfo.frombuf(header,'utf8','strict')
@@ -374,9 +391,9 @@ def decode(directory,receipt,index,materialize=None,maintenance=False):
 
 
 def save_state(d,s):q.store(d/'state.json',s,False)
-def load(group):
+def load(group,*,additional_source_pins=()):
     group=route(group);q.directory_pin(group,[],group,True);c=q.read_json(group/'group.json',private=True);normalize(c['manifest'])
-    if c['source_pins']!=pins():raise Refusal('Grouped source edition changed')
+    if c['source_pins'] not in (pins(),PREVIOUS_SOURCE_PINS,FIRST_STAGE2_SOURCE_PINS,*additional_source_pins):raise Refusal('Grouped source edition changed')
     if group!=path(c['manifest'],c['manifest']['control_root'])/c['manifest']['group_id']:raise Refusal('Grouped path binding changed')
     if digest(encoded({k:v for k,v in c.items() if k!='input_sha256'}))!=c['input_sha256']:raise Refusal('Grouped immutable input changed')
     return c,q.read_json(group/'state.json',private=True)
@@ -569,15 +586,18 @@ def lookup(group,c,s,request):
 
 
 # Apply item-scoped access evidence before the restore path may publish any bytes.
-def access(group,c,s,request):
+def access(group,c,s,request,*,approval_scope=None,approval_path_check=None):
     selection=request.get('destinations');a=request.get('access_authority');m=c['manifest'];w=Path(m['workspace'])
     if not isinstance(selection,dict) or not selection or len(selection)>256 or not isinstance(a,dict):raise Refusal('Exact selected member/destination map and separate access proof required')
     p=path(m,a['path'])
     if any(below(p,path(m,r)) for u in m['units'] for r in u['roots']) or below(p,group):raise Refusal('Payload/control cannot be release authority')
+    if approval_path_check is not None:approval_path_check(p)
     approval,proof=q.read_json(p,65536,with_proof=True)
     if proof['sha256']!=a.get('sha256') or a==m['archive_only_authority']:raise Refusal('Distinct unchanged release approval required')
     expected={'schema':'wb.storage-grouped.access-authority.v2','purpose':'explicit-member-release','group_id':m['group_id'],'manifest_sha256':digest(encoded(m)),
               'input_sha256':c['input_sha256'],'operations':['restore'],'destinations':selection}
+    if approval_scope is not None:expected.update(approval_scope)
+    elif 'quarantine_stage' in approval or 'stage2_placement_ids' in approval:raise Refusal('Use the Stage 2 restore route for Stage 2 permission')
     if any(approval.get(k)!=v for k,v in expected.items()):raise Refusal('Wrong/stale member/use/destination scope')
     found={};units={};destinations=set();existing={}
     requested_units={ident.split(':',1)[0] for ident in selection}
@@ -605,6 +625,7 @@ def access(group,c,s,request):
     if source==m['archive_only_authority']:raise Refusal('Archival permission is not member/use permission')
     sp=path(m,source['path'])
     if below(sp,group) or any(below(sp,path(m,r)) for u in m['units'] for r in u['roots']):raise Refusal('Payload cannot be approval provenance')
+    if approval_path_check is not None:approval_path_check(sp)
     if q.raw_hash(sp,limit=65536)['sha256']!=source.get('sha256'):raise Refusal('Actual scoped approval provenance changed')
     recovery={};journal=Journal(group)
     for ident,actual in existing.items():
@@ -618,8 +639,8 @@ def access(group,c,s,request):
     return found,units,{'record':a,'approval_source':source,'destinations':selection,'archive_sha256_by_unit':expected_archives,'recovery':recovery}
 
 
-def restore(group,c,s,request):
-    found,units,permission=access(group,c,s,request) # BEFORE any archive payload open.
+def restore(group,c,s,request,*,archive_locations=None,approval_scope=None,approval_path_check=None):
+    found,units,permission=access(group,c,s,request,approval_scope=approval_scope,approval_path_check=approval_path_check) # BEFORE any archive payload open.
     m=c['manifest'];start=time.monotonic();total=sum(r['bytes'] for r in found.values());gate(m,{uid:unit['plan'] for uid,(d,unit) in units.items()},'restore',total)
     j=Journal(group);j.add('member-release-authorized',permission=permission)
     prepared={};recovered=[]
@@ -642,7 +663,9 @@ def restore(group,c,s,request):
         wanted={ident for ident in found if ident not in recovered and found[ident]['unit_id']==uid}
         if not wanted:continue
         materialization={'selection':wanted,'staging':staging,'prepared':{}}
-        decode(d,unit['receipt'],unit['index'],materialization,False);prepared.update(materialization['prepared'])
+        if archive_locations is None:decode(d,unit['receipt'],unit['index'],materialization,False)
+        else:decode(d,unit['receipt'],unit['index'],materialization,False,archive_path=archive_locations[uid])
+        prepared.update(materialization['prepared'])
     published=list(recovered)
     for ident,v in prepared.items():
         r=v['record'];staged=Path(v['path']);dest=path(m,request['destinations'][ident])

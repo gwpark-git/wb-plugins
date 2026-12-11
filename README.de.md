@@ -6,13 +6,13 @@
 
 [Englisch](README.md), [Deutsch](README.de.md), [한국어 (Koreanisch)](README.ko.md)
 
-[Vollständiger Plugin-Leitfaden (Englisch)](USAGE_GUIDE.html), [Folienübersicht (Englisch)](SUMMARY.html), [PDF-Übersicht (Englisch)](SUMMARY.pdf)
+[Aktueller Plugin-Leitfaden (Englisch)](USAGE_GUIDE.md) · Frühere Ausgaben: [Browserfassung](USAGE_GUIDE.html), [Folien](SUMMARY.html), [PDF](SUMMARY.pdf)
 
-Das [Periodic-Audit-Beispiel (Englisch)](USAGE_GUIDE.html#wb-periodic-audit) zeigt, wie man die Projektgrundlage schafft oder ein autorisiertes Audit fortsetzt.
+Das [Periodic-Audit-Beispiel (Englisch)](USAGE_GUIDE.md#wb-periodic-audit) zeigt, wie man die Projektgrundlage schafft oder ein autorisiertes Audit fortsetzt.
 
 Ein **Arbeitsprofil (Session Profile)** bündelt gespeicherte Entscheidungen, Prüfungen und nächste Schritte eines Vorhabens. Wer in einem neuen Gespräch „Flow study fortsetzen“ anfragt und das Profil auswählt, findet den offenen Vergleich in der geprüften Übergabe. Ein **Agentenprofil (Agent Profile)** beschreibt eine wiederverwendbare Fachrolle. Wer die Einheiten in zwei ausgewählten Abbildungen prüfen lässt, erhält einen separaten Bericht für diesen Auftrag. Beide Profile lassen sich im selben Gespräch nutzen.
 
-Mit Session Protocols lässt sich die Arbeit fortsetzen, mit Agent Profiles eine Fachrolle beauftragen. Der englische Browser-Leitfaden enthält mehrere praxisnahe Beispiele pro Paket. Folien und PDF führen zu den passenden Abschnitten.
+Mit Session Protocols lässt sich die Arbeit fortsetzen, mit Agent Profiles eine Fachrolle beauftragen. Der aktuelle englische Leitfaden enthält Anwendungsbeispiele für die einzelnen Pakete.
 
 Dies ist die vollständige deutsche Ausgabe der englischen
 [README-Quelldatei](README.md). Die deutsche und die koreanische Seite werden
@@ -26,6 +26,16 @@ Die Prüfungen der öffentlichen Kopie beschreiben den Katalog, die Dokumentatio
 > **Testphase**
 >
 > Ein früherer dokumentierter Test verwendete **GPT-6.1 Sol mit dem Denkaufwand Extra High (`xhigh`)**. Profilwiederherstellung (Profile recovery) und Speichern vor dem Gesprächsabschluss (Conversation closure) können längere Denkphasen erfordern und viel Zeit sowie Nutzungskontingent beanspruchen. Die lokale Verbindungseinführung (Connection guide) startet keinen Modellturn. Für die aktuelle Laufzeit gilt der jeweilige versionsgebundene Nachweis. Optimierungen sind nach der Stabilisierung des Pakets geplant; Erhalt und zuverlässige Wiederherstellung der Profilinformationen (Profile information) haben Vorrang. Siehe den [Optimierungsplan (Englisch)](wb-session-protocols/OPTIMIZATION.org).
+
+## Änderungen seit der November-Ausgabe
+
+| Aufgabe | Einstieg |
+| --- | --- |
+| Klären, wer das Ergebnis einer delegierten Aufgabe erhält | [Rückmeldung an den Main und Rückkehr eines Gastes zur Quelle](USAGE_GUIDE.md#trace-a-research-operation) |
+| Mehrere Abschnitte lesen oder eine Prüfgruppe wiederfinden | [Drei Abschnitte lesen](USAGE_GUIDE.md#read-three-selected-passages) und [Ergebnis anhand der ursprünglichen Operation abrufen](USAGE_GUIDE.md#recover-a-grouped-check) |
+| Frühere Prüfergebnisse beurteilen | [Eingaben, Prüfkriterium und Abnahmeverantwortung](USAGE_GUIDE.md#decide-what-a-successful-check-establishes) |
+
+Der [Änderungsbericht auf Englisch](CHANGES-2026-12.md) erläutert Zugehörigkeit von Fachagenten, Kontextübergabe, Ausführung, Nachweise und lokale Administration. Der Markdown-Leitfaden beschreibt die aktuelle Auswahl. Browserfassung, Folien und PDF dokumentieren einen früheren Stand.
 
 ## Deutsch
 
@@ -105,22 +115,26 @@ Anzeige vor der ersten Eingabe.
 
 | Plugin | Quellversion | Zweck |
 | --- | --- | --- |
-| [wb Session Protocols (Englisch)](wb-session-protocols/README.org) | 0.6.1 | Ein Profil (Profile) auswählen oder ausdrücklich wechseln, Aufzeichnungen bewahren und einen geprüften Gesprächsabschluss (Conversation closure) vorbereiten. |
+| [wb Session Protocols (Englisch)](wb-session-protocols/README.org) | 0.12.1 | Das Verwaltungsprofil (Session Profile) einrichten, gespeicherte Arbeit fortsetzen und geschützte Main und Sub Threads verwalten. |
 | [wb Security Intake (Englisch)](wb-security-intake/README.org) | 0.2.2 | Neue Pakete, Skills, Prompts und Anweisungen vor der Übernahme prüfen; die Integration nachprüfen. |
 | [wb Plugin Installer (Englisch)](wb-plugin-installer/README.org) | 0.2.3 | Autorisierte Installationen planen und vorbereiten (Staging), anschließend die native Installation und die Anwendung des installierten Pakets prüfen. |
 | [wb Protocol to Plugin (Englisch)](wb-protocol-to-plugin/README.org) | 0.2.2 | Ein wiederverwendbares, kontextbezogenes Protokoll als eigenständiges Paket extrahieren. |
-| [wb Periodic Audit (Englisch)](wb-periodic-audit/README.md) | 0.1.2 | Projektgrundlage schaffen, die 15 wiederkehrenden Auditschritte mit Monitor und Historian ausführen und die unabhängige Nutzung prüfen. |
-| [wb Publication Support (Englisch)](wb-publication-support/README.org) | 0.5.6 | Leserdokumentation vorbereiten und lokale Commits für Quelle und Veröffentlichungskandidat prüfen. |
-| [wb Test Protocols](wb-test-protocols/README.md) | 0.1.0 | Verhaltensorientierte Tests entwerfen, schwache Prüfkriterien hinterfragen und eingegrenzte Prüfaussagen mit reproduzierbaren Protokollen verbinden. |
-| [wb Project Knowledge](wb-project-knowledge/README.md) | 0.1.0 | Projektwissen mit Inventar migrieren und ausdrücklich angeforderte Updates anhand der tatsächlichen Ausgangsbasis durchführen; portable Historie, Herkunft und zielseitige Konfliktentscheidungen erhalten. |
+| [wb Periodic Audit (Englisch)](wb-periodic-audit/README.md) | 0.1.4 | Projektgrundlage schaffen, die 15 wiederkehrenden Auditschritte mit Monitor und Historian ausführen und die unabhängige Nutzung prüfen. |
+| [wb Publication Support (Englisch)](wb-publication-support/README.org) | 0.5.7 | Leserdokumentation vorbereiten und lokale Commits für Quelle und Veröffentlichungskandidat prüfen. |
+| [wb Test Protocols](wb-test-protocols/README.md) | 0.1.5 | Verhaltensorientierte Tests entwerfen, schwache Prüfkriterien hinterfragen und eingegrenzte Prüfaussagen mit reproduzierbaren Protokollen verbinden. |
+| [wb Docker Migration (Englisch)](wb-docker-migration/README.md) | 0.1.2 | Die Fähigkeiten einer Ersatz-Sandbox anhand eines festgehaltenen Prüfplans vor und nach dem Wechsel vergleichen. |
+| [wb Project Knowledge](wb-project-knowledge/README.md) | 0.1.2 | Projektwissen mit Inventar migrieren und ausdrücklich angeforderte Updates anhand der tatsächlichen Ausgangsbasis durchführen; portable Historie, Herkunft und zielseitige Konfliktentscheidungen erhalten. |
 | [wb Scientific Modernization](wb-scientific-modernization/README.md) | 0.2.0 | Wissenschaftliche Verträge erhalten, änderungsbezogene Prüfungen auswählen und unabhängige Vorlagen übergeben. |
-| [wb Research Audit](wb-research-audit/README.md) | 0.1.2 | Zitatnachweise und operationenspezifische Rechte trennen, geänderte Nachweise invalidieren und einen integrierten Bericht erstellen. |
+| [wb Research Audit](wb-research-audit/README.md) | 0.1.3 | Zitatnachweise und operationenspezifische Rechte trennen, geänderte Nachweise invalidieren und einen integrierten Bericht erstellen. |
 | [wb FEM Model Extraction](wb-fem-model-extraction/README.md) | 0.1.0 | Zugängliche Modellfakten in eine solverunabhängige Spezifikation überführen; Schlussfolgerungen und Lücken kennzeichnen. |
-| [wb Agent Profiles](wb-agent-profiles/README.md) | 0.3.0 | Wiederverwendbare Rollen, aufruferbezogener Status, getrennte Aufrufdaten und Profilrevision bei erhaltener Identität. |
-| [wb Multiagent System (Englisch)](wb-multiagent-system/README.md) | 0.1.2 | Laufzeitübergreifende Übergaben, Annahmeentscheidungen, Nachweise und kooperative Schreibreservierungen je Vorgang (Case). |
-| [wb User-in-Loop Review (Englisch)](wb-user-in-loop-review/README.org) | 0.2.1 | Jede aktuelle Anfrage mit unverändertem Original, Reihenfolge, Status, Belegen und Antwort in ihrer Sprache erfassen; kommentierte Prüfungen und verständliche Erklärung vor einer ausstehenden Freigabe erhalten. |
+| [wb Agent Profiles](wb-agent-profiles/README.md) | 0.7.1 | Fachaufträge und deren Rollenstand festhalten, einschließlich optionaler Zugehörigkeit eines Affiliated Agent in einer geschützten Umgebung. |
+| [wb Multiagent System (Englisch)](wb-multiagent-system/README.md) | 0.1.5 | Laufzeitübergreifende Übergaben, Annahmeentscheidungen, unabhängige Prüfung und kooperative Schreibreservierungen je Vorgang. |
+| [wb User Profile (Englisch)](wb-user-profile/README.md) | 0.1.0 | Stabile Kennung für Menschen, ausdrücklich bestätigte Erstverwaltung, Herkunft von Anmerkungen und Projektverantwortung. |
+| [wb User-in-Loop Review (Englisch)](wb-user-in-loop-review/README.org) | 0.2.3 | Jede aktuelle Anfrage mit unverändertem Original, Reihenfolge, Status, Belegen und Antwort in ihrer Sprache erfassen; kommentierte Prüfungen und verständliche Erklärung vor einer ausstehenden Freigabe erhalten. |
 | [wb Scientific Plotting](wb-scientific-plotting/README.md) | 0.2.0 | Natürlichsprachliche Plotwünsche in einen geprüften internen Vertrag und lesbaren Matplotlib-Code mit Template-Stilen überführen. |
-| [wb Active Development](wb-active-development/README.org) | 0.2.5 | Aktiver nativer Manager mit unabhängiger QA, Entwicklung und CI, quellversionsgebundenen Nachweisen und wiederaufnehmbarer Ausführungssteuerung. |
+| [wb Active Development](wb-active-development/README.org) | 0.2.10 | Aktive Entwicklung und unabhängige QA mit quellversionsgebundenen Nachweisen, wiederaufnehmbarer Steuerung und gezielten Quarantänevorgängen. |
+
+Für einen neuen Arbeitsbereich gelten die [Session-Einrichtung (Englisch)](wb-session-protocols/INSTALLATION.org) und das [Verfahren für den ersten menschlichen Admin (Englisch)](wb-user-profile/INSTALLATION.org). Das User Profile hält die ausdrücklich bestätigte Rolle fest. Die geschützte Verwaltung erfordert zusätzlich eine signierte Entscheidung dieses Admins und einen durch das Betriebssystem isolierten Schreibprozess. Bestehende Arbeitsbereiche behalten ihre registrierten Profile und Bindungen.
 
 Die Dokumentationspflege durch den Manager folgt dem vorhandenen
 [Active-Development-Vertrag (Englisch)](wb-active-development/references/protocol.org#documentation-freshness):

@@ -441,7 +441,7 @@ class Ledger:
                 reason = missing_reason if body is None else 'Historical capture; inactive until an explicit current request.' if metadata['historical'] else None
                 self.append(fd, sha(raw), None, {'actor': 'request-records', 'status': state,
                             'treatment': 'Capture only; no task was started.', 'outcome': '',
-                            'incomplete_reason': reason, 'evidence': [],
+                            'incomplete_reason': reason, 'evidence': [] if metadata['historical'] else self.observer(root, identity),
                             'response': {'language': metadata['language'], 'text': ''},
                             'notification': {'delivered': False, 'locator': None},
                             'queue_order': order, 'depends_on': [], 'verification_scope': None})
@@ -451,13 +451,73 @@ class Ledger:
             return {'id': identity, 'deduplicated': False, 'status': state, 'received_order': order,
                     'original_sha256': original['sha256'], 'manifest_revision': manifest['revision']}
 
+    @staticmethod
+    def observer(root, identity, fields=None):
+        """Supplement an existing admission or status event only in an enrolled ledger."""
+        try:
+            policy = json_input(read_file(root, 'workflow-observation.json', 4096))
+        except FileNotFoundError:
+            return []
+        except (OSError, ValueError, UnicodeError):
+            print('Workflow observation policy unavailable; request processing continues.', file=sys.stderr)
+            return []
+        if policy != {'schema': 'wb.request-observation.v1', 'enabled': True}:
+            return []
+        metadata = {'scope_id': identity}
+        thread = os.environ.get('CODEX_THREAD_ID', '')
+        if re.fullmatch(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}', thread):
+            metadata['thread'] = thread
+            turn = os.environ.get('CODEX_TURN_ID', '')
+            if re.fullmatch(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}', turn):
+                metadata['turn'] = turn
+        allowed = {'turn', 'operation', 'assignment_id', 'config_id', 'target_edition',
+                   'oracle_edition', 'reason', 'level', 'category'}
+        if fields is not None:
+            require(isinstance(fields, dict) and set(fields) <= allowed, 'invalid_input',
+                    'Workflow correlation accepts only supported metadata identifiers.')
+            for k, v in fields.items():
+                require(isinstance(v, str) and re.fullmatch(r'[A-Za-z0-9_.:/-]{1,160}', v),
+                        'invalid_input', 'Workflow metadata must be a bounded identifier.')
+                metadata[k] = v
+            require('turn' not in metadata or 'thread' in metadata, 'invalid_input',
+                    'A correlated Turn requires an observed native writer Thread.')
+        return [{'kind': 'other', 'locator': 'wb.request-observation.v1',
+                 'description': encode(metadata).decode('utf8')}]
+
+    def observations(self, identity):
+        with self.opened() as (_, requests):
+            row = next((r for r in self.records(requests) if r['id'] == identity), None)
+            require(row is not None, 'unknown_request', 'Request is not captured.')
+            fd = os.open(identity, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=requests)
+            try:
+                history = read_file(fd, 'history.jsonl', MAX_HISTORY)
+            finally:
+                os.close(fd)
+        result = []
+        for line in history.splitlines():
+            item = json_input(line)
+            for ref in item['evidence']:
+                if ref['kind'] == 'other' and ref['locator'] == 'wb.request-observation.v1':
+                    metadata = json.loads(ref['description'])
+                    result.append({**metadata, 'kind': 'stage', 'owner': 'request-ledger',
+                                   'id': identity + '.' + str(item['seq']), 'at': item['at'],
+                                   'status': item['status'], 'source_edition': item['event_sha256'],
+                                   'clock': 'ledger_event_utc'})
+        return {'schema': 'wb.monitor-evidence.v1', 'events': result}
+
     def event(self, identity, value):
         require(isinstance(identity, str) and REQUEST_ID.fullmatch(identity), 'unknown_request', 'A stable request ID is required.')
         with self.opened() as (root, requests):
             rows = self.records(requests)
             row = next((row for row in rows if row['id'] == identity), None)
             require(row is not None, 'unknown_request', 'Request is not captured.')
-            value = event_input(value, row['language'])
+            raw = dict(value)
+            fields = raw.pop('correlation', None)
+            value = event_input(raw, row['language'])
+            require(not any(e['locator'] == 'wb.request-observation.v1' for e in value['evidence']),
+                    'invalid_input', 'The workflow correlation locator is reserved for owner observations.')
+            if not row['historical'] and len(value['evidence']) < 100:
+                value['evidence'] = value['evidence'] + self.observer(root, identity, fields)
             require(row['original']['state'] == 'exact' or value['status'] not in {'implemented', 'verified', 'completed'},
                     'original_missing', 'Resolve/preserve a new exact capture before claiming this missing-source request is implemented/verified/completed.')
             candidate = [{**r, 'depends_on': value['depends_on'] if value['depends_on'] is not None else r['depends_on']}
@@ -499,6 +559,7 @@ def main(argv=None):
     event = sub.add_parser('event')
     event.add_argument('--id', required=True)
     event.add_argument('--event', required=True)
+    sub.add_parser('observations').add_argument('--id', required=True)
     for name in ('verify', 'rebuild', 'list'):
         sub.add_parser(name)
     args = parser.parse_args(argv)
@@ -509,6 +570,8 @@ def main(argv=None):
             metadata = json_input(supplied_file(args.metadata, 64_000, exclusions))
             body = supplied_file(args.source_file, MAX_RAW, exclusions) if args.source_file else None
             result = ledger.capture(metadata, body, args.missing_original_reason)
+        elif args.command == 'observations':
+            result = ledger.observations(args.id)
         elif args.command == 'event':
             result = ledger.event(args.id, json_input(supplied_file(args.event, 256_000, exclusions)))
         else:

@@ -51,6 +51,16 @@ Source tests and installed instruction editions stay distinct even if Python
 runtime bytes match. Optional untested platforms remain explicit limitations;
 they need not block a source-only package claim.
 
+For a composed workflow, exercise the user's normal entry point through the
+material transitions and observe the final effect. For example, a scheduling
+fixture can drive a tool operation, a text-only report and a subsequent tool
+operation without another operator submission. Observe the journal and actual
+side effect after the report. Separately test an explicit interruption's effect
+on later requests. A scripted transport establishes the exercised runtime
+control path. A live workflow claim additionally needs observations in the
+actual provider and receiving environment. A local receipt or component test
+alone covers only its own contract.
+
 * Build an oracle that discriminates
 Prefer observable effects, fixed expected vectors, externally specified results
 and before/after state. Avoid calling the same production calculation to compute
@@ -124,3 +134,9 @@ must not promote one another automatically.
 
 Use [[file:practical-examples.org][practical examples and test worksheets]] when a reader needs hands-on cases
 with explicit execution boundaries, reference prompts, criteria and result fields.
+
+* Test the ownership and scientific effect of a visit
+
+Use distinct source and execution Profiles and two identifiable individuals. Supply a source method, host data and a correction previously made in the parent Thread. Check worker IDs, observed settings, filesystem scope and the exact native input. Grade the two contributions against prespecified scientific oracles. Include a shuffled-key example where an incorrect join preserves the grand mean. Verify the matched differences and sensitivity to a missing observation.
+
+Capture each owner's state before and after the task, partial return, repeated group return and fresh recall. A parent result creates no source experience by itself. A completed explicit return must have a durable personal episode and a substantive source account. An exact retry adds zero model turns and zero duplicate receiver records. Exercise a stale activation, an unregistered caller, a withdrawn source and an unavailable receiver with disposable records.

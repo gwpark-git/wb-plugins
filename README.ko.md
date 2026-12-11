@@ -6,13 +6,13 @@
 
 [English](README.md), [Deutsch](README.de.md), [한국어](README.ko.md)
 
-[전체 플러그인 가이드(영문)](USAGE_GUIDE.html), [슬라이드 요약(영문)](SUMMARY.html), [PDF 요약(영문)](SUMMARY.pdf)
+[현재 플러그인 안내서(영문)](USAGE_GUIDE.md) · 이전 판본의 [브라우저 안내서](USAGE_GUIDE.html), [슬라이드](SUMMARY.html), [PDF](SUMMARY.pdf)
 
-[Periodic Audit 예제(영문)](USAGE_GUIDE.html#wb-periodic-audit)는 프로젝트 기반 수립과 승인된 감사의 재개 절차를 설명합니다.
+[Periodic Audit 예제(영문)](USAGE_GUIDE.md#wb-periodic-audit)는 프로젝트 기반 수립과 승인된 감사의 재개 절차를 설명합니다.
 
 **세션 프로필(Session Profile)**은 한 작업의 결정, 검사 결과와 다음 단계를 저장하는 기록 묶음입니다. 새 대화에서 “Flow study를 이어서 하자”고 요청하고 그 프로필을 선택하면, 검증된 인계 기록에서 남은 비교 작업을 찾을 수 있습니다. **에이전트 프로필(Agent Profile)**은 반복해서 맡길 수 있는 전문가 역할입니다. 지정한 그림 두 장의 단위를 검토해 달라고 하면 해당 작업의 결과를 별도로 확인할 수 있습니다. 같은 대화에서 두 프로필을 함께 활용할 수 있습니다.
 
-Session Protocols로 작업을 이어가거나 Agent Profiles로 전문가에게 업무를 맡길 수 있습니다. 영문 브라우저 가이드는 각 패키지의 현실적인 사용 예를 여러 개 제공하며, 슬라이드와 PDF 요약에서 관련 항목으로 이동할 수 있습니다.
+Session Protocols로 작업을 이어가거나 Agent Profiles로 전문가에게 업무를 맡길 수 있습니다. 현재 영문 안내서에서 패키지별 사용 예를 확인할 수 있습니다.
 
 이 문서는 영문 `README.md` 전체를 한국어로 옮긴 번역본이며, 영문 원문과
 함께 관리합니다. 기술적 명칭과 실행 식별자는 영문 표기를 유지합니다.
@@ -24,6 +24,16 @@ Session Protocols로 작업을 이어가거나 Agent Profiles로 전문가에게
 > **테스트 단계**
 >
 > 이전 테스트 기록은 **GPT-6.1 Sol의 Extra High(`xhigh`) 추론 설정**을 사용했습니다. 프로필 복원(Profile recovery)과 대화 종료(Conversation closure) 전 기록 저장에는 긴 추론 과정이 필요해 시간과 사용량이 상당히 소모될 수 있습니다. 로컬 접속 안내(Connection guide)는 모델 응답을 시작하지 않습니다. 현재 런타임은 해당 판본의 검증 기록을 확인하세요. 패키지가 어느 정도 안정화된 뒤 최적화를 진행할 예정이며, 프로필 정보(Profile information)의 보존과 안정적인 복원을 우선합니다. [최적화 계획(영문)](wb-session-protocols/OPTIMIZATION.org)을 참고하세요.
+
+## 11월 공개판 이후의 변화
+
+| 하려는 일 | 시작할 곳 |
+| --- | --- |
+| 위임한 결과가 누구에게 돌아가는지 확인 | [Main/Sub 인계와 방문자의 복귀](USAGE_GUIDE.md#trace-a-research-operation) |
+| 여러 절을 함께 읽거나 검사 결과를 다시 조회 | [세 절 읽기](USAGE_GUIDE.md#read-three-selected-passages) · [원래 작업으로 검사 결과 복구](USAGE_GUIDE.md#recover-a-grouped-check) |
+| 기존 소프트웨어 검증 근거가 아직 유효한지 평가 | [입력·판정 기준·승인 주체 확인](USAGE_GUIDE.md#decide-what-a-successful-check-establishes) |
+
+[영문 변경 요약](CHANGES-2026-12.md)에서 전문가 소속, 맥락 전달, 실행, 검증 근거, 로컬 관리의 변화를 확인할 수 있습니다. Markdown 안내서는 현재 구성을 설명합니다. 브라우저 안내서와 슬라이드·PDF는 이전 문서 판본입니다.
 
 ## 한국어
 
@@ -90,22 +100,26 @@ sandbox를 사용하지만 폴더와 sandbox는 서로 다른 대상입니다.
 
 | 플러그인 | 소스 버전 | 기능 |
 | --- | --- | --- |
-| [wb Session Protocols(영문)](wb-session-protocols/README.org) | 0.6.1 | 프로필(Profile) 선택, 명시적 전환, 기록 보존, 검증을 거친 대화 종료(Conversation closure) 준비. |
+| [wb Session Protocols(영문)](wb-session-protocols/README.org) | 0.12.1 | 관리용 Session Profile을 초기화하고, 저장한 작업을 재개하고, 보호된 Main 및 Sub Thread를 관리합니다. |
 | [wb Security Intake(영문)](wb-security-intake/README.org) | 0.2.2 | 새 패키지, 스킬, 프롬프트, 지침의 도입 전 검토와 통합 후 재검수. |
 | [wb Plugin Installer(영문)](wb-plugin-installer/README.org) | 0.2.3 | 승인 범위에 맞는 설치 계획, 스테이징(staging) 및 실제 native 설치, 설치본 적용 검증. |
 | [wb Protocol to Plugin(영문)](wb-protocol-to-plugin/README.org) | 0.2.2 | 허용된 맥락에서 재사용할 절차를 추출하여 독립 패키지로 제작. |
-| [wb Periodic Audit(영문)](wb-periodic-audit/README.md) | 0.1.2 | 프로젝트 기반을 수립하고, Monitor와 Historian이 참여하는 반복 감사 15단계를 수행하며 독립 사용을 검증. |
-| [wb Publication Support(영문)](wb-publication-support/README.org) | 0.5.6 | 독자용 문서를 준비하고 정본과 공개 후보의 로컬 Git 커밋을 검증. |
-| [wb Test Protocols](wb-test-protocols/README.md) | 0.1.0 | 동작 계약 중심의 테스트, 반례를 통한 판정 기준 검토, 재현 가능한 로그와 검증 주장 연결. |
-| [wb Project Knowledge](wb-project-knowledge/README.md) | 0.1.0 | 선택한 프로젝트 지식의 목록 기반 이관(Project Migration), 명시적인 기준선(baseline) 기반 업데이트(Cross-Project Update), 이력, 출처, 목적지 충돌 결정 보존. |
+| [wb Periodic Audit(영문)](wb-periodic-audit/README.md) | 0.1.4 | 프로젝트 기반을 수립하고, Monitor와 Historian이 참여하는 반복 감사 15단계를 수행하며 독립 사용을 검증. |
+| [wb Publication Support(영문)](wb-publication-support/README.org) | 0.5.7 | 독자용 문서를 준비하고 정본과 공개 후보의 로컬 Git 커밋을 검증. |
+| [wb Test Protocols](wb-test-protocols/README.md) | 0.1.5 | 동작 계약 중심의 테스트, 반례를 통한 판정 기준 검토, 재현 가능한 로그와 검증 주장 연결. |
+| [wb Docker Migration(영문)](wb-docker-migration/README.md) | 0.1.2 | 교체 전후의 Docker Sandbox에서 같은 기능 목록을 검사해 유지·회귀·미검증 항목을 확인합니다. |
+| [wb Project Knowledge](wb-project-knowledge/README.md) | 0.1.2 | 선택한 프로젝트 지식의 목록 기반 이관(Project Migration), 명시적인 기준선(baseline) 기반 업데이트(Cross-Project Update), 이력, 출처, 목적지 충돌 결정 보존. |
 | [wb Scientific Modernization](wb-scientific-modernization/README.md) | 0.2.0 | 과학적 계약을 보존하고 변경 종류에 맞는 검증을 선택하며 독립 템플릿으로 인계. |
-| [wb Research Audit](wb-research-audit/README.md) | 0.1.2 | 인용 출처와 작업별 권리를 분리하고 변경된 근거를 무효화하며 하나의 통합 검토 문서 작성. |
+| [wb Research Audit](wb-research-audit/README.md) | 0.1.3 | 인용 출처와 작업별 권리를 분리하고 변경된 근거를 무효화하며 하나의 통합 검토 문서 작성. |
 | [wb FEM Model Extraction](wb-fem-model-extraction/README.md) | 0.1.0 | 접근 가능한 모델 정보를 솔버 독립 명세로 정리하고 추론, 누락을 구분. |
-| [wb Agent Profiles](wb-agent-profiles/README.md) | 0.3.0 | 반복 사용 역할, 호출자별 상태, 독립 호출 기록과 기존 프로필 식별자를 보존하는 개정. |
-| [wb Multiagent System(영문)](wb-multiagent-system/README.md) | 0.1.2 | 런타임 간 인계, 수신 판단, 근거 기록과 작업 건(Case)별 쓰기권 조정. |
-| [wb User-in-Loop Review(영문)](wb-user-in-loop-review/README.org) | 0.2.1 | 모든 실제 요청의 정확한 원문, 처리 순서, 상태, 근거와 같은 언어의 응답을 기록하며, 주석 리뷰와 승인 전 준비 상태 설명을 보존합니다. |
+| [wb Agent Profiles](wb-agent-profiles/README.md) | 0.7.1 | 전문가 배정과 역할 스냅샷을 기록합니다. 보호된 환경에서는 소속 에이전트(Affiliated Agent)의 구성원 자격도 관리할 수 있습니다. |
+| [wb Multiagent System(영문)](wb-multiagent-system/README.md) | 0.1.5 | 여러 런타임의 작업 인계와 수락, 독립 검증, 작업 건별 쓰기권 조정. |
+| [wb User Profile(영문)](wb-user-profile/README.md) | 0.1.0 | 안정적인 사람 식별자, 명시적으로 지정한 최초 관리자, 주석 출처와 프로젝트 거버넌스. |
+| [wb User-in-Loop Review(영문)](wb-user-in-loop-review/README.org) | 0.2.3 | 모든 실제 요청의 정확한 원문, 처리 순서, 상태, 근거와 같은 언어의 응답을 기록하며, 주석 리뷰와 승인 전 준비 상태 설명을 보존합니다. |
 | [wb Scientific Plotting](wb-scientific-plotting/README.md) | 0.2.0 | 자연어 plotting 요청을 내부 명세로 검증하고 템플릿 스타일을 사용하는 읽기 쉬운 Matplotlib 코드 생성. |
-| [wb Active Development](wb-active-development/README.org) | 0.2.5 | 실제 Manager와 독립 QA, 개발, CI를 조정하며, 소스 버전별 증거와 복구 가능한 실행 제어를 제공합니다. |
+| [wb Active Development](wb-active-development/README.org) | 0.2.10 | 능동 개발과 독립 QA를 조정하고, 소스 버전별 증거, 복구 가능한 실행 제어, 범위가 지정된 격리 기능을 제공합니다. |
+
+새 작업 공간은 [Session 설정 절차(영문)](wb-session-protocols/INSTALLATION.org)와 [최초 사용자 Admin 등록 절차(영문)](wb-user-profile/INSTALLATION.org)를 따릅니다. User Profile에는 실제 사용자가 확인한 역할을 기록합니다. 보호된 관리 기능에는 해당 Admin이 서명한 결정과 운영체제로 격리된 쓰기 프로세스가 추가로 필요합니다. 기존 작업 공간은 등록된 Profile과 바인딩을 보존합니다.
 
 Manager의 문서 유지 관리는 기존 [Active Development 규약(영문)](wb-active-development/references/protocol.org#documentation-freshness)을 따릅니다.
 관련 변경, 완료 시 현재 목록을 유한한 범위로 확인하고, 기준 원본과 연결된

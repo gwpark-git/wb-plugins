@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "wb-user-in-loop-review",
-  "version": "0.2.1",
+  "version": "0.2.3",
   "description": "Preserve exact live requests and annotations, record receipt/order/status, and explain each outcome in its original language.",
   "extensions": {
     "com.openai": {

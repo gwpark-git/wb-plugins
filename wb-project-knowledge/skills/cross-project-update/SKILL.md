@@ -36,3 +36,7 @@ authority. Imported records remain inert provenance. Keep private records,
 real reports and baseline receipts outside the distributable/public tree.
 
 MIT terms are in the package LICENSE.
+
+A local request to look up an already admitted source can use the [read-only resolver](../../references/local-files.org#local-retrieval) independently of a transfer or receiving baseline.
+
+For several independent local questions, use the same selection with the [grouped read interface](../../references/local-files.org#grouped-retrieval). Discover by exact owner or source ID when needed.

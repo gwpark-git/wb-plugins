@@ -3,7 +3,7 @@
 [English](#english), [Deutsch](#deutsch), [한국어](#한국어)
 
 Part of **Workbench (`wb`)**, directed by project author **Gunwoo Park**.
-Package: `wb-project-knowledge` **0.1.0**. The English, German and Korean
+Package: `wb-project-knowledge` **0.1.2**. The English, German and Korean
 introductions are maintained. The named Org references own the procedure.
 
 ## English
@@ -175,3 +175,9 @@ Choose migration for an inventoried handoff and cross-project update for a confi
 
 Reconcile destination-owned decisions and verify preserved content.
 [Maintained protocol](references/protocol.org)
+
+### Find a source or read three sections
+
+If the operator has already given you the selected file and needs one passage, read it directly within that scope. To resolve several independent headings, use the same policy for each. Request a unique section ID, an ambiguous title and the file metadata together. The first and third items can return the section span and verified edition while the middle item reports `unresolved`. The process exits 3 for this mixed result. If the file changed, the owner must reconcile the selection with the intended edition before you rely on newly observed content. Try the synthetic cases with `python3 -B -m unittest discover -s tests -p test_resolve.py -v` from this package.
+
+For an authorized local source lookup, use the [edition-pinned Org resolver](references/local-files.org#local-retrieval) with the operator-selected source list. Discover the exact source ID or owner with `--discover`. Use `--batch` for several known, independent queries under the same selection. It supports metadata, related sources, outline, exact section, literal search and original bytes as UTF-8 text.

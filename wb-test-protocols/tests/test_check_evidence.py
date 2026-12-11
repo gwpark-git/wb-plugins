@@ -64,6 +64,29 @@ class EvidenceContracts(unittest.TestCase):
         self.assertEqual(code, result["errors"][0]["code"], result)
         return result
 
+    def test_shadow_comparison_invalidates_changed_pins_and_requires_a_supported_claim(self):
+        self.check()
+        prior = dict(manifest_sha256=hashlib.sha256((self.root/"evidence.json").read_bytes()).hexdigest(),
+                     claim="claim", requirement="contract-1", target="0.1.0", dependencies={"parser":"v1"},
+                     config="cfg1", environment={"os":"Linux"}, oracle="oracle1", level="source",
+                     verifier="qa1", audience="local", validity="reviewed-1", closure_complete=True)
+        for changes, disposition in (({}, "reuse-candidate"), ({"closure_complete":False},"rerun"),
+                                     ({"dependencies":{"parser":"v2"}},"rerun"), ({"level":"active"},"rerun"),
+                                     ({"config":"cfg2"},"rerun"), ({"audience":"withdrawn"},"rerun")):
+            with self.subTest(changes=changes):
+                self.put("prior.json",json.dumps(prior).encode())
+                self.put("current.json",json.dumps(dict(prior,**changes)).encode())
+                report=checker.check(self.root,"evidence.json","prior.json","current.json")
+                self.assertEqual(disposition, report["validity"]["disposition"])
+        expired=dict(prior,valid_until="2000-01-01T00:00:00+00:00")
+        for path in ("prior.json","current.json"):
+            self.put(path,json.dumps(expired).encode())
+        self.assertIn("expired-or-unzoned",checker.check(self.root,"evidence.json","prior.json","current.json")["validity"]["reasons"])
+        self.put("source/code.py",b"changed")
+        report=checker.check(self.root,"evidence.json","prior.json","current.json")
+        self.assertNotIn("validity",report)
+        self.assertEqual("INCONSISTENT",report["consistency"])
+
     def test_complete_declared_map_has_only_an_integrity_consistency_result(self):
         result = self.check()
         self.assertEqual("CONSISTENT", result["consistency"])

@@ -11,8 +11,9 @@ import shutil
 import shlex
 import sys
 import tomllib
+import uuid
 
-from session_protocols import atomic, local, now, profiles, write_json
+from session_protocols import atomic, local, locked, now, profiles, runtime_work_area, write_json
 from render_startup_guide import DEFAULT_GUIDE, GUIDE_SCHEMA
 from codex_entrypoint import plan_integration
 
@@ -21,7 +22,7 @@ SOURCE = Path(__file__).resolve().parents[1]
 FEATURES = {"profile_gate", "startup_summary", "parking", "end_receipt"}
 START = "# BEGIN session-protocols managed instructions"
 END = "# END session-protocols managed instructions"
-DEFAULT_PROFILE = "wb_plugins_management"
+DEFAULT_PROFILE = "session_management"
 
 
 def digest(data):
@@ -80,12 +81,22 @@ def changed(root, path, new):
 
 
 def initial_profile_changes(root, settings):
-    if profiles(root, settings):
+    known = profiles(root, settings)
+    current = known.get(DEFAULT_PROFILE)
+    if current is not None:
+        if current.get("kind") or not isinstance(current.get("entry"), str):
+            raise ValueError("Registered management identity needs an ordinary Profile owner")
+        owner = local(root, current["entry"], settings, exists=True)
+        if owner != root / current["entry"] or not owner.is_file() or any(local(root, row["entry"], settings) == owner
+                                      for name, row in known.items() if name != DEFAULT_PROFILE):
+            raise ValueError("Conflicting management Profile owner; reconcile the registry before setup")
         return None, []
     directory = local(root, settings["profiles_root"] + "/" + DEFAULT_PROFILE, settings)
-    if directory.exists():
+    if directory != root / settings["profiles_root"] / DEFAULT_PROFILE or directory.exists():
         raise ValueError("An unregistered default profile directory exists; preserve it for explicit integration")
     entry = directory / "INDEX.org"
+    if any(local(root, row["entry"], settings) == entry for row in known.values()):
+        raise ValueError("Conflicting management Profile owner; preserve the other registered identity")
     owner_path = entry.relative_to(root).as_posix()
     registry = local(root, settings["registry"], settings)
     if settings.get("registry_format", "json") == "org":
@@ -101,8 +112,8 @@ def initial_profile_changes(root, settings):
         data.setdefault("profiles", {})[DEFAULT_PROFILE] = {"entry": owner_path}
         updated = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
     guide = (f"#+title: {DEFAULT_PROFILE} — Profile\n#+date: {now()[:10]}\n#+language: en\n\n"
-             "Created by initial installation because the workspace had no Profiles.\n\n"
-             "* Scope and recovery\nProfile and plugin setup/management for this Workspace.\n"
+             "Registered by Workbench setup as the management Profile.\n\n"
+             "* Scope and recovery\nProfile and plugin management for this workspace. Protected changes require the authenticated operator.\n"
              "No previous handoff exists. No conversation is bound by this initialization;\n"
              "an unbound conversation still selects a profile before work.\n")
     changes = [changed(root, owner_path, guide),
@@ -207,16 +218,38 @@ def plan(args):
         "registry": args.registry, "registry_format": args.registry_format,
         "bindings": args.bindings, "profiles_root": args.profiles_root,
         "state_root": ".codex/session-protocols", "enabled_features": selected,
-        "excluded_paths": args.exclude}
+        "excluded_paths": args.exclude, "single_main": True}
     if previous:
         settings = json.loads((root / ".codex/session-protocols.json").read_text())
         if sorted(settings["enabled_features"]) != selected:
             raise ValueError("Configured features changed since the installation receipt")
     if "startup_summary" in selected:
         settings.setdefault("startup_guide", args.startup_guide)
+    if getattr(args, "enable_single_main", False):
+        settings["single_main"] = True
+    if getattr(args, "qualify_native_startup", False):
+        if "startup_summary" not in selected:
+            raise ValueError("Native startup qualification requires startup_summary")
+        settings["qualify_native_startup"] = True
+    requested_work_root = getattr(args, "runtime_work_root", None)
+    if requested_work_root is not None:
+        if settings.get("runtime_work_root") not in (None, requested_work_root):
+            raise ValueError("Retain the existing runtime work root; moving it needs explicit reconciliation")
+        settings["runtime_work_root"] = requested_work_root
+        runtime_work_area(root, settings)
     for key in ("registry", "bindings", "profiles_root", "state_root"):
         local(root, settings[key], settings)
-    initial_profile, profile_changes = (None, []) if previous else initial_profile_changes(root, settings)
+    initial_profile, profile_changes = initial_profile_changes(root, settings)
+    if getattr(args, "enable_derived_profiles", False) and "derived_policy" not in settings:
+        policy_path = settings["state_root"] + "/derived-policy.json"
+        policy_target = local(root, policy_path, settings)
+        if policy_target.exists() or policy_target != root / policy_path:
+            raise ValueError("An existing object owns the proposed derived policy path")
+        settings["derived_policy"] = policy_path
+        policy = {"schema": "wb.derived-policy.v1", "workspace_id": str(uuid.uuid4()),
+                  "principals": {}, "destinations": [], "sources": {}, "grants": []}
+        profile_changes.append(changed(root, policy_path, json.dumps(policy, indent=2) + "\n"))
+        profile_changes[-1]["preserve_on_restore"] = True
     entrypoint = plan_integration(root, args.startup_integration, args.codex_entrypoint, args.entrypoint_root,
                                   args.native_codex) if "startup_summary" in selected else None
     native_target = (entrypoint or {}).get("native_executable") or args.native_codex
@@ -244,9 +277,12 @@ def plan(args):
         old_block = old_agents[old_agents.index(START):old_agents.index(END) + len(END)]
         if agents.count(old_block) != 1 or agents.count(START) != 1 or agents.count(END) != 1:
             raise ValueError("Managed instructions changed; preserve them for explicit integration")
-        agents = agents.replace(old_block, "", 1)
-    # Keep all bytes outside our old block, while placing session entry first.
-    agents = block + "\n\n" + agents
+        if agents.startswith(old_block):
+            agents = block + agents[len(old_block):]
+        else:
+            agents = block + "\n\n" + agents.replace(old_block, "", 1)
+    else:
+        agents = block + "\n\n" + agents
     modifications.append(changed(root, "AGENTS.md", agents))
     replacements = 0
     selected = sorted(selected)
@@ -334,12 +370,20 @@ def apply(plan_path, approval_path):
     root = Path(data["workspace"]).resolve()
     settings = json.loads(next(item["after_text"] for item in data["changes"]
                                if item["path"] == ".codex/session-protocols.json"))
+    if settings.get("runtime_work_root"):
+        runtime_work_area(root, settings)
+    with locked(root, settings):
+        return apply_checked(root, settings, data, expected, approval)
+
+
+def apply_checked(root, settings, data, expected, approval):
     destination = local(root, data["package_destination"], settings)
     if destination.exists() or files() != data["package_source_hashes"]:
         raise ValueError("Package source or destination changed; prepare a new plan")
     if data.get("initial_profile"):
-        directory = local(root, data["initial_profile"]["owner_path"], settings).parent
-        if directory.exists():
+        planned_owner = data["initial_profile"]["owner_path"]
+        owner = local(root, planned_owner, settings)
+        if owner != root / planned_owner or owner.parent.exists():
             raise ValueError("Default profile directory appeared after planning; re-plan without overwriting it")
     for item in data["changes"]:
         path = local(root, item["path"], settings)
@@ -445,6 +489,13 @@ def main():
     part.add_argument("--bindings", default=".session-protocols/bindings.json")
     part.add_argument("--profiles-root", default=".session-protocols/profiles")
     part.add_argument("--startup-guide", default=DEFAULT_GUIDE, help="Curated local overview for startup_summary's project launcher")
+    part.add_argument("--runtime-work-root", help="Existing operator-selected workspace-relative directory for independent Sessions")
+    part.add_argument("--enable-derived-profiles", action="store_true",
+                      help="Initialize a workspace-local Duplicate/Branch policy with no grants")
+    part.add_argument("--enable-single-main", action="store_true",
+                      help="Enable single-Main authority on an existing installation")
+    part.add_argument("--qualify-native-startup", action="store_true",
+                      help="Requalify inline startup on changes to the chosen native executable")
     part.add_argument("--native-codex", help="Explicit native CLI executable for the project launcher; default resolves codex from PATH")
     part.add_argument("--startup-integration", choices=("auto", "sandbox", "project"), default="auto",
                       help="Default auto connects normal codex in recognized Docker sandboxes; project is an explicit manual-launch opt-out")

@@ -1,0 +1,60 @@
+#+title: Change a Workbench Profile policy as its human Admin
+#+language: en
+
+The default management Profile is =session_management=. Its name, user-facing approval record and research Thread binding identify the administrative workflow. The protected operator authenticates and applies each decision. Research Profiles can be unenrolled, parked, or disconnected while the human uses this control.
+
+* Commission the operator once
+
+For permissions scoped to one Docker Sandbox, keep the human management entry, policy writer and receiving state inside that Sandbox. Use a protected local management account and keep its executable, policy files and signing authority outside the research processes' reach. Check the effective identities of the running clients and their access to privileged services such as the guest Docker daemon. An ordinary worker with administrative access to the same writer makes that deployment ineligible. Preserve a local human recovery route.
+
+Provision the private operator workspace with Session Protocols, mode 0700, its management and target Profile registrations, and the intended private bindings owner. For a new policy set =managed_policy= in that workspace's Session configuration to =.codex/session-admin/policy.json= and create its parent directory. Existing configured policy files can retain their paths. Bind each actual native worker, data route and permitted writer to the intended service through the [[file:MANAGED_THREADS.org][managed route procedure]]. Policy publication alone issues no native Thread or membership.
+
+Use an existing signing key in the human's authenticated management seat or create a dedicated key there with =ssh-keygen -t ed25519 -f ~/.ssh/wb-admin=. Protect the private key there. Provide only its public part to the policy verifier. Install a root-owned OpenSSH allowed-signers file containing the human's stable principal, namespace restriction and public key, e.g. =user-Example namespaces="wb-session-management" ssh-ed25519 PUBLIC_KEY=. Use the User Profile owner's =inspect --confirmation-source= against the confirmed bootstrap record, then pin a protected copy of the validated record. Keep the signer list, registration and identity files outside the study workspace in root-owned directories with no group/other write permission. Instance and workspace IDs must distinguish independent owners. A clone needs its own registration and identity.
+
+Install =/etc/wb/session-admin/registration.json= with the following fields. Substitute the actual values. The dedicated Affiliation policy is a separately initialized =wb.affiliation-policy.v1= owner with its existing private sibling =.lock= file. Its path may be reserved before enabling Affiliations.
+
+#+begin_example
+{
+  "schema": "wb.session-admin-registration.v1",
+  "workspace_id": "workspace-example",
+  "workspace_root": "/srv/wb/private",
+  "admin": "user-Example",
+  "user_profile": "/etc/wb/session-admin/user-profile.json",
+  "user_profile_sha256": "<digest from the verified User Profile>",
+  "allowed_signers": "/etc/wb/session-admin/allowed_signers",
+  "session_policy": "/srv/wb/private/.codex/session-admin/policy.json",
+  "affiliation_policy": "/srv/wb/individuals/operator-policy.json"
+}
+#+end_example
+
+* Review and apply a change
+
+Inspect the current owner file on the operator. Use its SHA-256 as =expected_sha256=, or JSON null for the first Session policy. The human reviews and signs the exact UTF-8 bytes of one decision. A Session replacement supplies the named Profile's stable identity, operators, grants and pinned qualification, as in the managed owner guide. An Affiliation replacement supplies the complete reviewed list of scoped subject rows for that stable Profile ID. An empty list revokes its Affiliation grants. Empty Session operators and grants suspend research rights while preserving the Profile ID. Renew the history scope when reducing access to earlier work. Use different stable operation IDs for the two owners.
+
+#+begin_example
+{
+  "schema": "wb.admin-policy-change.v1",
+  "workspace": "workspace-example", "workspace_root": "/srv/wb/private",
+  "admin": "user-Example", "profile": "example_study",
+  "owner": "session", "operation": "example-session-change-1",
+  "expected_sha256": null,
+  "replacement": {
+    "profile_id": "profile-example", "operators": ["study-operator"],
+    "grants": {"study-operator":{"actions":["status","connect","lookup"],"endpoints":["study"]}},
+    "qualification": {"path":"checks/study-route.json","sha256":"<verified route digest>"}
+  }
+}
+#+end_example
+
+#+begin_src sh :eval never
+# Human management seat inside the selected Sandbox
+ssh-keygen -Y sign -f ~/.ssh/wb-admin -n wb-session-management decision.json
+# Protected operator, using its trusted installed package and the exact signed files
+python3 -E -s -B "$session_package/scripts/admin_policy.py" --decision decision.json --signature decision.json.sig
+#+end_src
+
+The result contains the original receipt, the digest of the current owner and whether the signed replacement currently applies. Re-submit the same signed bytes after an interrupted acknowledgement. A stale base or changed operation requires inspection. Grouped changes are individually committed. Read back each before continuing with the Session enrollment and Agent Profiles membership operation. Inspect managed status, valid Main, and authorized roster through the same endpoint used by the researcher. After credential rotation verify a newly signed request with the independently maintained User Profile and allowed-signers configuration. Restore current policy and operation receipts together during operator recovery.
+
+* Deployment evidence
+
+The [[file:tests/test_admin_policy.py][disposable operator tests]] use real OpenSSH signatures. They cover first Session change, stale and concurrent revisions, replay after revocation, unauthorized decisions, private store permissions and partial application across owners. File-based root trust checks require a POSIX operator test with a root-owned fixture. A production claim also requires evidence that actual workers cannot administer that operator and that an authenticated request reaches the selected native service.

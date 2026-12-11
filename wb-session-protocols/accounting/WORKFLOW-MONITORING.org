@@ -1,0 +1,68 @@
+#+title: Inspecting workflow and resource evidence with wb-usage
+#+language: en
+
+* Install and rehearse the reader
+
+From the =wb-session-protocols/= package root use a separate Python 3.11+ environment. The build requires setuptools 65 or newer. A local wheelhouse containing the build requirements supports offline installation. The installed distribution has no third-party runtime dependencies. Installing the plugin and installing the accounting CLI are separate actions.
+
+#+begin_src sh
+python3 -m venv ./accounting-env
+./accounting-env/bin/python -m pip install ./accounting
+./accounting-env/bin/wb-usage --help
+python3 -B -m unittest discover -s tests -p test_workflow_monitor.py -v
+#+end_src
+
+The last command constructs disposable synthetic native indexes and owner receipts. In =test_effect_scope_schema_and_revocation= two files report the same owner and event ID. The frozen database contains one integration event with two observations. Removing its source access prevents a subsequent inspection. A missing input produces a coverage limit. Cached tokens are a subset of reported input, and native usage cannot establish the provider’s bill. Use this rehearsal before selecting any real workspace or runtime store.
+
+* Build and inspect a local workflow map
+
+With wb-session-accounting 1.2.0 installed, run the following in the selected workspace. Choose the actual Thread ID or provide an existing accounting task manifest with exact Thread/Turn members. The command prints a snapshot ID, its private SQLite path and a separate run receipt with wall time and process-resource measurements.
+
+#+begin_src sh
+wb-usage snapshot --thread "$CODEX_THREAD_ID"
+wb-usage inspect SNAPSHOT_ID --view summary
+wb-usage inspect SNAPSHOT_ID --view calls --limit 10
+wb-usage inspect SNAPSHOT_ID --node NODE_ID
+wb-usage inspect SNAPSHOT_ID --path NODE_ID
+wb-usage inspect SNAPSHOT_ID --view dot
+#+end_src
+
+The map and snapshot commands build the same frozen index. Use =--task FILE= for annotated stage membership, =--bindings FILE --profile NAME= for a confirmed Profile, or =--bindings FILE --retirement OPERATION= for a managed return. Include native descendants explicitly. Date intervals and as-of use UTC. =--runtime= names the selected native store on every command including inspections. Repeat the same explicit =--policy= and =--runtime= when querying or comparing custom-policy snapshots. The workspace policy must permit each registered native working directory. Legacy report flags, API journals, Studio reconciliation and allowance views retain their existing interface. The graph reader currently indexes native responses. Run separate maps for independent domains.
+
+* Add owner evidence
+
+Select each admitted input explicitly. =--request PATH/record.json= reads the immutable request metadata and its adjacent status journal. Exact text digest and owning Thread link the selected request to matching native input items. Status history and its evidence references stay distinct from native execution. =--assignment PATH/STATE.json= checks the issued sibling snapshot. A reusable runtime alias yields a candidate association. =--visit-run FILE= admits the scoped host operation response with visit, operation, worker and native result. The host resolves the original operation under its normal authorization. The accounting reader does not open host visit databases.
+
+=--evidence FILE= admits metadata supplied by an authorized record owner. The file stays in the workspace with the original evidence. Its envelope has schema =wb.monitor-evidence.v1= and an =events= array. Each entry requires =owner=, =id=, =kind= and timezone-qualified =at=. The owner and id identify a logical event across observations. Optional Thread/Turn must be consistent with selection. Supported kinds cover configuration, capability, stage, assignment, visit, exposure, operation, failure, recovery, observation, integration, verification and acceptance. Relations carry a type, target owner and target id. For example, an installed verification can refer to an activation.
+
+#+begin_example
+{"schema":"wb.monitor-evidence.v1","events":[
+ {"kind":"configuration","owner":"installer","id":"release-7","at":"2026-01-01T10:00:00Z","status":"active","release":"7"},
+ {"kind":"verification","owner":"receiver","id":"check-9","at":"2026-01-01T10:00:03Z","level":"installed","status":"passed","oracle_edition":"fixture-3","relations":[{"type":"verifies","owner":"installer","id":"release-7"}]}
+]}
+#+end_example
+
+Record original operation, target/oracle editions, assignment revision, access scope, source edition, exposure category, size basis, start/end, clock and observed status only where known. Optional =effective_from= and =effective_until= bound an attested configuration interval. Configuration at build time and configuration attested for a historical operation have different meanings. Include an explicit =configured_by= edge when the execution owner knows the relationship. Scope and exposure metadata describe the workbench boundary. Per-document provider cache use remains unavailable.
+
+The same accepted integration observed through two receipts yields one logical event and two evidence nodes. Conflicting attributes for one identity refuse publication. Unresolved target counts remain visible. Missing response IDs or unknown usage stay visible in coverage. Tool request/return matching requires one forward-ordered pair with the same native call ID and Turn. A tool issue is associated with its reconstructed response boundary. Adjacency, matching payload metadata and actual causal dependency have separate basis labels. Return size is measured in emitted UTF-8 bytes. The recognized managed receipt lookup uses original operation, receiving Turn and packet identity.
+
+* Compare editions and prepare an audit interval
+
+#+begin_src sh
+wb-usage map --task TASK.json --baseline PREVIOUS_ID
+wb-usage map --task TASK.json --replay PREVIOUS_ID
+wb-usage compare PREVIOUS_ID CURRENT_ID
+wb-usage audit-delta PREVIOUS_ID CURRENT_ID
+wb-usage inspect CURRENT_ID --view audit
+#+end_src
+
+Use the original selectors for replay. A replay verifies pinned prefixes, owner editions and toolchain and independently rebuilds the database. A baseline can reuse unchanged native partitions. Changed or truncated Threads are reparsed through the accounting reader so late receipts, copied history and conflicting repeats get the same treatment as a fresh build. Integrity requires reading source bytes to verify their hashes. Snapshot creation uses a private temporary file and atomic, immutable publication. Concurrent readers can retain an earlier complete edition. Publication of a changed tracking source can be retried from a fresh cutoff. The content-addressed index has no authority over the source.
+
+Inspect =coverage= for source and relationship gaps and the admitted manifest. =calls=, =turns=, =threads=, =stages=, =workflow=, =exposures=, =configurations=, =configuration-history=, =operations=, =tools= and =messages= provide paginated drill-down. =audit= adds interval statistics, peak days and Turns, context occupancy estimates, response-after-return counts, stage and model/effort strata and deterministic unit counts. =audit-delta= includes both interval panels, identity overlap, changes in measured rows and additions/removals. The DOT view is a bounded Thread/Turn diagram. =--path= sums distinct responses reachable through owner and identity edges; the resulting population need not be a critical path.
+
+Keep the private directory under =.codex/usage-snapshots=, owned by the operator with mode 0700. Inspection checks the expected digest, workspace, runtime, current policy, registered sources and access to admitted owner files. The SQLite schema includes =manifest=, =source=, =node=, =edge= and =calls=. The physical database is sensitive even without bodies. Protect copies and backups with the same permissions. The CLI cannot revoke a previously exported copy. Record source rotation and preserve required raw evidence under its existing owner. Audit launch, role handbacks, permission, operational acceptance and resource optimization remain owner decisions.
+
+For recognized initialization or recovery blocks, the input node records the digest of the supplied UTF-8 block, recipient, clock, byte size and native offset. This identifies the recorded input edition without copying it. Apply the same restrictions to digests as to the source. When selected owner events state the same owner, component and recipient Thread, a matching effective interval can supply a candidate configuration association. Overlapping intervals retain all candidates. Explicit owner configuration edges take precedence.
+
+* Automatically correlated owner events in 1.2
+The request owner can enroll its ledger to include the writer's available native identifiers and typed operation or verification references on future meaningful changes. =--request= reads these additions automatically. A separately supplied export of the same event resolves to the same stage identity. In an enrolled Agent Profile store the owner commits changes to an effective assignment in its existing transaction. Admit a caller-scoped =observations= export with =--evidence= to recover historical revisions after the current state advances. Dated records produced before enrollment retain their original coverage.

@@ -15,7 +15,11 @@ retain their existing identifiers.
 | Docker sandbox | Docker 격리 환경(Docker sandbox) | Docker-Sandbox (Docker sandbox) | The isolated execution environment in which Codex runs. |
 | Connection session | 접속(Connection session) | Verbindung (Connection session) | One connection through =sbx run= or another actual entry route. Reconnecting need not create a new Conversation. |
 | Conversation / Thread | 대화(Conversation/Thread) | Gespräch (Conversation/Thread) | A Codex chat with its runtime thread identity. It may continue across connections. |
+| Session | 실행 세션(Session) | Ausführungssitzung (Session) | An identified execution context associated with a Session Profile. Codex supplies its Thread identity. Independent callers supply their own Session ID. |
+| Runtime | 실행 환경(Runtime) | Laufzeitumgebung (Runtime) | The implementation managing execution. Several runtimes may use the same Session Profile. |
 | Profile | 프로필(Profile) | Profil (Profile) | The named grouping of ownership, saved records and recovery routes, such as =management=. It persists across Conversations and connections. |
+| Agent Profile | 에이전트 프로필(Agent Profile) | Agentenprofil (Agent Profile) | The reusable role and its reviewed advisory knowledge. |
+| Agent Instance | 에이전트 인스턴스(Agent Instance) | Agenteninstanz (Agent Instance) | One caller-owned invocation with its own ID, snapshot, memory and recorded execution association. |
 | Connection guide | 접속 안내(Connection guide) | Verbindungshinweise (Connection guide) | The local overview displayed before the first chat input on the verified startup route. |
 | Profile recovery summary | 프로필 복원 요약(Profile recovery summary) | Zusammenfassung der Profilwiederherstellung (Profile recovery summary) | The saved-context summary produced after a confirmed Profile is selected or its Conversation resumes. |
 

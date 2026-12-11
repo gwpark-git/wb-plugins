@@ -1,5 +1,5 @@
 """All four real helper specialty mappings; isolated records, no native job. MIT."""
-import sys,json,hashlib,subprocess,tempfile,unittest
+import sys,json,hashlib,os,subprocess,tempfile,unittest
 from pathlib import Path
 sys.dont_write_bytecode=True
 project=Path(__file__).resolve().parents[2]
@@ -18,7 +18,7 @@ class ResourceRoles(unittest.TestCase):
      old=dict(templates[role]);old.pop('resource_contract');old['template_version']=1;old['responsibilities']=old['responsibilities'][:-1]
      (assets/(role+'.json')).write_text(json.dumps(old))
     ad_run.PACKAGE=fixture
-    config={'roles':ad_run.ROLES,'workspace':str(w),'agent_store':str(fixture/'store'),'agent_helper':str(project/'wb-agent-profiles/scripts/agent_profiles.py'),'exclusions':[]}
+    config={'roles':ad_run.ROLES,'workspace':str(w),'agent_store':str(fixture/'store'),'agent_helper':str(Path(os.environ.get('WB_AGENT_PROFILES_HELPER', project/'wb-agent-profiles/scripts/agent_profiles.py'))),'exclusions':[]}
     subprocess.run([sys.executable,'-B',config['agent_helper'],'--root',config['agent_store'],'init'],check=True,capture_output=True)
     old_init=ad_run.initialize(config);old_hashes={role:hashlib.sha256(Path(row['master_path']).read_bytes()).hexdigest() for role,row in old_init.items()}
     a=ad_run.allocate(config,'manager','private-development-contract','Old immutable snapshot');snapshot=Path(a['snapshot_path']).read_bytes()

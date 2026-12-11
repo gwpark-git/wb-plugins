@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wb-session-accounting"
+version = "1.2.0"
+description = "Local retrospective reporting for wb Session Protocols"
+readme = {file = "WORKFLOW-MONITORING.org", content-type = "text/plain"}
+requires-python = ">=3.11"
+dependencies = []
+license = {file = "LICENSE"}
+
+[project.scripts]
+wb-usage = "wb_usage:main"
+
+[tool.setuptools]
+py-modules = ["wb_usage", "wb_monitor", "wb_observations"]

@@ -3,7 +3,7 @@
 #+language: en
 
 * Source preparation and effects
-Package identity/version: =wb-test-protocols= 0.1.0. The skill, references,
+Package identity/version: =wb-test-protocols= 0.1.5. The skill, references,
 templates and optional Python checker are independently copyable with hidden
 manifest and LICENSE. There are no hooks, MCP servers, telemetry, network calls,
 native entrypoint changes, background jobs or automatic test execution.

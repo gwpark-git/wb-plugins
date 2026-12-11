@@ -5,6 +5,8 @@
 Part of Workbench (=wb=), the project author's independent project.
 Package ID: =wb-session-protocols=.
 
+The optional [[file:RESOURCE_RECORDING.org::#accounting][resource accounting command]] reports tokens, context measurements and observed allowance from existing records.
+
 * Start here
 Use a Session Profile when a workstream will outlive one chat. It groups the
 saved decisions, checks and next steps that the agent needs to resume. A
@@ -19,6 +21,30 @@ Profile. Look for the fitting method already chosen and the remaining comparison
 Or, explicitly switch the same chat to a teaching workstream. Check the old
 workstream's saved checkpoint and read the new workstream's own recovery summary.
 An absent or invalid handoff leaves a visible gap.
+
+At the end of a synthetic fitting study, save the remaining comparison and verify its handoff. On a same-Thread switch, inspect the saved source checkpoint and new binding before proceeding in the destination Profile. On explicit closure, read back the saved handoff and Parking receipt, then check whether the client actually closed the Conversation. A completed save supplies a recovery point independently of the client’s terminal state. [[file:PROFILE_SWITCH.org][Switch and recovery]] · [[file:MAIN_AUTHORITY.org][Main writer and activation]]
+
+A managed Sub can finish while its parent still needs to recognize the returned packet. Freeze the scoped result at the agreed cutoff, reconcile the original return operation with the receiving Main’s input and completed Turn, then inspect the parent acknowledgement before retiring the worker. Follow the operator’s original-ID route after an interrupted return. [[file:MANAGED_THREADS.org][Managed commissioning and return]] · [[file:accounting/WORKFLOW-MONITORING.org][Optional accounting installation]]
+
+* Managed Main and Sub Threads — 0.9.2
+An operator can enroll a selected ordinary Profile in an isolated trusted
+broker. The designated Main owns Profile checkpoints. Temporary Subs receive
+separate native identities and work directories. A Main Parking request
+closes admission and displays the outstanding work before identified-child
+consent and checked finalization. In a Linux sbx workspace with an ordinary Main
+registration, the 0.9.7 launcher opens the guide and a fresh Conversation on
+plain =codex=. Use =codex resume UUID= to explicitly reopen the registered
+Main with its verified handoff. An operator-selected managed Main follows its
+configured authenticated entry.
+See [[file:MANAGED_THREADS.org][operator setup, CLI, recovery and rollback]].
+
+* Duplicate and Branch — 0.8.0
+A Duplicate keeps its own copy of an approved scientific starting point. A
+Branch can consult current parent methods and keep new findings in its own
+work area. Creation preserves the source Thread. Use a fresh authorized Thread
+for the new Profile. Branch research additionally requires the operator's
+verified native and Notebook writer boundary. See the [[file:DERIVED_PROFILES.org][operator guide, tested
+policy example, creation recovery and selective integration procedure]].
 
 * Explicit Profile switching — source 0.5.0
 An explicit user request can switch the same Conversation/Thread to an existing
@@ -46,6 +72,74 @@ registered Profile, followed by separate recent and active lists. An ordinary
 =save= updates the checkpoint shown next time. Active status comes from the
 local Codex runtime, so multiple loaded Conversations for one Profile have a
 single active row. See [[file:STARTUP_GUIDE.org][the metadata sources and runtime coverage]].
+
+* Independent Sessions — 0.7.0
+:PROPERTIES:
+:CUSTOM_ID: independent-sessions
+:END:
+
+Use the existing configured Workspace and choose its Profile explicitly. The
+standard-library helper keeps independent Session and Codex Thread bindings in
+the same consumer file.
+
+| Command | Effect |
+|---------+--------|
+| =profiles= | List registered Profiles before selection. |
+| =recover --profile NAME --confirmation TEXT= | Verify the selected Profile's owner and latest indexed recovery using the same receipt checks as native startup. This leaves bindings untouched. |
+| =bind-runtime --session UUID --runtime NAME --profile NAME --confirmation TEXT --work-dir RELATIVE_DIR= | Bind an independent Session. The operator sets =runtime_work_root= and prepares a dedicated existing directory below it. Overlapping, excluded, noncanonical and symbolic routes refuse. |
+| =observe-runtime-job --session UUID --runtime-agent HANDLE= | A task-owned runner invokes the helper to register its own parent-process identity from its bound work directory. Use the actual Agent Profile invocation's runtime handle when applicable. |
+| =runtime-status --profile NAME= | Observe registered local task processes by Session and exact runtime handle. Native bindings are listed with execution unknown from this observer. |
+
+Use the same independent Session UUID for the Agent Profile =--caller= value.
+The Agent Profile store owns invocation snapshots, saved lifecycle and memory.
+Join current observations by exact caller and runtime handle. =RUNNING= means
+the local task runner process lifetime is observable and not paused by the
+kernel. It may be waiting on I/O. =PAUSED= is a kernel stop. =STOPPED= is an
+ended or replaced process lifetime. Missing registrations, unavailable process
+inspection or another namespace produce =UNKNOWN=. Those observations do not
+perform lifecycle transitions or establish successful completion or provider
+request acceptance.
+
+Native and independent bindings share the existing file lock. A Session keeps
+its dedicated directory for recovery. Use a new directory for a new Session
+and separate instance output folders for concurrent jobs. Shared changes
+follow the consumer's single-writer procedure. These are coordination checks
+for cooperating callers in a shared sandbox. OS permission isolation and
+provider disclosure depend on their own approved deployment.
+
+Installation and provider trials have separate verification. The package
+keeps its existing native selector, Profile records and hook choices.
+The optional installer argument =--runtime-work-root= records the workspace
+write root without provisioning or starting an independent runtime.
+
+** Independent task and campaign continuity — source 0.7.1
+:PROPERTIES:
+:CUSTOM_ID: independent-task-and-campaign-continuity
+:END:
+
+The selected runtime owns the active task and campaign state. Responses,
+reports and task checkpoints provide progress records within the active
+Session. Task completion and suspension have their own states. Parking
+uses the selected Session lifecycle. At interruption, record what remains
+pending and the operator's recovery route.
+
+Recover a Session Profile using its existing verified owner and handoff.
+Then use the selected runtime's procedure for task or campaign recovery when
+requested. Verify the originating Session identity, checkpoint or journal
+edition, current Scope, and any outstanding operations. Bind a fresh Session
+when the executable requires it and retain the source Session and its
+working-copy ownership. Report active task state and recovery separately
+from the Profile summary. Preserve explicit operator restart control.
+
+This clarification preserves lifecycle helper bytes, native hooks and
+consumer record formats. The executable manual owns the available
+continuation and recovery controls.
+
+* Closing notice eligibility — source 0.7.2
+The text and optional image notice share the checked receipt path. A notice
+requires explicit =ui_closure.requested=true= in the selected, verified
+Parking receipt. Transition Parking remains recoverable through the ordinary
+Profile and switch workflow. See [[file:PROFILE_SWITCH.org][the transition contract]].
 
 * Test contract revision 0.4.8
 Source 0.4.8 refines test contracts without changing runtime Python behavior.
@@ -86,10 +180,13 @@ The Connection guide prints local Profile metadata and curated notes before nati
 preserves scrollback using =--no-alt-screen=. A host =sbx run= reconnect remains
 a separate deployment check. See [[file:STARTUP_GUIDE.org][guide content, activation and launch-path checks]].
 
-Source 0.4.3 creates =wb_plugins_management= during initial installation if the
-workspace has no registered profiles. It provides a local owner guide with no
-invented history. Existing profiles/bindings and upgrades are preserved. The
-default is available for selection; creation alone does not bind a conversation.
+Setup registers session_management as the default management Profile. If the
+configured registry already contains that name, setup verifies and preserves
+its owner. A reviewed upgrade can add the missing owner while keeping ordinary
+Profiles, the older wb_plugins_management identity, bindings and saved history.
+An unregistered directory or conflicting management owner requires reconciliation.
+The new record starts unbound. The researcher selects a Profile before work.
+Protected administration uses the deployment's authenticated operator entry.
 
 wb Session Protocols asks an unbound Conversation to choose a Profile or explicitly
 create a new named Profile before work. On a genuine closing request, its agent
@@ -232,3 +329,14 @@ verified local records into display output. Tests cover
 Read the Profile and Conversation terms. List registered names with the installed helper in its configured workspace, then ask the user to select or create a Profile.
 Verify the confirmed binding and recovery path before task work. Use the closing procedure only for a closing request.
 [[file:TERMINOLOGY.org][Maintained protocol]]
+
+Human administrators can commission the private operator through the
+[[file:ADMINISTRATION.org][signed policy and recovery guide]].
+
+* Single Main per configured Profile
+
+Fresh Session Protocols 0.10.0 workspaces designate an ordinary Main when
+the first Thread is confirmed. Entry to an existing Profile reports its current
+Main. Existing registrations can be adopted explicitly during upgrade.
+See [[file:MAIN_AUTHORITY.org][Main authority, selected entry, and cross-Thread handoff]] and
+[[file:INSTALLATION.org::*Single Main and native startup qualification][setup and native update checks]].

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "wb-multiagent-system",
-  "version": "0.1.2",
+  "version": "0.1.5",
   "description": "Coordinate authorized work across independent agent environments with scoped handoffs, evidence and shared write claims.",
   "extensions": {
     "com.openai": {

@@ -1,7 +1,7 @@
 {
   "name": "wb-agent-profiles",
-  "version": "0.3.0",
-  "description": "Share Agent Profile definitions across runtimes with caller-owned invocation state, scoped status and isolated memory.",
+  "version": "0.7.1",
+  "description": "Keep Global roles, persistent Affiliated Agents, scoped assignments and reviewed individual knowledge across eligible research sessions.",
   "skills": "./skills/",
   "interface": {
     "displayName": "wb Agent Profiles",

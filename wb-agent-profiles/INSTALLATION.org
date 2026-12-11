@@ -14,3 +14,6 @@ The skill supplies an explicit Parking checklist but does not alter installed Se
 
 * Removal
 Disable or uninstall the native skill using the supported runtime manager. Remove only the managed plugin edition if requested. Preserve the consumer store, immutable master editions, invocation snapshots, evidence and any unfinished job associations. This package does not own research data or those records.
+
+* Optional Affiliated Agent owner
+From version 0.4.0 the package includes =scripts/affiliations.py= beside the existing Global helper. A receiver must retain both scripts in the same verified package directory. The explicit operator procedure covers the separate catalogue, exclusion roots, live binding fence, private policy, receipt recovery and backups. [[file:references/affiliations.org][Affiliated Agent owner]]

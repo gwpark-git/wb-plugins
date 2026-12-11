@@ -3,7 +3,7 @@
 
 * Concrete effects and scope
 Review both manifests, skill, full referenced procedures, optional helper/tests,
-assets and license before enabling this package. Source 0.2.1 supplies one skill,
+assets and license before enabling this package. Source 0.2.3 supplies one skill,
 an optional Python3.11+/POSIX stdlib helper and synthetic tests. It adds no hooks,
 installer callback, MCP/app/server, service, provider/network call or automatic
 request capture. The helper reads only explicit local inputs and writes only

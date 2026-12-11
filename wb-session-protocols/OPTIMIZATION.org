@@ -26,6 +26,10 @@ and bounded model-free synthetic fixtures. Shared-model reviews supply different
 perspectives, not independent external validation. These checks do not measure
 end-to-end model latency, billed usage or achieved optimization savings.
 
+* Evidence for subsequent comparisons
+
+Use the [[file:RESOURCE_RECORDING.org::#accounting][installed accounting report]] to compare total input, cache misses, output, reasoning, elapsed time and task outcomes separately. Match task, model/effort, runtime, native initialization mode and source edition. A smaller inherited first input can incur more later retrieval calls. Include restart accuracy, preserved adverse decisions and source access in the correctness oracle. Isolate a proposed change with deterministic fixture replay first. Substantial new model comparisons require separate authorization. Evaluate allowance only with comparable account observations and explicit uncertainty across resets and concurrent activity.
+
 * Preservation contract
 Optimize repeated work while preserving the information needed to resume
 correctly. Keep three separately tested layers:

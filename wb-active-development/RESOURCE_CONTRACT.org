@@ -1,6 +1,6 @@
 #+title: Resource evidence and bounded dispatch — source contract
 #+language: en
-#+version: 0.2.2
+#+version: 0.2.8
 
 * Scope, support and authority
 This source extension is inert until explicitly configured/executed. It adds no
@@ -226,8 +226,7 @@ similarity, candidate status or an index entry. Current authoritative inputs,
 research, sources, useful caches and required recovery remain protected unless
 actual selected scope expressly covers an operation on them.
 
-First-stage archival/raw-retirement authority does NOT authorize later operational
-payload access. Default discovery is metadata-only: report quarantine state,
+Default discovery is metadata-only. Report quarantine state,
 location, provenance and suitable ACTIVE alternatives, revalidating their current
 identity/normal permissions. Reporting that state or linking a permitted active
 alternative needs no quarantine-release permission. Mark each alternative's
@@ -236,23 +235,34 @@ a relationship is not proof of byte, historical or scientific substitution.
 The lookup itself reads no ACTIVE payload to invent a hash or equivalence;
 unknown metadata stays unknown. Using an ACTIVE alternative is a separate action
 within its existing authority.
-Do not open/hash archive payloads, decompress, restore
-or use quarantined contents as an automatic lookup fallback. An important need
-justifies requesting specific permission; the agent cannot grant it to itself.
+Keep lookup payload-free. Where the current operator has delegated necessary
+first-stage internal use, the agent may select exact items and decode or
+restore them in its admitted internal workspace after recording the specific
+need and bounds. Archive-only authority by itself leaves this discretion
+ungranted. The delegated route does not apply to second-stage payloads.
 
-Before operational read/decode/restore/use, retain distinct actual authority for
-the exact items, purpose/use and permitted operations, with source/authority pins
-and caller/workflow identity. An archive-policy receipt, claimed criticality or
-the caller's own request document is insufficient. Log the authorized operation
+Before operational read/decode/restore/use, retain the actual governing authority,
+including an applicable standing delegation, and a scoped decision identifying
+the exact items, purpose, permitted operations and destination with source pins
+and caller/workflow identity. A decision record by itself cannot grant authority.
+Log the authorized operation
 and outcome; refuse missing/stale/mismatched scope without payload access. Such
 permission does not release all items or change first-stage state by implication.
 Internal integrity/roundtrip QA has separately recorded scope and origin; it is
 not operational reuse permission or evidence of user demand.
 
-=SECOND-STAGE QUARANTINE= (=2차격리=) removes material from the current working
-environment, retaining its external locator, versions, relationships and provenance,
-normally with a preserved archive elsewhere. This is a protocol state, not a
-relocation/external-storage/mount/backup/delete action authorized by this text.
+=SECOND-STAGE QUARANTINE= (=2차격리=) isolates material from the current working
+environment and from delegated first-stage use. A verified compressed payload
+can remain in a designated internal preservation area pending administrator
+transfer. Record classification, local availability, integrity, recovery
+authority and external custody independently. Keep source locators, versions,
+relationships and provenance. This protocol gives no external-transfer approval.
+Assess the need for readily delegated first-stage access against current
+workflows, actual recovery demand and concrete planned dependencies.
+Historical use and metadata discovery can remain supported through a verified
+local second-stage copy. Resolve common reader or catalogue blockers in
+their owner and recheck affected units. The future external withdrawal of a
+verified local copy has its own custody, latency and recovery evaluation.
 Before any later permanent information removal, verify original-containing complete
 historical snapshot(s) or retained recovery copies covering each exact item/version
 and demonstrate recovery. State the snapshot's agreed scope and uncovered periods:
@@ -319,8 +329,9 @@ item/use boundary, refuse that operation or require a compatible layout/scope.
 5. Track references through actually covered metadata lookup/read interfaces and
    named representative workflows. Record item/use, origin, workflow/caller/source,
    operation/outcome and evidence. Separate operational demand, integrity QA,
-   bookkeeping, static links and unknown origin. Important need produces HOLD/
-   reassessment and a scoped permission request, never an automatic payload read. Ordinary
+   bookkeeping, static links and unknown origin. Important need produces HOLD
+   or reassessment of a transition. An authorized first-stage access decision
+   may use the delegated route above. Ordinary
    watchers do not establish coverage of all failed opens; uninstrumented readers
    remain unknown.
 6. Compare successful before/after evidence for every named required workflow.
@@ -376,16 +387,93 @@ verified archive plus surviving originals. Unexpected private data and any newly
 created old-path data survive. Only exact proved private entries may be retired;
 no recursive arbitrary cleanup or per-file archive rehash/log reread is allowed.
 
-Grouped operational =restore= requires a separate v2 exact member/use/destination
-approval, frozen manifest/input/unit hashes and actual approval-source provenance
-BEFORE payload access. The initial publication surface supports selected regular
-files into explicitly approved, already existing owned destination parents; whole
-root/directory publication is unsupported. Decode only selected containing units,
-materialize only approved members and publish with atomic no-overwrite semantics.
-Co-members may be mechanically streamed, never exposed. Metadata lookup joins
-recorded member metadata/state/relationships without opening payload. Integrity
-maintenance and evaluation are separate operations, never default discovery.
-Stage2 and automatic whole-snapshot production remain unimplemented.
+The frozen grouped =restore= uses a v2 exact member/destination proof, pinned
+manifest/input/unit hashes and actual authority provenance before payload access.
+The available publication surface is selected regular files into existing
+owned parents. Decode only selected containing units, materialize only selected
+members and publish without overwriting. Co-members may be mechanically streamed
+within these bounds. Integrity maintenance and evaluation are separate operations.
+
+*** Current quarantine interfaces
+:PROPERTIES:
+:CUSTOM_ID: storage-quarantine-cli
+:END:
+From the package root, run
+=python3 -B scripts/storage_stage2.py COMMAND --request FILE=. Select the
+request schema and original control location using the archive layout.
+
+| Layout | Request schema | Canonical absolute control path | Plan and relocate selection |
+|-
+| Grouped v2 | =wb.storage-grouped.stage2.request.v1= | =group= | =unit_id= |
+| Single-file v1 | =wb.storage-quarantine.stage2.request.v1= | =batch= | =item_id= |
+
+Use =lookup= with =original_sha256= or exact =source= for payload-free
+discovery across moved and unmoved matches. Single-file lookup also accepts
+the exact =item_id=. The current Stage 2 adapter leaves the reference journal
+unchanged on lookup. The frozen single-file =storage_quarantine.py lookup=
+command appends a reference event even though it opens no archive payload.
+Use its mapping on verified metadata or a detached batch for comparisons
+that preserve the original journal. Use =plan= with the selector and workspace-relative =preservation_root=
+to obtain =binding= and the transition proof shape. Add the actual governing
+source record and SHA-256 to the proof, then call =relocate --execute= with
+=expected_binding= from the plan and the pinned =transition_authority= reference.
+Reconcile an interrupted =INTENT= or =PUBLISHED= operation with that exact
+bound request. A successful =COMMITTED= receipt records receiving identity,
+content verification and pending external transfer. The original
+catalogue and lifecycle data remain historical provenance. The overlay retains
+each original alias, its applicable locator and its independent custody state.
+
+The transition supports completed single-file v1 and grouped v2 archives,
+including the applicable frozen 0.2.1 and 0.2.2 controls. It uses one filesystem
+with hard-link and directory sync support and retains the controls at their
+original paths. A separately authorized =restore --execute= uses the exact
+=destinations= and =access_authority=. The grouped release uses the existing
+grouped proof bound to =SECOND_STAGE_QUARANTINE= and =stage2_placement_ids=.
+The single-file release uses =wb.storage-quarantine.stage2.access-authority.v1=
+with the applicable input and manifest pins, placement IDs, original and
+archive hashes, destinations and distinct governing provenance.
+
+For single-file v1, =evaluate --execute= with exact =item_ids= and
+=expected_archive_sha256_by_id= verifies the selected compressed archive bytes
+through their current first-stage or second-stage locators. It decodes zero
+payload bytes and supplies no disposal decision. Use this route when an earlier
+whole-batch =evaluate= would read former paths for moved entries. The frozen
+reader remains usable for eligible unmoved sibling restoration. Cross-filesystem
+movement, external custody confirmation and whole-directory release have
+separate requirements outside these commands.
+
+For a new single-file archive, the optional manifest field
+=supplementary_metadata: visible-xattrs-v1= captures exact visible ASCII
+=user.*= keys and the native keys =com.apple.provenance= and
+=com.apple.lastuseddate#PS=. The combined name and value limit is 4,096 bytes
+per file. The helper rejects unsupported attributes and nonzero reported
+native flags. Roundtrip verification applies the captured values and checks
+the result before retirement. The recorded reader edition follows the new
+batch. Earlier frozen batches keep their archive-native metadata contract
+and any separately recorded metadata evidence. Host security semantics,
+ACLs and birthtime remain outside this mode.
+
+Run =python3 -B scripts/storage_stage1_access.py --request REQUEST --policy POLICY
+--policy-sha256 DIGEST --execute= for a delegated and necessary internal
+first-stage file restore. The Manager supplies the trusted policy digest,
+catalogue and pinned reader, exact governing live request, internal restore
+root and exact scoped decision. The tool matches caller, owner, selected member,
+purpose and destination against those records before payload access. Policy,
+decision and request schemas are =wb.storage-stage1.policy.v1=,
+=wb.storage-stage1.decision.v1= and =wb.storage-stage1.request.v1=.
+For an authorized recovery check, set =reference_origin: qa-verification=
+in the pinned Manager decision. The single-file reader records a QA
+=request= and the access journal separately provides =complete= evidence
+after successful restoration. Ordinary use can specify =operational=,
+which remains the default for existing decisions and records =demand=.
+The adapter refuses any other value before accessing archive bytes. The
+scope, reader and exact request checks apply to both purposes. The grouped
+adapter records the decision in its access journal without a separate
+reference event. Preserve historical references as recorded and link exact
+decision and access evidence when a prior classification needs qualification.
+Use its fixtures and scoped consumer evidence for exact invocation inputs.
+Restore into the bounded receiving area. Keep catalogue state first-stage.
+Ordinary metadata lookup continues without payload permission.
 
 ** Proportionate continuation and operational lessons
 A successful cohort is not umbrella optimization completion. Reassess remaining

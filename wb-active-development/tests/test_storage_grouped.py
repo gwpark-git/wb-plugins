@@ -174,9 +174,14 @@ class Grouped(unittest.TestCase):
             with real(path,*args,**kwargs) as value:yield value
         with patch.object(q,'file_fd',side_effect=guarded):
             with self.assertRaises(Refusal):list(g.records(directory,hostile))
-    def test_old_reader_unchanged_and_rejects_new_format(self):
+    def test_single_file_reader_rejects_grouped_format(self):
         with self.assertRaises(Refusal):q.normalize(self.m)
-        # Pin the current v1 reader source. Archived receipts retain their original reader pins.
-        self.assertEqual(self.sha(Path(q.__file__)),'34d68d6489fde229f7460fa624c4a24831c315a6498d1fad87be3bfeb902092e')
+
+    def test_frozen_single_file_reader_unchanged(self):
+        reader = os.environ.get('WB_LEGACY_READER_DIR')
+        if not reader:
+            self.skipTest('Set WB_LEGACY_READER_DIR to the reviewed historical reader directory')
+        frozen = Path(reader) / 'storage_quarantine.py'
+        self.assertEqual(self.sha(frozen),'61aca8c7f03cf75e8b6f92b4ac72d530959aa70f86c7f66fc3d13a1b4662d454')
 
 if __name__=='__main__':unittest.main()

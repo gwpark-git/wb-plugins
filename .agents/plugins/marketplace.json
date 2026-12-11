@@ -149,18 +149,6 @@
       "category": "Productivity"
     },
     {
-      "name": "wb-multiagent-system",
-      "source": {
-        "source": "local",
-        "path": "./wb-multiagent-system"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Productivity"
-    },
-    {
       "name": "wb-user-in-loop-review",
       "source": {
         "source": "local",
@@ -185,10 +173,46 @@
       "category": "Productivity"
     },
     {
+      "name": "wb-multiagent-system",
+      "source": {
+        "source": "local",
+        "path": "./wb-multiagent-system"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "wb-user-profile",
+      "source": {
+        "source": "local",
+        "path": "./wb-user-profile"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
       "name": "wb-active-development",
       "source": {
         "source": "local",
         "path": "./wb-active-development"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "wb-docker-migration",
+      "source": {
+        "source": "local",
+        "path": "./wb-docker-migration"
       },
       "policy": {
         "installation": "AVAILABLE",

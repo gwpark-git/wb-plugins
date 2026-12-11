@@ -55,6 +55,11 @@ candidate commit and ref, manifest digest, and path and byte verification.
 Record any excluded or uncommitted work that affects the requested
 deliverable. Preserve separate evidence for any authorized publication.
 
+* Confirmed publication and local tag
+Record the public repository, branch and exact published commit, confirmed
+tree and manifest match, local =publish= tag and its readback, and the
+retained previous tag reference. Keep the actual public verification evidence.
+
 * Completion and release status
 State local preparation, review, installation, application and public publication
 independently. List unresolved issues and the bounded next action. A completed

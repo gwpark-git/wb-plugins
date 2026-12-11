@@ -4,8 +4,16 @@ subtitle: "Resume a project, assign a specialist, and check the result"
 lang: en
 author: Gunwoo Park
 documentation-provenance: DOCUMENTATION_PROVENANCE.json
-date: 2026-11-30
+date: 2026-12-03
 ---
+
+## Start or move a workspace {#initialize}
+
+- On first setup, record the confirmed human Admin and create the management Session Profile.
+- Before enabling protected Threads, verify the human signing identity, isolated writer and native endpoint.
+- After replacing a Sandbox, compare the same checks against the retained baseline and investigate regressions.
+
+[Initial Admin setup](USAGE_GUIDE.html#wb-user-profile), [Migration example](USAGE_GUIDE.html#wb-docker-migration)
 
 ## Two Profiles, one project {#profiles}
 

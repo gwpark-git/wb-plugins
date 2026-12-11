@@ -6,7 +6,7 @@
 [[#ai-generation-details][AI-generated text]]
 
 Part of Workbench (=wb=), the project author's independent project.
-Package ID: =wb-publication-support=; source version 0.5.6.
+Package ID: =wb-publication-support=; source version 0.5.7.
 
 The maintained landing document is [[file:README.md][README.md (English)]], with complete
 [[file:README.de.md][German]] and [[file:README.ko.md][Korean]] translations. It owns the public introduction,
@@ -25,7 +25,7 @@ This Org file is a navigation entry, not a second maintained README edition.
 - [[file:references/multi-perspective-review.org][Bounded multi-perspective review]]: only when requested and delegation is authorized.
 - [[file:INSTALLATION.org][Installation/removal]], [[file:PROVENANCE.org][source ownership]] and [[file:LICENSE][MIT LICENSE]].
 
-Preparing source 0.5.6 does not update an existing installed edition. Direct source use is supported
+Preparing source 0.5.7 does not update an existing installed edition. Direct source use is supported
 and must be reported separately from native installation. The package remains
 declarative, with no scripts, hooks, services or model/network calls.
 
@@ -59,6 +59,10 @@ Source 0.5.6 adds [[file:references/protocol.org::#git-commit-and-candidate-iden
 Preserve the reviewed source change and public candidate as local commits
 within the project's authority. Record their exact identities and check
 the candidate tree against its manifest.
+
+Source 0.5.7 adds [[file:references/protocol.org::#verified-publication-tag][the local publish tag procedure]]
+for a verified public commit. The procedure records its exact target and
+preserves the preceding tag reference.
 
 * Author and project information
 Gunwoo Park is the Workbench project author and Project Director. He set

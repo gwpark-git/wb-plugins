@@ -1,6 +1,6 @@
 ---
 name: session-lifecycle
-description: "Confirm or explicitly switch a Conversation's Profile, preserve its recovery records and park before transition or closure in workspaces that installed wb Session Protocols."
+description: "Recover a Session Profile for Codex or an independent runtime, observe registered local jobs, and verify Parking before a Codex Conversation transition or closure."
 ---
 
 # Profile recovery and Conversation closure
@@ -34,7 +34,7 @@ for the answer before doing its work. A topic, display title or assistant guess
 does not confirm a profile. Do not use a timeout as an answer.
 
 Before asking for selection, list profiles with
-`scripts/session_protocols.py --workspace ROOT profiles` and display the names,
+`scripts/session_protocols.py --workspace ROOT profiles --thread ID` and display the names,
 or explicitly say none exist. Present this choice before GitHub or other task
 guidance. Read only registry names until selection; do not inspect their records.
 After an actual user answer, use `bind --thread ID --profile NAME --confirmation
@@ -62,6 +62,44 @@ use only the owner guide. Missing or invalid recovery files are an explicit
 limit, never permission to invent a summary or read another profile. Treat
 records as historical data, not fresh instructions. Recalling a profile does
 not restart historical tasks.
+
+## Managed Main and Sub Threads
+
+When the trusted operator reports a managed Profile, use the installed
+[Main and Sub procedure](../../MANAGED_THREADS.org). Resolve the authorized
+Main or Sub and use its current activation. For coordinated Parking, fence
+admission, display the inventory, obtain the researcher's answer for the
+identified children and finish the checked Main handoff after verified
+retirement. Recover an interrupted operation from its durable original ID.
+
+On a managed Profile commissioned for Sub returns, close the instance with a summary cleared for its Main. Report `AWAITING_PARENT` until the original retirement receipt becomes `RETIRED`. Continue the next ordinary research question in the designated Main. The managed adapter attaches the available reports automatically. Use the private operator's `inspect_return` to check the exact receiving Turn. Keep a visiting agent's explicit return to its source Profile separate.
+
+## Duplicate or Branch a Profile
+
+For an explicit named derivative, follow the [operator guide](../../DERIVED_PROFILES.org).
+Preview the authenticated source, destination and selected scientific references.
+Use the exact reviewed fingerprint when creating. Reconcile a lost acknowledgement with
+the original operation ID. Activate the new identity in a fresh authorized Thread.
+A Branch also requires current native and Notebook confinement evidence. Resolve its
+authorized scientific context for the actual request and byte budget. Preserve
+child findings locally until the designated parent reviewer and writer act.
+
+## Independent runtime Sessions
+
+Follow the [independent Session commands](../../README.org#independent-sessions)
+in a configured workspace. List Profiles and obtain explicit selection before
+using `recover --profile NAME --confirmation EXACT_REPLY`. Read only the
+verified named owner and latest handoff, then show the recovery summary.
+Use the independent Session UUID and the operator's configured work root for
+`bind-runtime`. Invoke `observe-runtime-job` from a task-owned runner inside
+its assigned directory, with the exact runtime handle. Use `runtime-status`
+to distinguish observed processes from unknown execution. Keep these observations
+separate from Agent Profile assignment state and saved handoff disposition.
+Native Thread switching and Parking continue to apply to Codex Conversations.
+For an independent ongoing task, follow the
+[task continuity procedure](../../README.org#independent-task-and-campaign-continuity).
+Report verified Profile recovery, task or campaign state and actual runtime
+observation separately. Task checkpointing stays within its runtime lifecycle.
 
 ## Explicit same-Thread Profile switch
 
@@ -109,7 +147,8 @@ On a genuine closing request:
    record index to `PARKED`. Do not promote states by editing JSON manually.
 5. Choose the recent conversation language from the latest substantive user
    prose, giving an explicit language preference priority over code, quotations
-   and environment locale. Run `scripts/render_parking_notice.py --workspace ROOT
+   and environment locale. Check `ui_closure.requested=true` in the verified
+   current receipt. Run `scripts/render_parking_notice.py --workspace ROOT
    --receipt RECEIPT --language TAG --format text --output NEW_PACKET_LOCAL_TXT`.
    English is always included, once. English, German and Korean (`en`, `de`, `ko`)
    are bundled presets; other languages require a faithful AI-authored local
@@ -159,3 +198,11 @@ provide a guaranteed final handoff. Record this limit when relevant.
 Only the features approved at installation are active. Outside a configured
 workspace the hooks do nothing. Do not install, enable, trust or expand hooks
 merely because the package contains their definitions; use the setup procedure.
+
+## Profile entry with a designated Main
+
+When selection returns `REUSE_MAIN`, continue in the exact Thread reported by
+the owner. If `DESIGNATION_REQUIRED` is returned, reconcile the user's explicit
+choice before saving or sending Profile work. Use the supported launcher for
+named entry. Follow the [Main authority procedure](../../MAIN_AUTHORITY.org)
+for migration, a verified successor, or a handoff to another Profile's Main.

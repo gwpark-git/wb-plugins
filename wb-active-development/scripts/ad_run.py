@@ -276,16 +276,22 @@ def checkpoint(directory,body):
 
 # Run the approved argv from the permitted assignment context and retain the observed result.
 def check_command(directory,step_id,argv_path,expected_exit=0):
+    return run_check(directory, step_id, argv_path, expected_exit, 'check-'+uuid.uuid4().hex)
+
+def run_check(directory, step_id, request, expected_exit, ident, unit_deadline=None):
     directory,state=root_record(directory);config=get_config(directory);safe_name(step_id)
-    step=load(directory/'steps'/step_id/'step.json')
-    if os.environ.get('CODEX_THREAD_ID')!=step['actor'].get('thread_id') or step_id not in state['active_steps']:raise Refusal('Check belongs to actual active specialist')
-    request=load(checked(argv_path,config['exclusions'],directory/'steps'/step_id),65536)
+    step=load(checked(directory/'steps'/step_id/'step.json',config['exclusions']))
+    if not os.environ.get('CODEX_THREAD_ID') or os.environ['CODEX_THREAD_ID']!=step['actor'].get('thread_id') or step_id not in state['active_steps']:raise Refusal('Check belongs to actual active specialist')
+    if not isinstance(request, dict):
+        request=load(checked(request,config['exclusions'],directory/'steps'/step_id),65536)
+    if unit_deadline is not None and (time.monotonic() >= unit_deadline or state['requested'] != 'run'):
+        raise Refusal('Unit deadline or run control prevents launch')
     argv=request.get('argv');cwd=checked(request.get('cwd',config['project']),config['exclusions'])
     if not (below(cwd,Path(config['project'])) or below(cwd,directory/'steps'/step_id)):raise Refusal('Check cwd outside assigned scope')
     if not isinstance(argv,list) or not argv or len(argv)>100 or any(not isinstance(v,str) or len(v)>4000 for v in argv):raise Refusal('Bounded argv list required')
     allowed=config.get('check_executables',[sys.executable,'python3','node','npm','pytest'])
     if argv[0] not in allowed:raise Refusal('Check executable outside configured capability')
-    ident='check-'+uuid.uuid4().hex;folder=directory/'steps'/step_id/'checks'/ident;folder.mkdir(parents=True)
+    folder=directory/'steps'/step_id/'checks'/ident;folder.mkdir(parents=True)
     before=inventory(config);stamp=now();config_deadline=state['deadline_unix']
     resource_before=None
     if config.get('resources',{}).get('enabled'):
@@ -301,7 +307,7 @@ def check_command(directory,step_id,argv_path,expected_exit=0):
     try:
         while True:
             _,current=root_record(directory)
-            if current['requested']=='stop' or deadline is not None and time.time()>=deadline:
+            if current['requested']=='stop' or deadline is not None and time.time()>=deadline or unit_deadline is not None and time.monotonic()>=unit_deadline:
                 interrupted='stop' if current['requested']=='stop' else 'timeout';terminate_owned(identity)
             try:stdout,stderr=process.communicate(timeout=.1);break
             except subprocess.TimeoutExpired:continue
@@ -439,9 +445,11 @@ def role_delegate(directory,task_id,role,instruction_path):
             'You are a delegated specialist, not owner of the parent handoff or development run. Never bind another Profile, save/park a shared Session Profile, delegate further, edit managed run/task/Profile projections, install dependencies, leave jobs or expand authority. '
             'Your full immutable persona was supplied to this same Thread during bootstrap. Preserve its boundaries. Inspect current assigned sources selectively. '
             'QA/verification/CI MUST NOT change product sources; Development may change ONLY task.allowed_write_paths and must preserve protected requirements and independent QA artifacts. '
-            'Write reports/tests/evidence only in your supplied work_directory. For executed evidence author a JSON file there with {"argv":[...],"cwd":"..."}, then call the existing package check command: '
-            +str(CLI)+' check --run '+str(directory)+' --step '+step_id+' --argv-file FILE [--expected-exit N]. '
-            'Return only bare actual check IDs in checks, without colon annotations or prose. Put explanations in summary/evidence. Retain failure logs. A product test expected to pass may correctly fail when reproducing a finding; keep the honest expected and actual exit codes instead of relabelling the product failure as success. A nonzero harness error alone is not a reproduced defect: inspect its cause and provide expected/actual behavior plus evidence. CI/verification passed requires actual passing check receipts. '
+            f'Write reports/tests/evidence only in your supplied work_directory. Run the assigned CLI {CLI} with python3, followed by the subcommand and --run {directory} --step {step_id}. '
+            'If the next check depends on interpreting an earlier result, read it before choosing the next check. For a single check use check --argv-file FILE with a local JSON argv/cwd object and optional --expected-exit N. '
+            f'For independent, predefined checks you can use check-unit --operation OP --plan FILE with a stable OP and a step-local plan as described in {PACKAGE / "references/logical-refactoring.org"} (Operating a fixed check unit). '
+            'Inspect item statuses and first_error. After an interrupted reply, recover the original observation with unit-result --operation OP using the same operation ID. '
+            'Return only bare per-check receipt IDs in checks. Put explanations in summary/evidence. Retain failure logs. A product test expected to pass may correctly fail when reproducing a finding; keep the honest expected and actual exit codes instead of relabelling the product failure as success. A nonzero harness error alone is not a reproduced defect: inspect its cause and provide expected/actual behavior plus evidence. CI/verification passed requires actual zero-exit check receipts. '
             'Return exactly the output schema. Parent records lifecycle memory after observing exit; do not change managed lifecycle files. No actual scientific/provider job is authorized from source examples.\n\nASSIGNED ACTOR\n'+json.dumps(actor)+'\n\nEXACT BOUNDED CONTEXT\n'+json.dumps(context,ensure_ascii=False))
         if config.get('resources',{}).get('enabled'):prompt+='\n\n'+RESOURCE_GUIDANCE+'\nResource CLI: resource --run RUN --request FILE, a bounded JSON request under the current run; inspect references in task.resource_evidence.'
         result=Native(config,actor,folder/'work',update_process,update_actor,tick).phase('work',prompt,SCHEMA)

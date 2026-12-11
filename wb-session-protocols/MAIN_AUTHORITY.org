@@ -1,0 +1,84 @@
+#+title: Session Profile Main authority
+#+language: en
+
+* First entry and existing Threads
+
+Newly configured ordinary Session Profiles have one Main designation. The
+binding maps a Conversation to a Profile. The Main designation identifies
+the writer and its activation. Native execution and terminal liveness come
+from the actual runtime.
+
+Use the installed helper's =bind= or =new= after explicit Profile selection.
+The first ordinary binding records its Main under the same owner lock.
+A competing entry returns =REUSE_MAIN= with the exact native Thread and Session
+and leaves its requesting Conversation unbound. Resume the given Thread
+through the configured launcher. Where the launcher is available,
+=codex --wb-profile NAME= resolves the selected Profile before native startup
+and resumes the existing Main. When there is no designated Main, first bind a
+fresh Conversation or reconcile existing bindings. Plain native entry remains
+available for a fresh Profile choice. Native actions such as =/new= or fork
+can allocate native history before the plugin sees Profile selection. Supported
+owner and prompt boundaries prevent those Conversations from acting as a
+second Main. Historical binding rows remain available to the record owner.
+
+On a legacy workspace upgraded with =--enable-single-main=, existing confirmed
+bindings require an explicit choice. After observing the intended Thread,
+run the installed helper's =designate-main --profile NAME --thread THREAD
+--confirmation EXACT_REPLY --operation UUID=. Keeping the operation is
+important when acknowledgement is lost. A replacement of a designated Main
+requires =--expected-activation= and =--receipt= for the current Main's last
+verified closure Parking. Select a different confirmed binding, or run the
+replacement explicitly from a fresh native Thread with =--admit-fresh-thread=. A
+prepared Profile switch fences concurrent designation. Exact replay returns
+the original designation. Query =main-target --profile NAME= for the current
+one. Saving a handoff, recording Parking, and opening another terminal
+remain separate from native closure. An already-open target Profile returns
+its current Main before source Parking is prepared.
+
+A configured command enrolment is the Main authority for that command Profile.
+Its owner and Notebook ledger must agree. Command status preserves admission
+phases and the existing assignment and retirement scopes. Reconcile the
+deployment's caller and Notebook registration together using its operator.
+Protected Main/Sub Profiles continue through the managed broker and its
+durable operations. Promotion to the broker requires the exact ordinary Main
+when one has been designated. [[file:MANAGED_THREADS.org][Protected lifecycle]]
+
+* Main-addressed messages
+
+Prepare a bounded handoff using =main-handoff-offer --profile TARGET --thread
+CALLER --operation UUID --body-file WORKSPACE_RELATIVE_FILE=. The local
+trusted caller supplies the Thread and Session environment and must be its
+Profile's current Main. Use the existing authorized transport to deliver the
+opaque operation UUID. The target Main calls =main-handoff-redeem= with its
+actual Thread and the same operation. The owner checks both Main activations
+under its writer lock before releasing the text, once. =main-handoff-status=
+shows the offer or admission and the identities to the current participants.
+Keep the original request open until actual receiving work, its matched Turn
+when available, and returned outcome are observed. Admission is separate from
+execution. An interrupted or uncertain admission is reconciled by that same
+operation. A different operator route requires its own admission. These local
+identity checks are for configured, trusted same-user processes. Private broker
+access uses its own authenticated admission and grants.
+
+* Startup after a native update
+
+With native qualification enabled, the launcher checks the declared direct
+executable and caches the result against its observed file identity and
+checker edition. A bounded disposable PTY confirms the native inline composer
+before reusing that result. A failed inline check allows new unbound startup
+after the Connection session guide is read. Selected resume requires a positive
+check. Run the actual launcher with its selected Profile and inspect the
+Thread ID and recovery paths after an update. Separately check the entrypoint
+command's PATH resolution and the native hook/project settings.
+[[file:STARTUP_GUIDE.org][Connection session and Profile recovery guides]]
+
+* Incremental activation in an existing workspace
+
+Session Protocols 0.10.1 accepts =single_main_legacy_profiles= in the workspace
+configuration. Name existing Profiles whose authoritative Main needs a
+separate decision before enabling workspace-wide =single_main=. New Profiles
+use single-Main authority. An existing command enrollment and an explicit
+Main designation take precedence over this migration list. An operator can
+migrate one listed Profile by designating its checked Thread under
+=designate-main=, then remove that name from the list once verified. Keep the
+existing bindings and recovery records as the migration baseline.

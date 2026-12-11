@@ -5,12 +5,14 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import select
 import subprocess
 import shutil
 import sys
 import tempfile
 import unittest
 from unittest import mock
+from uuid import uuid4
 
 
 PACKAGE = Path(__file__).resolve().parents[1]
@@ -86,6 +88,88 @@ class ConsumerTests(unittest.TestCase):
         self.assertEqual(latest["handoff_path"], result["handoff_path"])
         self.assertEqual("SAVED", result["record_state"])
         self.assertEqual(before, {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file()})
+
+    def test_independent_recovery_and_concurrent_local_workers_share_one_profile(self):
+        core.bind(self.root, self.config, "native-thread", "alpha", "New alpha", True)
+        (self.root / "body.org").write_text("A verified shared handoff")
+        saved = core.save(self.root, self.config, "native-thread", "body.org", "Shared context")
+        self.config["runtime_work_root"] = "work"
+        (self.root / ".codex/session-protocols.json").write_text(json.dumps(self.config))
+        helper = PACKAGE / "scripts" / "session_protocols.py"
+        command = [sys.executable, "-B", str(helper), "--workspace", str(self.root)]
+
+        def invoke(*args):
+            return json.loads(subprocess.check_output(command + list(args), timeout=5, text=True))
+
+        sessions = [str(uuid4()), str(uuid4())]
+        before = core.bindings(self.root, self.config)["bindings"]
+        for session, runtime in zip(sessions, ("openai-api", "antigravity")):
+            directory = f"work/{runtime}"
+            (self.root / directory).mkdir(parents=True)
+            self.assertEqual("BOUND", invoke("bind-runtime", "--session", session, "--runtime", runtime,
+                                             "--profile", "alpha", "--confirmation", "alpha",
+                                             "--work-dir", directory)["state"])
+            self.assertEqual("AWAITING_PROFILE", core.startup(self.root, self.config, session)["state"])
+        self.assertEqual(saved["handoff_path"], invoke("recover", "--profile", "alpha", "--confirmation", "alpha")["handoff_path"])
+        with self.assertRaisesRegex(ValueError, "confirmation"):
+            core.selected_recovery(self.root, self.config, "alpha", " ")
+        with self.assertRaisesRegex(ValueError, "independent Session"):
+            core.bind(self.root, self.config, sessions[0], "alpha", "alpha")
+        (self.root / "work/openai-api/nested").mkdir()
+        with self.assertRaisesRegex(ValueError, "overlaps"):
+            core.bind_runtime(self.root, self.config, str(uuid4()), "openai-api", "alpha", "alpha", "work/openai-api/nested")
+        (self.root / "work/alias").symlink_to(self.root / "work/openai-api")
+        with self.assertRaisesRegex(ValueError, "symlink"):
+            core.bind_runtime(self.root, self.config, str(uuid4()), "openai-api", "alpha", "alpha", "work/alias")
+        self.assertEqual(before, core.bindings(self.root, self.config)["bindings"])
+
+        if not Path("/proc/self/ns/pid").exists():
+            return
+        for session, runtime in zip(sessions, ("openai-api", "antigravity")):
+            self.assertEqual("UNKNOWN", next(r for r in core.runtime_status(self.root, self.config, "alpha")["sessions"]
+                                              if r["session_id"] == session)["execution_state"])
+        wrong_cwd = subprocess.run(
+            [sys.executable, "-B", str(helper), "--workspace", str(self.root), "observe-runtime-job",
+             "--session", sessions[0], "--runtime-agent", "shared-handle"], capture_output=True, text=True, timeout=5)
+        self.assertNotEqual(0, wrong_cwd.returncode)
+        self.assertIn("assigned directory", wrong_cwd.stderr)
+        workers = []
+        runner = (
+            "import subprocess, sys; "
+            "subprocess.run(sys.argv[1:], check=True); "
+            "other = subprocess.run(sys.argv[1:-1] + ['another-handle'], capture_output=True, text=True); "
+            "assert other.returncode and 'already belongs' in other.stderr; "
+            "print('ready', flush=True); sys.stdin.read()"
+        )
+        for session, runtime in zip(sessions, ("openai-api", "antigravity")):
+            argv = [sys.executable, "-B", str(helper), "--workspace", str(self.root), "observe-runtime-job",
+                    "--session", session, "--runtime-agent", "shared-handle"]
+            worker = subprocess.Popen(
+                [sys.executable, "-B", "-c", runner, *argv],
+                cwd=self.root / "work" / runtime, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+            self.addCleanup(worker.__exit__, None, None, None)
+            self.addCleanup(lambda process=worker: process.kill() if process.poll() is None else None)
+            workers.append(worker)
+            self.assertTrue(select.select([worker.stdout], [], [], 5)[0])
+            self.assertEqual("OBSERVED", json.loads(worker.stdout.readline())["state"])
+            self.assertEqual("ready", worker.stdout.readline().strip())
+
+        def states():
+            result = core.runtime_status(self.root, self.config, "alpha")
+            self.assertEqual("UNKNOWN", next(r for r in result["sessions"] if r["runtime"] == "codex")["execution_state"])
+            return {r["session_id"]: r["jobs"][0]["execution_state"] for r in result["sessions"] if r["jobs"]}
+
+        self.assertEqual(dict.fromkeys(sessions, "RUNNING"), states())
+        with mock.patch("profile_activity.process_scope", side_effect=PermissionError):
+            self.assertEqual(dict.fromkeys(sessions, "UNKNOWN"), states())
+        report = invoke("runtime-status", "--profile", "alpha")
+        self.assertEqual(2, report["observed_running_sessions"])
+        self.assertNotIn("process_identity", json.dumps(report))
+        workers[0].communicate(timeout=5)
+        self.assertEqual({sessions[0]: "STOPPED", sessions[1]: "RUNNING"}, states())
+        workers[1].communicate(timeout=5)
+        self.assertEqual(dict.fromkeys(sessions, "STOPPED"), states())
+        self.assertEqual(saved["handoff_path"], core.startup(self.root, self.config, "native-thread")["handoff_path"])
 
     def test_new_profile_startup_does_not_invent_a_handoff(self):
         self.config["enabled_features"].append("startup_summary")
@@ -329,17 +413,17 @@ class InstallationTests(unittest.TestCase):
         self.assertFalse((self.root / ".session-protocols").exists())
 
     def test_first_install_creates_selectable_default_without_binding_or_history(self):
-        self.assertEqual("wb_plugins_management", self.plan["initial_profile"]["name"])
+        self.assertEqual("session_management", self.plan["initial_profile"]["name"])
         self.approve()
         install.apply(self.plan_path, self.approval_path)
         root, config = core.configuration(self.root)
         known = core.profiles(root, config)
-        self.assertEqual(["wb_plugins_management"], list(known))
-        self.assertTrue((root / known["wb_plugins_management"]["entry"]).is_file())
+        self.assertEqual(["session_management"], list(known))
+        self.assertTrue((root / known["session_management"]["entry"]).is_file())
         self.assertFalse((root / config["bindings"]).exists())
         self.assertIsNone(core.bound(root, config, "first-thread"))
         self.assertEqual("AWAITING_PROFILE", core.startup(root, config, "first-thread")["state"])
-        core.bind(root, config, "first-thread", "wb_plugins_management", "Use the default profile")
+        core.bind(root, config, "first-thread", "session_management", "Use the default profile")
         startup = core.startup(root, config, "first-thread")
         self.assertEqual("READY", startup["state"])
         self.assertIsNone(startup["handoff_path"])
@@ -355,7 +439,7 @@ class InstallationTests(unittest.TestCase):
         install.apply(self.plan_path, self.approval_path)
         updated = json.loads(registry.read_text())
         self.assertEqual({"keep": "original"}, updated["consumer_metadata"])
-        self.assertEqual(["wb_plugins_management"], list(updated["profiles"]))
+        self.assertEqual(["session_management"], list(updated["profiles"]))
         self.assertEqual(original_bindings, bindings.read_bytes())
 
     def test_missing_or_empty_org_registry_initializes_at_configured_paths(self):
@@ -373,14 +457,14 @@ class InstallationTests(unittest.TestCase):
                 self.approve()
                 install.apply(self.plan_path, self.approval_path)
                 _, config = core.configuration(root)
-                entry = core.profiles(root, config)["wb_plugins_management"]["entry"]
-                self.assertEqual("records/owners/wb_plugins_management/INDEX.org", entry)
+                entry = core.profiles(root, config)["session_management"]["entry"]
+                self.assertEqual("records/owners/session_management/INDEX.org", entry)
                 self.assertTrue((root / entry).is_file())
                 if content is not None:
                     self.assertTrue(registry.read_text().startswith(content + "\n"))
                 self.assertFalse((root / config["bindings"]).exists())
 
-    def test_existing_json_or_org_profiles_do_not_get_a_default(self):
+    def test_existing_json_or_org_profiles_gain_management_and_retain_original(self):
         for fmt in ("json", "org"):
             with self.subTest(registry_format=fmt):
                 root = self.root / fmt
@@ -391,14 +475,54 @@ class InstallationTests(unittest.TestCase):
                         "#+title: Registry\n| =existing= | [[file:existing/INDEX.org][Owner]] | ACTIVE | =older= |\n")
                 registry.write_text(text)
                 self.replan("--registry", registry.name, "--registry-format", fmt, workspace=root)
-                self.assertIsNone(self.plan["initial_profile"])
+                self.assertEqual("session_management", self.plan["initial_profile"]["name"])
                 self.approve()
                 install.apply(self.plan_path, self.approval_path)
-                self.assertEqual(text, registry.read_text())
-                self.assertFalse((root / ".session-protocols/profiles/wb_plugins_management").exists())
+                _, config = core.configuration(root)
+                self.assertEqual({"existing", "session_management"}, set(core.profiles(root, config)))
+                if fmt == "json":
+                    self.assertTrue(json.loads(registry.read_text())["keep"])
+                else:
+                    self.assertTrue(registry.read_text().startswith(text))
+
+    def test_legacy_and_management_owners_survive_repeat_setup(self):
+        registry = self.root / "registry.json"
+        legacy = self.root / "old" / "INDEX.org"
+        legacy.parent.mkdir()
+        legacy.write_text("Legacy work")
+        core.write_json(registry, {"profiles":{"wb_plugins_management":{"entry":"old/INDEX.org"}}})
+        self.replan("--registry", "registry.json")
+        self.approve()
+        install.apply(self.plan_path, self.approval_path)
+        _, config = core.configuration(self.root)
+        self.assertEqual({"wb_plugins_management", "session_management"}, set(core.profiles(self.root, config)))
+        before = registry.read_bytes()
+        self.assertEqual((None, []), install.initial_profile_changes(self.root, config))
+        self.assertEqual(before, registry.read_bytes())
+        self.assertEqual("Legacy work", legacy.read_text())
+        data = json.loads(before)
+        data["profiles"]["session_management"]["entry"] = "old/INDEX.org"
+        core.write_json(registry, data)
+        with self.assertRaisesRegex(ValueError, "Conflicting management"):
+            install.initial_profile_changes(self.root, config)
+
+    def test_default_profile_aliases_are_preserved(self):
+        directory = self.root / ".session-protocols/profiles"
+        directory.mkdir(parents=True)
+        target = directory / "session_management"
+        target.symlink_to(directory / "uncreated", target_is_directory=True)
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.replan()
+        self.assertTrue(target.is_symlink())
+        target.unlink()
+        core.write_json(self.root / "registry.json", {"profiles": {
+            "previous": {"entry": ".session-protocols/profiles/session_management/INDEX.org"}}})
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.replan("--registry", "registry.json")
+        self.assertFalse(target.exists())
 
     def test_existing_unregistered_default_directory_is_preserved(self):
-        directory = self.root / ".session-protocols/profiles/wb_plugins_management"
+        directory = self.root / ".session-protocols/profiles/session_management"
         directory.mkdir(parents=True)
         (directory / "private.org").write_text("Existing unregistered work")
         with self.assertRaises(subprocess.CalledProcessError) as raised:
@@ -408,7 +532,7 @@ class InstallationTests(unittest.TestCase):
         self.assertFalse((self.root / ".codex").exists())
 
     def test_new_profile_directory_after_plan_blocks_apply_without_overwrite(self):
-        directory = self.root / ".session-protocols/profiles/wb_plugins_management"
+        directory = self.root / ".session-protocols/profiles/session_management"
         directory.mkdir(parents=True)
         (directory / "later.org").write_text("Concurrent owner work")
         self.approve()
@@ -417,19 +541,37 @@ class InstallationTests(unittest.TestCase):
         self.assertFalse((self.root / ".codex").exists())
         self.assertEqual("Concurrent owner work", (directory / "later.org").read_text())
 
+    def test_independent_work_root_is_explicit_and_rechecked_at_apply(self):
+        work = self.root / "runtime-work"
+        work.mkdir()
+        self.replan("--runtime-work-root", work.name)
+        settings = next(item for item in self.plan["changes"] if item["path"] == core.CONFIG)
+        self.assertEqual(work.name, json.loads(settings["after_text"])["runtime_work_root"])
+        self.approve()
+        moved = work.with_name("old-runtime-work")
+        work.rename(moved)
+        work.symlink_to(moved)
+        with self.assertRaisesRegex(ValueError, "symlink"):
+            install.apply(self.plan_path, self.approval_path)
+        self.assertFalse((self.root / core.CONFIG).exists())
+        work.unlink()
+        moved.rename(work)
+        install.apply(self.plan_path, self.approval_path)
+        self.assertEqual(work.name, core.configuration(self.root)[1]["runtime_work_root"])
+
     def test_restore_keeps_default_registry_later_profiles_and_owner_edits(self):
         self.approve()
         staged = install.apply(self.plan_path, self.approval_path)
         root, config = core.configuration(self.root)
         core.bind(root, config, "later-thread", "later_profile", "Create later_profile", create=True)
-        owner = root / core.profiles(root, config)["wb_plugins_management"]["entry"]
+        owner = root / core.profiles(root, config)["session_management"]["entry"]
         owner.write_text(owner.read_text() + "\nLater user decisions\n")
         kept = [owner, root / config["registry"], root / config["bindings"]]
         before = {path: path.read_bytes() for path in kept}
         restored = install.restore(Path(staged["receipt"]))
         self.assertFalse(restored["profile_data_deleted"])
         self.assertEqual(before, {path: path.read_bytes() for path in kept})
-        self.assertEqual({"wb_plugins_management", "later_profile"}, set(core.profiles(root, config)))
+        self.assertEqual({"session_management", "later_profile"}, set(core.profiles(root, config)))
         self.assertFalse((root / core.CONFIG).exists())
 
     def test_failed_default_registry_write_restores_owner_and_configuration(self):
@@ -447,7 +589,7 @@ class InstallationTests(unittest.TestCase):
             with self.assertRaisesRegex(OSError, "Synthetic registry"):
                 install.apply(self.plan_path, self.approval_path)
         self.assertEqual(original, registry.read_bytes())
-        self.assertFalse((self.root / ".session-protocols/profiles/wb_plugins_management/INDEX.org").exists())
+        self.assertFalse((self.root / ".session-protocols/profiles/session_management/INDEX.org").exists())
         self.assertFalse((self.root / core.CONFIG).exists())
 
     def test_new_install_emits_workbench_package_identity(self):
@@ -523,7 +665,7 @@ class InstallationTests(unittest.TestCase):
         self.assertEqual(0, result.returncode, result.stderr)
         second_plan = json.loads(result.stdout)
         self.assertEqual(str(target), second_plan["workspace"])
-        self.assertEqual("wb_plugins_management", second_plan["initial_profile"]["name"])
+        self.assertEqual("session_management", second_plan["initial_profile"]["name"])
         hook_change = next(change for change in second_plan["changes"]
                            if change["path"] == ".codex/hooks.json")
         second_hooks = json.loads(hook_change["after_text"])["hooks"]
@@ -575,7 +717,12 @@ class InstallationTests(unittest.TestCase):
         outside_block = before.replace(old_block, "", 1)
         (self.root / "private.org").write_text("Preserve this consumer record\n")
         config_path = self.root / ".codex/session-protocols.json"
-        settings = json.loads(config_path.read_text()); settings["registry"] = "custom/REGISTRY.json"
+        settings = json.loads(config_path.read_text())
+        new_registry = self.root / "custom/REGISTRY.json"
+        new_registry.parent.mkdir()
+        (self.root / settings["registry"]).rename(new_registry)
+        registry_before = new_registry.read_bytes()
+        settings["registry"] = "custom/REGISTRY.json"
         core.write_json(config_path, settings)
         with tempfile.TemporaryDirectory(prefix="session-plugin-update-source-") as temporary:
             source = Path(temporary) / "package"
@@ -599,7 +746,7 @@ class InstallationTests(unittest.TestCase):
         self.assertEqual(new_block + "\n\n" + outside_block, after)
         self.assertIn("User's later instructions", after)
         self.assertEqual("custom/REGISTRY.json", json.loads(config_path.read_text())["registry"])
-        self.assertFalse((self.root / "custom/REGISTRY.json").exists())
+        self.assertEqual(new_registry.read_bytes(), registry_before)
         self.assertTrue((self.root / self.plan["package_destination"]).is_dir())
         self.assertEqual("Preserve this consumer record\n", (self.root / "private.org").read_text())
 
@@ -630,7 +777,7 @@ class InstallationTests(unittest.TestCase):
         result = subprocess.run([sys.executable, str(installed / "scripts/render_startup_guide.py"),
                                  "--workspace", str(self.root), "--color", "never"],
                                 check=True, capture_output=True, text=True)
-        self.assertIn("wb_plugins_management", result.stdout)
+        self.assertIn("session_management", result.stdout)
         before = native.read_bytes()
         result = subprocess.run([*launch["command"], "--version"], check=True, capture_output=True, text=True)
         self.assertEqual(["--version"], json.loads(result.stdout))

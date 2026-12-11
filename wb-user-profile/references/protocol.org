@@ -1,0 +1,101 @@
+#+title: Human User Profile, attribution and project governance
+#+language: en
+
+[[file:../README.md::#ai-assistance][AI-generated text]]
+
+* Identity and scope
+
+| Term | Meaning |
+|------+---------|
+| User Account | Persistent identity of one human participant. |
+| User ID | Stable workbench identifier for that account across projects, role changes and runtimes. |
+| User Profile | Consumer-owned identity information, preferences, configuration and recorded authority for a User Account. |
+| Admin | Workbench administrative authority assigned to the account. The initial edition records the highest authority for one enabled Human account. |
+| Project Director | Human authority responsible for the direction, governance and assets of a named project. |
+| Operational Role | Task-dependent responsibility such as Manager, Reviewer or Integration Owner. |
+| Presence | Observed participation and availability, with its own source, scope and freshness. |
+
+The same account may hold all three scopes of responsibility. Preserve the
+User ID through changes to display names, personal identifiers and authority.
+Session Profiles identify workstreams, Agent Profiles identify reusable
+agent roles, and Sessions, Agent Instances, Agent Environments and Runtimes
+identify execution or context. Reference a human through the existing
+consumer account rather than assigning an execution identifier to them.
+
+The initial Admin is established through explicit human configuration or
+confirmation for that account. Review the exact origin and authority
+before applying it. Installation agents record their own operational
+actions separately. The helper checks declared human identity,
+confirmation of the same account, authorization evidence bytes and record
+consistency. System authentication, OS and Host access, sandbox permissions
+and provider credentials belong to their existing authorities.
+
+* Naming and authorship
+Use the registered User ID when referring to a specific known human in
+operational communication, tasks, reviews and provenance. Use generic
+role labels in portable instructions. The personal identifier holds the
+consumer's preferred short label. The reserved annotation prefix belongs
+to direct personal comments. Preserve exact authored comments, prefix and
+source attribution during modernization, review and reconciliation.
+
+A machine-created response has its actual Agent or software actor.
+Attribute a request, quotation or interpretation to the referenced User ID
+and preserve exact human words separately from generated treatment.
+Only quote an original prefix as part of its preserved or clearly cited
+original. Keep author, actor, requester, approver, owner and Project
+Director as separate fields where they differ. A display label or typed
+prefix has the evidentiary weight of its source, without authenticating
+the writer.
+
+For example, a reconciler encountering a personal comment preserves it
+verbatim, records the registered User ID as requester with the original
+locator, and records the Agent Instance as the actor of the proposed change.
+Keep approval pending until the actual decision is recorded by the
+consumer's review owner. The record can then identify an approver and the
+specific approved action.
+
+* Project Director and intellectual assets
+Record Project Director authority per project. The Project Director is the
+human responsible for reviewing project ownership and governance, formal
+authorship and attribution, copyright and notice decisions, licensing of
+original assets, third-party compatibility and obligations, and authorized
+public release. The scope includes research outputs, documentation, software
+and the project's tangible and intangible assets, subject to applicable legal
+and contractual constraints.
+
+Use the approved copyright holder and notice for each asset and preserve
+third-party rights, notices, provenance and license terms. Formal authorship,
+contribution, AI assistance and legal ownership each require their own
+evidence. An AI may inventory sources, investigate terms, identify issues
+and propose changes for review. Final assignments, license choices and
+distribution decisions require the applicable human authority and existing
+approval. Holding a Project Director role is evidence of decision
+responsibility. Asset-specific title and third-party rights require separate
+evidence.
+
+* Existing workbench boundaries
+
+| Existing system | User Profile relationship |
+|-----------------+---------------------------|
+| Workbench installation | Verify an explicitly designated initial human Admin before reporting bootstrap ready. Use the consumer's reviewed plugin installer and apply the record separately. |
+| Session Profiles and management | Attribute a request or action by User ID. Preserve the workstream and Conversation or Session identifiers and their established lifecycle. |
+| Agent Profiles | An Agent Instance records its own actor and refers to the human requester or approver when relevant. Agent Profile state carries no human authority. |
+| Multiagent System | Use the consumer's User ID for the human participant. Record operational assignments, presence and evidence in their existing owners. |
+| User-in-Loop Review | Associate an exact original, response and actual review decision with a human ID and retain its original source and scope. |
+| Resources and approvals | Keep locks, ownership, allowed actions and actual grant decisions with their current source systems. Authority metadata guides routing to the responsible human. |
+| Authorship and provenance | Use identity references alongside the actual attribution and rights evidence. Preserve historical authorship and notices. |
+| Direct Integration | Resolve human identity and decision scope through this same record when a consumer directly integrates an approved change. The receiving integration keeps its own authorized execution and verification records. |
+| Future wb-studio | Display the User ID, confirmed profile and role separately from authenticated identity, presence and active work. Preserve the existing UI's own controls. |
+
+* Future editions
+Future multi-user work needs account lifecycle and registration, authenticated
+bindings, multiple Admins and safe assignment or transfer, account-specific
+permissions, project membership and governance, and recovery of the last
+administrator. Define presence and concurrent human and agent participation
+with real observation and availability. Include session and resource
+ownership, migration of approved identity references and Studio or external
+interface projection. Keep IDs independent from authentication providers,
+grant changes and execution runtimes.
+Prior to expanding the singleton helper, specify version migration,
+concurrent reconciliation, authority validation and the applicable enforcement
+boundary.

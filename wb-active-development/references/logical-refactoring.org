@@ -1,0 +1,96 @@
+#+title: Logical refactoring of existing workbench capabilities
+#+author: Project direction by Gunwoo Park
+#+date: 2026-12-10
+#+language: en
+#+options: toc:2 num:nil
+
+* Purpose and design status
+When two procedures appear to do the same work, first identify the property each establishes, its owner and the evidence its consumers need. A smaller execution path is worth adopting when it delivers the required outcome with equivalent guarantees and lower measured complexity. This reference defines the optional investigation method. A reader can apply it to a single operation using an existing task record. The receiving workspace selects the method and authorizes changes to its own targets.
+
+Keep the method as an optional reference of wb Active Development. That owner already connects findings, bounded changes, independent QA and integration. A reference can be read during a design-only assignment. Starting the native development Manager begins a continuing run whose target and authority must already be established. Periodic Audit has a different trigger and end condition. A separately versioned plugin would introduce distribution and compatibility work without an independent executable responsibility identified here. Reconsider packaging if several independent adopters later require a separately maintained interface. [[file:protocol.org][Active Development contract]] · Package granularity (=wb-protocol-to-plugin/references/extraction.org= in the corresponding distribution)
+
+* Identify the kind of work
+| Activity | Decision it makes | Example and acceptance test |
+|----------+-------------------+-----------------------------|
+| Functional development | Which new outcome should users obtain? | Add a new scientific operation and verify its specification. |
+| Code refactoring | How should one implementation express the same contract? | Extract a parser and replay its caller fixtures. |
+| Logical refactoring | Which owner, operations, evidence and decision boundaries deliver an existing outcome? | Compose a fixed test run and result collection. Verify per-test failures, cancellation and original receipt recovery. |
+| Architectural redesign | Which contracts or guarantees should change? | Change the authority for admitting a Sub. Obtain an explicit policy decision and qualify migration. |
+| Operational optimization | Which supported settings or resources improve operation? | Tune an existing bounded wait within its contract and compare latency. |
+| Periodic audit | Which capabilities, outcomes or gaps can an authorized interval establish? | Reconcile owners and prior open findings for the selected period. |
+| Corrective maintenance | Which behavior violates a current requirement? | Restore an omitted installed helper and verify the actual caller. |
+
+One case can reveal several kinds of work. Split out any changed scientific definition, user behavior, eligibility, authorization, acceptance rule or recoverability guarantee as a decision for its authority. Record defects and urgent repairs under their existing owners.
+
+* Open and bound a Case
+A repeated failure, a high-use period, duplicated ownership, unused tooling, the end of a development cycle or an audit finding can justify a proposal. A Project Director or other established authority identifies the permitted investigation, target and audience. Implementation and installation require authority over the named change and receiving environment. A signal, an installed package or a derived monitoring edge confers none of those permissions.
+
+Use the existing request/task identity and consumer-owned Case record. For a coordinated Case, refer to the current Case ID and its authorized actors. A single-owner inquiry can use the request ID itself. Keep original statements immutable and separate from findings and decisions. Request owner (=wb-user-in-loop-review/references/request-records.org= in the corresponding distribution) · Case and handoff contract (=wb-multiagent-system/references/protocol.org= in the corresponding distribution)
+
+| Record once in the existing Case | Minimum content |
+|----------------------------------+-----------------|
+| Mandate | Original request, decision-maker, investigation versus change authority, exclusions, audience, cutoff, time/resource constraints, owner and receiver |
+| Baseline | Specific workflow and outcome, source/installed/active editions, effective configuration, selected evidence and validity gaps |
+| Invariants | Required property, enforcing owner, dependent consumer, positive and adverse oracle, acceptance surface and authorized verifier |
+| Candidate | Problem, original rationale, observed path, alternatives including retention, proposed disposition, dependency closure, reversibility, risk and uncertainty |
+| Decision and evidence | Proposed target, decision identity and scope, unresolved questions, baseline comparator, acceptance and stop conditions |
+| If executed | Source and installation pins, original operation and attempts, actual verification/receiver outcome, comparison, residuals, rollback and handoff |
+
+Where a field already belongs to another record, refer to its identity, edition and authorized locator. Missing observations remain explicit. A cheap local change can fit in one table row and its existing regression receipt. Cross-audience changes, uncertain dependencies, irreversible transitions or scientific interpretation justify broader evidence and appropriate independent review.
+
+* Four decisions in the lifecycle
+1. *Frame the case.* Fix the question and baseline, identify current capabilities, affected consumers and constraints. Stop with a documented disposition if the current owner already solves the problem.
+2. *Explain and select.* Trace a representative execution from request through accepted outcome. Identify the historical failure and the current enforcing operation. Compare alternative structures against explicit invariants and dependencies. Present one recommended target, alternatives rejected and evidence needed. A design-only case can close at the reviewed proposal.
+3. *Make an authorized change.* An implementation decision pins scope, affected owners, acceptance, migration and rollback. Route implementation to the normal development owner, tests to their existing verifier, packaging to the installer and qualification to the actual receiver. Resume the original operation after a lost reply. Preserve partial results and failed attempts.
+4. *Compare and close.* Check invariants first, compare equivalent outcomes, retain actual costs and uncertainties, and reconcile original request, current source owner and verified receiving result. Keep the prior edition and its rationale reachable. A later question can reopen the same finding through the ordinary request route.
+
+These decisions can share one deterministic operation or one review. Pause at a consequential ambiguity, failed oracle, changed scope, conflicting authority or new requirement. Routine step transitions need no extra reviewer, service or model response.
+
+* Investigate necessity and ownership
+For each selected mechanism trace original failure → guarantee → current enforcement → dependent consumers → evidence of acceptance. Check the contemporary record and the implementation that was actually active. Mark missing historical rationale as unknown. Compare the normal, refusal and recovery paths, including partial work, retries and different audiences. A quiet failure history can reflect working protection.
+
+Classify each dependency by what crosses it: data, authority, configuration, effect, evidence or recovery. Identify who writes the state, who may read it and who independently tests the claim. Use a typed observed edge when available. Describe temporal adjacency and inferred purpose as such. Same digest, timestamp or text alone cannot establish equal authority, semantic equivalence or receipt of an effect.
+
+Choose a disposition for each material recommendation: retain, reuse, simplify, compose, move responsibility, narrow activation, consolidate, replace mechanical enforcement, supersede/retire, or extend. For retirement name the replacement, compatibility window, remaining callers, historical reader, proof that the original failure is still covered and recovery route. With incomplete evidence keep the protective requirement. Rank by operational value, feasibility and risk conditional on an adequate baseline. Distinguish intrinsic reasoning and support, commissioning, potential overhead, verified duplicate observation/effect and runtime-limited behavior.
+
+* Invariants, impact and proof
+| Property | Example acceptance and adverse control |
+|----------+----------------------------------------|
+| User and scientific outcome, semantic continuity | Run the receiving workflow with the original oracle, units, assumptions, disputed decisions and reproducible inputs. A plausible answer that changes an assumption fails. |
+| Authority, ownership and provenance | Check source and effective editions, access at read and effect, current writer and permitted audience. Exercise revoked grants and conflicting sources. |
+| State integrity and exactly-once logical effects | Distinguish attempts, receipt lookup and effects. Retry original ID after reply loss, reject conflicting reuse, inspect terminal state and any partial work. |
+| Knowledge and context recovery | Reconnect and resolve prior evidence with its history. Where Sub retirement mandates Main intake, match receiver, Turn, recognized content and original operation before release. |
+| Verification independence | Use the appropriate independent verifier or different oracle for the claim. Two views of one receipt can establish consistent readback. |
+| Installation and migration | Test the packaged and installed entrypoint, actual active caller and necessary user surface. Preserve old records/readers and exercise bounded rollback, including after new effects. |
+
+Coverage is the set of available checks. Scope selects checks for this change. Depth identifies surfaces exercised. Frequency defines triggers for re-execution. Cost includes local work, time and model usage. Preserve the suite. Trace changed inputs through manifests, imports, interfaces, policy, environment and callers. Unknown impact expands the test set. Reuse an outcome only for its original requirement, target and dependency editions, effective configuration, environment, audience, oracle, level, verifier, disposition and validity conditions. Changed inputs invalidate affected claims. A source pass cannot certify a changed deployed caller. Preserve the failing case, logs and evidence pointers. Evidence contract (=wb-test-protocols/references/evidence.org= in the corresponding distribution) · Installed acceptance (=wb-plugin-installer/references/installation.org= in the corresponding distribution)
+
+* Interfaces and cost
+| Owner | Case consumes | Owner keeps |
+|-------+---------------+-------------|
+| Integrated Monitoring / workflow review | Scoped usage, Model Call Maps, configuration history, coverage and interpreted milestones | Original producers retain their records. Analytical relationships carry basis and uncertainty. |
+| User-in-Loop Review / source owner | Immutable request, steering, disposition and decision | Actual authority and original-language response |
+| Active Development / component developers | Verified problem, accepted boundaries, pinned targets and oracles | Run control, implementation and source integration |
+| Test / scientific / operational receiver | Pinned claim and adverse cases | Oracle, evidence validity, independent acceptance and user-visible qualification |
+| Installer / template owner | Reviewed package, compatibility plan and scoped configuration | Installed and active readback, rollback, discovery and workspace composition |
+| Periodic Audit | Previous period baseline or recommendation | Separately authorized cycle, stages, independent findings and audit cost |
+
+Use the receiving workbench's Integrated Monitoring design and its operational measurement interface (=wb-session-protocols/accounting/WORKFLOW-MONITORING.org= in the corresponding distribution). Use only admitted sources, redaction-safe references, effective editions, typed edges and producer receipts. Prefer an existing snapshot and a bounded query. Collect optional new metadata only for a named unresolved question with a producer, access policy, measured overhead and acceptance fixture. No per-call narrative is needed.
+
+Record protocol development, first application, later individual cases, implementation, commissioning and ordinary operations separately using actual task/Turn membership, cutoff and included domains. Disclose mixed intervals, cached and reasoning subsets, missing members and unobserved costs. Compare matched functional outcomes and denominators before reporting improvement. An audit can subsequently examine a delta and recurrence. An audit recommendation is input to a fresh scope decision. Initial inventory, migration and architectural reconstruction are exceptional development work.
+
+* Adoption and remaining limits
+The development skill links this reference on an explicit logical refactoring request. Validate its links and invocation when adopting a new release. Package through the current owner. Let templates declare availability, compatible editions, local policy and opt-in entry route. Consumers keep case material, access rules, evidence and acceptance in their own stores. Reusable tooling belongs to the owner of the actual operation. For an authorized installation, pin the old and new artifacts, verify generated configuration and installed discovery, exercise a bounded receiver case and roll back the route while retaining new receipts. Independently installed packages need portable references or package-qualified discovery for cross-package links. Resolve the named companion packages through the receiving catalog.
+
+Monitoring lacks complete prompt membership, semantic causality and provider billing. Different tasks and commissioning histories limit comparison. Source ownership, local rules and human scientific judgment can require more work than a cheap trace suggests. Record a neutral or adverse comparison and retain or restore the original path when equivalent outcomes cannot be established.
+
+Project direction and the collection's drafting disclosure are recorded in the [[file:../README.org::#documentation-credit][package documentation credit]].
+
+* Operating a fixed check unit
+From the installed package use =python3 scripts/active_development.py check-unit --run RUN --step STEP --operation OP --plan FILE= as the assigned specialist. Supply the absolute path to the plan file under the actual step, or a path relative to the invoking working directory under that step. Choose a stable OP before dispatch. Example plan for a configured Python executable:
+
+#+begin_example
+{"timeout_seconds":30,"items":[{"id":"syntax","argv":["python3","-m","py_compile","module.py"]},{"id":"suite","requires":["syntax"],"argv":["python3","-m","unittest"]}]}
+#+end_example
+
+The owner runs each item through the existing check admission, deadline, cancellation and evidence writer. The top-level result includes per-item status, check ID and receipt path relative to the step. An expected nonzero exit is supported by =expected_exit=. Existing CI and verification pass admission requires cited checks to exit zero. A negative-test harness can assert the expected refusal and itself exit zero. Inspect =first_error= and the cited check's stdout/stderr. Read status from the JSON even when the CLI successfully returns a failed check result. =python3 scripts/active_development.py unit-result --run RUN --step STEP --operation OP= reads the recorded observation. Resubmitting identical inputs at OP never relaunches an item. A changed plan requires a separately justified operation. After interruption inspect persisted check IDs and original receipts before further effects. Cite accepted check receipts directly from workflow progress and CI evidence.

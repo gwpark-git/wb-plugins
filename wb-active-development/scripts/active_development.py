@@ -23,6 +23,13 @@ def main():
     p=sub.add_parser('delegate');p.add_argument('--run',type=Path,required=True);p.add_argument('--task',required=True);p.add_argument('--role',choices=['qa','development','ci','verify'],required=True);p.add_argument('--instruction-file',type=Path,required=True)
     p=sub.add_parser('checkpoint');p.add_argument('--run',type=Path,required=True);p.add_argument('--text',required=True)
     p=sub.add_parser('check');p.add_argument('--run',type=Path,required=True);p.add_argument('--step',required=True);p.add_argument('--argv-file',type=Path,required=True);p.add_argument('--expected-exit',type=int,default=0)
+    for command in ('check-unit', 'unit-result'):
+        p=sub.add_parser(command)
+        p.add_argument('--run',type=Path,required=True)
+        p.add_argument('--step',required=True)
+        p.add_argument('--operation',required=True)
+        if command=='check-unit':
+            p.add_argument('--plan',type=Path,required=True)
     p=sub.add_parser('reconcile');p.add_argument('--run',type=Path,required=True);p.add_argument('--report',type=Path,required=True)
     p=sub.add_parser('recover-handoff');p.add_argument('--run',type=Path,required=True);p.add_argument('--step',required=True);p.add_argument('--report',type=Path,required=True)
     p=sub.add_parser('readmit-verification');p.add_argument('--run',type=Path,required=True);p.add_argument('--task',required=True);p.add_argument('--report',type=Path,required=True)
@@ -41,6 +48,9 @@ def main():
         elif args.command=='delegate':result=role_delegate(args.run,args.task,args.role,args.instruction_file)
         elif args.command=='checkpoint':result=checkpoint(args.run,args.text)
         elif args.command=='check':result=check_command(args.run,args.step,args.argv_file,args.expected_exit)
+        elif args.command in ('check-unit', 'unit-result'):
+            from ad_check_unit import check_unit
+            result=check_unit(args.run,args.step,args.operation,getattr(args,'plan',None))
         elif args.command=='resource':
             from ad_resources import resource_command
             result=resource_command(args.run,args.request)

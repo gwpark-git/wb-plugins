@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-Jn7ZtJ2HeXzR9D91WYkQdCPi2uvAhcl9i6OvBGvAJWs='; img-src data:">
   <meta name="generator" content="Pandoc via Quarto 1.8.26">
-  <meta name="manual-source-sha256" content="e2edc930aef383b214fbcaaf49b5d4b5bb602bdc8db5e565c3e2d4055470da4b">
+  <meta name="manual-source-sha256" content="20110a53c042db9f0d19253259db16569cd0940773f1144ef98be2043a264255">
   <title>Workbench Plugins reader guide</title>
   <style>
     :root { color-scheme: light; background: #f3f7fa; color: #182b42; }
@@ -16,10 +16,10 @@
     header { padding: 1rem clamp(1rem, 5vw, 4rem); background: #102d45; color: #fff; }
     header a { color: #e0f1ff; }
     .masthead { display: flex; flex-wrap: wrap; align-items: center;
-      justify-content: flex-start; gap: .4rem 1.25rem; }
-    .edition { display: flex; justify-content: flex-start;
+      justify-content: space-between; gap: .4rem 1.25rem; }
+    .edition { margin-left: auto; display: flex; justify-content: flex-end;
       flex-wrap: wrap; align-items: baseline; gap: .2rem .9rem;
-      text-align: left; font-size: .86rem; color: #d8e9f5; }
+      text-align: right; font-size: .86rem; color: #d8e9f5; }
     .edition-date { white-space: nowrap; }
     header nav { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.25rem; }
     header strong { margin-right: .5rem; }
@@ -91,590 +91,681 @@
     </nav>
     <div class="edition">
       <span class="edition-date">wb-plugins reader edition
-5, <time datetime="2026-11-30">2026-11-30</time></span>
+6 · <time datetime="2026-12-03">2026-12-03</time></span>
       <a href="#documentation-provenance">Documentation provenance</a>
     </div>
   </header>
   <div class="layout">
     <nav class="outline" aria-labelledby="outline-heading">
       <p id="outline-heading">On this page</p>
-<ul>
-<li><a href="#workbench-plugins-reader-guide"
-id="toc-workbench-plugins-reader-guide">Workbench Plugins reader
-guide</a>
-<ul>
-<li><a href="#choose-and-check-a-procedure"
-id="toc-choose-and-check-a-procedure">Choose and check a
-procedure</a></li>
-<li><a href="#wb-session-protocols"
-id="toc-wb-session-protocols">wb-session-protocols</a></li>
-<li><a href="#wb-agent-profiles"
-id="toc-wb-agent-profiles">wb-agent-profiles</a></li>
-<li><a href="#wb-multiagent-system"
-id="toc-wb-multiagent-system">wb-multiagent-system</a></li>
-<li><a href="#wb-security-intake"
-id="toc-wb-security-intake">wb-security-intake</a></li>
-<li><a href="#wb-plugin-installer"
-id="toc-wb-plugin-installer">wb-plugin-installer</a></li>
-<li><a href="#wb-protocol-to-plugin"
-id="toc-wb-protocol-to-plugin">wb-protocol-to-plugin</a></li>
-<li><a href="#wb-periodic-audit"
-id="toc-wb-periodic-audit">wb-periodic-audit</a></li>
-<li><a href="#wb-publication-support"
-id="toc-wb-publication-support">wb-publication-support</a></li>
-<li><a href="#wb-test-protocols"
-id="toc-wb-test-protocols">wb-test-protocols</a></li>
-<li><a href="#wb-project-knowledge"
-id="toc-wb-project-knowledge">wb-project-knowledge</a></li>
-<li><a href="#wb-scientific-modernization"
-id="toc-wb-scientific-modernization">wb-scientific-modernization</a></li>
-<li><a href="#wb-research-audit"
-id="toc-wb-research-audit">wb-research-audit</a></li>
-<li><a href="#wb-fem-model-extraction"
-id="toc-wb-fem-model-extraction">wb-fem-model-extraction</a></li>
-<li><a href="#wb-user-in-loop-review"
-id="toc-wb-user-in-loop-review">wb-user-in-loop-review</a></li>
-<li><a href="#wb-scientific-plotting"
-id="toc-wb-scientific-plotting">wb-scientific-plotting</a></li>
-<li><a href="#wb-active-development"
-id="toc-wb-active-development">wb-active-development</a></li>
-<li><a href="#documentation-provenance"
-id="toc-documentation-provenance">Documentation provenance</a></li>
-</ul></li>
-</ul>
+      <ul>
+      <li><a href="#workbench-plugins-reader-guide"
+      id="toc-workbench-plugins-reader-guide">Workbench Plugins reader
+      guide</a>
+      <ul>
+      <li><a href="#choose-and-check-a-procedure"
+      id="toc-choose-and-check-a-procedure">Choose and check a
+      procedure</a></li>
+      <li><a href="#wb-session-protocols"
+      id="toc-wb-session-protocols">wb-session-protocols</a></li>
+      <li><a href="#wb-agent-profiles"
+      id="toc-wb-agent-profiles">wb-agent-profiles</a></li>
+      <li><a href="#wb-multiagent-system"
+      id="toc-wb-multiagent-system">wb-multiagent-system</a></li>
+      <li><a href="#wb-security-intake"
+      id="toc-wb-security-intake">wb-security-intake</a></li>
+      <li><a href="#wb-plugin-installer"
+      id="toc-wb-plugin-installer">wb-plugin-installer</a></li>
+      <li><a href="#wb-protocol-to-plugin"
+      id="toc-wb-protocol-to-plugin">wb-protocol-to-plugin</a></li>
+      <li><a href="#wb-periodic-audit"
+      id="toc-wb-periodic-audit">wb-periodic-audit</a></li>
+      <li><a href="#wb-publication-support"
+      id="toc-wb-publication-support">wb-publication-support</a></li>
+      <li><a href="#wb-test-protocols"
+      id="toc-wb-test-protocols">wb-test-protocols</a></li>
+      <li><a href="#wb-project-knowledge"
+      id="toc-wb-project-knowledge">wb-project-knowledge</a></li>
+      <li><a href="#wb-scientific-modernization"
+      id="toc-wb-scientific-modernization">wb-scientific-modernization</a></li>
+      <li><a href="#wb-research-audit"
+      id="toc-wb-research-audit">wb-research-audit</a></li>
+      <li><a href="#wb-fem-model-extraction"
+      id="toc-wb-fem-model-extraction">wb-fem-model-extraction</a></li>
+      <li><a href="#wb-user-in-loop-review"
+      id="toc-wb-user-in-loop-review">wb-user-in-loop-review</a></li>
+      <li><a href="#wb-scientific-plotting"
+      id="toc-wb-scientific-plotting">wb-scientific-plotting</a></li>
+      <li><a href="#wb-active-development"
+      id="toc-wb-active-development">wb-active-development</a></li>
+      <li><a href="#wb-user-profile"
+      id="toc-wb-user-profile">wb-user-profile</a></li>
+      <li><a href="#wb-docker-migration"
+      id="toc-wb-docker-migration">wb-docker-migration</a></li>
+      <li><a href="#documentation-provenance"
+      id="toc-documentation-provenance">Documentation
+      provenance</a></li>
+      </ul></li>
+      </ul>
     </nav>
     <main id="manual-content" tabindex="-1">
-<section id="workbench-plugins-reader-guide" class="level1">
-<h1>Workbench Plugins reader guide</h1>
-<p><a href="DOCUMENTATION_PROVENANCE.json">AI-generated text ·
-provenance</a></p>
-<p>Workbench plugins give your agent repeatable ways to handle tasks you
-would otherwise explain from scratch. Use this guide when you want to
-resume a project, give a specialist a defined job, check a change, or
-prepare work for other readers. Each package below explains what you
-supply and what you should see in return.</p>
-<p><a href="README.md">Collection README</a>, <a
-href="SUMMARY.html">Reveal.js summary</a>, <a href="SUMMARY.pdf">PDF
-summary</a>, <a href="COMMUNICATION.org">Communication Agent</a></p>
-<section id="choose-and-check-a-procedure" class="level2">
-<h2>Choose and check a procedure</h2>
-<p>Start with one task. If you are returning to work tomorrow, start
-with <a href="#wb-session-protocols">Session Protocols</a>. If you want
-a specialist to review part of that work, add <a
-href="#wb-agent-profiles">Agent Profiles</a>. If you are reviewing draft
-changes with the agent, use <a
-href="#wb-user-in-loop-review">User-in-Loop Review</a>.</p>
-<p><strong>One project, two kinds of Profile.</strong> Imagine a
-viscosity study named <strong>Flow study</strong>. Its Session Profile
-holds the current decision about the fitting method, what was checked,
-and what to do next. You can open a new conversation and choose that
-record group. Within that conversation, assign a
-<strong>P-DataReview</strong> Agent Profile to check the units on two
-supplied plots. That assignment has its own scope, snapshot and
-findings. You can keep working on the study while the specialist’s
-report remains attributable to that assignment.</p>
-<p>The examples use fictional work and names. Actual options depend on
-the installed edition and your workspace configuration. The technical
-links at the end of each section explain setup and limits.</p>
-</section>
-<section id="wb-session-protocols" class="level2">
-<h2>wb-session-protocols</h2>
-<p><strong>Source 0.6.1, Resume a workstream with its saved
-decisions</strong></p>
-<p>Use Session Protocols when a project lasts across more than one chat.
-A <strong>Session Profile</strong> is a named set of work records for
-one workstream. The agent can recover its saved decisions, completed
-checks and next steps from the latest verified handoff. This is the
-workbench Profile, distinct from a chat or a sandbox connection.</p>
-<ul>
-<li><strong>Session Profile</strong> answers “Which workstream and
-records do I need?” Choose a registered Profile or explicitly ask to
-create one.</li>
-<li><strong>Conversation/Thread</strong> is the individual chat. A
-confirmed binding associates it with the chosen Profile. A new chat can
-select the same Profile.</li>
-<li><strong>Recovery summary and handoff</strong> tell you where work
-stopped. On an actual closing request, a configured agent saves and
-verifies the handoff before reporting the recovery path.</li>
-</ul>
-<p><strong>When you return the next day.</strong> Choose the fictional
-<strong>Flow study</strong> Profile in a new chat. Check that the
-recovery summary names the fitting method already chosen, the
-outstanding comparison and the saved handoff link. If there is no
-verified handoff, expect that gap to be stated.</p>
-<p><strong>When you change tasks.</strong> In the same chat, explicitly
-ask to switch from <strong>Flow study</strong> to <strong>Teaching
-materials</strong>. With switching configured, inspect the saved source
-checkpoint and the new Profile’s own recovery summary. The chat can
-continue after the switch.</p>
-<p><strong>When you finish for today.</strong> Ask to close the
-conversation. Check the saved handoff for the completed run, the
-unresolved unit check and where to resume. The completion notice
-confirms the record state. Actual chat closure depends on client
-support.</p>
-<p><a href="wb-session-protocols/README.org">Setup and package
-entry</a>, <a href="wb-session-protocols/TERMINOLOGY.org">Term
-definitions</a></p>
-</section>
-<section id="wb-agent-profiles" class="level2">
-<h2>wb-agent-profiles</h2>
-<p><strong>Source 0.3.0, Give a specialist a clear, resumable
-assignment</strong></p>
-<p>Use an <strong>Agent Profile</strong> for a recurring specialty, such
-as checking model assumptions, reviewing documentation or assessing a
-test. A profile keeps the specialist’s method and limits. Each
-assignment takes a snapshot of that profile and has its own numbered
-record, so findings for different jobs remain attributable to the right
-work.</p>
-<ul>
-<li><strong>Profile and invocation.</strong> The Profile defines the
-recurring role. An invocation records one assignment, its snapshot and
-its findings.</li>
-<li><strong>Scoped handoff.</strong> Give the specialist the full
-allocated profile, the applicable rules, only the sources needed for the
-assignment, and a concrete acceptance check. Actual conversation
-inheritance depends on the runtime setting.</li>
-<li><strong>Continuation and learning.</strong> The original caller can
-resume its invocation. Reviewed lessons can inform later assignments
-after all invocations are done. These lessons are advisory.</li>
-</ul>
-<p><strong>Review two plots.</strong> Assign
-<strong>P-DataReview</strong> to check the units and normalization
-against two selected synthetic plots. Ask for a list of discrepancies
-with figure locations and a conclusion you can verify. The result is an
-attributed specialist report with the assumptions and sources used.</p>
-<p><strong>Follow up on a correction.</strong> Ask the original caller
-to resume that invocation after one axis label changes. Check that the
-follow-up retains the original finding and records what changed. A new
-assignment on a separate figure receives its own record.</p>
-<p><strong>Use two specialists on one project.</strong> In <strong>Flow
-study</strong>, have one specialist check the units and another read the
-documentation for clarity, if the runtime and scope permit delegation.
-Read their results separately and reconcile discrepancies against the
-source before recording a project decision.</p>
-<p><a href="wb-agent-profiles/README.md">Package entry</a>, <a
-href="wb-agent-profiles/references/protocol.org">Assignment and recovery
-procedure</a></p>
-<p><strong>Revise an established role.</strong> When an audit adds an
-evidence requirement, record the previous edition and the reasons for
-the reviewed change. Verify that a fresh invocation uses the revised
-profile and an existing invocation keeps its snapshot. <a
-href="wb-agent-profiles/references/protocol.org#persona-revision">Profile
-revision procedure</a></p>
-</section>
-<section id="wb-multiagent-system" class="level2">
-<h2>wb-multiagent-system</h2>
-<p><strong>Source 0.1.2, Hand off work through a shared
-Case</strong></p>
-<p>An independent reviewer can accept a defined assignment, return an
-artifact and record evidence for the receiver. Give the reviewer a fixed
-document edition and the acceptance check. Use the receiving runtime to
-launch the assignment. In the Case, verify who accepted and returned it,
-which bytes they checked, and the receiver’s final disposition. Periodic
-Audit uses this Case helper for snapshot and progression checks.</p>
-<p><a href="wb-multiagent-system/README.md">Package entry</a>, <a
-href="wb-multiagent-system/references/protocol.org">Case
-procedure</a></p>
-</section>
-<section id="wb-security-intake" class="level2">
-<h2>wb-security-intake</h2>
-<p><strong>Source 0.2.2, Inspect a package before relying on
-it</strong></p>
-<p>Use Security Intake when a plugin, prompt or integration is new to
-your project or changes what it can read or run. The result is a review
-of the selected source and its effects, with a disposition you can act
-on.</p>
-<ul>
-<li><strong>Inspect the entry point</strong> and the files, commands or
-dependencies it can reach.</li>
-<li><strong>Trace data and effects</strong> such as writes, hooks,
-network destinations and storage.</li>
-<li><strong>Recheck the selected change</strong> after adapting it.
-Review findings preserve the scope of your decision.</li>
-</ul>
-<p><strong>A colleague sends a plugin folder.</strong> Ask which entry
-points, dependencies and hooks it declares. Expect a source-linked
-explanation of what could execute and what still needs inspection before
-you decide whether to use it.</p>
-<p><strong>A previously reviewed prompt starts asking for an
-upload.</strong> Compare the selected version with your baseline. Check
-which data and destination changed, then record the disposition for that
-change.</p>
-<p><a href="wb-security-intake/README.org">Package entry</a>, <a
-href="wb-security-intake/references/protocol.org">Review
-procedure</a></p>
-</section>
-<section id="wb-plugin-installer" class="level2">
-<h2>wb-plugin-installer</h2>
-<p><strong>Source 0.2.3, Turn a reviewed source package into a working
-installation</strong></p>
-<p>Use Plugin Installer when you want a named plugin edition enabled in
-a specific workspace. It connects the package review to a concrete
-installation plan and a check in the receiving runtime.</p>
-<ul>
-<li><strong>Exact edition and destination</strong> identify the source
-and the workspace you intend to change.</li>
-<li><strong>Concrete plan</strong> shows affected files, optional
-settings and expected effects.</li>
-<li><strong>Receiving check</strong> identifies what the runtime
-discovers and what a representative use actually does.</li>
-</ul>
-<p><strong>Try a text-only plugin in a test workspace.</strong> Review
-the plan and authorize the selected installation. Check that the runtime
-lists the expected skill and that a small authorized task reaches the
-right procedure.</p>
-<p><strong>Replace an earlier edition.</strong> Inspect which managed
-files and settings the plan would change. Check that your existing
-records are retained and verify the installed identity before trusting
-the new guidance.</p>
-<p><a href="wb-plugin-installer/README.org">Package entry</a>, <a
-href="wb-plugin-installer/references/installation.org">Installation
-reference</a></p>
-</section>
-<section id="wb-protocol-to-plugin" class="level2">
-<h2>wb-protocol-to-plugin</h2>
-<p><strong>Source 0.2.2, Package a method you will reuse
-elsewhere</strong></p>
-<p>Use Protocol to Plugin when a successful local practice is worth
-using across projects. It helps you isolate the reusable method and
-choose the right home for it, from an existing plugin section to an
-independent package.</p>
-<ul>
-<li><strong>Trigger and result</strong> explain when the procedure
-applies and what it produces.</li>
-<li><strong>Source ownership</strong> identifies the rules and evidence
-that shaped the method. Private records stay with their owner.</li>
-<li><strong>Distribution boundary</strong> gives a portable package the
-resources and licenses it needs when copied independently.</li>
-</ul>
-<p><strong>Reuse a review checklist.</strong> Bring a selected checklist
-used across two projects. Compare an amendment to an existing review
-plugin with a separate package. Expect a reasoned decision and a clear
-owner for the maintained procedure.</p>
-<p><strong>Package an approved lab handoff method.</strong> Replace
-private paths and examples with settings and synthetic inputs. Copy the
-draft package to a clean location and confirm that its references
-resolve there.</p>
-<p><a href="wb-protocol-to-plugin/README.org">Package entry</a>, <a
-href="wb-protocol-to-plugin/references/extraction.org">Extraction
-procedure</a></p>
-</section>
-<section id="wb-periodic-audit" class="level2">
-<h2>wb-periodic-audit</h2>
-<p><strong>Source 0.1.2, Recover useful knowledge and verify that a new
-receiver can use it</strong></p>
-<p><strong>Start or resume an audit.</strong> Use Phase I to establish
-the project scope, baseline and two maintained protocol layers. For a
-previously audited project, compare the current baseline with the last
-verified one and confirm the actual Monitor and Historian assignments.
-Each authorized cycle then proceeds through Phases II–VI in fifteen
-separate stages. Generate, reconcile and execute a prompt with
-verification in each phase.</p>
-<p><strong>Audit a calibration workflow.</strong> Investigate a changed
-output unit, a superseded quickstart and an unchanged note that points
-to a prior validation gap. Record each of the three perspectives in
-Phase II. Later, ask an independent receiver to discover and run the
-consolidated method. Check the resulting evidence and recheck any
-corrected deficiency.</p>
-<p><strong>Check a detached copy.</strong> The package tests exercise
-the stage guard with the wb Multiagent System 0.1.2 Case helper. Agent
-Profiles 0.3.0 supports revising an existing Monitor or Historian while
-preserving its identity. The receiving runtime activates the roles, and
-their distinct stage evidence establishes actual participation.</p>
-<p><a href="wb-periodic-audit/README.md">Package entry</a>, <a
-href="wb-periodic-audit/references/phase-i.org">Phase I foundation</a>,
-<a href="wb-periodic-audit/examples/three-perspectives.org">Worked
-calibration example</a></p>
-</section>
-<section id="wb-publication-support" class="level2">
-<h2>wb-publication-support</h2>
-<p><strong>Source 0.5.6, Give a reader a usable manual, summary or
-presentation</strong></p>
-<p>Use Publication Support to explain a project to readers who did not
-help build it. Start with what they need to do and the source that
-supports it. Deliver the chosen formats with clear provenance and checks
-appropriate to each one.</p>
-<ul>
-<li><strong>Source-unit review</strong> traces code, scripts, settings
-and data to local explanations and maintained technical references.
-Strict JSON and CSV use keyed field companions.</li>
-<li><strong>Full guide and summary</strong> serve different reading
-needs. Use the summary to choose a path and open the guide for the
-practical steps.</li>
-<li><strong>Format-specific validation</strong> records what was checked
-for each output. When several formats are required, use the same source
-edition and show incomplete delivery if a required output is missing or
-unvalidated.</li>
-</ul>
-<p><strong>Document a lab plotting utility.</strong> Trace a named style
-through the function that loads it and the preset fields that set its
-dashes and font. Read the schema or field companion for a CSV or strict
-JSON file. Run the first example when authorized and check its expected
-plot, units and output record.</p>
-<p><strong>Deliver an editable teaching deck.</strong> If you request
-Reveal.js and PowerPoint, check both outputs. If only the Reveal.js file
-validates, keep it with its status and record that the requested pair is
-incomplete.</p>
-<p><a href="wb-publication-support/README.org">Package entry</a>, <a
-href="wb-publication-support/references/documentation-system.org#source-unit-documentation-review">Source-unit
-documentation review</a></p>
-<p><strong>Record the prepared edition.</strong> For a Git-managed
-release, record the local source and public-candidate commits and verify
-the candidate tree against its manifest. <a
-href="wb-publication-support/references/protocol.org#git-commit-and-candidate-identity">Git
-commit and candidate identity</a></p>
-</section>
-<section id="wb-test-protocols" class="level2">
-<h2>wb-test-protocols</h2>
-<p><strong>Source 0.1.0, Design a check that can catch the wrong
-behavior</strong></p>
-<p>Use Test Protocols when “the script ran” leaves your actual question
-unanswered. The package helps specify an observable result, explain what
-counts as evidence and retain exactly what was checked.</p>
-<ul>
-<li><strong>Acceptance check</strong> gives a concrete expected behavior
-or independent reference.</li>
-<li><strong>Failure case</strong> demonstrates whether the check detects
-a meaningful error.</li>
-<li><strong>Evidence scope</strong> states which input, source edition
-and environment the result covers.</li>
-</ul>
-<p><strong>Check a unit conversion.</strong> Use three small input
-values with known expected outputs. Include a deliberately wrong
-conversion in an isolated test and confirm that the same check
-fails.</p>
-<p><strong>Walk through a new feature.</strong> Prepare a worksheet with
-the starting state, exact action, expected response and recovery. Record
-what you personally observed in the chosen environment.</p>
-<p><a href="wb-test-protocols/README.md">Package entry</a>, <a
-href="wb-test-protocols/references/practical-examples.org">Practical
-worksheet procedure</a></p>
-</section>
-<section id="wb-project-knowledge" class="level2">
-<h2>wb-project-knowledge</h2>
-<p><strong>Source 0.1.0, Carry selected decisions to another
-workspace</strong></p>
-<p>Use Project Knowledge when a team or project needs a reusable handoff
-or an update to previously received material. It identifies what is
-transferred, which decisions the destination owns, and what remains
-unresolved.</p>
-<ul>
-<li><strong>Migration</strong> prepares a selected, inventoried
-handoff.</li>
-<li><strong>Cross-project update</strong> compares a change with the
-confirmed receiving baseline.</li>
-<li><strong>Destination ownership</strong> preserves local decisions and
-records conflicting interpretations.</li>
-</ul>
-<p><strong>Prepare a handoff for a collaborator.</strong> Select the
-methods, decisions and examples they are allowed to receive. Expect an
-inventory and enough context to identify the intended current
-baseline.</p>
-<p><strong>Update one transferred convention.</strong> Compare the new
-convention with the destination’s existing choice. Review the conflict
-and recorded explanation before reconciling it.</p>
-<p><a href="wb-project-knowledge/README.md">Package entry</a>, <a
-href="wb-project-knowledge/references/protocol.org">Project knowledge
-procedure</a></p>
-</section>
-<section id="wb-scientific-modernization" class="level2">
-<h2>wb-scientific-modernization</h2>
-<p><strong>Source 0.2.0, Update scientific software while checking the
-scientific behavior</strong></p>
-<p>Use Scientific Modernization when an older calculation needs a new
-implementation or a more reusable setup. The procedure starts by writing
-down the scientific behavior you need to preserve, then selects checks
-appropriate to the change.</p>
-<ul>
-<li><strong>Level 1 Modernization</strong> preserves a runnable baseline
-and maps interfaces and architecture.</li>
-<li><strong>Level 2 Modernization</strong> preserves the numerical
-architecture and checks affected operations and their order against
-retained behavior.</li>
-<li><strong>Level 3 Modernization</strong> aims for Scientific
-Composability for Multiscale Simulation. Run a small test in which
-independent packages exchange a defined scientific quantity.</li>
-</ul>
-<p>Keep the modernization level, researcher-defined Verification Scope
-and actual evidence distinct. Carry applicable earlier requirements
-forward. Record Unit, Result and Physical Quantity checks with their
-references. A physical quantity can need both regression and independent
-physical validation.</p>
-<p>Report retained capabilities, new scientific capabilities, coupled
-behavior and post-processing at their respective scopes. A port of one
-numerical routine supports a claim about that routine.</p>
-<p><strong>Port a small legacy calculation.</strong> Choose a known
-parameter set and compare the new values with the retained reference.
-Expect an explicit tolerance and a report of any mismatch.</p>
-<p><strong>Wrap an existing solver for reuse.</strong> Add only the
-interface that the specified workflow needs. Check units and one
-representative output before documenting which further scientific cases
-remain open.</p>
-<p><strong>Connect a property table to a solver.</strong> Use a real
-producer and consumer. Check equivalent exchange, the downstream
-response to a controlled change and a boundary such as out-of-domain
-input. Record physical validation and interpolation limits alongside the
-interface result.</p>
-<p><a href="wb-scientific-modernization/README.md">Package entry</a>, <a
-href="wb-scientific-modernization/references/code-modernization.org">Level
-sequence</a>, <a
-href="wb-scientific-modernization/references/verification.org">Verification
-Scope</a>, <a
-href="wb-scientific-modernization/assets/code-modernization-evaluation.org">Evaluation
-worksheet</a></p>
-</section>
-<section id="wb-research-audit" class="level2">
-<h2>wb-research-audit</h2>
-<p><strong>Source 0.1.2, Check both attribution and permission for a
-specific use</strong></p>
-<p>Use Research Audit when you depend on a paper, dataset, library or
-figure and need to explain where it came from and what use the evidence
-supports.</p>
-<ul>
-<li><strong>Citation audit</strong> checks attribution and source
-identity.</li>
-<li><strong>License audit</strong> checks the intended operation, such
-as use, modification or redistribution.</li>
-<li><strong>Edition-specific evidence</strong> makes it possible to
-reassess conclusions when the input or intended use changes.</li>
-</ul>
-<p><strong>Prepare figures for a report.</strong> Identify the dataset
-edition and cite the actual source. If you intend to include the
-underlying dataset, review the redistribution terms separately.</p>
-<p><strong>Update a library before sharing an example.</strong> Check
-its selected version and notices. Expect a record that lists which prior
-findings carry forward and which need a fresh check.</p>
-<p><a href="wb-research-audit/README.md">Package entry</a>, <a
-href="wb-research-audit/references/protocol.org">Audit
-procedures</a></p>
-</section>
-<section id="wb-fem-model-extraction" class="level2">
-<h2>wb-fem-model-extraction</h2>
-<p><strong>Source 0.1.0, Recover a reusable description of a finite
-element model</strong></p>
-<p>Use FEM Model Extraction when a legacy model is spread across input
-files, exports and notes. It helps you reconstruct the scientific
-specification in terms that can be checked before choosing a solver or
-migration path.</p>
-<ul>
-<li><strong>Supported sources</strong> establish what you can read from
-the original model and its exports.</li>
-<li><strong>Model specification</strong> records geometry, materials,
-loads, boundary conditions and relevant numerical settings when evidence
-exists.</li>
-<li><strong>Evidence labels</strong> distinguish observed values,
-inferences and unavailable information.</li>
-</ul>
-<p><strong>Assess an older beam model.</strong> Supply an authorized
-input file and one mesh export. Verify that the resulting specification
-attributes the boundary conditions and marks an unavailable property
-explicitly.</p>
-<p><strong>Compare two solver setups.</strong> Start from the same
-documented assumptions and identify what must be reproduced in the new
-solver. Numerical equivalence needs its own selected comparison.</p>
-<p><a href="wb-fem-model-extraction/README.md">Package entry</a>, <a
-href="wb-fem-model-extraction/references/protocol.org">Extraction
-procedure</a></p>
-</section>
-<section id="wb-user-in-loop-review" class="level2">
-<h2>wb-user-in-loop-review</h2>
-<p><strong>Source 0.2.1, See how your requests and annotations were
-handled</strong></p>
-<p>Use User-in-Loop Review when one task produces several comments,
-corrections or decisions. It preserves what you actually said and gives
-each request a visible status, result and evidence.</p>
-<ul>
-<li><strong>Exact original</strong> keeps your wording linked to its
-source and order.</li>
-<li><strong>Treatment and response</strong> explain what changed, what
-remains and how it was checked.</li>
-<li><strong>Adoption and previews</strong> distinguish a proposal, an
-accepted edit and a decision about a requirement. Compare matching
-fields from identified editions.</li>
-</ul>
-<p><strong>Review five draft comments.</strong> Ask for a disposition
-for each comment. Check that two comments about the same issue retain
-separate originals and both point to the shared correction.</p>
-<p><strong>Revisit a changed rule.</strong> Open a comparison of the
-previous and current wording of the same adopted clause. If the source
-changed and its comparison is stale, expect a clear status and a
-separately labelled current excerpt where available.</p>
-<p><a href="wb-user-in-loop-review/README.org">Package entry</a>, <a
-href="wb-user-in-loop-review/references/request-records.org">Exact
-request records</a></p>
-</section>
-<section id="wb-scientific-plotting" class="level2">
-<h2>wb-scientific-plotting</h2>
-<p><strong>Source 0.2.0, Request inspectable plotting code in a chosen
-style</strong></p>
-<p>Use Scientific Plotting when you can describe the data, axes and
-intended appearance but want a repeatable plotting script. The package
-turns the description into readable Matplotlib source that you can
-inspect before executing.</p>
-<ul>
-<li><strong>Selected data and units</strong> define the series, axis
-labels and comparison.</li>
-<li><strong>Explicit style</strong> specifies the palette, line forms or
-monochrome choice.</li>
-<li><strong>Generated source</strong> can be reviewed independently of
-any execution or output.</li>
-</ul>
-<p><strong>Show sine and cosine together.</strong> Ask for a synthetic
-Matplotlib plot with two labeled curves and the exact colors shown
-below. In the returned source, check the assignments, axis labels and
-legend before running it.</p>
-<pre class="example"><code>Create Matplotlib code for sin(x) and cos(x) on 0 &lt;= x &lt;= 2*pi.
+      <section id="workbench-plugins-reader-guide" class="level1">
+      <h1>Workbench Plugins reader guide</h1>
+      <p><a href="DOCUMENTATION_PROVENANCE.json">AI-generated text ·
+      provenance</a></p>
+      <p>Workbench plugins give your agent repeatable ways to handle
+      tasks you would otherwise explain from scratch. Use this guide
+      when you want to resume a project, give a specialist a defined
+      job, check a change, or prepare work for other readers. Each
+      package below explains what you supply and what you should see in
+      return.</p>
+      <p><a href="README.md">Collection README</a>, <a
+      href="SUMMARY.html">Reveal.js summary</a>, <a
+      href="SUMMARY.pdf">PDF summary</a>, <a
+      href="COMMUNICATION.org">Communication Agent</a></p>
+      <section id="choose-and-check-a-procedure" class="level2">
+      <h2>Choose and check a procedure</h2>
+      <p>Start with one task. If you are returning to work tomorrow,
+      start with <a href="#wb-session-protocols">Session Protocols</a>.
+      If you want a specialist to review part of that work, add <a
+      href="#wb-agent-profiles">Agent Profiles</a>. If you are reviewing
+      draft changes with the agent, use <a
+      href="#wb-user-in-loop-review">User-in-Loop Review</a>.</p>
+      <p><strong>One project, two kinds of Profile.</strong> Imagine a
+      viscosity study named <strong>Flow study</strong>. Its Session
+      Profile holds the current decision about the fitting method, what
+      was checked, and what to do next. You can open a new conversation
+      and choose that record group. Within that conversation, assign a
+      <strong>P-DataReview</strong> Agent Profile to check the units on
+      two supplied plots. That assignment has its own scope, snapshot
+      and findings. You can keep working on the study while the
+      specialist’s report remains attributable to that assignment.</p>
+      <p>The examples use fictional work and names. Actual options
+      depend on the installed edition and your workspace configuration.
+      The technical links at the end of each section explain setup and
+      limits.</p>
+      </section>
+      <section id="wb-session-protocols" class="level2">
+      <h2>wb-session-protocols</h2>
+      <p><strong>Source 0.9.8, Resume a workstream with its saved
+      decisions</strong></p>
+      <p>Use Session Protocols when a project lasts across more than one
+      chat. A <strong>Session Profile</strong> is a named set of work
+      records for one workstream. The agent can recover its saved
+      decisions, completed checks and next steps from the latest
+      verified handoff. This is the workbench Profile, distinct from a
+      chat or a sandbox connection.</p>
+      <ul>
+      <li><strong>Session Profile</strong> answers “Which workstream and
+      records do I need?” Choose a registered Profile or explicitly ask
+      to create one.</li>
+      <li><strong>Conversation/Thread</strong> is the individual chat. A
+      confirmed binding associates it with the chosen Profile. A new
+      chat can select the same Profile.</li>
+      <li><strong>Recovery summary and handoff</strong> tell you where
+      work stopped. On an actual closing request, a configured agent
+      saves and verifies the handoff before reporting the recovery
+      path.</li>
+      </ul>
+      <p><strong>When you return the next day.</strong> Choose the
+      fictional <strong>Flow study</strong> Profile in a new chat. Check
+      that the recovery summary names the fitting method already chosen,
+      the outstanding comparison and the saved handoff link. If there is
+      no verified handoff, expect that gap to be stated.</p>
+      <p><strong>When you change tasks.</strong> In the same chat,
+      explicitly ask to switch from <strong>Flow study</strong> to
+      <strong>Teaching materials</strong>. With switching configured,
+      inspect the saved source checkpoint and the new Profile’s own
+      recovery summary. The chat can continue after the switch.</p>
+      <p><strong>When you finish for today.</strong> Ask to close the
+      conversation. Check the saved handoff for the completed run, the
+      unresolved unit check and where to resume. The completion notice
+      confirms the record state. Actual chat closure depends on client
+      support.</p>
+      <p><a href="wb-session-protocols/README.org">Setup and package
+      entry</a>, <a href="wb-session-protocols/TERMINOLOGY.org">Term
+      definitions</a></p>
+      <p><strong>Initialize a workspace.</strong> Use the <a
+      href="wb-session-protocols/INSTALLATION.org">Session setup</a> to
+      establish the management Profile and the <a
+      href="wb-user-profile/INSTALLATION.org">User Profile procedure</a>
+      to record the first human Admin. Before selecting protected
+      administration or managed Threads, verify the Admin signing
+      identity, operating-system-isolated writer and native endpoint on
+      that receiver.</p>
+      </section>
+      <section id="wb-agent-profiles" class="level2">
+      <h2>wb-agent-profiles</h2>
+      <p><strong>Source 0.5.0, Give a specialist a clear, resumable
+      assignment</strong></p>
+      <p>Use an <strong>Agent Profile</strong> for a recurring
+      specialty, such as checking model assumptions, reviewing
+      documentation or assessing a test. A profile keeps the
+      specialist’s method and limits. Each assignment takes a snapshot
+      of that profile and has its own numbered record, so findings for
+      different jobs remain attributable to the right work.</p>
+      <ul>
+      <li><strong>Profile and invocation.</strong> The Profile defines
+      the recurring role. An invocation records one assignment, its
+      snapshot and its findings.</li>
+      <li><strong>Scoped handoff.</strong> Give the specialist the full
+      allocated profile, the applicable rules, only the sources needed
+      for the assignment, and a concrete acceptance check. Actual
+      conversation inheritance depends on the runtime setting.</li>
+      <li><strong>Continuation and learning.</strong> The original
+      caller can resume its invocation. Reviewed lessons can inform
+      later assignments after all invocations are done. These lessons
+      are advisory.</li>
+      </ul>
+      <p><strong>Review two plots.</strong> Assign
+      <strong>P-DataReview</strong> to check the units and normalization
+      against two selected synthetic plots. Ask for a list of
+      discrepancies with figure locations and a conclusion you can
+      verify. The result is an attributed specialist report with the
+      assumptions and sources used.</p>
+      <p><strong>Follow up on a correction.</strong> Ask the original
+      caller to resume that invocation after one axis label changes.
+      Check that the follow-up retains the original finding and records
+      what changed. A new assignment on a separate figure receives its
+      own record.</p>
+      <p><strong>Use two specialists on one project.</strong> In
+      <strong>Flow study</strong>, have one specialist check the units
+      and another read the documentation for clarity, if the runtime and
+      scope permit delegation. Read their results separately and
+      reconcile discrepancies against the source before recording a
+      project decision.</p>
+      <p><a href="wb-agent-profiles/README.md">Package entry</a>, <a
+      href="wb-agent-profiles/references/protocol.org">Assignment and
+      recovery procedure</a></p>
+      <p><strong>Revise an established role.</strong> When an audit adds
+      an evidence requirement, record the previous edition and the
+      reasons for the reviewed change. Verify that a fresh invocation
+      uses the revised profile and an existing invocation keeps its
+      snapshot. <a
+      href="wb-agent-profiles/references/protocol.org#persona-revision">Profile
+      revision procedure</a></p>
+      </section>
+      <section id="wb-multiagent-system" class="level2">
+      <h2>wb-multiagent-system</h2>
+      <p><strong>Source 0.1.2, Hand off work through a shared
+      Case</strong></p>
+      <p>An independent reviewer can accept a defined assignment, return
+      an artifact and record evidence for the receiver. Give the
+      reviewer a fixed document edition and the acceptance check. Use
+      the receiving runtime to launch the assignment. In the Case,
+      verify who accepted and returned it, which bytes they checked, and
+      the receiver’s final disposition. Periodic Audit uses this Case
+      helper for snapshot and progression checks.</p>
+      <p><a href="wb-multiagent-system/README.md">Package entry</a>, <a
+      href="wb-multiagent-system/references/protocol.org">Case
+      procedure</a></p>
+      </section>
+      <section id="wb-security-intake" class="level2">
+      <h2>wb-security-intake</h2>
+      <p><strong>Source 0.2.2, Inspect a package before relying on
+      it</strong></p>
+      <p>Use Security Intake when a plugin, prompt or integration is new
+      to your project or changes what it can read or run. The result is
+      a review of the selected source and its effects, with a
+      disposition you can act on.</p>
+      <ul>
+      <li><strong>Inspect the entry point</strong> and the files,
+      commands or dependencies it can reach.</li>
+      <li><strong>Trace data and effects</strong> such as writes, hooks,
+      network destinations and storage.</li>
+      <li><strong>Recheck the selected change</strong> after adapting
+      it. Review findings preserve the scope of your decision.</li>
+      </ul>
+      <p><strong>A colleague sends a plugin folder.</strong> Ask which
+      entry points, dependencies and hooks it declares. Expect a
+      source-linked explanation of what could execute and what still
+      needs inspection before you decide whether to use it.</p>
+      <p><strong>A previously reviewed prompt starts asking for an
+      upload.</strong> Compare the selected version with your baseline.
+      Check which data and destination changed, then record the
+      disposition for that change.</p>
+      <p><a href="wb-security-intake/README.org">Package entry</a>, <a
+      href="wb-security-intake/references/protocol.org">Review
+      procedure</a></p>
+      </section>
+      <section id="wb-plugin-installer" class="level2">
+      <h2>wb-plugin-installer</h2>
+      <p><strong>Source 0.2.3, Turn a reviewed source package into a
+      working installation</strong></p>
+      <p>Use Plugin Installer when you want a named plugin edition
+      enabled in a specific workspace. It connects the package review to
+      a concrete installation plan and a check in the receiving
+      runtime.</p>
+      <ul>
+      <li><strong>Exact edition and destination</strong> identify the
+      source and the workspace you intend to change.</li>
+      <li><strong>Concrete plan</strong> shows affected files, optional
+      settings and expected effects.</li>
+      <li><strong>Receiving check</strong> identifies what the runtime
+      discovers and what a representative use actually does.</li>
+      </ul>
+      <p><strong>Try a text-only plugin in a test workspace.</strong>
+      Review the plan and authorize the selected installation. Check
+      that the runtime lists the expected skill and that a small
+      authorized task reaches the right procedure.</p>
+      <p><strong>Replace an earlier edition.</strong> Inspect which
+      managed files and settings the plan would change. Check that your
+      existing records are retained and verify the installed identity
+      before trusting the new guidance.</p>
+      <p><a href="wb-plugin-installer/README.org">Package entry</a>, <a
+      href="wb-plugin-installer/references/installation.org">Installation
+      reference</a></p>
+      </section>
+      <section id="wb-protocol-to-plugin" class="level2">
+      <h2>wb-protocol-to-plugin</h2>
+      <p><strong>Source 0.2.2, Package a method you will reuse
+      elsewhere</strong></p>
+      <p>Use Protocol to Plugin when a successful local practice is
+      worth using across projects. It helps you isolate the reusable
+      method and choose the right home for it, from an existing plugin
+      section to an independent package.</p>
+      <ul>
+      <li><strong>Trigger and result</strong> explain when the procedure
+      applies and what it produces.</li>
+      <li><strong>Source ownership</strong> identifies the rules and
+      evidence that shaped the method. Private records stay with their
+      owner.</li>
+      <li><strong>Distribution boundary</strong> gives a portable
+      package the resources and licenses it needs when copied
+      independently.</li>
+      </ul>
+      <p><strong>Reuse a review checklist.</strong> Bring a selected
+      checklist used across two projects. Compare an amendment to an
+      existing review plugin with a separate package. Expect a reasoned
+      decision and a clear owner for the maintained procedure.</p>
+      <p><strong>Package an approved lab handoff method.</strong>
+      Replace private paths and examples with settings and synthetic
+      inputs. Copy the draft package to a clean location and confirm
+      that its references resolve there.</p>
+      <p><a href="wb-protocol-to-plugin/README.org">Package entry</a>,
+      <a
+      href="wb-protocol-to-plugin/references/extraction.org">Extraction
+      procedure</a></p>
+      </section>
+      <section id="wb-periodic-audit" class="level2">
+      <h2>wb-periodic-audit</h2>
+      <p><strong>Source 0.1.2, Recover useful knowledge and verify that
+      a new receiver can use it</strong></p>
+      <p><strong>Start or resume an audit.</strong> Use Phase I to
+      establish the project scope, baseline and two maintained protocol
+      layers. For a previously audited project, compare the current
+      baseline with the last verified one and confirm the actual Monitor
+      and Historian assignments. Each authorized cycle then proceeds
+      through Phases II–VI in fifteen separate stages. Generate,
+      reconcile and execute a prompt with verification in each
+      phase.</p>
+      <p><strong>Audit a calibration workflow.</strong> Investigate a
+      changed output unit, a superseded quickstart and an unchanged note
+      that points to a prior validation gap. Record each of the three
+      perspectives in Phase II. Later, ask an independent receiver to
+      discover and run the consolidated method. Check the resulting
+      evidence and recheck any corrected deficiency.</p>
+      <p><strong>Check a detached copy.</strong> The package tests
+      exercise the stage guard with the wb Multiagent System 0.1.2 Case
+      helper. Agent Profiles supports revising an existing Monitor or
+      Historian while preserving its identity. The receiving runtime
+      activates the roles, and their distinct stage evidence establishes
+      actual participation.</p>
+      <p><a href="wb-periodic-audit/README.md">Package entry</a>, <a
+      href="wb-periodic-audit/references/phase-i.org">Phase I
+      foundation</a>, <a
+      href="wb-periodic-audit/examples/three-perspectives.org">Worked
+      calibration example</a></p>
+      </section>
+      <section id="wb-publication-support" class="level2">
+      <h2>wb-publication-support</h2>
+      <p><strong>Source 0.5.7, Give a reader a usable manual, summary or
+      presentation</strong></p>
+      <p>Use Publication Support to explain a project to readers who did
+      not help build it. Start with what they need to do and the source
+      that supports it. Deliver the chosen formats with clear provenance
+      and checks appropriate to each one.</p>
+      <ul>
+      <li><strong>Source-unit review</strong> traces code, scripts,
+      settings and data to local explanations and maintained technical
+      references. Strict JSON and CSV use keyed field companions.</li>
+      <li><strong>Full guide and summary</strong> serve different
+      reading needs. Use the summary to choose a path and open the guide
+      for the practical steps.</li>
+      <li><strong>Format-specific validation</strong> records what was
+      checked for each output. When several formats are required, use
+      the same source edition and show incomplete delivery if a required
+      output is missing or unvalidated.</li>
+      </ul>
+      <p><strong>Document a lab plotting utility.</strong> Trace a named
+      style through the function that loads it and the preset fields
+      that set its dashes and font. Read the schema or field companion
+      for a CSV or strict JSON file. Run the first example when
+      authorized and check its expected plot, units and output
+      record.</p>
+      <p><strong>Deliver an editable teaching deck.</strong> If you
+      request Reveal.js and PowerPoint, check both outputs. If only the
+      Reveal.js file validates, keep it with its status and record that
+      the requested pair is incomplete.</p>
+      <p><a href="wb-publication-support/README.org">Package entry</a>,
+      <a
+      href="wb-publication-support/references/documentation-system.org#source-unit-documentation-review">Source-unit
+      documentation review</a></p>
+      <p><strong>Record the prepared edition.</strong> For a Git-managed
+      release, record the local source and public-candidate commits and
+      verify the candidate tree against its manifest. <a
+      href="wb-publication-support/references/protocol.org#git-commit-and-candidate-identity">Git
+      commit and candidate identity</a></p>
+      </section>
+      <section id="wb-test-protocols" class="level2">
+      <h2>wb-test-protocols</h2>
+      <p><strong>Source 0.1.1, Design a check that can catch the wrong
+      behavior</strong></p>
+      <p>Use Test Protocols when “the script ran” leaves your actual
+      question unanswered. The package helps specify an observable
+      result, explain what counts as evidence and retain exactly what
+      was checked.</p>
+      <ul>
+      <li><strong>Acceptance check</strong> gives a concrete expected
+      behavior or independent reference.</li>
+      <li><strong>Failure case</strong> demonstrates whether the check
+      detects a meaningful error.</li>
+      <li><strong>Evidence scope</strong> states which input, source
+      edition and environment the result covers.</li>
+      </ul>
+      <p><strong>Check a unit conversion.</strong> Use three small input
+      values with known expected outputs. Include a deliberately wrong
+      conversion in an isolated test and confirm that the same check
+      fails.</p>
+      <p><strong>Walk through a new feature.</strong> Prepare a
+      worksheet with the starting state, exact action, expected response
+      and recovery. Record what you personally observed in the chosen
+      environment.</p>
+      <p><a href="wb-test-protocols/README.md">Package entry</a>, <a
+      href="wb-test-protocols/references/practical-examples.org">Practical
+      worksheet procedure</a></p>
+      </section>
+      <section id="wb-project-knowledge" class="level2">
+      <h2>wb-project-knowledge</h2>
+      <p><strong>Source 0.1.0, Carry selected decisions to another
+      workspace</strong></p>
+      <p>Use Project Knowledge when a team or project needs a reusable
+      handoff or an update to previously received material. It
+      identifies what is transferred, which decisions the destination
+      owns, and what remains unresolved.</p>
+      <ul>
+      <li><strong>Migration</strong> prepares a selected, inventoried
+      handoff.</li>
+      <li><strong>Cross-project update</strong> compares a change with
+      the confirmed receiving baseline.</li>
+      <li><strong>Destination ownership</strong> preserves local
+      decisions and records conflicting interpretations.</li>
+      </ul>
+      <p><strong>Prepare a handoff for a collaborator.</strong> Select
+      the methods, decisions and examples they are allowed to receive.
+      Expect an inventory and enough context to identify the intended
+      current baseline.</p>
+      <p><strong>Update one transferred convention.</strong> Compare the
+      new convention with the destination’s existing choice. Review the
+      conflict and recorded explanation before reconciling it.</p>
+      <p><a href="wb-project-knowledge/README.md">Package entry</a>, <a
+      href="wb-project-knowledge/references/protocol.org">Project
+      knowledge procedure</a></p>
+      </section>
+      <section id="wb-scientific-modernization" class="level2">
+      <h2>wb-scientific-modernization</h2>
+      <p><strong>Source 0.2.0, Update scientific software while checking
+      the scientific behavior</strong></p>
+      <p>Use Scientific Modernization when an older calculation needs a
+      new implementation or a more reusable setup. The procedure starts
+      by writing down the scientific behavior you need to preserve, then
+      selects checks appropriate to the change.</p>
+      <ul>
+      <li><strong>Level 1 Modernization</strong> preserves a runnable
+      baseline and maps interfaces and architecture.</li>
+      <li><strong>Level 2 Modernization</strong> preserves the numerical
+      architecture and checks affected operations and their order
+      against retained behavior.</li>
+      <li><strong>Level 3 Modernization</strong> aims for Scientific
+      Composability for Multiscale Simulation. Run a small test in which
+      independent packages exchange a defined scientific quantity.</li>
+      </ul>
+      <p>Keep the modernization level, researcher-defined Verification
+      Scope and actual evidence distinct. Carry applicable earlier
+      requirements forward. Record Unit, Result and Physical Quantity
+      checks with their references. A physical quantity can need both
+      regression and independent physical validation.</p>
+      <p>Report retained capabilities, new scientific capabilities,
+      coupled behavior and post-processing at their respective scopes. A
+      port of one numerical routine supports a claim about that
+      routine.</p>
+      <p><strong>Port a small legacy calculation.</strong> Choose a
+      known parameter set and compare the new values with the retained
+      reference. Expect an explicit tolerance and a report of any
+      mismatch.</p>
+      <p><strong>Wrap an existing solver for reuse.</strong> Add only
+      the interface that the specified workflow needs. Check units and
+      one representative output before documenting which further
+      scientific cases remain open.</p>
+      <p><strong>Connect a property table to a solver.</strong> Use a
+      real producer and consumer. Check equivalent exchange, the
+      downstream response to a controlled change and a boundary such as
+      out-of-domain input. Record physical validation and interpolation
+      limits alongside the interface result.</p>
+      <p><a href="wb-scientific-modernization/README.md">Package
+      entry</a>, <a
+      href="wb-scientific-modernization/references/code-modernization.org">Level
+      sequence</a>, <a
+      href="wb-scientific-modernization/references/verification.org">Verification
+      Scope</a>, <a
+      href="wb-scientific-modernization/assets/code-modernization-evaluation.org">Evaluation
+      worksheet</a></p>
+      </section>
+      <section id="wb-research-audit" class="level2">
+      <h2>wb-research-audit</h2>
+      <p><strong>Source 0.1.2, Check both attribution and permission for
+      a specific use</strong></p>
+      <p>Use Research Audit when you depend on a paper, dataset, library
+      or figure and need to explain where it came from and what use the
+      evidence supports.</p>
+      <ul>
+      <li><strong>Citation audit</strong> checks attribution and source
+      identity.</li>
+      <li><strong>License audit</strong> checks the intended operation,
+      such as use, modification or redistribution.</li>
+      <li><strong>Edition-specific evidence</strong> makes it possible
+      to reassess conclusions when the input or intended use
+      changes.</li>
+      </ul>
+      <p><strong>Prepare figures for a report.</strong> Identify the
+      dataset edition and cite the actual source. If you intend to
+      include the underlying dataset, review the redistribution terms
+      separately.</p>
+      <p><strong>Update a library before sharing an example.</strong>
+      Check its selected version and notices. Expect a record that lists
+      which prior findings carry forward and which need a fresh
+      check.</p>
+      <p><a href="wb-research-audit/README.md">Package entry</a>, <a
+      href="wb-research-audit/references/protocol.org">Audit
+      procedures</a></p>
+      </section>
+      <section id="wb-fem-model-extraction" class="level2">
+      <h2>wb-fem-model-extraction</h2>
+      <p><strong>Source 0.1.0, Recover a reusable description of a
+      finite element model</strong></p>
+      <p>Use FEM Model Extraction when a legacy model is spread across
+      input files, exports and notes. It helps you reconstruct the
+      scientific specification in terms that can be checked before
+      choosing a solver or migration path.</p>
+      <ul>
+      <li><strong>Supported sources</strong> establish what you can read
+      from the original model and its exports.</li>
+      <li><strong>Model specification</strong> records geometry,
+      materials, loads, boundary conditions and relevant numerical
+      settings when evidence exists.</li>
+      <li><strong>Evidence labels</strong> distinguish observed values,
+      inferences and unavailable information.</li>
+      </ul>
+      <p><strong>Assess an older beam model.</strong> Supply an
+      authorized input file and one mesh export. Verify that the
+      resulting specification attributes the boundary conditions and
+      marks an unavailable property explicitly.</p>
+      <p><strong>Compare two solver setups.</strong> Start from the same
+      documented assumptions and identify what must be reproduced in the
+      new solver. Numerical equivalence needs its own selected
+      comparison.</p>
+      <p><a href="wb-fem-model-extraction/README.md">Package entry</a>,
+      <a
+      href="wb-fem-model-extraction/references/protocol.org">Extraction
+      procedure</a></p>
+      </section>
+      <section id="wb-user-in-loop-review" class="level2">
+      <h2>wb-user-in-loop-review</h2>
+      <p><strong>Source 0.2.1, See how your requests and annotations
+      were handled</strong></p>
+      <p>Use User-in-Loop Review when one task produces several
+      comments, corrections or decisions. It preserves what you actually
+      said and gives each request a visible status, result and
+      evidence.</p>
+      <ul>
+      <li><strong>Exact original</strong> keeps your wording linked to
+      its source and order.</li>
+      <li><strong>Treatment and response</strong> explain what changed,
+      what remains and how it was checked.</li>
+      <li><strong>Adoption and previews</strong> distinguish a proposal,
+      an accepted edit and a decision about a requirement. Compare
+      matching fields from identified editions.</li>
+      </ul>
+      <p><strong>Review five draft comments.</strong> Ask for a
+      disposition for each comment. Check that two comments about the
+      same issue retain separate originals and both point to the shared
+      correction.</p>
+      <p><strong>Revisit a changed rule.</strong> Open a comparison of
+      the previous and current wording of the same adopted clause. If
+      the source changed and its comparison is stale, expect a clear
+      status and a separately labelled current excerpt where
+      available.</p>
+      <p><a href="wb-user-in-loop-review/README.org">Package entry</a>,
+      <a
+      href="wb-user-in-loop-review/references/request-records.org">Exact
+      request records</a></p>
+      </section>
+      <section id="wb-scientific-plotting" class="level2">
+      <h2>wb-scientific-plotting</h2>
+      <p><strong>Source 0.2.0, Request inspectable plotting code in a
+      chosen style</strong></p>
+      <p>Use Scientific Plotting when you can describe the data, axes
+      and intended appearance but want a repeatable plotting script. The
+      package turns the description into readable Matplotlib source that
+      you can inspect before executing.</p>
+      <ul>
+      <li><strong>Selected data and units</strong> define the series,
+      axis labels and comparison.</li>
+      <li><strong>Explicit style</strong> specifies the palette, line
+      forms or monochrome choice.</li>
+      <li><strong>Generated source</strong> can be reviewed
+      independently of any execution or output.</li>
+      </ul>
+      <p><strong>Show sine and cosine together.</strong> Ask for a
+      synthetic Matplotlib plot with two labeled curves and the exact
+      colors shown below. In the returned source, check the assignments,
+      axis labels and legend before running it.</p>
+      <pre class="example"><code>Create Matplotlib code for sin(x) and cos(x) on 0 &lt;= x &lt;= 2*pi.
 Use #185562 for sin(x) and #e19752 for cos(x). Label x in radians,
 include a legend, and return the Python source for review.</code></pre>
-<p><strong>Prepare a monochrome figure.</strong> Give the selected
-columns and units and ask for line styles that remain distinguishable
-when printed. Check the legend and styles separately from the
-values.</p>
-<p><a href="wb-scientific-plotting/README.md">Package entry</a>, <a
-href="wb-scientific-plotting/references/protocol.org">Plotting
-procedure</a></p>
-</section>
-<section id="wb-active-development" class="level2">
-<h2>wb-active-development</h2>
-<p><strong>Source 0.2.5, Follow a bounded development task from change
-to verification</strong></p>
-<p>Use Active Development to coordinate a software task with a named
-Manager and separately attributable developer and QA work. You can see
-what was proposed, what changed, what was checked and what still needs a
-decision.</p>
-<ul>
-<li><strong>Run scope and baseline</strong> establish the selected
-source, allowed work and acceptance result.</li>
-<li><strong>Role-specific evidence</strong> keeps implementation,
-review, CI and researcher acceptance distinguishable.</li>
-<li><strong>Checkpoint and freshness</strong> preserve the next safe
-action and identify documentation affected by a source change.</li>
-</ul>
-<p><strong>Fix a reproducible import error.</strong> Give the Manager
-the failing command, the permitted code area and the expected result.
-Check that the proposed change and the independent test refer to the
-same source edition.</p>
-<p><strong>Pause before a larger change.</strong> Review the current
-work and checkpoint. On resumption, compare the saved baseline and open
-checks with the current source before continuing.</p>
-<p><a href="wb-active-development/README.org">Package entry</a>, <a
-href="wb-active-development/references/protocol.org">Development
-procedure</a></p>
-</section>
-<section id="documentation-provenance" class="level2">
-<h2>Documentation provenance</h2>
-<p><strong>Project Director:</strong> Gunwoo Park</p>
-<p>Reader edition 5, 2026-11-30. The integrating agent held the
-Communication Agent role. The Periodic Audit, Case and Profile
-walkthroughs were compared with the maintained source editions. Examples
-are illustrative and were reviewed as documentation. See <a
-href="DOCUMENTATION_PROVENANCE.json">collection provenance</a>.</p>
-<p>The browser manual is rendered from this Markdown source. The
-Reveal.js and PDF overviews use the same <a href="SUMMARY.qmd">summary
-source</a>. Package versions in the guide describe the packaged
-source.</p>
-</section>
-</section>
+      <p><strong>Prepare a monochrome figure.</strong> Give the selected
+      columns and units and ask for line styles that remain
+      distinguishable when printed. Check the legend and styles
+      separately from the values.</p>
+      <p><a href="wb-scientific-plotting/README.md">Package entry</a>,
+      <a href="wb-scientific-plotting/references/protocol.org">Plotting
+      procedure</a></p>
+      </section>
+      <section id="wb-active-development" class="level2">
+      <h2>wb-active-development</h2>
+      <p><strong>Source 0.2.8, Follow a bounded development task from
+      change to verification</strong></p>
+      <p>Use Active Development to coordinate a software task with a
+      named Manager and separately attributable developer and QA work.
+      You can see what was proposed, what changed, what was checked and
+      what still needs a decision.</p>
+      <ul>
+      <li><strong>Run scope and baseline</strong> establish the selected
+      source, allowed work and acceptance result.</li>
+      <li><strong>Role-specific evidence</strong> keeps implementation,
+      review, CI and researcher acceptance distinguishable.</li>
+      <li><strong>Checkpoint and freshness</strong> preserve the next
+      safe action and identify documentation affected by a source
+      change.</li>
+      </ul>
+      <p><strong>Fix a reproducible import error.</strong> Give the
+      Manager the failing command, the permitted code area and the
+      expected result. Check that the proposed change and the
+      independent test refer to the same source edition.</p>
+      <p><strong>Pause before a larger change.</strong> Review the
+      current work and checkpoint. On resumption, compare the saved
+      baseline and open checks with the current source before
+      continuing.</p>
+      <p><a href="wb-active-development/README.org">Package entry</a>,
+      <a
+      href="wb-active-development/references/protocol.org">Development
+      procedure</a></p>
+      </section>
+      <section id="wb-user-profile" class="level2">
+      <h2>wb-user-profile</h2>
+      <p><strong>Source 0.1.0, Record the first human
+      administrator</strong></p>
+      <p>Choose a single consumer-owned record for the initial human
+      Admin. The human confirms the stable User ID and assignments.
+      Supply the decision and its digest to the bootstrap helper, then
+      read the record back. On an existing workspace, the helper accepts
+      an identical repeat and refuses a conflicting assignment. A
+      protected deployment needs its own authenticated administrator and
+      isolated writer.</p>
+      <p><strong>Start a lab workspace.</strong> Copy the inert example
+      outside the package and fill in the lab director’s confirmed
+      identity and decision. The helper creates the first Admin record.
+      <strong>Retry after an interruption.</strong> Submit the same
+      evidence and inspect the existing record before recording
+      completion.</p>
+      <p><a href="wb-user-profile/INSTALLATION.org">Initial Admin
+      setup</a>, <a
+      href="wb-user-profile/references/protocol.org">Identity and
+      governance</a></p>
+      </section>
+      <section id="wb-docker-migration" class="level2">
+      <h2>wb-docker-migration</h2>
+      <p><strong>Source 0.1.2, Compare two environments before accepting
+      a migration</strong></p>
+      <p>Select a fixed catalog of checks and retain the digest of the
+      first report. Run those checks again on the proposed replacement.
+      The comparison helper shows each result and flags changed
+      procedures, missing evidence and regressions.</p>
+      <p><strong>Replace a computation Sandbox.</strong> Run the same
+      synthetic calculation on each system. Inspect a numerical failure
+      alongside the former pass. <strong>Check a missing UI
+      service.</strong> Record the blocked probe in the new report so
+      that the comparison leaves preservation unresolved until the
+      operator can repeat it.</p>
+      <p><a href="wb-docker-migration/README.md">Package entry</a>, <a
+      href="wb-docker-migration/references/protocol.org">Migration and
+      comparison procedure</a></p>
+      </section>
+      <section id="documentation-provenance" class="level2">
+      <h2>Documentation provenance</h2>
+      <p><strong>Project Director:</strong> Gunwoo Park</p>
+      <p>Reader edition 6, 2026-12-03. The integrating agent held the
+      Communication Agent role. Publication Support reviewed the
+      selected source packages, reader routes and detached test results.
+      The examples describe use on a configured receiver. See <a
+      href="DOCUMENTATION_PROVENANCE.json">collection
+      provenance</a>.</p>
+      <p>The browser manual is rendered from this Markdown source. The
+      Reveal.js and PDF overviews use the same <a
+      href="SUMMARY.qmd">summary source</a>. Package versions in the
+      guide describe the packaged source.</p>
+      </section>
+      </section>
     </main>
   </div>
   <script>

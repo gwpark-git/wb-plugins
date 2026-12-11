@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "wb-project-knowledge",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Preserve project knowledge in auditable migrations and explicit baseline-aware cross-project updates.",
   "extensions": {
     "com.openai": {

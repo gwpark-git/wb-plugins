@@ -1,14 +1,18 @@
 ---
 name: active-development
-description: Start, inspect, pause, resume or stop an authorized active software development run using a native Manager, independent QA, development and CI Agent Profiles.
+description: Investigate an authorized logical refactoring case or start, inspect, pause, resume or stop an authorized active software development run using a native Manager, independent QA, development and CI Agent Profiles.
 ---
 
 # Active development
+
+For a logical refactoring request, open the [optional case method](../../references/logical-refactoring.org). Use the existing request as the case, preserve its invariants and return the design or implementation requested. Start a continuing Manager run only for an explicitly authorized run. For fixed checks in an active specialist step use the documented check-unit and its original result handle.
 
 Read [the operating contract](../../references/protocol.org) before starting or
 recovering a run. Use the existing native runtime, Agent Profiles and consumer
 Session Profile. A profile definition, queued task or Python process alone does
 not establish an active AI Manager.
+For storage work, read the [Resource Contract and quarantine commands](../../RESOURCE_CONTRACT.org#storage-quarantine-cli)
+and resolve the selected catalogue's actual reader edition.
 
 Resolve the explicit project, source/write scope, authorization, current baseline
 and execution limits. Keep separate prompts/stages separate; do not start a

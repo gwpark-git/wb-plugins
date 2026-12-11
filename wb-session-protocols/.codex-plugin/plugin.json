@@ -1,12 +1,12 @@
 {
   "name": "wb-session-protocols",
-  "version": "0.6.1",
-  "description": "Confirm or explicitly switch a Profile, preserving checked source Parking and recovery before continuing or closing a Conversation.",
+  "version": "0.12.1",
+  "description": "Recover a shared Session Profile, register independent runtime Sessions and observe their local jobs, or manage a confirmed Codex Conversation.",
   "skills": "./skills/",
   "hooks": "./hooks/hooks.json",
   "onboardingSkill": "./skills/setup/SKILL.md",
   "interface": {
     "displayName": "wb Session Protocols",
-    "shortDescription": "Select, explicitly switch, save and recover Profiles; prepare checked Conversation closure."
+    "shortDescription": "Profile recovery, independent Sessions and checked Codex lifecycle."
   }
 }

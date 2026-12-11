@@ -49,6 +49,21 @@ class StartupGuideTests(unittest.TestCase):
                          "unregistered_private_profile": {"notification": "MUST NOT DISPLAY"}}}
         core.write_json(self.root / "overview.json", self.data)
 
+    def test_connection_guidance_is_last_and_rejects_terminal_controls(self):
+        notice = "This connection opens the current workspace."
+        cue = "Enter the Profile name you want to open."
+        self.data["connection_guidance"] = [notice, cue]
+        core.write_json(self.root / "overview.json", self.data)
+        result = guide.render(self.root)
+        self.assertEqual(result.splitlines()[-2:], [notice, cue])
+        self.assertLess(result.index("Active Profiles"), result.index(notice))
+        for invalid in ("not a list", [cue] * 5, [cue + "\x1b[2J"]):
+            with self.subTest(invalid=invalid):
+                self.data["connection_guidance"] = invalid
+                core.write_json(self.root / "overview.json", self.data)
+                with self.assertRaises(ValueError):
+                    guide.render(self.root)
+
     def test_guide_reads_metadata_and_curated_notes_without_opening_owner_or_handoff(self):
         for item in core.profiles(self.root, self.config).values():
             owner = self.root / item["entry"]
@@ -83,6 +98,11 @@ class StartupGuideTests(unittest.TestCase):
         core.park(self.root, self.config, "alpha-thread", first["receipt"], checks.name)
         parked = guide.render(self.root)
         self.assertRegex(parked, r"Latest indexed checkpoint: .* UTC \(PARKED\)")
+        core.write_json(self.root / core.CONFIG, {**self.config, "hide_replayed_parking_notice": True})
+        dates_only = guide.render(self.root)
+        self.assertRegex(dates_only, r"Latest indexed checkpoint: .* UTC\n")
+        self.assertNotIn("(PARKED)", dates_only)
+        core.write_json(self.root / core.CONFIG, self.config)
         saved = save("Another private title")
         visible = guide.render(self.root)
         self.assertRegex(visible, r"Latest indexed checkpoint: .* UTC \(SAVED\)")
@@ -304,6 +324,13 @@ sys.stdin.read()
         with self.assertRaises(NativeEntered):
             self.run_launcher([], stream=output, exec_side_effect=enter_native)
         self.assertEqual("exec", output.events[-1])
+
+    def test_explicit_fresh_profile_choice_consumes_only_the_launcher_option(self):
+        args = ["--dangerously-bypass-approvals-and-sandbox", "--wb-profile-choice"]
+        output, errors, forwarded = self.run_launcher(args)
+        self.assertIn("Synthetic session guide", output)
+        self.assertFalse(errors)
+        self.assertEqual(["--no-alt-screen", args[0]], forwarded)
 
     def test_guide_preserves_native_arguments_without_duplicate_inline_option(self):
         args = ["-c", "features.example=true", "--no-daemon"]

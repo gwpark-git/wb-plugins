@@ -10,7 +10,7 @@ import shutil
 
 from parking_text import render as render_text, select_entries, clean
 
-from session_protocols import configuration, NotConfigured, profiles, bound, local, checked_record
+from session_protocols import configuration, NotConfigured, profiles, bound, local, checked_record, bindings, component, _api, locked
 
 
 SKILL = Path(__file__).resolve().parents[1]
@@ -45,10 +45,34 @@ def checked_receipt(root, path):
         raise ValueError("Unsupported parking receipt")
     if data.get("state") != "PARKED" or data.get("blocking_issues") != []:
         raise ValueError("Parking must be complete with no blocking issues")
+    closure = data.get("ui_closure")
+    if not isinstance(closure, dict) or closure.get("requested") is not True:
+        raise ValueError("Parking receipt requires explicit Conversation closing intent")
     if any(data.get("verification", {}).get(key) is not True for key in REQUIRED_CHECKS):
         raise ValueError("Parking verification is incomplete")
     profile = data.get("profile", "")
     config = workspace_config(root)
+    store = bindings(root, config)
+    if any(k.startswith("managed_sessions") for k in store):
+        managed = component("managed_sessions")
+        enrolled = managed.table(store).get(profile)
+        if enrolled:
+            current = enrolled["operations"].get(enrolled["shutdown"], {})
+            if (enrolled["phase"] != "PARKED" or current.get("state") != "PARKED"
+                    or data.get("managed_activation") != enrolled["activation"]
+                    or data.get("managed_operation") != enrolled["shutdown"]
+                    or path != root / current["receipt"]
+                    or managed.current_head(_api(), root, config, profile) != enrolled["head"]):
+                raise ValueError("Managed closing notice requires the current checked canonical Parking")
+            children = [row for row in enrolled["threads"].values()
+                        if row["role"] == "Sub" and row["activation"] == enrolled["activation"]]
+            if data.get("managed_children_sha256") != managed.digest(children):
+                raise ValueError("Managed closing notice child manifest differs")
+            for child in children:
+                retirement = enrolled["operations"][child["retirement"]]
+                if child["state"] != "RETIRED" or retirement["state"] != "RETIRED":
+                    raise ValueError("Managed closing notice has unsettled child work")
+                managed.settled_artifact(_api(), root, config, enrolled, child, retirement, retirement["evidence"])
     checked_record(root, config, data)
     selected = profiles(root, config)
     binding = bound(root, config, data.get("thread_id", ""))
@@ -187,34 +211,37 @@ def main():
                 raise ValueError("Output suffix must match the selected format")
             if output.exists() or (form == "png" and output.with_suffix('.txt').exists()):
                 raise ValueError("Preserve existing notices; choose a new output path")
-        if args.preview:
-            local_path(root, args.record_path)
-            profile, record = "preview", args.record_path
-        else:
-            receipt = args.receipt.resolve()
-            if not receipt.is_relative_to(root):
-                raise ValueError("Receipt must stay in the permitted workspace")
-            local(root, receipt.relative_to(root).as_posix(), workspace_config(root), exists=True)
-            profile, record = checked_receipt(root, receipt)
-        entries = json.loads((SKILL / "assets/notice-text.json").read_text(encoding="utf-8"))
-        translation = None
-        if args.translation_file is not None:
-            translation_path = args.translation_file.resolve()
-            if not translation_path.is_relative_to(root):
-                raise ValueError("Translation file must stay in the permitted workspace")
-            local(root, translation_path.relative_to(root).as_posix(), workspace_config(root), exists=True)
-            translation = json.loads(translation_path.read_text(encoding="utf-8"))
-        selected = select_entries(entries, args.language, translation)
-        if form == "text":
-            notice = render_text(entries, record, profile, args.preview, width,
-                                 language=args.language, translation=translation)
-            if output:
-                output.parent.mkdir(parents=True, exist_ok=True)
-                with output.open("x", encoding="utf-8") as handle:
-                    handle.write(notice)
-            print(notice, end="")
-        else:
-            print(json.dumps(render(output, record, profile, args.preview, selected), ensure_ascii=False))
+        from contextlib import nullcontext
+        guard = nullcontext() if args.preview else locked(root, workspace_config(root))
+        with guard:
+            if args.preview:
+                local_path(root, args.record_path)
+                profile, record = "preview", args.record_path
+            else:
+                receipt = args.receipt.resolve()
+                if not receipt.is_relative_to(root):
+                    raise ValueError("Receipt must stay in the permitted workspace")
+                local(root, receipt.relative_to(root).as_posix(), workspace_config(root), exists=True)
+                profile, record = checked_receipt(root, receipt)
+            entries = json.loads((SKILL / "assets/notice-text.json").read_text(encoding="utf-8"))
+            translation = None
+            if args.translation_file is not None:
+                translation_path = args.translation_file.resolve()
+                if not translation_path.is_relative_to(root):
+                    raise ValueError("Translation file must stay in the permitted workspace")
+                local(root, translation_path.relative_to(root).as_posix(), workspace_config(root), exists=True)
+                translation = json.loads(translation_path.read_text(encoding="utf-8"))
+            selected = select_entries(entries, args.language, translation)
+            if form == "text":
+                notice = render_text(entries, record, profile, args.preview, width,
+                                     language=args.language, translation=translation)
+                if output:
+                    output.parent.mkdir(parents=True, exist_ok=True)
+                    with output.open("x", encoding="utf-8") as handle:
+                        handle.write(notice)
+                print(notice, end="")
+            else:
+                print(json.dumps(render(output, record, profile, args.preview, selected), ensure_ascii=False))
         return 0
     except (OSError, ValueError, KeyError, TypeError) as exc:
         parser.exit(1, f"Parking notice not issued: {exc}\n")

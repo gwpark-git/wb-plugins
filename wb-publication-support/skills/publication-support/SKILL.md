@@ -16,6 +16,8 @@ Prepare repository-facing documentation for an explicitly selected project or pl
 
 For Git-managed deliverables, apply the [commit and candidate identity procedure](../../references/protocol.org#git-commit-and-candidate-identity). Record and verify the reviewed local source and public-candidate commits within the project's authority.
 
+After confirmed publication, apply the [local publish tag procedure](../../references/protocol.org#verified-publication-tag) in Workbench.
+
 Follow the project's [documentation assignment and review procedure](../../references/protocol.org#documentation-agent-review).
 
 For a reusable project documentation system, selected document/presentation
