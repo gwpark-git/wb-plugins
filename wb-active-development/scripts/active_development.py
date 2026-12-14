@@ -15,6 +15,8 @@ from ad_run import config_input,initialize,start,status,control,reconcile,root_r
 # Route explicit lifecycle, resource, and storage commands through their scoped owners.
 def main():
     parser=argparse.ArgumentParser(description=__doc__);sub=parser.add_subparsers(dest='command',required=True)
+    sub.add_parser('assess', help='Read one optional improvement assessment from JSON on stdin')
+    sub.add_parser('compare', help='Compare two observed routes against case controls from JSON on stdin')
     for name in ['init','start']:
         p=sub.add_parser(name);p.add_argument('--config',type=Path,required=True)
     for name in ['status','inspect','pause','resume','stop','_worker']:
@@ -38,7 +40,15 @@ def main():
     p=sub.add_parser('resource');p.add_argument('--run',type=Path,required=True);p.add_argument('--request',type=Path,required=True)
     args=parser.parse_args()
     try:
-        if args.command=='init':result={'profiles':initialize(config_input(args.config)),'native_run_started':False}
+        if args.command=='compare':
+            from ad_compare import compare
+            result=compare(sys.stdin.buffer)
+            print(json.dumps(result,ensure_ascii=False,indent=2))
+            return 0 if result['status']=='matched' else 3
+        if args.command=='assess':
+            from ad_assessment import assess
+            result=assess(sys.stdin.buffer)
+        elif args.command=='init':result={'profiles':initialize(config_input(args.config)),'native_run_started':False}
         elif args.command=='start':result=start(config_input(args.config))
         elif args.command=='status':result=status(args.run)
         elif args.command=='inspect':

@@ -36,6 +36,43 @@ schemas and rendering tools. Select a template when the task benefits from
 it and inspect its declared tools. The consumer owns sources, scientific
 meaning, task plans, permissions, deliverables and private receipts.
 
+* From the reader's question to the evidence
+:PROPERTIES:
+:CUSTOM_ID: technical-explanation
+:END:
+
+A reader can start with the architecture, a named capability or a task. Link these approaches to the same explanation. At the broadest entry give the purpose and the alternatives. At a choice point name the condition that favors one method. At the component explain the mechanism. At the operation show how to obtain a result. At the evidence identify what would change the conclusion. A search result or a specific field should also lead back to the wider question.
+
+** Write the operation in context
+
+Use the questions below across the connected explanation. A short example can answer several. Reserve separate sections for decisions that need them.
+
+1. What does the central concept mean here? Name its responsibility, a related concept and the distinction that matters. A role is reusable. An assignment has a caller, a scope and an outcome.
+2. How does it work? Follow information and control from the initiator through the decision to the recipient. Explain what depends on human or model judgment and what a program enforces.
+3. What enters and what changes? Give setup, inputs, defaults, outputs, durable and temporary state, side effects and observable transitions. Use each component's real lifecycle.
+4. How would I use or recover it? Give a typical input, a recognizable result, a realistic exception, retained identity and a safe next step. Put the condition that changes the action beside the step.
+5. How far does the claim reach? Separate intent, contract, enforcement, available deployment, tested behavior and a single observation. Record assumptions, unsupported cases and the independent checks still needed.
+
+For example, a queue receipt lets the caller look for an admitted operation. A worker can finish while delivery to its parent remains pending. Explain how to find the original result, distinguish an unauthorized lookup from absence and recognize the recipient's acknowledgement. Preserve uncertainty when correlation is lost. For scientific work, successful execution, the intended operational effect and physical validity are three separate conclusions.
+
+** Include a visual at the point of difficulty
+
+Name the misunderstanding and the part of the figure that resolves it. Use a diagram for competing routes or locations, a graph for a consequential comparison and a short screen excerpt for a control that is hard to locate. Retain the process and data diagrams required below. If a sentence, table or selectable command answers the question just as well, use it. Omit decoration and repeated overview images.
+
+Place the question before the image. Label direction, units, scale, fixed conditions and relevant differences. Give the reader an interpretation and an accessible text equivalent. Identify the source, edition, rights, edits and limitations. Exclude private information. Check reduced size, contrast, clipping and grayscale in the intended formats. Update the figure together with the affected passage.
+
+** Check understanding before handoff
+
+Ask a reviewer to choose a route without knowing a package name. Then start at a field or error. Ask them to predict the result when one relevant assumption changes, find a recovery step and identify a claim that the evidence cannot establish. Capture the first ambiguity and its effect. Check claims against the implementation and the appropriate owner evidence. Correct the responsible passage, reconcile dependent views and retry the affected decision.
+
+Keep editorial quality, conceptual correctness, explanation depth, interface consistency, observed human use and runtime qualification separate. A correct link or a successful example alone cannot answer these questions. Maintain the accepted baseline and reopen changed claims and affected dependencies. Apply the full feature or catalog check when its scope is triggered. Preserve dated observations without silently upgrading their evidence.
+
+* Analytical outputs
+Check available wb-templates styles first. For comparative reports, start
+with the Quarto comparison kit when appropriate to the requested format.
+Close with [[file:protocol.org::#software-notices][software citations and license records]]. Verify the actual rendered
+explanations and identifier readback with the other views.
+
 * Scientific figures and reusable analysis views
 Use the owning project's declared plot style across the report, slides
 and downloadable figures. In wb's scientific comparisons use the personal

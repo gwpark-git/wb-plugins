@@ -3,14 +3,15 @@
 [English](README.md), [Deutsch](README.de.md), [한국어](README.ko.md)
 
 Teil von Workbench (`wb`), einem Projekt von Gunwoo Park. Paketkennung:
-`wb-user-in-loop-review`; Quellversion **0.2.3**. Diese Ausgabe erweitert das
-bestehende Verfahren zur Prüfung von Anmerkungen auf jede aktuelle
-Benutzeranfrage in den ausgewählten Projekten. Sie bewahrt das tatsächliche
+`wb-user-in-loop-review`; Quellversion **0.2.5**. Das Verfahren erfasst
+Anmerkungen und aktuelle Benutzeranfragen in den ausgewählten Projekten. Es bewahrt das tatsächliche
 Original und erfasst Eingang, Bearbeitungsreihenfolge/Abhängigkeiten, Status,
 Behandlung, Ergebnis, Belege, offene Gründe und eine getrennte Antwort in der
 Originalsprache.
 
-Wenn der Eigentümer Beobachtungen aktiviert, lassen sich ein fiktiver Auftrag und seine spätere Prüfung anhand der ursprünglichen Ereigniskennungen zuordnen. Das Ergebnis des ursprünglichen Vorgangs belegt den Ausgang. [Ereigniszuordnung, Englisch](references/request-records.org)
+Wenn eine Leserin die Korrektur einer Achsenbeschriftung verlangt, bleibt die Anfrage auch dann erhalten, wenn sie später die Einheit ändert. Verknüpfen Sie die Änderung mit der Quelle, prüfen Sie die korrigierte Abbildung und antworten Sie in der Sprache der Anfrage. Steht die neue Abbildung bei einer anderen Stelle noch aus, benennen Sie diese Abhängigkeit und lassen Sie die Anfrage offen.
+
+Der Agent formuliert aus dem Kontext einen Arbeitsauftrag und teilt die Kurzfassung beim Beginn mit. Ein ausdrücklicher Verzicht wie `(request bypass)` überspringt den Entwurf. Nur `[urgent]` direkt am Textanfang überspringt die optionale Werkzeugsuche und Verbesserung. Der Agent nennt jede Ausnahme. [Beispiele und Lesebefehl brief](references/request-records.org#working-prompt)
 
 ## Verwendung und Quellenverantwortung
 
@@ -176,6 +177,8 @@ Dauerüberwachung. Nutzen außerhalb beobachteter Prüfungen, Kostenersparnis un
 künftige Modellverbesserung bleiben ungemessen.
 
 ## Autor, Herkunft, Haftungshinweis und Lizenz
+
+Unter der Leitung von Gunwoo Park unterstützte KI die Ausarbeitung, Redaktion und Übersetzung.
 
 Projekt und konzeptionelle Leitung: **Gunwoo Park**. Die Übersetzungen werden
 manuell gepflegt. Die semantische Prüfung und der Befehlsabgleich belegen weder

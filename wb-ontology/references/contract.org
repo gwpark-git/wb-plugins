@@ -1,0 +1,196 @@
+#+title: How to define a local ontology and its views
+#+language: en
+
+[[file:../README.md::Documentation provenance][AI-generated text]]
+
+* What is fixed and what can change?
+
+An ontology tells a reader which things can be named and what a recorded
+relationship between them means. Start by writing down a valid example and a
+near miss. For a figure, a caption can cite a register. Reading the register
+does not establish the reverse statement.
+
+The Plugin checks one operational edition. It supplies identifiers, typed
+endpoints, evidence effects, order checks and view operators. The Template
+chooses the names, permitted pairs, roles, observations and displays. The
+project supplies every occurrence and decides what it means. A recorded
+statement and the use of that statement as evidence are separate records.
+
+[[file:../examples/template.json][Small complete Template]] · [[file:../examples/records.json][Matching project]] · [[file:operations.org][Commands and recovery]]
+
+* Common format
+
+Use strict UTF-8 JSON objects. Unknown fields, duplicate keys, non-finite
+numbers, invalid UTF-8 and unpaired surrogates are refused. Each file and
+its normalized JSON must fit in 8 MiB. Keep a margin for the final newline.
+Names are case-sensitive ASCII keys of at most 160 characters. Start with a
+letter or digit, then use letters, digits, dot, underscore, colon or hyphen.
+Text is printable, nonblank, single-line Unicode of at most 4,096 characters.
+Integers range from 0 through 9,007,199,254,740,991. Use JSON booleans for
+flags. A map has at most 512 keys. An ordinary list has at most 20,000
+entries. A list of names has at most 256 distinct members unless stated
+otherwise. These bounds describe local use. Limit input sizes and resulting
+projections further when memory or disclosure requirements demand it.
+
+* Define the Template first
+
+| Required field | Meaning |
+|----------------+---------|
+| schema | =wb.ontology.template.v1= |
+| id, version, title | Two names identifying one definition and its edition, then a short explanation for the reader |
+| domain | =operational=. No scientific assertions or proposed links belong in this reader. |
+| kinds | Nonempty map from local item kinds to text definitions |
+| predicates | Map from local relationship names to the rules below |
+| roles | Map from local names to evidence effects. Use an empty object without questions. |
+| tables | Map from chosen observation names to structured column definitions |
+| views | Nonempty map from a user's preferred names to view definitions |
+
+The optional =minimum= is a list of role names required on every question.
+Choose these for your method. Empty maps let a project omit entire features.
+
+** Directed predicates
+
+Provide =meaning= as text and =pairs= as one to 512 distinct ordered pairs
+of declared kinds. For example, =[["figure","record"]]= allows an arrow
+from a figure to a record. Links connect two distinct items. The following
+options apply to each predicate independently.
+
+| Field | Default | Effect when chosen |
+|-------+---------+--------------------|
+| strict | false | Reject a cycle among edges of this predicate. Ordinary navigation cycles are allowed. |
+| optional | false | Permit a missing target only with a valid =missing_kind=. Keep the statement unresolved. |
+| witness | optional | Use =required=, =optional= or =forbidden= to control a reference supporting the statement. |
+| carry | false | With a required witness, retain its objections when the statement is used in another question. |
+
+** Evidence effects
+
+A use explains why a source matters to a question. Give the roles names that
+fit your work. The following effects are the supported calculation rules.
+
+| Effect | Consequence of losing this input |
+|--------+----------------------------------|
+| require | Every alternative lacks a shared premise. |
+| alternative | A named route is lost. A different complete route can survive. |
+| limit | A mandatory restriction is missing even when a route survives. |
+| challenge | The challenge remains open and its original is missing. |
+| context | Optional background is absent. Record that fact separately. |
+| advice | An adviser is unavailable. This adds no evidentiary path. |
+
+A question needs a shared premise or an alternative. All inputs in a named
+route are required together. Without alternatives one implicit route named
+=common= contains the shared premises. Limits and challenges apply across
+routes. Only explicit dependencies propagate missing evidence. A question
+inherits recorded challenges through its evidentiary uses and through links
+whose predicate specifies =carry=. Neither optional background nor advice
+passes on a challenge. A counterargument is never a negative vote.
+
+** Tables and views
+
+A table definition contains a nonempty =fields= map and a nonempty =key=
+list of columns that must jointly distinguish rows. Use =text=, =integer=,
+=ref= for any entry, =question= for a saved question, or =kind:NAME= for
+an item of the specified kind. An optional =bound= names a question column.
+All other references in its row must then occur in that question's direct
+non-advisory uses. Reserve =availability=, =count= and =total= for calculations.
+Tables describe observations. They cannot silently add dependencies.
+
+A view has a text =title= and a =from= source. Omit optional selectors for
+complete rows. Use =where= for a map of exact scalar equalities joined by
+AND. Then select =columns= or use =group= to count by one or more columns.
+An optional =total= names one nonnegative integer column to sum per group.
+An empty group contributes no row. Counts describe the chosen records.
+They do not measure relevance or prove that the inventory is complete.
+The validator requires scalar filters of the declared type. Boolean
+filters apply to =uses.advisory=, =questions.evidence_complete= and
+=impact.altered=. Use integers for orders and integer table fields.
+Other scalar fields use text. A valid but unmatched value gives zero rows. Grouping and
+projection take place after the full assessment.
+
+| Source | Selectable fields |
+|--------+-------------------|
+| items | id kind label scope owner source revision limit state |
+| links | id scope subject predicate object witness owner source revision limit state objections |
+| questions | id scope text limit status evidence_complete available_routes objections inherited_objections |
+| uses | question scope ref role effect advisory route reason restriction state status |
+| impact | id scope before after altered via advisory |
+| bridges | origin target topic left right relation basis allowed limit availability |
+| history | scope identity recorded effective state item meaning limit availability |
+| table.NAME | All declared columns and the computed availability of the reference set |
+
+For example, add this view inside =views= of a new edition of the caption
+Template. Change =version= and the matching records' =template= together.
+
+#+begin_src json
+{
+  "title": "How many items of each kind are available?",
+  "from": "items",
+  "where": {"state": "observed"},
+  "group": ["kind"]
+}
+#+end_src
+
+The supplied caption example has one figure and two records. Counts in
+this view change if the register is withdrawn. The original citation
+remains recorded. To add an operator outside this language, first identify
+a second need and a test for misleading results. Use the Python interface
+to compute a separate local projection. Never embed executable code in a
+Template.
+
+* Populate a project
+
+Start with =init= to create all the fields shown below. Work on a separate
+draft of =records.json=. Use empty arrays for unused row sets and one array
+for each declared table. All fields in the following table are required.
+
+| Field | Value |
+|-------+-------|
+| schema, template | =wb.ontology.records.v1= and the exact =id@version= of the Template |
+| project, audience | A project key and a text description of the permitted audience |
+| scopes | Map from local scope names to objects with text =purpose= and =limit=. The shared scope =project= is implicit. |
+| items, links, questions | Arrays with a combined maximum of 20,000 unique entry keys |
+| tables | Map of table names to arrays. Each row has exactly its declared fields. |
+| aliases, bridges, history | Additional records for local meaning, comparison and time |
+
+** Entries
+
+Each item, link and question has an =id= and =scope= key, then =owner=,
+=source=, =revision= and =limit= as text. Optionally add a text =locator=
+and a =state= of =observed= (default), =unavailable=, =withdrawn= or
+=unresolved=. A source identifies the original. Its locator and revision
+remain data. The operator verifies them outside the Plugin.
+
+- Items add =kind= and =label=. Optional =depends= lists explicit prerequisites.
+- Links add =subject=, =predicate= and =object=. An optional =witness= names
+  an entry. Use =missing_kind= only for a permitted absent object.
+- Questions add =text= and =uses=. Optional =reading= and =method= record
+  the owner's interpretation. Supply one to 512 rows with =ref=, =role=
+  and text =reason=. Only an alternative requires =route=, a name other
+  than =common=. Only advice requires a text =restriction= and a primary
+  item with no dependencies. A reference can play distinct roles. Never
+  repeat the same reference, role and route.
+
+Evidence dependence must be acyclic even for a graph allowing cycles.
+An unavailable endpoint or witness leaves a recorded link unusable.
+The same input can be indispensable for one purpose and background for
+another. Keep separate uses to preserve that difference.
+
+** Context and history
+
+A scoped reference may use its own scope or a shared entry. Shared entries
+cannot take local premises. Observation rows cannot join two local scopes.
+Create a separate directed comparison when the owner has selected two
+meanings and can describe what may travel between them. The Plugin never
+creates a reverse correspondence or brings one scope into another question.
+
+| Array | Required fields and interpretation |
+|-------+------------------------------------|
+| aliases | =term= and =within= as text, =ref= as a key, text =use= and =limit=. Several matching entries stay visible. |
+| bridges | =origin= and =target= as different scope names, =left= and =right= as references visible on their respective sides, =basis= visible at the origin. Supply =topic=, =relation=, =allowed= and =limit= as text. |
+| history | =scope= and =identity= keys, nonnegative integer =recorded= and =effective=, =state= of =available= or =withdrawn=, an =item= reference and text =meaning= and =limit=. |
+
+A history identifies one occurrence by scope, identity and recorded order.
+Filter by both cutoffs, then select the largest recorded order per identity.
+A later correction may apply to an earlier period. Append it under its
+actual recording order. An entry withdrawal and a history withdrawal are
+different operations. The latter affects that series only. A scope filter
+can organize permitted records but cannot authenticate their reader.

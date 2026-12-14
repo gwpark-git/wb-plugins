@@ -43,7 +43,7 @@ Communication Agent. Apply the [[file:protocol.org::#documentation-agent-review]
 and use the [[file:protocol.org::#work-provenance][work provenance procedure]] to record actual role holders, review
 disposition and the environment where relevant to the intended audience.
 
-For executable application manuals, apply the single [[file:documentation-system.org#practical-application-manuals][practical-manual owner]]
+For executable application manuals, apply the single [[file:documentation-system.org::#practical-application-manuals][practical-manual owner]]
 before authoring: first-use path, basic supported operations mapped to complete
 minimal examples and expected outputs, and environment diagrams where relevant.
 Keep conditional setup and actual verification status explicit; no execution
@@ -63,9 +63,10 @@ configuration and data that the documentation presents.
 | Owning project | Its documentation sources and any distinct UI or product integration |
 | Consumer-local knowledge | Private source selection, decisions, test evidence and receipts |
 
-Use the [[file:documentation-system.org::#documentation-environments][environment workflow]] directly. Select an
-optional template for Quarto, Reveal.js or editable PPTX when it helps the
-chosen delivery. This plugin remains declarative: it contains no renderer,
+Use the [[file:documentation-system.org::#documentation-environments][environment workflow]] directly. First look for a suitable
+style in the available wb-templates collection and use it where applicable.
+Prefer the Quarto comparison example for ordinary analytical reports, with
+[[file:protocol.org::#software-notices][software citations and license records]] at the end. Respect the requested format. This plugin remains declarative: it contains no renderer,
 installer, scripts, service, hook, MCP endpoint, index/database or model call.
 Inspect the actual catalog and selected tool edition. Missing tools are reported;
 necessary new dependencies require their own proportionate review and actual

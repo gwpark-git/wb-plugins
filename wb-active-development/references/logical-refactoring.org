@@ -1,8 +1,10 @@
 #+title: Logical refactoring of existing workbench capabilities
 #+author: Project direction by Gunwoo Park
-#+date: 2026-12-10
+#+date: 2026-12-12
 #+language: en
 #+options: toc:2 num:nil
+
+[[file:../README.org::#documentation-credit][AI-generated text]]
 
 * Purpose and design status
 When two procedures appear to do the same work, first identify the property each establishes, its owner and the evidence its consumers need. A smaller execution path is worth adopting when it delivers the required outcome with equivalent guarantees and lower measured complexity. This reference defines the optional investigation method. A reader can apply it to a single operation using an existing task record. The receiving workspace selects the method and authorizes changes to its own targets.
@@ -45,6 +47,28 @@ Where a field already belongs to another record, refer to its identity, edition 
 4. *Compare and close.* Check invariants first, compare equivalent outcomes, retain actual costs and uncertainties, and reconcile original request, current source owner and verified receiving result. Keep the prior edition and its rationale reachable. A later question can reopen the same finding through the ordinary request route.
 
 These decisions can share one deterministic operation or one review. Pause at a consequential ambiguity, failed oracle, changed scope, conflicting authority or new requirement. Routine step transitions need no extra reviewer, service or model response.
+
+** Evidence at a decision boundary
+:PROPERTIES:
+:CUSTOM_ID: stopping-evidence
+:END:
+Reconcile the complete set of requested outcomes with the baseline, the
+attempts made and the receiving observations. At each gap, identify the
+first failing dependency. Compare the smallest repair with another feasible
+route using the same success criterion. Check an adverse case and recovery.
+Where a further effect is prohibited, establish the limit by inspection or
+an isolated substitute. Explain the difference in scope. Continue all work
+that does not depend on that effect.
+
+For example, losing a required source should leave a decision open. A script
+and a reader can both report that gap correctly. Passing this comparison
+supports the refusal behavior. To claim usable recovery, restore the source
+and verify the decision at the receiver. To stop short of recovery, show
+which authorized alternatives were exhausted, their observed limits, what
+remains usable and who can supply the missing evidence. If retention wins,
+give the comparative result, cost of changing and a concrete reason to
+reopen. Use the existing case or task record. A count of completed checks
+or a progress message alone cannot settle these questions.
 
 * Investigate necessity and ownership
 For each selected mechanism trace original failure → guarantee → current enforcement → dependent consumers → evidence of acceptance. Check the contemporary record and the implementation that was actually active. Mark missing historical rationale as unknown. Compare the normal, refusal and recovery paths, including partial work, retries and different audiences. A quiet failure history can reflect working protection.
@@ -93,4 +117,185 @@ From the installed package use =python3 scripts/active_development.py check-unit
 {"timeout_seconds":30,"items":[{"id":"syntax","argv":["python3","-m","py_compile","module.py"]},{"id":"suite","requires":["syntax"],"argv":["python3","-m","unittest"]}]}
 #+end_example
 
-The owner runs each item through the existing check admission, deadline, cancellation and evidence writer. The top-level result includes per-item status, check ID and receipt path relative to the step. An expected nonzero exit is supported by =expected_exit=. Existing CI and verification pass admission requires cited checks to exit zero. A negative-test harness can assert the expected refusal and itself exit zero. Inspect =first_error= and the cited check's stdout/stderr. Read status from the JSON even when the CLI successfully returns a failed check result. =python3 scripts/active_development.py unit-result --run RUN --step STEP --operation OP= reads the recorded observation. Resubmitting identical inputs at OP never relaunches an item. A changed plan requires a separately justified operation. After interruption inspect persisted check IDs and original receipts before further effects. Cite accepted check receipts directly from workflow progress and CI evidence.
+The owner runs each item through the existing check admission, deadline, cancellation and evidence writer. The top-level result includes per-item status, check ID and receipt path relative to the step. A normal nonzero exit can match =expected_exit=. In the corrected source a Stop recorded before the check settles prevents a match even if the child has exited. A negative process status without a known interruption is recorded as =signal=. That status does not identify who sent a signal. Keep the original receipts when reading earlier runs. For older controllers, treat a negative process status or a recorded Stop as requiring review even if an item says passed. Existing CI and verification pass admission requires cited checks to exit zero. For unchanged-candidate CI retry, cite a completed check with a positive failure exit against expected zero. A stopped, timed out or signalled check in the submitted CI result requires separate recovery review. An uncited failure cannot justify retry. Check these conditions by hand with earlier readers. A negative-test harness can assert the expected refusal and itself exit zero. Inspect =first_error= and the cited check's stdout/stderr. Read status from the JSON even when the CLI successfully returns a failed check result. =python3 scripts/active_development.py unit-result --run RUN --step STEP --operation OP= reads the recorded observation. Resubmitting identical inputs at OP never relaunches an item. A changed plan requires a separately justified operation. After interruption inspect persisted check IDs and original receipts before further effects. Cite accepted check receipts directly from workflow progress and CI evidence.
+
+* When should a script replace repeated judgment?
+:PROPERTIES:
+:CUSTOM_ID: programmatic
+:END:
+
+Start with a decision an operator has had to reconstruct. For example,
+a source can be necessary to build a new workspace and optional when
+repairing an existing one. The owner establishes those roles. A program
+can apply them to the same selection, find every declared use and
+explain the effect of withholding the source. It cannot infer a new
+role from the number of references.
+
+1. Identify the outcome, earlier failure and reason the route exists.
+   Record the authority, audience, required limits and counterexample.
+   Reuse a suitable owner operation before extracting a new one.
+2. Select the smallest useful operation with stable inputs and exceptions.
+   Keep the meaning with its owner. Separate historical observations from
+   current eligibility. Keep an unlisted purpose open for interpretation.
+3. Write independent expectations before changing the implementation.
+   Include a normal case, an adverse case and a return to a usable state.
+   Capture the decision, reasons, identity, objections and visible effects.
+   Deliberately break a material protection in a disposable copy. The same
+   check should reject it for that reason. Repair and replay the whole case.
+4. Compare equivalent work. Preserve contrary observations, unknown costs
+   and actual limits. A mismatch requires investigation. If the requirement
+   changed, record a separate decision and test the new requirement. Retain
+   the existing route when the benefit is marginal and the change would
+   reverse a useful design or impose wider maintenance costs.
+
+Shell can group known independent calls when each status remains visible.
+Use structured code for joins, ordering, partial replies and recovery.
+Stop before a new interpretation, an action or a missing prerequisite.
+Do not evaluate returned text as commands. A smaller output is useful
+only if the reader can still recover what justified the decision.
+
+** Which decisions did the comparison leave out?
+:PROPERTIES:
+:CUSTOM_ID: comparison-coverage
+:END:
+
+Suppose all three checks for viewing a record pass. The same record
+can be exported. The export path has a different audience and a separate
+condition on redistribution. Removing that entire path from both routes
+and their expectations still leaves three matches. See the [[file:../tests/test_population.py][executable
+counterexample]].
+
+For a conclusion about a whole system, get the relevant population
+independently of the cases under test. Record the owner's scope, edition,
+audience and exclusions. Start with one distinction that could reverse
+a conclusion, such as a view versus an export. Use the same typed key
+for the same thing and keep different owners' uses distinct.
+
+| Check | What to keep | What a gap means |
+|-------+--------------+------------------|
+| Population | Expected and observed keys in both directions. Check repeated keys before comparing sets. | An omitted item needs investigation. An extra item may belong to a different owner. |
+| Meaning | A directed statement and its source. For each intended decision, show the role, condition, reason and counterexample. | A mention or a dependency edge alone does not establish a role. Leave unexamined pairs explicit. |
+| Consequence | Withhold each required premise, limiting condition, objection and optional source. Test a valid alternative and restoration where applicable. | A lost limitation can block use. A lost objection cannot turn the answer into approval. Context loss may be nonblocking. |
+| Evidence | Separate definition, selection, observation at the receiver and permission for the claimed use. | A source test can leave the actual receiver untested. A passed receiver test cannot decide the user's purpose. |
+
+Choose a separate packet per authorized audience. Preserve an independent
+list of expected decisions and check it against the union of permitted
+cases within each scope. Avoid counting repeated examples as distinct
+capabilities. Test the coverage check by dropping a complete decision
+from the expectations as well as both observations. Recover it from the
+independent list and replay. Retain the old comparison for its original
+purpose. Report a remaining gap alongside its consequence for the claim.
+
+The =compare= command below checks only supplied observations and
+expectations. It does not consult the owner list. The wider check belongs
+to the party making the wider claim.
+
+*** Which part of the argument changed?
+:PROPERTIES:
+:CUSTOM_ID: comparison-levels
+:END:
+
+Check the role of each premise before trying to automate a comparison.
+For a research task, separate the question, theoretical reasoning and
+assumptions, mathematical formulation, numerical treatment, implementation,
+observable and verification evidence. An analytical argument may need no
+discretization. Unknown, omitted and inapplicable have different meanings.
+
+FEM belongs in the numerical treatment field. The researcher owns the
+theoretical basis and every proposed scientific connection. Do not select
+pairs, posit a shared target, infer a difference, supply a rationale or
+recommend a scientific relationship on the basis of names, code or
+results. Leave such links unasserted. Even a tentative link can bias
+later retrieval. Where a researcher has explicitly supplied a connection,
+retain its exact scope, source and status under the applicable knowledge
+policy. A record of a question does not supply the answer.
+
+A project may restrict its scientific matrix to connections the
+researcher directly enters. In that scope keep the original question,
+purpose and source at the research owner. Physical quantity, mathematical
+notation and weak formulation can be separate review criteria. Let the
+researcher select them independently. A program can preserve references,
+limitations, objections, a deferred step and a return point. Check that
+a changed edition is visible without rewriting the researcher's position.
+Selecting a criterion, validating an endpoint or delegating a calculation
+cannot register a connection.
+
+The same test applies to a software change. A repeated module name does
+not identify a distribution. A repeated response cannot identify the
+original operation. Test an incorrect substitution with the same number
+of records. Restore the exact roles and verify that the remaining limits
+and objections survive. Automate the identity and role checks. Preserve
+the owner's reasoning about which substitutions are defensible.
+
+** Compare observations locally
+:PROPERTIES:
+:CUSTOM_ID: compare
+:END:
+
+From this package root on Linux with Python 3.11 or later, try the
+[[file:../tests/test_compare.py][synthetic ordinary, missing-limit and recovery cases]].
+
+#+begin_src sh :eval never
+python3 -B -m unittest discover -s tests -p test_compare.py
+#+end_src
+
+For a first packet run the following in the package root. The example
+uses invented observations. Replace them with actual records when
+assessing a change.
+
+#+begin_src sh :eval never
+python3 -B -c 'import json,sys; sys.path.insert(0,"tests"); from test_compare import example; print(json.dumps(example()))' | python3 -B scripts/active_development.py compare
+#+end_src
+
+Expect three matches, a difference of −2 calls and an unknown byte
+difference. To inspect a counterexample, save the output of the first
+Python process in a disposable =comparison.json=. Change just
+=candidate.cases[1].observed.decision= from =open= to =review=.
+Run the following command with that file or with your own prepared packet.
+
+#+begin_src sh :eval never
+python3 -B scripts/active_development.py compare < comparison.json
+#+end_src
+
+The exception should report a decision mismatch even if the baseline is
+also wrong. Read the underlying observations, repair the route and compare
+again. Neither reading starts a Manager, runs a command from the packet
+or supplies authority for adoption.
+
+** Input and interpretation
+
+The [[file:../scripts/ad_compare.py][comparison]] reads a single UTF-8 JSON object up to 2 MiB.
+Use exactly the fields below. A label is 1–160 printable characters
+with some non-whitespace content. Use only material authorized to be
+seen together. Each audience needs its own packet. A case has no field
+that can override the packet's audience.
+
+| Field | Contract |
+|-------+----------|
+| schema | =wb.refactoring-comparison.v1= |
+| scope | Labels =owner=, =purpose=, =audience=, =policy=, =rule= and =oracle=. Name exact editions where a revision matters. |
+| cases | Three to 256 expectations with unique =id= labels, =kind= (ordinary, exception or recovery, include all three), =input= (64 lower-case hex digits for the input SHA-256), =expected= (observation). |
+| baseline and candidate | Each contains a source =edition= label, observed =scope=, =cases= and =measures=. |
+| Route cases | Zero to 256 observations keyed by =id= with observed =input= and =observed=. Order may differ. Unknown or repeated IDs refuse the packet. |
+| Observation | =decision= label, nonempty =evidence= object with the necessary comparison fields, and ordered =effects= list. Use an empty list only for observed absence. Preserve unresolved effects explicitly. |
+| measures | =calls= and =bytes= for the entire route under the same counting convention. Each is null for unknown or a nonnegative integer below 2^63. |
+
+JSON object order and whitespace are immaterial. List order, types and
+all named evidence matter. Use integer counts. Represent other exact
+numbers as normalized strings with explicit units. The program has no
+floating tolerance or scientific equivalence rule. Normalization belongs
+to the observer. Preserve independent evidence of the mapping. A digest
+in the input identifies the supplied case and does not authenticate it.
+
+Output =wb.refactoring-result.v1= lists the observation IDs in expectation
+order. Each check identifies the route and affected fields. A changed
+scope, missing observation or different input returns =unmatched=. A
+comparable observation that contradicts its expectation returns =mismatch=.
+A mismatch takes precedence in the summary. Inspect the other rows too.
+Either status exits 3 and withholds all deltas. A malformed packet exits
+2 with a diagnostic on stderr. A =matched= result exits 0 and reports
+candidate minus baseline, preserving nulls. The packet digest covers
+the exact stdin bytes. Keep the report with those bytes, oracle, source
+versions and logs. A match establishes agreement over the supplied
+fields only. It cannot detect an omitted requirement, verify an
+unobserved effect or measure time saved by a researcher.

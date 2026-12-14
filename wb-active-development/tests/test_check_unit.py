@@ -41,6 +41,52 @@ class CheckUnit(unittest.TestCase):
     def item(self, name, statement, **kwargs):
         return dict(id=name, argv=[sys.executable,'-c',statement], **kwargs)
 
+    def test_policy_paths_belong_to_the_receiver(self):
+        run=test_controls.run
+        names=['AGENTS.md','operator/study-policy.org']
+        self.assertEqual(names,run.policy_paths(dict(policy_paths=names)))
+        for bad in (None, [], 'AGENTS.md', [None], [''], ['../elsewhere'], ['/absolute']):
+            with self.subTest(bad=bad), self.assertRaises(run.Refusal):
+                run.policy_paths(dict(policy_paths=bad))
+
+    def test_expected_refusal_and_unattributed_signal(self):
+        self.set_plan(self.item('refusal','raise SystemExit(2)',expected_exit=2),
+                      self.item('signal','import os, signal; os.kill(os.getpid(),signal.SIGTERM)',expected_exit=-15))
+        result=self.execute()
+        normal,killed=result['items']
+        self.assertEqual(('passed',2,None),(normal['status'],normal['exit_code'],normal['interrupted']))
+        self.assertEqual(('failed',-15,'signal'),(killed['status'],killed['exit_code'],killed['interrupted']))
+        self.assertEqual('failed',result['status'])
+        self.assertEqual(result,self.execute('unit-result'))
+
+    def test_stop_committed_before_zero_exit_cannot_pass(self):
+        # Place Stop between the real zero exit and check settlement.
+        # This isolates a control race without relying on process timing.
+        from unittest.mock import patch
+        run=test_controls.run
+        original=subprocess.Popen.communicate
+        def finish(child,*args,**kwargs):
+            result=original(child,*args,**kwargs)
+            run.mutate(self.run_dir,lambda state:state.update(requested='stop'))
+            return result
+        request=self.item('closing','raise SystemExit(0)')
+        with patch.dict(os.environ,CODEX_THREAD_ID='test-specialist'), patch.object(subprocess.Popen,'communicate',finish):
+            receipt=run.run_check(self.run_dir,'step-qa',request,0,'check-settling')
+        self.assertEqual((0,'stop',False),(receipt['exit_code'],receipt['interrupted'],receipt['matched_expected_exit']))
+        self.assertEqual({},run.root_record(self.run_dir)[1]['active_checks'])
+
+    def test_matched_nonzero_does_not_pass_ci(self):
+        run=test_controls.run
+        self.set_plan(self.item('refusal','raise SystemExit(2)',expected_exit=2))
+        unit=self.execute()
+        self.assertEqual('passed',unit['status'])
+        cfg=run.get_config(self.run_dir)
+        baseline=test_controls.inventory(cfg)
+        step=dict(test_controls.load(self.step/'step.json'),role='ci',source_before=baseline)
+        declared=dict(checks=[unit['items'][0]['check_id']],status='passed')
+        with self.assertRaisesRegex(test_controls.Refusal,'successful checks'):
+            run.admit_result(self.run_dir,cfg,{},step,declared,baseline)
+
     def test_partial_results_first_error_replay_and_receiver(self):
         self.set_plan(self.item('good','print(1)'), self.item('settings','import sys; sys.exit("missing settings")'),
                       self.item('blocked','print(3)', requires=['settings']),self.item('independent','print(4)'))

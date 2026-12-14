@@ -128,6 +128,9 @@ MIT는 이 일반 절차 패키지에 적용됩니다. 연구 원본과 solver �
 
 ## Practical start
 
+A labelled boundary in a mesh gives its location. To reconstruct a pressure condition you also need its type, value, units and reference. If only a screenshot survives, cite the label, flag the condition as unresolved and seek the corresponding input or export. A converging substitute would test an assumed model.
+
+
 Choose an authorized legacy source and supported exports. Inventory geometry, materials, conditions, mesh and analysis settings where evidence exists.
 
 Label observed, inferred and unavailable fields separately. Use the model specification as the starting point for later reconstruction.

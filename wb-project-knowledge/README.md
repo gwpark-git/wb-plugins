@@ -1,12 +1,18 @@
 # wb Project Knowledge
 
+[AI-generated text](references/checked-links.org#credit)
+
 [English](#english), [Deutsch](#deutsch), [한국어](#한국어)
 
 Part of **Workbench (`wb`)**, directed by project author **Gunwoo Park**.
-Package: `wb-project-knowledge` **0.1.2**. The English, German and Korean
+Package: `wb-project-knowledge` **0.1.3**. The English, German and Korean
 introductions are maintained. The named Org references own the procedure.
 
 ## English
+
+Which linked procedures still match the selected edition? Use [checked-related](references/checked-links.org) to verify both ends. The older `related` mode lists declared descriptors. An empty checked list leaves other sources unknown.
+
+For a question about this workspace, [read the selected local source](references/local-files.org) first. Use a known section directly or group independent lookups. Keep resolved passages when a separate item is ambiguous. For a first transfer choose migration. For a later change identify the recipient’s confirmed baseline before choosing update.
 
 Preserve project management knowledge across independent projects and isolated
 environments. Two skills share one protocol and local-file adapter:
@@ -62,6 +68,10 @@ certification is promised. Project-owned material uses the bundled MIT
 [LICENSE](LICENSE), provided **AS IS**; third-party/private rights remain.
 
 ## Deutsch
+
+Welche verknüpften Verfahren entsprechen noch der ausgewählten Fassung? [checked-related](references/checked-links.org) (Englisch) prüft beide Enden. Der ältere Modus `related` zeigt die deklarierten Verweise. Eine leere Prüfliste lässt andere Quellen offen.
+
+Für eine Frage im aktuellen Arbeitsbereich zuerst die [freigegebene lokale Quelle](references/local-files.org) lesen. Einen bekannten Abschnitt direkt öffnen oder unabhängige Fragen bündeln. Geklärte Stellen bleiben nutzbar, wenn ein anderer Treffer mehrdeutig ist. Für die erste Übergabe Migration wählen. Vor einer Aktualisierung den bestätigten Stand beim Empfänger ermitteln.
 
 Projektwissen (Project knowledge) wird zwischen unabhängigen Projekten (Projects)
 und isolierten Umgebungen erhalten. Zwei Skills teilen ein Protokoll und einen
@@ -122,6 +132,10 @@ Erinnerung oder Sicherheitszertifizierung. Projekteigenes Material unter
 
 ## 한국어
 
+연결된 절차가 지정 판본과 일치하는지 [checked-related](references/checked-links.org)(영문)로 출발점과 도착점 양쪽에서 확인합니다. 기존 `related`는 선언된 참조를 보여 줍니다. 확인 목록이 비어 있어도 다른 자료의 존재 여부는 알 수 없습니다.
+
+현재 작업공간의 질문이라면 [허용된 로컬 자료](references/local-files.org)부터 읽습니다. 아는 절은 직접 열고, 독립적인 조회는 묶을 수 있습니다. 일부 항목이 모호해도 확인된 근거는 유지합니다. 첫 이전에는 Migration을 선택하고, 후속 변경에는 수신 측의 마지막 확인 기록을 확보한 뒤 Update를 사용합니다.
+
 독립 프로젝트(Project)와 격리 환경 사이에서 프로젝트 지식(Project knowledge)을
 보존합니다. 두 스킬이 하나의 규약과 로컬 파일 어댑터를 공유합니다.
 
@@ -180,4 +194,6 @@ Reconcile destination-owned decisions and verify preserved content.
 
 If the operator has already given you the selected file and needs one passage, read it directly within that scope. To resolve several independent headings, use the same policy for each. Request a unique section ID, an ambiguous title and the file metadata together. The first and third items can return the section span and verified edition while the middle item reports `unresolved`. The process exits 3 for this mixed result. If the file changed, the owner must reconcile the selection with the intended edition before you rely on newly observed content. Try the synthetic cases with `python3 -B -m unittest discover -s tests -p test_resolve.py -v` from this package.
 
-For an authorized local source lookup, use the [edition-pinned Org resolver](references/local-files.org#local-retrieval) with the operator-selected source list. Discover the exact source ID or owner with `--discover`. Use `--batch` for several known, independent queries under the same selection. It supports metadata, related sources, outline, exact section, literal search and original bytes as UTF-8 text.
+For an authorized local lookup use the [Org resolver](references/local-files.org#local-retrieval) with a `wb.knowledge-selection.v1` source list. The [migration example](assets/selection.example.json) uses a separate `wb-project-knowledge.v1` contract. Discover a source ID or owner with `--discover`. Group independent queries with `--batch`. Read metadata, declared links, outlines, exact sections, literal matches or original UTF-8 text.
+
+The [0.1.3 addendum](references/checked-links.org) adds `checked-related` for one hop. The operator declares the edges in the selection. Only a selected target whose bytes still match appears in that view.

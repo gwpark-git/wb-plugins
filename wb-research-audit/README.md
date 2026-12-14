@@ -144,6 +144,9 @@ python3 -B -m unittest discover -s tests -v
 
 ## Practical start
 
+A paper can establish who developed an equation. Reproducing the article’s figure or distributing its supporting code raises different questions. Record the source of each item and the permission covering the intended use. Keep the reference even if the figure must be left out.
+
+
 Identify which source or dependency the artifact actually uses. Select citation audit for attribution and license audit for each intended operation.
 
 Retain exact source and version and record the rights evidence for the specific operation.

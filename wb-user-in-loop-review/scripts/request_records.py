@@ -20,7 +20,7 @@ import stat
 import sys
 import uuid
 
-VERSION = '0.2.0'
+VERSION = '0.2.5'
 MANIFEST_SCHEMA = 'wb.user-requests.v1'
 STATES = {'received', 'queued', 'in_progress', 'implemented', 'verified',
           'blocked', 'deferred', 'completed', 'cancelled'}
@@ -268,76 +268,81 @@ class Ledger:
                 require(REQUEST_ID.fullmatch(entry.name), 'unexpected_entry', 'Unexpected ledger entry; preserve and review it.')
                 names.append(entry.name)
                 require(len(names) <= MAX_RECORDS, 'capacity', 'Ledger record capacity reached; no data was removed.')
-        for identity in sorted(names):
-            fd = os.open(identity, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=requests)
-            try:
-                raw = read_file(fd, 'record.json', 64_000)
-                record = json_input(raw)
-                require(set(record) == {'schema', 'id', 'captured_at', 'received_order', 'source',
-                                        'language', 'historical', 'provenance_note', 'original', 'title'}
-                        and record.get('schema') == 'wb.user-request-record.v1' and record.get('id') == identity
-                        and type(record.get('received_order')) is int and record['received_order'] > 0,
-                        'record_integrity', 'Request metadata identity/order is invalid.')
-                normalized = source_metadata({key: record[key] for key in
-                                              ('source', 'language', 'historical', 'provenance_note')})
-                require(all(record[key] == normalized[key] for key in normalized),
-                        'record_integrity', 'Immutable source provenance is invalid.')
-                string(record['captured_at'], 200)
-                string(record['title'], 160, empty=True)
-                expected_id = 'R-' + sha(record['source']['key'].encode('utf8'))[:20]
-                require(identity == expected_id, 'record_integrity', 'Stable source identity changed.')
-                original = record['original']
-                require(isinstance(original, dict) and set(original) == {'state', 'path', 'sha256', 'bytes', 'reason'},
-                        'record_integrity', 'Original descriptor is invalid.')
-                if original['state'] == 'exact':
-                    require(original['path'] == 'requests/' + identity + '/original.txt'
-                            and isinstance(original['sha256'], str) and re.fullmatch(r'[0-9a-f]{64}', original['sha256'])
-                            and type(original['bytes']) is int and 0 <= original['bytes'] <= MAX_RAW
-                            and original['reason'] is None,
-                            'record_integrity', 'Exact original identity is invalid.')
-                    body = read_file(fd, 'original.txt', MAX_RAW)
-                    body.decode('utf8')
-                    require(sha(body) == original['sha256'] and len(body) == original['bytes'],
-                            'original_changed', 'The preserved original changed; no record/status was written.')
-                else:
-                    require(original['state'] == 'missing' and bool(original['reason'])
-                            and original['path'] is None and original['sha256'] is None and original['bytes'] is None,
-                            'record_integrity', 'Missing original provenance must stay explicit.')
-                history = read_file(fd, 'history.jsonl', MAX_HISTORY)
-                previous, events = None, []
-                for line in history.splitlines():
-                    event = json_input(line)
-                    claimed = event.pop('event_sha256', None)
-                    public_fields = {'actor', 'status', 'treatment', 'outcome', 'incomplete_reason',
-                                     'evidence', 'response', 'notification', 'queue_order', 'depends_on',
-                                     'verification_scope'}
-                    require(set(event) == public_fields | {'seq', 'at', 'previous_sha256', 'record_sha256'},
-                            'history_changed', 'History event fields changed.')
-                    event_input({key: event[key] for key in public_fields}, record['language'])
-                    string(event['at'], 200)
-                    require(event.get('seq') == len(events) + 1 and event.get('previous_sha256') == previous
-                            and event.get('record_sha256') == sha(raw) and claimed == sha(encode(event)),
-                            'history_changed', 'Append-only history integrity failed.')
-                    event['event_sha256'] = claimed
-                    events.append(event)
-                    previous = claimed
-                require(events, 'record_incomplete', 'Initial request event is missing; preserve the partial capture.')
-                queue_order, depends = record['received_order'], []
-                for event in events:
-                    if event.get('queue_order') is not None:
-                        queue_order = event['queue_order']
-                    if event.get('depends_on') is not None:
-                        depends = event['depends_on']
-                rows.append({**record, 'record_path': 'requests/' + identity + '/record.json',
-                             'record_sha256': sha(raw), 'queue_order': queue_order, 'depends_on': depends,
-                             'status': events[-1]['status'], 'latest': events[-1],
-                             'history_path': 'requests/' + identity + '/history.jsonl'})
-            finally:
-                os.close(fd)
+        rows = [self._record(requests, identity)[0] for identity in sorted(names)]
         require(len({r['received_order'] for r in rows}) == len(rows),
                 'record_integrity', 'Receipt orders are duplicated.')
         self.dependencies(rows)
         return sorted(rows, key=lambda row: row['received_order'])
+
+    @staticmethod
+    def _record(requests, identity):
+        require(isinstance(identity, str) and REQUEST_ID.fullmatch(identity),
+                'unknown_request', 'A stable request ID is required.')
+        fd = os.open(identity, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=requests)
+        try:
+            raw = read_file(fd, 'record.json', 64_000)
+            record = json_input(raw)
+            require(set(record) == {'schema', 'id', 'captured_at', 'received_order', 'source',
+                                    'language', 'historical', 'provenance_note', 'original', 'title'}
+                    and record.get('schema') == 'wb.user-request-record.v1' and record.get('id') == identity
+                    and type(record.get('received_order')) is int and record['received_order'] > 0,
+                    'record_integrity', 'Request metadata identity/order is invalid.')
+            normalized = source_metadata({key: record[key] for key in
+                                          ('source', 'language', 'historical', 'provenance_note')})
+            require(all(record[key] == normalized[key] for key in normalized),
+                    'record_integrity', 'Immutable source provenance is invalid.')
+            string(record['captured_at'], 200)
+            string(record['title'], 160, empty=True)
+            expected_id = 'R-' + sha(record['source']['key'].encode('utf8'))[:20]
+            require(identity == expected_id, 'record_integrity', 'Stable source identity changed.')
+            original = record['original']
+            require(isinstance(original, dict) and set(original) == {'state', 'path', 'sha256', 'bytes', 'reason'},
+                    'record_integrity', 'Original descriptor is invalid.')
+            if original['state'] == 'exact':
+                require(original['path'] == 'requests/' + identity + '/original.txt'
+                        and isinstance(original['sha256'], str) and re.fullmatch(r'[0-9a-f]{64}', original['sha256'])
+                        and type(original['bytes']) is int and 0 <= original['bytes'] <= MAX_RAW
+                        and original['reason'] is None,
+                        'record_integrity', 'Exact original identity is invalid.')
+                body = read_file(fd, 'original.txt', MAX_RAW)
+                body.decode('utf8')
+                require(sha(body) == original['sha256'] and len(body) == original['bytes'],
+                        'original_changed', 'The preserved original changed; no record/status was written.')
+            else:
+                require(original['state'] == 'missing' and bool(original['reason'])
+                        and original['path'] is None and original['sha256'] is None and original['bytes'] is None,
+                        'record_integrity', 'Missing original provenance must stay explicit.')
+            history = read_file(fd, 'history.jsonl', MAX_HISTORY)
+            previous, events = None, []
+            for line in history.splitlines():
+                event = json_input(line)
+                claimed = event.pop('event_sha256', None)
+                public_fields = {'actor', 'status', 'treatment', 'outcome', 'incomplete_reason',
+                                 'evidence', 'response', 'notification', 'queue_order', 'depends_on',
+                                 'verification_scope'}
+                require(set(event) == public_fields | {'seq', 'at', 'previous_sha256', 'record_sha256'},
+                        'history_changed', 'History event fields changed.')
+                event_input({key: event[key] for key in public_fields}, record['language'])
+                string(event['at'], 200)
+                require(event.get('seq') == len(events) + 1 and event.get('previous_sha256') == previous
+                        and event.get('record_sha256') == sha(raw) and claimed == sha(encode(event)),
+                        'history_changed', 'Append-only history integrity failed.')
+                event['event_sha256'] = claimed
+                events.append(event)
+                previous = claimed
+            require(events, 'record_incomplete', 'Initial request event is missing; preserve the partial capture.')
+            queue_order, depends = record['received_order'], []
+            for event in events:
+                if event.get('queue_order') is not None:
+                    queue_order = event['queue_order']
+                if event.get('depends_on') is not None:
+                    depends = event['depends_on']
+            return ({**record, 'record_path': 'requests/' + identity + '/record.json',
+                         'record_sha256': sha(raw), 'queue_order': queue_order, 'depends_on': depends,
+                         'status': events[-1]['status'], 'latest': events[-1],
+                         'history_path': 'requests/' + identity + '/history.jsonl'}, body if original['state'] == 'exact' else None)
+        finally:
+            os.close(fd)
 
     @staticmethod
     def dependencies(rows):
@@ -532,6 +537,48 @@ class Ledger:
             return {'id': identity, 'status': value['status'], 'event_seq': event['seq'],
                     'manifest_revision': manifest['revision']}
 
+    def brief(self, identity, thread, draft=None, direct_cue=None, quoted_prefix=False, quoted_prompt=False):
+        """Read a live original. Interpretive inputs are supplied by the responsible actor."""
+        with self.opened() as (_, requests):
+            row, raw = self._record(requests, identity)
+            source = row['source']
+            require(not row['historical'] and source['kind'] == 'live_user_message'
+                    and source['role'] == 'user' and source['thread_id'] == thread
+                    and row['original']['state'] == 'exact'
+                    and row['status'] in {'received', 'queued', 'in_progress'},
+                    'inactive_source', 'Select the current live original in its own Thread.')
+
+        body = raw.decode('utf-8')
+        urgent = not quoted_prefix and body.startswith('[urgent]')
+        rest = body[len('[urgent]'):].lstrip() if urgent else body
+        marker = '(request bypass)'
+        skip = not (quoted_prefix or quoted_prompt) and (rest == marker or
+                                      (rest.startswith(marker) and rest[len(marker)].isspace()))
+        if direct_cue is not None:
+            cue = string(direct_cue, 500)
+            # The actor must identify an explicit request, never just a matching substring.
+            require(not (quoted_prefix or quoted_prompt) and cue == cue.strip() and
+                    (rest == cue or rest.startswith(cue + '\n') or rest.endswith('\n' + cue)
+                     or rest.startswith(cue + ' ') or rest.endswith(' ' + cue)),
+                    'invalid_cue', 'Supply the exact direct instruction at a request boundary.')
+            skip = True
+        notices = []
+        if skip:
+            notices.append('Skipping working-prompt preparation on your explicit instruction.')
+        if urgent:
+            notices.append('Skipping optional internal tool discovery and improvement work for this urgent request.')
+        result = dict(id=identity, thread=thread, original_sha256=sha(raw),
+                      skip_prompt=skip, skip_tool_review=urgent, notices=notices,
+                      working_prompt=None, summary=None, approval_granted=False)
+        if draft is not None:
+            fields = ('objective', 'context', 'scope', 'steps', 'acceptance')
+            require(not skip and isinstance(draft, dict) and set(draft) == {*fields, 'summary'},
+                    'invalid_draft', 'Provide all working fields only when drafting applies.')
+            result['working_prompt'] = '\n'.join(k.title() + ' — ' + string(draft[k], 8000) for k in fields)
+            result['summary'] = string(draft['summary'], 1600)
+        result['needs_draft'] = not skip and draft is None
+        return result
+
     def inspect(self, rebuild=False):
         with self.opened() as (root, requests):
             rows = self.records(requests)
@@ -556,6 +603,13 @@ def main(argv=None):
     original = capture.add_mutually_exclusive_group(required=True)
     original.add_argument('--source-file')
     original.add_argument('--missing-original-reason')
+    brief = sub.add_parser('brief', help='Preview current-request controls and an optional actor draft.')
+    brief.add_argument('--id', required=True)
+    brief.add_argument('--thread', required=True)
+    brief.add_argument('--draft', help='Local working fields in JSON')
+    brief.add_argument('--direct-cue', help='Short, non-sensitive explicit waiver identified by the actor')
+    brief.add_argument('--quoted-prefix', action='store_true', help='Opening markers are data or ambiguous')
+    brief.add_argument('--quoted-prompt', action='store_true', help='Only the drafting marker is illustrative')
     event = sub.add_parser('event')
     event.add_argument('--id', required=True)
     event.add_argument('--event', required=True)
@@ -570,6 +624,9 @@ def main(argv=None):
             metadata = json_input(supplied_file(args.metadata, 64_000, exclusions))
             body = supplied_file(args.source_file, MAX_RAW, exclusions) if args.source_file else None
             result = ledger.capture(metadata, body, args.missing_original_reason)
+        elif args.command == 'brief':
+            draft = json_input(supplied_file(args.draft, 192_000, exclusions)) if args.draft else None
+            result = ledger.brief(args.id, args.thread, draft, args.direct_cue, args.quoted_prefix, args.quoted_prompt)
         elif args.command == 'observations':
             result = ledger.observations(args.id)
         elif args.command == 'event':

@@ -6,6 +6,8 @@ Use this protocol to determine whether a research environment still supports the
 
 Start with the [phase protocol](references/protocol.org). The protocol is English Org plain text. Inventory and test the source, checkpoint the writers and shared workspace, perform the approved Host cutover, then rerun the same checks and review differences. Use the consumer's verification suites for the scientific, operational, security and interface checks. Keep the evidence, Host commands and approval records in that workspace.
 
+**A numerical check passes but the reader cannot open the result.** Keep both observations. Match the comparison to the retained input and procedure, then inspect the post-migration viewer check. If the viewer needs an unavailable service, record the check as blocked. A passing solver check leaves usability on the replacement system unresolved.
+
 ## Checking reports
 
 From the package directory, use Python 3.9 or later and explicit input paths. The digest for comparison comes from the independently retained old checkpoint.

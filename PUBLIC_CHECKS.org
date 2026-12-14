@@ -1,21 +1,83 @@
 #+title: Public plugin collection checks
-#+date: 2026-12-11
+#+date: 2026-12-14
 #+language: en
 
 [[file:DOCUMENTATION_PROVENANCE.json][AI-generated text]]
 
-The December local candidate contains 18 portable source packages. Compare its [[file:PUBLIC_MANIFEST.json][member list and SHA-256 digests]] with the files in your copy, including hidden marketplace and native plugin metadata. Use the [[file:PACKAGING.org::*Selected public package editions][package edition table]] for changes and prerequisites.
+The December local candidate contains 19 portable source packages. Compare its [[file:PUBLIC_MANIFEST.json][member list and SHA-256 digests]] with the files in your copy, including hidden marketplace and native plugin metadata. Use the [[file:PACKAGING.org::*Selected public package editions][package edition table]] for changes and prerequisites.
 
 [[file:wb-user-profile/INSTALLATION.org][Set up the initial human Admin]] and [[file:wb-session-protocols/INSTALLATION.org][initialize the management Session Profile]] in the selected workspace. Qualify any protected broker, native Main/Sub endpoint, Admin signing identity and OS-protected writer there before enabling the dependent feature. The [[file:wb-docker-migration/README.md][migration helper]] compares pre/post reports supplied by the receiver.
+
+* Check the current local source
+
+For a new installation, [[file:USAGE_GUIDE.md::#first-installation][choose a scope and mode]]. Use the reviewed helper
+to compare the selection with its receiver. [[file:wb-plugin-installer/references/first-use.org::#doctor][How to inspect the result]]
+explains offline findings, optional fresh Codex discovery and separate
+display checks. The examples below use no personal data. An observation
+on a disposable workspace does not qualify your terminal or its trust.
+
+
+Start with [[file:CHANGES-2026-12-14.md][the change of recipient]], the [[file:wb-periodic-audit/README.md][meter example]]
+and the [[file:ONTOLOGY.md][missing key]]. The first two comparisons may exit 3 to
+indicate work to review. Inspect the result before continuing. In a
+disposable copy on a Linux system with Python 3.11 or later run the
+following checks from the collection root.
+
+#+begin_src sh :eval never
+python3 -B -m unittest discover -s wb-security-intake/tests
+python3 -B -m unittest discover -s wb-plugin-installer/tests
+python3 -B -m unittest discover -s wb-periodic-audit/tests
+python3 -B -m unittest discover -s wb-project-knowledge/tests
+python3 -B -m unittest discover -s wb-session-protocols/tests -p test_profile_switch.py
+python3 -B -m unittest discover -s wb-active-development/tests -p test_check_unit.py
+#+end_src
+
+The candidate was compared with the synthetic fixtures from
+the previous selection under CPython 3.13.5. An expected exit of 2 was
+accepted. A stopped process was recorded as failed, even with its signal
+in the expected field. Retry required an eligible cited result. A Profile
+transition kept the Conversation open and a closing request retained the
+closing notice on replay. The controlled cases exercise the supplied
+helpers. They do not prove that the user interface closed.
+
+For installed suites in versioned directories set the three companion
+paths to the actual installed copies. Use =WB_CASE_HELPER= for Multiagent
+System's =scripts/coordinate.py=, =WB_AGENT_PROFILES_HELPER= for Agent
+Profiles' =scripts/agent_profiles.py= and =WB_SESSION_PROTOCOLS_PACKAGE=
+for the Session Protocols package directory. The broad storage tests need
+the receiver's effective resource limits and fresh, private test folders.
+An unobservable limit can legitimately defer work. The supplementary
+legacy reader and Admin trust tests have separate prerequisites.
+No live customer, managed service or scientific validation follows
+from a successful isolated check.
+
+* December 12 observations on the prior selection
+
+The [[file:ONTOLOGY.md][map exercise]] uses only this collection. From its root run
+=python3 -IB -m unittest discover -s wb-ontology/tests -v= with Python 3.11
+or later on POSIX. The 24 checks cover the local reader. Withholding the
+key or the restriction leaves the question unresolved for different reasons.
+A final reading sees the original edition. The companion ontology child in
+wb-templates supplies the optional review and archive examples. Its separate
+worksheet enumerates choices under declared assumptions. The reader does
+not infer scientific relationships or measure staff time.
+
+* December 12 checks
+
+Run the [[file:REQUEST_WORKFLOW.md][offline example]] at the collection root. From a disposable copy run =python3 -B -m unittest discover -s tests -v= inside each of =wb-user-in-loop-review= and =wb-active-development=, keeping the sibling Agent Profiles package. Set =WB_GROUPED_TEST_ROOT= and =WB_QUARANTINE_TEST_ROOT= to dedicated writable scratch directories outside the source. With Python 3.11 or later on POSIX, the candidate check passed 14 and 164 tests respectively. Three additional checks required a historical admission helper or frozen readers. In two synthetic Session Profiles, six requests exercised the distinct controls and a mismatched Thread was refused. This checks supplied inputs and helper responses. It cannot establish how every model interprets a request.
+
+Review the published source and compare your installed edition before depending on the operation. Publication Support provides instructions for the reader checks. The browser guide and nine-page deck were inspected offline. A separate local installation or live receiver needs its own verification.
+
+* Evidence retained from the earlier selection
 
 Package tests use disposable fixtures. Examples include refusal of an unconfirmed Admin, exact replay of a confirmed bootstrap, pinned Agent Profile invocations, and detection of a changed qualification baseline. Active Development includes historical compatibility checks that require separately retained legacy helpers. A fresh standalone copy skips the checks whose prerequisites are absent.
 
 During the December 3 qualification, on a disposable Linux receiver, the packaged initial Admin helper created the synthetic identity, verified it, and accepted an identical retry. The staged Session helper created =session_management=, bound the synthetic Thread, saved a handoff, and recovered its verified owner and handoff. Of the 192 Session tests, 191 passed in the ordinary run. The separate five-case run with a root-owned disposable trust store exercised the remaining Admin case. The 34 Agent Profiles, 8 User Profile and 4 Docker Migration cases passed. Of 159 Active Development cases, 146 passed on the detached copy and 13 depended on separately maintained legacy inputs.
 
-The earlier [[file:USAGE_GUIDE.html][browser guide]], [[file:SUMMARY.html][summary slides]] and [[file:SUMMARY.pdf][PDF]] explain the workflows. The [[file:THIRD_PARTY_NOTICES.md][third-party notices]] accompany the slides and embedded fonts. This local source inventory identifies the prepared bytes. Installation, protected deployment and publication have separate receiving evidence.
+The refreshed [[file:USAGE_GUIDE.html][browser guide]], [[file:SUMMARY.html][summary slides]] and [[file:SUMMARY.pdf][PDF]] explain the workflows. The [[file:THIRD_PARTY_NOTICES.md][third-party notices]] accompany the slides and embedded fonts. This local source inventory identifies the prepared bytes. Installation, protected deployment and publication have separate receiving evidence.
 
-* December source and receiving checks
+* December 11 source and receiving checks (prior editions)
 
-This selection contains eighteen packages. Manifests identify their exact editions. A clean local native marketplace installation checked the public package copies. A separate disposable native receiving test compared the specialist assignment text from the installed Active Development controller with the input recorded in the actual worker. On an ordinary receiver upgraded from Session Protocols 0.9.9 to 0.12.1 with its prior binding policy, Codex 0.175.0 received the full instruction, including original-operation recovery and the adaptive single-check route. A deterministic local provider returned the fixture answer. On a freshly configured single-Main receiver the second binding returned =REUSE_MAIN= before the task was delivered.
+That selection contained eighteen packages. Manifests identify their exact editions. A clean local native marketplace installation checked the public package copies. A separate disposable native receiving test compared the specialist assignment text from the installed Active Development controller with the input recorded in the actual worker. On an ordinary receiver upgraded from Session Protocols 0.9.9 to 0.12.1 with its prior binding policy, Codex 0.175.0 received the full instruction, including original-operation recovery and the adaptive single-check route. A deterministic local provider returned the fixture answer. On a freshly configured single-Main receiver the second binding returned =REUSE_MAIN= before the task was delivered.
 
 The public reader example issued three selected document queries and recovered two successful results when the middle heading was absent. Compare the configured managed receiver, independent scientific evidence and local software tests at their respective boundaries. Earlier qualification counts above belong to their earlier package editions. [[file:CHANGES-2026-12.md][Comparison with the November public edition]] · [[file:USAGE_GUIDE.md][Current reader guide]]

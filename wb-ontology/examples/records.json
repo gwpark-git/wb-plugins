@@ -1,0 +1,79 @@
+{
+  "schema": "wb.ontology.records.v1",
+  "project": "example",
+  "audience": "editors",
+  "template": "handoff@1",
+  "scopes": {},
+  "items": [
+    {
+      "owner": "editor",
+      "scope": "project",
+      "revision": "1",
+      "limit": "Inspection only",
+      "id": "map",
+      "kind": "figure",
+      "label": "Route map",
+      "source": "figure register"
+    },
+    {
+      "owner": "editor",
+      "scope": "project",
+      "revision": "1",
+      "limit": "Inspection only",
+      "id": "index",
+      "kind": "record",
+      "label": "Key to labels",
+      "source": "source register"
+    },
+    {
+      "owner": "editor",
+      "scope": "project",
+      "revision": "1",
+      "limit": "Inspection only",
+      "id": "terms",
+      "kind": "record",
+      "label": "Use restriction",
+      "source": "editor note"
+    }
+  ],
+  "links": [
+    {
+      "owner": "editor",
+      "scope": "project",
+      "revision": "1",
+      "limit": "Inspection only",
+      "id": "caption",
+      "subject": "map",
+      "predicate": "cites",
+      "object": "index",
+      "source": "caption"
+    }
+  ],
+  "questions": [
+    {
+      "owner": "editor",
+      "scope": "project",
+      "revision": "1",
+      "limit": "Inspection only",
+      "id": "inspect",
+      "text": "Can another editor inspect this citation?",
+      "source": "review sheet",
+      "uses": [
+        {
+          "ref": "caption",
+          "role": "basis",
+          "reason": "The reader needs the caption and both of its endpoints."
+        },
+        {
+          "ref": "terms",
+          "role": "boundary",
+          "reason": "Keep the requested use within the stated terms."
+        }
+      ]
+    }
+  ],
+  "tables": {},
+  "aliases": [],
+  "bridges": [],
+  "history": []
+}

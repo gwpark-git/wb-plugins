@@ -3,8 +3,8 @@
 #+language: en
 
 * Scope and authority
-This file owns the switching contract and helper/recovery details for source
-0.5.0. [[file:skills/session-lifecycle/SKILL.md][The lifecycle skill]] owns the agent's immediate selection,
+This file owns the switching contract introduced in 0.5.0. Source 0.12.2
+keeps the open transition distinct from a request to close. [[file:skills/session-lifecycle/SKILL.md][The lifecycle skill]] owns the agent's immediate selection,
 summary and closing responsibilities. Read this whole file before an explicit
 same-Conversation/Thread transition. Org is plain text; asterisks mark headings.
 
@@ -34,6 +34,8 @@ Keep consumer identities, exact replies and transition receipts private.
    =ui_closure_requested=false=. Require a fresh =PARKED= receipt. Explain
    “source Profile parked for transition; Conversation continues” and give the
    recovery path. Do not render the closing safe-close notice or archive UI.
+   Check the verified receipt on first use and retry. A false closure request
+   keeps this Conversation open even if an earlier helper suggests a notice.
 5. Run =switch= with that intent and source receipt. It checks source Parking,
    latest index, frozen history and destination recovery before atomically
    recording the binding/history together. A save after Parking makes that

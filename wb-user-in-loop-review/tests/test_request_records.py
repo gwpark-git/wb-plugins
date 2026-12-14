@@ -62,9 +62,78 @@ class RequestRecordsTests(unittest.TestCase):
     def manifest(self):
         return json.loads((self.root / 'manifest.json').read_bytes())
 
+    def live(self, content, historical=False):
+        meta = self.input('source.json', dict(source=dict(
+            key='test-' + str(self.serial), kind='live_user_message',
+            role='user', thread_id='fixture'), historical=historical))
+        original = self.input('original.txt', content.encode())
+        row = self.call('capture', '--metadata', meta, '--source-file', original)
+        return ['brief', '--id', row['id'], '--thread', 'fixture']
+
+    def test_brief_controls_are_independent_and_request_local(self):
+        for body, prompt, urgent in [
+            ('[urgent] go', False, True), ('[urgent]\nGo', False, True),
+            ('(request bypass) go', True, False), ('[urgent] (request bypass)\nGo', True, True),
+            ('(request bypass) [urgent] go', True, False),
+            ('Text\n[urgent] go', False, False), (' [urgent] go', False, False),
+            ('\n[urgent] go', False, False), ('[URGENT] go', False, False),
+            ('> [urgent] go', False, False), ('\ufeff[urgent] go', False, False),
+            ('Use \x60[urgent]\x60 or (request bypass) as examples', False, False),
+            ('(request bypass)example', False, False), ('Go', False, False),
+            ('(request bypass)', True, False), (' (request bypass) go', False, False),
+            ('(Request bypass) go', False, False), ('(request  bypass) go', False, False),
+            ('(request bypass)\nInspect', True, False), ('Inspect (request bypass)', False, False)
+        ]:
+            with self.subTest(body=body):
+                args = self.live(body)
+                before = self.manifest()
+                result = self.call(*args)
+                self.assertEqual((result['skip_prompt'], result['skip_tool_review']), (prompt, urgent))
+                self.assertEqual(len(result['notices']), int(prompt) + int(urgent))
+                self.assertEqual(result['needs_draft'], not prompt)
+                self.assertFalse(result['approval_granted'])
+                self.assertEqual(result['original_sha256'], hashlib.sha256(body.encode()).hexdigest())
+                self.assertEqual(self.manifest(), before)
+
+    def test_brief_actor_and_integrity(self):
+        args = self.live('[urgent] (request bypass) is example input.')
+        self.assertEqual(self.call(*args, '--quoted-prefix')['notices'], [])
+        mixed = self.call(*args, '--quoted-prompt')
+        self.assertTrue(mixed['skip_tool_review'])
+        self.assertFalse(mixed['skip_prompt'])
+        self.call('brief', '--id', '../other', '--thread', 'fixture', expected=2)
+        cue = 'Run this method directly without rephrasing.'
+        args = self.live(cue + '\nInspect local files.')
+        self.assertFalse(self.call(*args)['skip_prompt'])
+        self.assertTrue(self.call(*args, '--direct-cue', cue)['skip_prompt'])
+        self.call(*args, '--direct-cue', 'method', expected=2)
+        self.call(*args[:-1], 'wrong', expected=2)
+        self.call(*self.live('[urgent] old', historical=True), expected=2)
+        self.event(args[2], status='cancelled', response={'language': 'en', 'text': 'Cancelled.'})
+        self.call(*args, expected=2)
+        args = self.live('[urgent] inspect')
+        target = self.root / 'requests' / args[2] / 'original.txt'
+        target.chmod(0o600)
+        target.write_bytes(b'changed')
+        self.call(*args, expected=2)
+
+    def test_brief_draft_is_separate(self):
+        args = self.live('[urgent] report')
+        draft = dict(objective='Find report', context='Latest', scope='Read only',
+                     steps='Check path', acceptance='Exists', summary='Checking the report path.')
+        path = self.input('draft.json', draft)
+        out = self.call(*args, '--draft', path)
+        self.assertFalse(out['needs_draft'])
+        self.assertTrue(out['skip_tool_review'])
+        self.assertIn('Read only', out['working_prompt'])
+        self.assertEqual(out['summary'], draft['summary'])
+        self.assertEqual(self.manifest()['records'][0]['title'], '[urgent] report')
+        self.call(*self.live('(request bypass) run'), '--draft', path, expected=2)
+        self.call(*args, '--draft', self.input('bad.json', {'summary': 'only'}), expected=2)
+
     def test_exact_unicode_crlf_and_source_dedup(self):
-        body = '원문  두 칸\r\n다음 줄🙂\n'.encode('utf8')
-        first, meta, original = self.capture(raw=body, language='ko')
+        body = 'Original  two spaces\r\nNext line🙂\n'.encode('utf8')
+        first, meta, original = self.capture(raw=body, language='en')
         raw_path = self.root / 'requests' / first['id'] / 'original.txt'
         self.assertEqual(raw_path.read_bytes(), body)
         before = (self.root / 'manifest.json').read_bytes()
@@ -72,7 +141,7 @@ class RequestRecordsTests(unittest.TestCase):
         self.assertTrue(second['deduplicated'])
         self.assertEqual(first['id'], second['id'])
         self.assertEqual((self.root / 'manifest.json').read_bytes(), before)
-        third, _, _ = self.capture(key='different-source', raw=body, language='ko')
+        third, _, _ = self.capture(key='different-source', raw=body, language='en')
         self.assertNotEqual(first['id'], third['id'])
         rows = self.manifest()['records']
         self.assertEqual([row['received_order'] for row in rows], [1, 2])

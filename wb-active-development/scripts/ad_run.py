@@ -21,6 +21,15 @@ SCHEMA={'type':'object','additionalProperties':False,'required':['status','summa
     'next_action':{'type':'string','maxLength':4000}}}
 
 # Validate explicit project, helper, role, and writable boundaries before constructing a run.
+def policy_paths(raw):
+    """Require the receiving operator to name its actual instruction sources."""
+    names=raw.get('policy_paths')
+    if not isinstance(names,list) or not names or not all(isinstance(n,str) and n.strip() for n in names):
+        raise Refusal('Set policy_paths to the applicable local instruction files')
+    for name in names:relative(name)
+    return names
+
+
 def config_input(path):
     raw=load(checked(path),262144)
     if raw.get('schema')!='wb.active-development.config.v1':raise Refusal('Explicit versioned configuration required')
@@ -53,7 +62,7 @@ def config_input(path):
         value=raw.get(key,default)
         if type(value)is not int or not 1<=value<=({'max_run_seconds':1800,'native_turn_seconds':1200,'bootstrap_seconds':180,'check_seconds':600,'max_tasks':100,'max_delegations':100,'max_continuations':5}[key]):raise Refusal('Invalid bounded execution setting: '+key)
         config[key]=value
-    config['policy_paths']=raw.get('policy_paths',['AGENTS.md','workbench_knowledge/CONTEXT_BOOTSTRAP.org'])
+    config['policy_paths']=policy_paths(raw)
     for name in config['policy_paths']:checked(root/relative(name),ex,root)
     config['protected_paths']=[relative(p).as_posix() for p in raw.get('protected_paths',[])]
     config['write_paths']=[relative(p).as_posix() for p in raw.get('write_paths',[])]
@@ -313,7 +322,17 @@ def run_check(directory, step_id, request, expected_exit, ident, unit_deadline=N
             except subprocess.TimeoutExpired:continue
     finally:
         if process.poll() is None:terminate_owned(identity);process.wait(timeout=3)
-        mutate(directory,lambda s:s.setdefault('active_checks',{}).pop(ident,None))
+        # Settle the check and observe the control under the same run lock.
+        # Stop may have ended the child while communicate was waiting.
+        def settle(state):
+            state.setdefault('active_checks',{}).pop(ident,None)
+            return state['requested']
+        requested=mutate(directory,settle)
+    if interrupted is None:
+        if requested=='stop':
+            interrupted='stop'
+        elif process.returncode<0:
+            interrupted='signal'
     if len(stdout)+len(stderr)>4_000_000:raise Refusal('Check output exceeds bound; no successful evidence claimed')
     write(folder/'stdout.log',stdout.decode('utf-8',errors='replace'),exclusive=True);write(folder/'stderr.log',stderr.decode('utf-8',errors='replace'),exclusive=True)
     resource_after=None

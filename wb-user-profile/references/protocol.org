@@ -99,3 +99,28 @@ grant changes and execution runtimes.
 Prior to expanding the singleton helper, specify version migration,
 concurrent reconciliation, authority validation and the applicable enforcement
 boundary.
+
+* Recognize a personal comment
+:PROPERTIES:
+:CUSTOM_ID: comment-marker
+:END:
+Use the chosen personal identifier. The suffix of the User ID need not
+match it. For instance, choosing =user-JD= and =JD= enables a convenient
+label for notes. Store =#JD:= in the existing record. A caller selecting
+one comment can recognize =#JD:= and =# JD:= without changing either
+spelling. Match case and the complete identifier. A heading, a substring
+and a conventional request marker such as =# Request:= have their own
+meaning. Choose a distinctive label. The matcher leaves =Request= and
+=DOC= in any letter case to their Notebook conventions. Existing records
+remain valid. A matching reserved label yields =match=false= and a reason.
+
+#+begin_src sh
+printf '%s\n' '# JD: Check the uncertainty.' | python3 -IB scripts/user_profile.py \
+  --workspace /selected/workspace --record workbench-state/user-profile.json match-comment
+#+end_src
+
+Run this from the reviewed package. Use the actual record path. The helper
+reports a possible attribution and keeps the text out of its reply. A quoted
+example can match. The caller must establish that it came from the person.
+No approval, authorship verification, execution, or message follows. Use
+=inspect= with the original confirmation for a separate integrity check.

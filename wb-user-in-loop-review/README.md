@@ -1,15 +1,16 @@
 # wb User-in-Loop Review
 
-[English](README.md), [Deutsch](README.de.md), [한국어](README.ko.md)
+[English](README.md), [German](README.de.md), [Korean](README.ko.md)
 
 Part of Workbench (`wb`), a project by Gunwoo Park. Package ID:
-`wb-user-in-loop-review`; source version **0.2.3**. This edition extends the
-existing annotation-review method to every live user request across selected
-projects. It preserves the actual original and records receipt, processing
+`wb-user-in-loop-review`; source version **0.2.5**. The review method covers both
+annotations and live user requests across the selected projects. It preserves the actual original and records receipt, processing
 order/dependencies, status, treatment, outcome, evidence, incomplete reasons and
 a separate response in the original language.
 
-If the ledger owner enables workflow observations, a fabricated request and its later verification can be joined using their original event identities. Inspect the result under the original operation before deciding whether the request succeeded. [Event correlation](references/request-records.org)
+If a reader says “please correct the axis label”, preserve that request even if a later message changes the unit. Link the revision to its source, inspect the corrected figure and reply in the reader’s language. While a separate owner still has to supply the revised figure, report the dependency and keep the request open.
+
+The handling agent reconstructs the intended task from its context and tells you what will be done while proceeding. Start your request with `(request bypass)` to skip drafting. Put `[urgent]` first to skip optional tool exploration and improvement work. The agent announces each exception. [Working prompt and examples](references/request-records.org#working-prompt) explain the independent controls and the read-only `brief` command.
 
 ## Use and source ownership
 
@@ -20,8 +21,7 @@ full; for request capture/status, also read the complete
 [request-records procedure (English Org)](references/request-records.org).
 The [skill](skills/user-in-loop-review/SKILL.md) is the agent discovery entry.
 The Org procedures own detailed method; this English README owns public entry
-content. German/Korean editions are complete manually maintained translations,
-reviewed together when the source changes. Linked technical procedures remain
+content. The German and Korean editions cover the same workflow. Linked technical procedures remain
 English; following a link is not evidence that an agent read it.
 
 Org is Emacs org-mode plain text, readable without Emacs. Markdown `# Heading`
@@ -164,6 +164,8 @@ hook, MCP server or continuous monitor. Benefits beyond observed checks, cost
 savings and future model improvement remain unmeasured.
 
 ## Author, provenance, disclaimer and license
+
+AI assisted with drafting, editing and translation under Gunwoo Park’s direction.
 
 Project and conceptual direction: **Gunwoo Park**. Translations are maintained
 manually. Topic and command checks do not establish native-speaker or

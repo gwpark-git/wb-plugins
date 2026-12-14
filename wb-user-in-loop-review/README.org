@@ -1,10 +1,12 @@
 #+title: wb User-in-Loop Review — navigation
 #+language: en
 
-Package =wb-user-in-loop-review=, source version =0.2.3=, part of Workbench (=wb=).
+Package =wb-user-in-loop-review=, source version =0.2.5=, part of Workbench (=wb=).
 The maintained public landing document is [[file:README.md][README.md (English)]],
 with complete manually maintained [[file:README.de.md][German]] and [[file:README.ko.md][Korean]] editions.
 This Org file is a navigation entry, not a second maintained procedure.
+
+See [[file:references/request-records.org::#working-prompt][the working prompt, separate bypasses and read-only brief command]] for each current request.
 
 The [[file:skills/user-in-loop-review/SKILL.md][skill]] routes to the full [[file:references/protocol.org][review procedure]] and,
 for live request receipt/status, the full [[file:references/request-records.org][request-records procedure]].
@@ -14,6 +16,8 @@ for live request receipt/status, the full [[file:references/request-records.org]
 The preserved earlier edition remains consumer evidence.
 
 * Practical start
+An exact request answers “what did the user ask?” A later event answers “what happened?” Keep both even if the request changes. When an answer depends on a separate owner's result, preserve the original operation and record the outstanding dependency. A receipt can establish delivery while the task is still open.
+
 Capture the exact authorized user source and its receipt order. Record treatment, evidence and same-language response separately.
 Verify the original bytes and disposition. Record separate approval or execution evidence where applicable.
 [[file:references/request-records.org][Maintained protocol]]

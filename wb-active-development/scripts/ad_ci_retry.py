@@ -127,7 +127,13 @@ def _inspect(directory,task_id,report):
             if child.name in stale:continue
             path=checked(child/'receipt.json',ex,directory);r=load(path)
             if any(r.get(k)!=v for k,v in {'id':child.name,'step_id':outcome['id'],'task_id':task_id,'role':role,'native_thread_id':outcome['actor']['thread_id']}.items()):raise Refusal('Foreign check evidence')
-            if alive(r.get('process')) or type(r.get('exit_code')) is not int or type(r.get('expected_exit')) is not int or type(r.get('matched_expected_exit')) is not bool or r.get('interrupted') not in {None,'stop','timeout'} or 'interrupted' not in r or r['matched_expected_exit'] is not (r['interrupted'] is None and r['exit_code']==r['expected_exit']):raise Refusal('Malformed/live/contradictory check execution receipt')
+            reason=r.get('interrupted')
+            if (alive(r.get('process')) or type(r.get('exit_code')) is not int
+                    or type(r.get('expected_exit')) is not int or type(r.get('matched_expected_exit')) is not bool
+                    or 'interrupted' not in r or reason not in (None,'stop','timeout','signal')
+                    or (reason=='signal' and r['exit_code']>=0)
+                    or r['matched_expected_exit'] is not (reason is None and r['exit_code']==r['expected_exit'])):
+                raise Refusal('Malformed/live/contradictory check execution receipt')
             if role=='ci' and (r.get('sources_before')!=current or r.get('sources_after')!=current):raise Refusal('Stale failed CI source evidence')
             if not isinstance(r.get('sources_before'),dict) or not isinstance(r.get('sources_after'),dict):raise Refusal('Missing check source evidence')
             for stream in ['stdout','stderr']:
@@ -136,7 +142,13 @@ def _inspect(directory,task_id,report):
                 paths.append(output)
             paths.append(path);receipts[child.name]=r
         if not final['checks'] or len(set(final['checks']))!=len(final['checks']) or any(c not in receipts for c in final['checks']):raise Refusal('Missing actual completed Development/CI check evidence')
-        if role=='ci' and not any(r['exit_code']!=0 and r['expected_exit']==0 and r['matched_expected_exit'] is False for r in receipts.values()):raise Refusal('Honest failed CI check evidence required')
+        if role=='ci':
+            cited=[receipts[c] for c in final['checks']]
+            # Older receipts can have an unlabelled signal exit.
+            if any(r['interrupted'] is not None or r['exit_code']<0 for r in cited):
+                raise Refusal('Interrupted CI check needs separate recovery review')
+            if not any(r['exit_code']>0 and r['expected_exit']==0 and r['matched_expected_exit'] is False for r in cited):
+                raise Refusal('Honest failed CI check evidence required')
         replay,recorded=admit_result(directory,config,copy.deepcopy(context['task']),step,final,current)
         expected=contexts[index+1]['task'] if role=='development' else task
         if replay!=expected or recorded['changed_files']!=outcome.get('changed_files'):raise Refusal('Task flags/source delta disagree with original admission')

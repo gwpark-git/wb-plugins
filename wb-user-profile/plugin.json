@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "wb-user-profile",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Reuse a human participant's stable User ID, recorded authority and annotation convention across workbench environments.",
   "extensions": {
     "com.openai": {

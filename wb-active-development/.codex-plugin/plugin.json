@@ -1,7 +1,7 @@
 {
   "name": "wb-active-development",
-  "version": "0.2.10",
-  "description": "Active AI-managed development using existing Agent Profiles, native execution, independent QA and recoverable run controls.",
+  "version": "0.2.12",
+  "description": "Assess available tools and bounded improvements for routine work. Coordinate authorized active development with native Agent Profiles, independent QA and recoverable controls.",
   "skills": "./skills/",
   "interface": {
     "displayName": "wb Active Development",

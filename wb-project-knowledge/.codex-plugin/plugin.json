@@ -1,6 +1,6 @@
 {
   "name": "wb-project-knowledge",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Preserve project knowledge in auditable migrations and explicit baseline-aware cross-project updates.",
   "skills": "./skills/",
   "interface": {

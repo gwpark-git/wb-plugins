@@ -51,6 +51,12 @@ returned artifact digest, provenance and acceptance evidence at the receiver.
 The Case helper records decisions and effects. Launch follows the receiving
 runtime's admitted route.
 
+## Was the task completed?
+
+A local visit lets an individual work in the host Thread. Use an operational handoff instead when the other environment must exercise its own authority. Agree on the permitted input and the evidence to return before dispatch. If the sender loses the reply, recover the original Case and inspect the recipient's disposition. An offer, acceptance, produced artifact and verified result are separate observations. Keep the case open when the requested evidence is missing.
+
+See [runtime boundaries](references/runtime-boundaries.org) and the [current source manifest](plugin.json).
+
 ## Author and project information
 
 Gunwoo Park is the author and Project Director of Agentic Workbench (wb)

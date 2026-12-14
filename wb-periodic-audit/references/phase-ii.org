@@ -13,6 +13,9 @@ Carry non-blocking prior coverage gaps into the selected inquiries. Resolve an
 unmet foundation prerequisite under its owner before the affected cycle can
 advance. II.1 starts the numbered sequence.
 
+* Challenge the recorded relationships
+Compare the actual owners and consumers with the chosen scope in both directions. Inspect at least one route independently of the maintained map. Use the [[file:maintenance.org][bounded comparison]] if helpful. Reconsider missing or stale links, unsupported inferences, overlapping duties and omitted decisions. A reported path can survive a withdrawal and a real failure can occur outside it. Examine both. Respect owner-specific limits on admitting scientific or other interpretive claims.
+
 * Three mandatory perspectives
 :PROPERTIES:
 :CUSTOM_ID: three-perspectives

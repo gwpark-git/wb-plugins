@@ -14,6 +14,10 @@ Agent Profiles/Session Protocols with the supported contracts described in
 startup route, trust change, network permission, provider or background service.
 No application is selected or executed merely by installing the plugin.
 
+For offline [[file:references/logical-refactoring.org::#compare][comparison of supplied observations]], use the source command
+with Python 3.11+ on Linux. It reads one packet from standard input
+and needs no Agent runtime, configuration or registration.
+
 * Configuration and records
 Copy the configuration example into the consumer; supply actual target, current
 authority, confirmed Profile and exact installed helper paths. Init registers

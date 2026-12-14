@@ -1,11 +1,13 @@
 ---
 name: active-development
-description: Investigate an authorized logical refactoring case or start, inspect, pause, resume or stop an authorized active software development run using a native Manager, independent QA, development and CI Agent Profiles.
+description: "Use available internal tools for every ordinary request and assess bounded improvements. Support logical refactoring and authorized Manager runs with independent QA and CI."
 ---
 
 # Active development
 
-For a logical refactoring request, open the [optional case method](../../references/logical-refactoring.org). Use the existing request as the case, preserve its invariants and return the design or implementation requested. Start a continuing Manager run only for an explicitly authorized run. For fixed checks in an active specialist step use the documented check-unit and its original result handle.
+For each request, [check available tools and improvement scope](../../references/protocol.org#request-assessment). Look in available wb-templates styles first for presentation and analysis work. Use `assess` for a concrete gap. Announce and make authorized small local or minor direct changes, save broader needs with their owner, and continue the main task. Only the user's literal leading `[urgent]` on this request skips this optional review. Announce it. A prompt waiver is separate. Ordinary review starts no Manager.
+
+For a logical refactoring request, open the [optional case method](../../references/logical-refactoring.org). Use the existing request as the case, preserve its invariants and return the design or implementation requested. Start a continuing Manager run only for an explicitly authorized run. When moving repeatable decisions to code, [compare ordinary, adverse and recovery observations](../../references/logical-refactoring.org#programmatic) with their independent expectations. The optional offline `compare` command reads supplied evidence. It does not execute a task or authorize a change. For fixed checks in an active specialist step use the documented check-unit and its original result handle.
 
 Read [the operating contract](../../references/protocol.org) before starting or
 recovering a run. Use the existing native runtime, Agent Profiles and consumer

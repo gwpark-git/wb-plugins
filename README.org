@@ -1,9 +1,12 @@
 #+title: Workbench Plugins — documentation entry
 #+language: en
 
+
+[[file:USAGE_GUIDE.md::#first-installation][First installation choices]] · [[file:wb-plugin-installer/references/first-use.org][Installation and diagnostic commands]]
+
 The primary GitHub-facing source is [[file:README.md][README.md (English)]], with complete,
-manually maintained AI translations in [[file:README.de.md][README.de.md (Deutsch)]] and
-[[file:README.ko.md][README.ko.md (한국어)]]. Each page includes the opening notices, package
+manually maintained AI translations in [[file:README.de.md][README.de.md (German)]] and
+[[file:README.ko.md][README.ko.md (Korean)]]. Each page includes the opening notices, package
 descriptions, installation, examples, human authorship and the provenance reference, disclaimers and
 collection-wide MIT explanation. Linked detailed sources keep their own scope
 and language. This Org entry preserves existing local links; it is navigation,
@@ -13,7 +16,11 @@ not a second maintained copy of the public text.
 [[file:wb-periodic-audit/README.md][Periodic Audit and its Phase I–VI references]] and
 [[file:wb-multiagent-system/README.md][Multiagent System Case coordination]].
 
-[[file:USAGE_GUIDE.md][Current English plugin guide]], [[file:CHANGES-2026-12.md][Changes since the November edition]], [[file:USAGE_GUIDE.html][Earlier browser guide]], [[file:SUMMARY.html][Summary slides]], [[file:SUMMARY.pdf][PDF summary]]
+[[file:REQUEST_WORKFLOW.md][Follow one request offline]] · [[file:CHANGES-2026-12-14.md][Changes since the last public commit]]
+
+[[file:USAGE_GUIDE.md][Current English plugin guide]], [[file:CHANGES-2026-12.md][Changes since the November edition]], [[file:USAGE_GUIDE.html][Browser guide]], [[file:SUMMARY.html][Summary slides]], [[file:SUMMARY.pdf][PDF summary]]
+
+[[file:ONTOLOGY.md][Check a caption after a record disappears]] · [[file:wb-ontology/README.md][wb Ontology]]
 
 * Documentation provenance
 [[file:DOCUMENTATION_PROVENANCE.json][Collection provenance and authorship]]

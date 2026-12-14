@@ -1,0 +1,54 @@
+{
+  "schema": "wb.ontology.template.v1",
+  "id": "handoff",
+  "version": "1",
+  "domain": "operational",
+  "title": "Can a second reader inspect a figure?",
+  "kinds": {
+    "figure": "A prepared illustration",
+    "record": "A selected source record"
+  },
+  "predicates": {
+    "cites": {
+      "meaning": "The figure caption names this record.",
+      "pairs": [
+        [
+          "figure",
+          "record"
+        ]
+      ],
+      "witness": "forbidden"
+    }
+  },
+  "roles": {
+    "basis": "require",
+    "boundary": "limit"
+  },
+  "minimum": [
+    "basis",
+    "boundary"
+  ],
+  "tables": {},
+  "views": {
+    "citations": {
+      "title": "What does each caption cite?",
+      "from": "links",
+      "columns": [
+        "subject",
+        "object",
+        "state",
+        "limit"
+      ]
+    },
+    "readiness": {
+      "title": "Where is a record missing?",
+      "from": "questions",
+      "columns": [
+        "id",
+        "text",
+        "status",
+        "evidence_complete"
+      ]
+    }
+  }
+}

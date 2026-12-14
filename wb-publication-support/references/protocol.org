@@ -205,6 +205,59 @@ links and inspect a detached copy or built package for the required texts.
 Honor explicit third-party/per-file notices and rights boundaries. Do not imply that a project author can relicense imported content, dependencies, trademarks or services. Record actual exceptions and unresolved rights. Check each independent child carries the required license/notices; a link to a missing parent after copying is insufficient. License selection does not authorize publication or override privacy boundaries.
 Different terms must identify their material and edition; do not describe them as withdrawing earlier MIT permissions. Preserve historical and third-party notices. Separately distributed files or substantial extracts must carry the applicable copyright/permission notice. Put scope explanations centrally and a local license pointer in each independent package entry; repeated prose in every file is unnecessary.
 
+* Software citations and license records for analysis
+:PROPERTIES:
+:CUSTOM_ID: software-notices
+:END:
+Use this closing section for every analysis report, tool view, explanatory
+notebook and presentation, including its print companion. Preserve the author
+and assistance disclosures. Put the table at the bottom, after the analysis.
+For machine-readable interfaces, preserve the data contract. Use an existing
+metadata area, the accompanying view or a compatible final field. Do not append
+prose to a JSON stream or change an existing scientific output schema.
+
+Look first in the available wb-templates collection for an applicable style,
+including =documentation/examples/quarto-comparison/_software-notices.md= and
+=software-notices.css=. The example is editable and optional as a dependency.
+Reuse its two column headings, bold material names, restrained alternating rows
+and readable wrapping in the target format. A slide may condense rows with a
+direct route to their full record. Preserve explanations in the reader output.
+
+| Material | Citation or notice to retain |
+|----------+------------------------------|
+| Recognizable component, dataset or figure | Credit the specific contributor and explain the part actually used. Identify the edition and its evidence. State the applicable terms and tell the reader which citation or notice to keep and where to find it. |
+
+Use short connected sentences. A scientific citation, identification of bytes
+and permission to reuse them answer different questions. For a derivative,
+distinguish the upstream snapshot in the citation or import record from the
+revision executed. Where a file identity matters, explain what it identifies. In prose, start
+with the first eight hexadecimal characters as a document-local label. Extend
+colliding labels until each resolves uniquely among distinct values in the
+whole edition. Repeated values share a label. Recheck after edits. Keep
+different algorithms and upstream and derivative identities clearly named.
+
+After the notice rows add a small, legible table of ID, named file or source
+and complete value with algorithm. Include the full list once per standalone
+view, including print. The wb-templates comparison example supplies
+=_digests.md= and an optional =tools/digest_table.py= formatter for SHA-256.
+Test copying every identifier against the measured bytes. Use full values in
+verification, commands, source pins, audit records and machine contracts.
+A document prefix alone cannot establish integrity or repository identity.
+Avoid hash dumps, guessed identifiers and unexplained license abbreviations.
+
+Check actual =CITATION.cff=, =LICENSE=, =NOTICE=, source records and installed
+metadata as applicable. Separate project-owned work, imported portions, data,
+palettes, fonts, embedded libraries and build-only tools. Preserve the original
+notices and required grant texts as accessible sidecars. Mark missing evidence
+and the operation requiring review. Apply the existing rights assessment for
+the intended use. No publication or redistribution permission follows from a
+table. Use only appropriate public-safe references in a shared edition.
+
+Inspect the final view at normal and narrow widths. Test the links and copy
+a representative identifier back to its source. Check printed row grouping
+and text extraction, including the association between each material, revision
+and notice. Invalidate affected rows after changes to inputs or dependencies.
+
 * Review, installation and actual application
 For reusable document/presentation templates and optional behavioral evidence,
 use [[file:documentation-system.org][the documentation-system procedure]]. Its exact modes are

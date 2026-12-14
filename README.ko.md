@@ -6,7 +6,15 @@
 
 [English](README.md), [Deutsch](README.de.md), [한국어](README.ko.md)
 
-[현재 플러그인 안내서(영문)](USAGE_GUIDE.md) · 이전 판본의 [브라우저 안내서](USAGE_GUIDE.html), [슬라이드](SUMMARY.html), [PDF](SUMMARY.pdf)
+[현재 플러그인 안내서(영문)](USAGE_GUIDE.md) · [브라우저 안내서](USAGE_GUIDE.html), [슬라이드](SUMMARY.html), [PDF](SUMMARY.pdf)
+
+**처음 설치하시나요?** 플러그인만 쓰려면 `wb-plugins`, 템플릿까지 쓰려면 `wb-templates`, 전체 Workbench는 `wb-applications`를 선택하세요. 앞 단계는 자동으로 포함됩니다. 작은 실습으로 시작하려면 `minimum`, 일반 구성을 준비하려면 `normal`을 선택하세요. [설치 범위 고르기](USAGE_GUIDE.md#first-installation)와 [설치 후 진단](wb-plugin-installer/references/first-use.org#doctor)은 영문입니다.
+
+**같은 규칙을 다른 사람에게도 적용할 수 있을까요?** 파일 내용이 같아도 받는 사람이 바뀌면 허용되는 용도가 달라질 수 있습니다. [로컬 비교 실습](wb-security-intake/references/protocol.org#compare), [빠진 확인 절차 찾기](wb-periodic-audit/README.md#which-check-do-i-need), [마지막 공개 이후 변경 사항](CHANGES-2026-12-14.md)은 영문입니다.
+
+**어떤 기록이 중요할까요?** [지도 범례가 사라진 경우](ONTOLOGY.md)를 살펴보세요. 관계도에 화살표로 표시되지 않은 사용 조건도 검토에 꼭 필요할 수 있습니다. [온톨로지 안내](USAGE_GUIDE.md#wb-ontology)
+
+**요청 처리 과정** — 에이전트가 원문을 보존하고 무엇을 확인할지 알린 뒤 기존 도구부터 살핍니다. `(request bypass)`처럼 명시적으로 지시하면 요청문 작성을 생략합니다. 원문 첫 글자부터 `[urgent]`로 시작할 때만 선택적 도구 검토를 생략합니다. 어떤 절차를 생략했는지 각각 알립니다. [두 도구 오프라인 실습](REQUEST_WORKFLOW.md) · [12월 12일 기록](CHANGES-2026-12-12.md)
 
 [Periodic Audit 예제(영문)](USAGE_GUIDE.md#wb-periodic-audit)는 프로젝트 기반 수립과 승인된 감사의 재개 절차를 설명합니다.
 
@@ -33,7 +41,7 @@ Session Protocols로 작업을 이어가거나 Agent Profiles로 전문가에게
 | 여러 절을 함께 읽거나 검사 결과를 다시 조회 | [세 절 읽기](USAGE_GUIDE.md#read-three-selected-passages) · [원래 작업으로 검사 결과 복구](USAGE_GUIDE.md#recover-a-grouped-check) |
 | 기존 소프트웨어 검증 근거가 아직 유효한지 평가 | [입력·판정 기준·승인 주체 확인](USAGE_GUIDE.md#decide-what-a-successful-check-establishes) |
 
-[영문 변경 요약](CHANGES-2026-12.md)에서 전문가 소속, 맥락 전달, 실행, 검증 근거, 로컬 관리의 변화를 확인할 수 있습니다. Markdown 안내서는 현재 구성을 설명합니다. 브라우저 안내서와 슬라이드·PDF는 이전 문서 판본입니다.
+[영문 변경 요약](CHANGES-2026-12.md)에서 전문가 소속, 맥락 전달, 실행, 검증 근거, 로컬 관리의 변화를 확인할 수 있습니다.
 
 ## 한국어
 
@@ -100,24 +108,25 @@ sandbox를 사용하지만 폴더와 sandbox는 서로 다른 대상입니다.
 
 | 플러그인 | 소스 버전 | 기능 |
 | --- | --- | --- |
-| [wb Session Protocols(영문)](wb-session-protocols/README.org) | 0.12.1 | 관리용 Session Profile을 초기화하고, 저장한 작업을 재개하고, 보호된 Main 및 Sub Thread를 관리합니다. |
-| [wb Security Intake(영문)](wb-security-intake/README.org) | 0.2.2 | 새 패키지, 스킬, 프롬프트, 지침의 도입 전 검토와 통합 후 재검수. |
-| [wb Plugin Installer(영문)](wb-plugin-installer/README.org) | 0.2.3 | 승인 범위에 맞는 설치 계획, 스테이징(staging) 및 실제 native 설치, 설치본 적용 검증. |
+| [wb Session Protocols(영문)](wb-session-protocols/README.org) | 0.12.3 | 관리용 Session Profile을 초기화하고, 저장한 작업을 재개하고, 보호된 Main 및 Sub Thread를 관리합니다. |
+| [wb Security Intake(영문)](wb-security-intake/README.org) | 0.3.0 | 새 패키지, 스킬, 프롬프트, 지침의 도입 전 검토와 통합 후 재검수. |
+| [wb Plugin Installer(영문)](wb-plugin-installer/README.org) | 0.4.0 | 승인 범위에 맞는 설치 계획, 스테이징(staging) 및 실제 native 설치, 설치본 적용 검증. |
 | [wb Protocol to Plugin(영문)](wb-protocol-to-plugin/README.org) | 0.2.2 | 허용된 맥락에서 재사용할 절차를 추출하여 독립 패키지로 제작. |
-| [wb Periodic Audit(영문)](wb-periodic-audit/README.md) | 0.1.4 | 프로젝트 기반을 수립하고, Monitor와 Historian이 참여하는 반복 감사 15단계를 수행하며 독립 사용을 검증. |
-| [wb Publication Support(영문)](wb-publication-support/README.org) | 0.5.7 | 독자용 문서를 준비하고 정본과 공개 후보의 로컬 Git 커밋을 검증. |
+| [wb Periodic Audit(영문)](wb-periodic-audit/README.md) | 0.2.0 | 변경의 영향을 독립 관찰과 비교합니다. 전면 점검에서는 현재 권한에 따라 Monitor와 Historian이 참여하는 15단계를 수행합니다. |
+| [wb Publication Support(영문)](wb-publication-support/README.org) | 0.5.9 | 독자용 문서를 준비하고 정본과 공개 후보의 로컬 Git 커밋을 검증. |
 | [wb Test Protocols](wb-test-protocols/README.md) | 0.1.5 | 동작 계약 중심의 테스트, 반례를 통한 판정 기준 검토, 재현 가능한 로그와 검증 주장 연결. |
 | [wb Docker Migration(영문)](wb-docker-migration/README.md) | 0.1.2 | 교체 전후의 Docker Sandbox에서 같은 기능 목록을 검사해 유지·회귀·미검증 항목을 확인합니다. |
-| [wb Project Knowledge](wb-project-knowledge/README.md) | 0.1.2 | 선택한 프로젝트 지식의 목록 기반 이관(Project Migration), 명시적인 기준선(baseline) 기반 업데이트(Cross-Project Update), 이력, 출처, 목적지 충돌 결정 보존. |
+| [wb Project Knowledge](wb-project-knowledge/README.md) | 0.1.3 | 선택한 연결과 로컬 판본을 확인하고 지식 이관이나 업데이트를 준비합니다. |
+| [wb Ontology](wb-ontology/README.md) | 0.1.0 | 용어와 관계의 의미를 정하고, 자료가 바뀌면 어떤 질문을 다시 검토해야 하는지 추적합니다. |
 | [wb Scientific Modernization](wb-scientific-modernization/README.md) | 0.2.0 | 과학적 계약을 보존하고 변경 종류에 맞는 검증을 선택하며 독립 템플릿으로 인계. |
 | [wb Research Audit](wb-research-audit/README.md) | 0.1.3 | 인용 출처와 작업별 권리를 분리하고 변경된 근거를 무효화하며 하나의 통합 검토 문서 작성. |
 | [wb FEM Model Extraction](wb-fem-model-extraction/README.md) | 0.1.0 | 접근 가능한 모델 정보를 솔버 독립 명세로 정리하고 추론, 누락을 구분. |
 | [wb Agent Profiles](wb-agent-profiles/README.md) | 0.7.1 | 전문가 배정과 역할 스냅샷을 기록합니다. 보호된 환경에서는 소속 에이전트(Affiliated Agent)의 구성원 자격도 관리할 수 있습니다. |
 | [wb Multiagent System(영문)](wb-multiagent-system/README.md) | 0.1.5 | 여러 런타임의 작업 인계와 수락, 독립 검증, 작업 건별 쓰기권 조정. |
-| [wb User Profile(영문)](wb-user-profile/README.md) | 0.1.0 | 안정적인 사람 식별자, 명시적으로 지정한 최초 관리자, 주석 출처와 프로젝트 거버넌스. |
-| [wb User-in-Loop Review(영문)](wb-user-in-loop-review/README.org) | 0.2.3 | 모든 실제 요청의 정확한 원문, 처리 순서, 상태, 근거와 같은 언어의 응답을 기록하며, 주석 리뷰와 승인 전 준비 상태 설명을 보존합니다. |
+| [wb User Profile(영문)](wb-user-profile/README.md) | 0.1.1 | 안정적인 사람 식별자, 명시적으로 지정한 최초 관리자, 주석 출처와 프로젝트 거버넌스. |
+| [wb User-in-Loop Review(영문)](wb-user-in-loop-review/README.org) | 0.2.5 | 모든 실제 요청의 정확한 원문, 처리 순서, 상태, 근거와 같은 언어의 응답을 기록하며, 주석 리뷰와 승인 전 준비 상태 설명을 보존합니다. |
 | [wb Scientific Plotting](wb-scientific-plotting/README.md) | 0.2.0 | 자연어 plotting 요청을 내부 명세로 검증하고 템플릿 스타일을 사용하는 읽기 쉬운 Matplotlib 코드 생성. |
-| [wb Active Development](wb-active-development/README.org) | 0.2.10 | 능동 개발과 독립 QA를 조정하고, 소스 버전별 증거, 복구 가능한 실행 제어, 범위가 지정된 격리 기능을 제공합니다. |
+| [wb Active Development](wb-active-development/README.org) | 0.2.12 | 변경 범위를 평가하고 스크립트 결과를 기준과 대조하며 승인된 개발 작업을 조정합니다. |
 
 새 작업 공간은 [Session 설정 절차(영문)](wb-session-protocols/INSTALLATION.org)와 [최초 사용자 Admin 등록 절차(영문)](wb-user-profile/INSTALLATION.org)를 따릅니다. User Profile에는 실제 사용자가 확인한 역할을 기록합니다. 보호된 관리 기능에는 해당 Admin이 서명한 결정과 운영체제로 격리된 쓰기 프로세스가 추가로 필요합니다. 기존 작업 공간은 등록된 Profile과 바인딩을 보존합니다.
 
@@ -131,7 +140,7 @@ Manager의 문서 유지 관리는 기존 [Active Development 규약(영문)](wb
 수 있습니다. 요청한 `publication_support`는 컬렉션의 이름 규칙에 따라
 `wb-publication-support`로 등록합니다.
 
-소스 0.5.0은 같은 대화(Conversation/Thread)에서 명시적으로 요청한 프로필 전환
+Session Protocols는 같은 대화(Conversation/Thread)에서 명시적으로 요청한 프로필 전환
 (Profile switch)을 지원합니다. 현재 프로필(Profile)을 저장, 검증, Parking한 뒤
 연결(binding)을 바꾸고 선택한 프로필을 복원하며, 대화는 종료하지 않습니다.
 [전환 규약(영문)](wb-session-protocols/PROFILE_SWITCH.org)을 읽어야 하며,
@@ -181,7 +190,7 @@ catalog 등록과 명시된 동반 의존성도 필요합니다. 일반 문서 �
    프로필 선택, 복원 후 화면에 보이는 요약을 각각 확인합니다.
 
 현재 프로젝트는 **Docker sandbox 안에서 Codex CLI를 실행하는 Linux/POSIX 환경**을
-기준으로 합니다. `startup_summary`를 선택하면 소스 0.4.7은 인식된 sandbox에서
+기준으로 합니다. `startup_summary`를 선택하면 설정 도구는 인식된 sandbox에서
 평소 쓰는 `codex` 시작 경로의 검토된 등록을 기본으로 계획합니다. 설치 Agent는
 출력된 활성화 명령을 실행하고 PTY에서 일반 `codex` 경로를 검증해야 합니다.
 첫 입력 전 안내, 준비된 입력란(composer), 스크롤백(scrollback) 보존을 확인합니다.
@@ -233,8 +242,9 @@ Native 설치, 검색(discovery)은 Linux/POSIX의 Codex 0.167.2에서 확인했
 표시합니다. 영어는 한 번만 표시하며, 텍스트 출력에는 이미지 라이브러리가
 필요하지 않습니다.
 선택 가능한 기존 PNG renderer에는 Pillow와 폰트(fonts)가 추가로 필요하며,
-기본 폰트 설정은 Linux 기준입니다. wb Security Intake와 wb Publication Support는
-선언형 지침(declarative guidance)이며 보안 스캐너나 런타임 접근 통제는 아닙니다.
+기본 폰트 설정은 Linux 기준입니다. wb Publication Support는 편집 지침을 제공합니다.
+wb Security Intake는 검토 시 승인 범위를 비교하는 선택 도구를 제공합니다.
+실행 권한은 수신 환경에서 관리합니다.
 갑작스러운 종료 시 최종 Profile 인계를 보장하지 않습니다.
 [패키징 규약(영문)](PACKAGING.org)을 함께 확인하세요.
 

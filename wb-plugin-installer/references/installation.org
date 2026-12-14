@@ -1,6 +1,8 @@
 #+title: Standalone plugin installation — reviewed plan to applied behavior
 #+language: en
 
+[[file:../README.org::#ai-generation-details][AI-generated text]]
+
 * Scope and dependency bootstrap
 The installer is a reusable procedure plus a bounded staging helper. It is not
 a package manager daemon, security scanner or permission boundary. Its required
@@ -26,6 +28,15 @@ plugin marketplaces. Fresh app-server inspection additionally needs that
 runtime's experimental plugin/read API; if absent, report the unverified part.
 The tested runtime editions belong in consumer evidence, not universal promises.
 
+* First use of a collection
+For wb-plugins, wb-templates or wb-applications, follow the
+[[file:first-use.org][scope, mode and discovery procedure]]. Review all collection modules before
+calling them. Python 3.11+ on POSIX supplies the TOML reader. Use
+=--collection DIR --scope SCOPE --mode MODE= instead of the repeated
+=--source= arguments through planning. Only the selected declarative
+batch enters these plans. The separate active setup and owner checks
+remain required for their chosen effects.
+
 * Review and inventory
 Use wb Security Intake's own protocol for source/authority, execution, writes,
 dependencies, data/network, fit and redistribution review. Keep original user
@@ -42,7 +53,7 @@ retain explicit hook selections, exact replacement commands and runtime checks.
 
 From a reviewed copy of wb Plugin Installer:
 #+begin_src sh :eval never
-python3 scripts/plugin_installer.py inventory --source /source/example-plugin
+python3 -IB scripts/plugin_installer.py inventory --source /source/example-plugin
 #+end_src
 This reads only the named source roots, rejects symlinks, and returns each
 version, file map and source_tree_sha256. The digest identifies bytes, not
@@ -50,43 +61,105 @@ correctness. It omits .git, __pycache__, .pyc and .pyo; all other package files
 are staged, including hidden manifests. Root and compatibility manifests must
 agree on name/version. Outputs and consumer reviews belong outside the source.
 
-Optional repeated =--exclude PATH= arguments on inventory and plan preserve
+Optional repeated =--exclude PATH= arguments on inventory, request-review and plan preserve
 consumer exclusions. Relative arguments are resolved lexically from the calling
-directory; use the same list for both commands. Excluded roots/descendants are
+directory; keep the same list throughout. Excluded roots/descendants are
 not read, hashed or traversed, and the plan retains their absolute paths for
 staging. No project-specific exclusion name is built in. An omitted dependency
 does not establish portability: record its exclusion and resulting gap in the
 review and do not declare a package self-contained if it still needs that data.
 The helper rejects exclusions of known integration paths, manifests and skill
-entrypoints. Do not use exclusions to hide active capabilities from inventory;
-prepare a separately reviewed adaptation when changing package behavior.
+entrypoints. For Intake and Installer it also protects =scripts/= and
+=references/= from exclusion. Do not hide active capabilities from inventory.
+Prepare a separately reviewed adaptation when changing package behavior.
 
-After actual review, populate =assets/security-attestation.example.json= in the
-consumer record directory. It binds the inspected wb Security Intake skill and
-the substantive review record by hash, and each candidate's version/digest,
-actual inspected_paths, disposition and limitations. ADOPT or READY_WITH_LIMITS
-indicates a review disposition, not user authorization. The CLI checks record
-consistency; it cannot determine whether the stated review actually happened.
-Unread code/dependencies or an untested platform remain explicit gaps.
+* Request the review before planning
+:PROPERTIES:
+:CUSTOM_ID: handoff
+:END:
+
+For versions 0.3.0 and 0.4.0, use the same local operator arguments for =request-review=
+and =plan=. Neither command runs a candidate, starts a reviewer, contacts a
+service or makes a positive decision. The Installer agent invokes the selected
+Security Intake skill on the request. When no selected copy exists, use the
+independently reviewed inert procedure as described above. A terminal operator
+can perform that same review. With no available procedure, keep the inventory
+and obtain an independently reviewed copy before creating a request. With a
+procedure but no reviewer, retain the pending request.
+
+The commands below assume a reviewed copy of this package as the working
+directory, a quiet disposable workspace, a separate private record directory
+and a known executable native client. Even for stage-only work, the workspace
+and Codex home must already exist and the client must be executable. Replace
+the illustrative paths with admitted local paths. Keep the arguments in this shell. Use a single local declarative package
+or repeat =--source=. Add one =--control FILE= per relevant local dependency
+lock, policy or other approved evidence that lies outside the package. Avoid raw
+credentials. Omit the option when there is no such file. Include repeatable
+=--exclude PATH= in both steps where applicable.
+
+#+begin_src sh :eval never
+operator=scripts/plugin_installer.py
+records=/consumer/reviews
+set -- --workspace /consumer/workspace --source /source/example-plugin \
+  --marketplace consumer-plugins --recipient local-reader \
+  --codex /absolute/path/to/codex --codex-home /consumer/codex-home \
+  --bootstrap-intake /reviewed/wb-security-intake \
+  --review-record "$records/PRE_REVIEW.org" --control /consumer/rules.lock
+python3 -IB "$operator" request-review "$@" --output "$records/pending.json"
+#+end_src
+
+For an already selected procedure replace the entire =--bootstrap-intake=
+pair with =--intake /consumer/codex-home/plugins/cache/consumer-plugins/wb-security-intake/0.3.0=
+using its actual selector and edition. The helper checks the directory layout
+and procedure bytes. The operator checks actual selection, enablement and the
+origin of the trusted procedure. A directory cannot establish those facts.
+No candidate path or command is selected from the pending form.
+
+** What the reviewer returns
+
+The status is =REVIEW_REQUIRED=. Keep the original draft and return a completed
+copy as =SECURITY_ATTESTATION.json= outside source and managed directories.
+See [[file:../assets/security-attestation.example.json][the unfilled shape]]. The helper generates the real subject. Do not copy
+example digests, invent inspected paths or turn an incomplete review into an
+approval. All records use UTF-8 JSON with unique keys. Use full lowercase
+SHA-256 values for evidence. Consumer paths and findings stay private.
+
+| v2 review group | Required evidence and meaning |
+|-----------------+-------------------------------|
+| =schema=, =protocol=, =subject= | Retain generated identity and every subject field. They bind the workspace, marketplace, recipient, native home and executable, Installer helper digest, selected or inert Intake path, both procedure manifests, skill and protocol hashes, proposed actions, empty integrations and exclusions. The native scope includes other workspaces using that home. |
+| =subject.packages=, =controls=, =review_record= | Ordered package names, source roots, versions, file-map digests, source executable and required paths, explicit additional input pins and the operator's substantive review path. A changed input reopens that assessment. The full file map remains available through inventory. |
+| =reviewer=, =review_record_sha256=, =valid_until= | Name who performed the review. Write the findings and bootstrap limits to the chosen independent record. Hash those actual bytes, for example with =sha256sum "$records/PRE_REVIEW.org"=. Supply an owner's UTC deadline in =YYYY-MM-DDTHH:MM:SSZ= or null if none is recorded. |
+| =reviewed_effects= | Enter =["stage"]= if the review supports workspace preparation alone. Use =["stage","native-install"]= only when every package has also been reviewed for native use in this home. The narrowest scope in the batch applies. Split a batch if needed. No user authority follows. |
+| =packages= | Same order and names as the subject. Fill =origin= with the real acquisition or revision reference. List unique actual =inspected_paths= from inventory. Cover at least all =required_paths= including manifests, skills, local agent instructions and the procedures and helpers of Intake and Installer themselves. |
+| =disposition=, =limitations= | PENDING, DEFERRED and REJECTED_FOR_SCOPE stop planning. ADOPT needs complete inspected coverage and an empty list. READY_WITH_LIMITS needs nonblank limits, including what was skipped and why it may remain inert. Unresolved risks to a required effect stay on hold. |
+
+The reviewer checks dependencies and actual content, including code to be
+used, licensing, data destinations, optional effects and any later fetches.
+A file list cannot prove that review. New versions or policy, audience or tool
+changes require a focused review and refreshed record. The original reviewer
+can reuse unaffected findings within the same conditions.
 
 * Concrete plan and actual authorization
 #+begin_src sh :eval never
-python3 scripts/plugin_installer.py plan \
-  --workspace /consumer/workspace \
-  --source /source/example-plugin \
-  --marketplace consumer-plugins \
-  --codex /absolute/path/to/codex \
-  --codex-home /consumer/codex-home \
-  --audit /consumer/reviews/SECURITY_ATTESTATION.json \
-  --output /consumer/reviews/PLAN.json
+python3 -IB "$operator" plan "$@" --audit "$records/SECURITY_ATTESTATION.json" \
+  --output "$records/PLAN.json"
 #+end_src
-Repeat --source for a reviewed batch; the audit must identify exactly that set.
-The plan does not modify consumer configuration or run native code. Its only
-write is the requested new output file. Explain the exact catalog and versioned
-snapshot paths, dependency choices, native argv/environment, removal limits and
-the empty hook selection. Before using a marketplace name, inspect the native
-marketplace list for collisions in the chosen CODEX_HOME. Do not silently
-replace a registered catalog from another owner.
+
+The helper recomputes the subject from explicit inputs. =PLANNED= reports
+the destination and plan digest. Open the plan itself before seeking or using
+authorization. The v2 plan contains the full review, package maps and selectors,
+derived snapshot paths, native environment, native configuration hash,
+original catalogue bytes, proposed text and both catalogue hashes.
+A review covering native use includes proposed commands in the plan.
+A stage-only review leaves both command lists empty.
+=plan_sha256= covers every field except itself, using compact sorted UTF-8 JSON.
+The helper writes only a new output file. Use a private record folder. Check
+the actual native marketplace list and existing registrations for collisions.
+Never silently replace a registration. The generic route supports add-only
+declarative catalogues. Unknown installation policies, remote entries and
+active integrations need an owner review.
+
+
 
 For a collection installation, prepare a combined explanation of the separate
 plans before asking for missing choices. The selected declarative Workbench packages
@@ -140,26 +213,87 @@ choices, not the same effects again. The 60-second branch changes the dialogue,
 not the action authority.
 
 * Stage, native install, verify, apply
-#+begin_src sh :eval never
-python3 scripts/plugin_installer.py stage \
-  --plan /consumer/reviews/PLAN.json \
-  --approval /consumer/reviews/APPROVAL.json
-#+end_src
-The helper rechecks source/audit/baselines, preserves original catalog bytes and
-the actual authorization, copies versioned snapshots, verifies copied hashes,
-and writes a separate local marketplace. It does not edit AGENTS, existing
-project hooks, another catalog or the native config. Its receipt says STAGED and
-native_state=NOT_EXECUTED. A failed/interrupted write may leave partial inert
-snapshots and a STAGING/FAILED receipt; inspect it before recovery. Per-file
-atomic replacement is not a crash-proof multi-file transaction.
+:PROPERTIES:
+:CUSTOM_ID: readback
+:END:
 
-From the chosen workspace, use the emitted CODEX_HOME environment and run the
-exact native_install_commands in order. Marketplace registration precedes
-plugin add: merely writing marketplace.json did not register it in tested
-0.167.x clients. Record stdout, stderr, native version, installed edition and
-real configuration changes. Do not execute candidate-supplied setup scripts in
-place of these commands. Native metadata/catalog traffic may occur according to
-the selected client; a local source does not establish zero client networking.
+Copy [[file:../assets/approval.example.json][the v2 decision shape]] outside the package. Supply =approved=true= only
+for an actual decision, the final =plan_sha256=, =user_decision= and an
+=authorization_source= locator. Set =effects= to =["stage"]= for snapshot
+preparation alone or =["stage","native-install"]= when both effects are
+authorized. =valid_until= uses the same UTC format or null. No approval comes
+from a template, elapsed time, the source or the review. The operator verifies
+the issuer and current rights at each action. A changed plan requires a matching
+decision record. Keep applicable authorization and ask only about new effects.
+
+#+begin_src sh :eval never
+python3 -IB "$operator" stage --plan "$records/PLAN.json" \
+  --approval "$records/APPROVAL.json"
+#+end_src
+
+Stage independently reconstructs the operation. It verifies source, controls,
+approval, baselines, copied bytes and the absence of executable bits before
+publishing the catalogue. It keeps a dated receipt with the exact plan and
+authorization. The printed =receipt= is the original managed JSON path.
+=STAGED= and =native_state= of =NOT_EXECUTED= describe the helper's work.
+Staging returns no command to enable the plugin. An interruption can leave
+retained partial snapshots and a STAGING or FAILED receipt. A handled failure
+after the initial receipt reports its path on standard error. After interruption
+look under =.codex/plugin-installer/installations/= for the UTC timestamp and
+first 12 characters of the plan digest, then verify the full digest in that
+folder's =receipt.json=. Inspect the actual catalogue before recovery. One atomic file replacement cannot commit the whole installation.
+
+Set the following variable from the actual receipt and run the applicable checks
+from the reviewed Installer directory. Do not move or edit a receipt.
+
+#+begin_src sh :eval never
+receipt=/absolute/path/from/the/stage/result/receipt.json
+python3 -IB "$operator" check --receipt "$receipt" \
+  --approval "$records/APPROVAL.json" --phase staged
+#+end_src
+
+Stop here for staging alone. Compare =reviewed_effects= and =authorized_effects=.
+A review limited to staging cannot be widened by a later decision. Preserve
+the snapshot and reconcile the changed scope through the update owner.
+If the original review covers both effects and an original or subsequent
+decision covers native use of this exact plan, identify that decision file
+and check again immediately before running the native sequence. Preserve the
+stage-only record. For a later approval use its new file in both native checks.
+
+#+begin_src sh :eval never
+python3 -IB "$operator" check --receipt "$receipt" \
+  --approval "$records/APPROVAL.json" --phase before-native
+#+end_src
+
+A match returns =native_environment= and the planned =native_install_commands=.
+Inspect the destination, approval and remaining limits. Run only the matching
+authorized argv in order from the chosen workspace under the stated CODEX_HOME.
+A new edit, interrupted sequence, changed configuration or existing cache needs
+reconciliation. Check actual native state before retrying. Do not replay an
+uncertain request, execute candidate setup code or use an unrelated catalogue.
+Record stdout, stderr, client version and configuration effects. The native
+client may generate its own network traffic. A local catalogue cannot guarantee
+offline operation.
+
+After the authorized native operation, return to the reviewed Installer.
+
+#+begin_src sh :eval never
+python3 -IB "$operator" check --receipt "$receipt" \
+  --approval "$records/APPROVAL.json" --phase installed
+#+end_src
+
+This checks the original decision inputs and actual staged and received
+files, including unexpected additions. It expects the selected Codex cache
+layout =plugins/cache/MARKETPLACE/NAME/VERSION= under the named native home.
+Read each package's =reviews= entry for the disposition, limits and paths that
+were copied without inspection. Leave those paths inert. A cache =MATCH= leaves =effective_use= at =UNVERIFIED=. Compare the reported
+configuration hashes and the actual intended changes separately. A configuration
+change during native installation may be expected. Confirm what actually changed
+before relying on the result. If the original inputs are gone, recover the
+reviewed originals or qualify the new edition. A refused check alone establishes
+no damage to the installed copy.
+
+
 
 Use a fresh diagnostic runtime to inspect the intended catalog/package, rather
 than relying on a previously loaded skill list. On a supporting Codex app server:
@@ -219,6 +353,9 @@ incomplete and identify that stage. Do not describe all settings as fully
 verified while returning routine activation or PTY verification to the user.
 
 * Updates, restoration and removal
+:PROPERTIES:
+:CUSTOM_ID: recovery
+:END:
 The generic helper adds new package entries only. It refuses overwriting an
 already-staged version or existing package catalog entry. An update requires a
 delta security review and a separately reviewed migration/package setup plan
@@ -226,16 +363,45 @@ that preserves settings, optional feature choices and previous source. A
 distinct catalog may be used only when side-by-side identity/enablement has
 been deliberately assessed; it is not an automatic update workaround.
 
-For an explicitly requested restoration of staging:
+The helper reads v1 receipts for guarded restoration only. Keep the original
+plan, scope and receipt at their recorded paths. For new work, request v2
+evidence and compare it with prior findings. Earlier v1 attestations,
+authorizations and plans cannot establish the receiving scope and coverage
+required for a new stage. Never rename their schema to force acceptance.
+
+For an explicitly requested restoration of staging, first stop concurrent
+changes and inspect any interrupted write. Confirm the original receipt.
 #+begin_src sh :eval never
-python3 scripts/plugin_installer.py restore --receipt /consumer/path/receipt.json --confirm
+python3 -IB scripts/plugin_installer.py restore --receipt /consumer/path/receipt.json --confirm
 #+end_src
 Restoration refuses to overwrite later catalog edits, restores prior catalog
 bytes or removes the newly created catalog, and retains snapshots, review and
-owner records. It does not undo native installation. Inspect/use the receipt's
-native_remove_commands within authorized removal scope. Remove a registered
+owner records. It does not undo native installation. Inspect the retained plan’s native removal commands within authorized removal scope. Remove a registered
 marketplace only after checking its other plugins and native registration.
 Do not infer that an inert staged restore removed an enabled native package.
+
+* Operational limits
+
+Use local trusted operator inputs, a private record folder and a quiet workspace
+throughout. Parent links, linked or nonregular files, duplicate JSON fields and
+ambiguous filenames are refused. Keep package names and the skills directory
+in the documented spelling. The generic manifest interface supports local
+display text. More elaborate packages may need a separate setup. Metadata
+records have a 16 MiB input bound and existing catalogues a 2 MiB bound.
+Use smaller batches when a plan approaches the limit. Continue observing
+the exclusions at the new location. Avoid sensitive data in paths, control
+files and records. Files in a direct mount can persist on the host.
+
+A digest can detect stale bytes. It cannot authenticate the writer, catch an
+unreported dependency or protect a path against a concurrent hostile writer.
+Use the runtime's actual restrictions and operator checks. Neither the helper
+nor a sandbox grants permission to run arbitrary commands, upload data or
+trust an integration. A successful comparison cannot waive runtime review.
+The helper exits 1 on a refused operation and emits JSON on standard error.
+Check the recorded state and original inputs before preparing a successor.
+The tests in =tests/test_plugin_installer.py= use synthetic decisions and
+disposable paths. Run =python3 -IB -m unittest discover -s tests= only from a
+reviewed package. The tests execute neither candidates nor a native client.
 
 * Maintained references
 - [[https://developers.openai.com/plugins/build/plugins][Official OpenAI plugin packaging and marketplace documentation]].

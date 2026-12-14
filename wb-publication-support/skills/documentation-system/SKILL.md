@@ -5,6 +5,10 @@ description: Document the current project on short requests such as "documentati
 
 # Documentation system
 
+For analysis tools and reports, check the available wb-templates styles first.
+End each view with [software citations and license records](../../references/protocol.org#software-notices).
+Explain the actual use, version or relevant snapshot, attribution and notices.
+
 Use for a scoped documentation system, project manual, tutorial, reference,
 website, slide deck or requirement/evidence report. Before dependent work, read
 [the documentation-system procedure](../../references/documentation-system.org),

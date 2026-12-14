@@ -173,6 +173,22 @@ def initialize(record, definition, confirmation, confirmed_by):
         return "initialized"
 
 
+def match_comment(document, line):
+    """Match only a caller-selected comment, with no inference about the writer."""
+    require(isinstance(line, str) and len(line.encode("utf-8")) <= 8192
+            and not any(c in line for c in "\r\n\x00"), "Supply one bounded comment line.")
+    label = document["profile"]["personal_identifier"]
+    hit = re.match(r"^[ \t]*#[ \t]*" + re.escape(label) + ":", line)
+    if not hit:
+        return {"match": False}
+    # Keep existing account records valid. Never claim a Notebook directive as a personal note.
+    if label.casefold() in {"request", "doc"}:
+        return {"match": False, "reason": "reserved Notebook marker"}
+    return {"match": True, "user_id": document["account"]["user_id"],
+            "prefix": hit.group().lstrip(" \t"), "meaning": "candidate personal annotation",
+            "authorship_verified": False, "request_submitted": False}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workspace", type=Path, required=True)
@@ -185,6 +201,8 @@ def main(argv=None):
     bootstrap.add_argument("--confirmed-by", required=True)
     inspect = commands.add_parser("inspect")
     inspect.add_argument("--confirmation-source")
+    marker = commands.add_parser("match-comment", help="Match a selected personal comment on stdin")
+    marker.add_argument("--confirmation-source")
     args = parser.parse_args(argv)
     try:
         root = args.workspace.absolute()
@@ -204,6 +222,10 @@ def main(argv=None):
                     verify_confirmation(document, source)
             state = "verified" if source is not None else "inspected"
         result = {"state": state, "record": args.record}
+        if args.mode == "match-comment":
+            raw = sys.stdin.buffer.read(8195)
+            require(len(raw) < 8195, "Select a single short comment.")
+            result = match_comment(document, raw.removesuffix(b"\n").removesuffix(b"\r").decode("utf-8"))
         if args.mode == "inspect":
             result["profile"] = document
         print(json.dumps(result, ensure_ascii=False))

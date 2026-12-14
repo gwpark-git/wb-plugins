@@ -5,7 +5,7 @@
 [English(영어)](README.md), [Deutsch(독일어)](README.de.md), [한국어](README.ko.md)
 
 독립 프로젝트 Workbench(`wb`)의 일부입니다. 패키지 ID: `wb-publication-support`.
-소스 버전: **0.5.7**.
+소스 버전: **0.5.9**.
 소스 준비만으로 기존 설치본이 갱신되지는 않습니다.
 
 전체 다국어 저장소 문서, 저자, AI 출처, 예시, 면책 설명과 라이선스 범위를
@@ -18,6 +18,10 @@
 Git으로 관리하는 공개 준비에서는 프로젝트 권한 범위에서 정본과 공개 후보의 로컬 커밋을 검증하고 정확한 식별자를 기록합니다. [Git](references/protocol.org#git-commit-and-candidate-identity)
 
 공개 후 Workbench는 공개 커밋을 검증하고, 이전 대상을 보존하면서 로컬 `publish` 태그를 갱신합니다. [publish](references/protocol.org#verified-publication-tag)
+
+독자가 내려야 하는 판단부터 설명합니다. 개념과 작동 조건을 실제 사용 예, 실패 시 조치, 결과의 한계와 연결합니다. 관계를 명확히 보여줄 때 그림을 넣습니다. [기술 설명과 독자 점검 방법(영어)](references/documentation-system.org#technical-explanation).
+
+먼저 wb-templates에서 알맞은 양식을 찾습니다. 일반 분석에는 Quarto 비교 예시를 활용합니다. 끝의 [소프트웨어 인용과 라이선스 표](references/protocol.org#software-notices)에 기여자, 용도, 원본 스냅숏, 실제 사용 판본과 적용 고지를 적습니다. 본문에는 짧은 식별자, 마지막 표에는 전체 해시를 적습니다.
 
 ## 절차 선택
 
@@ -74,7 +78,7 @@ AI 문서나 Agent 간 동의는 자체 주장을 입증하지 못합니다.
 참고하세요. 플러그인 호출 없이 Markdown 슬라이드를 렌더링하고, HTML을 미리 보고,
 슬라이드를 PDF로 저장하고, 복사한 파일을 검증할 수 있습니다.
 
-소스 0.5.7 판본을 설치한 뒤 사용할 요청 예시입니다.
+소스 0.5.9 판본을 설치한 뒤 사용할 요청 예시입니다.
 
 ```text
 $wb-publication-support:publication-support ./my-package의 전체 영어, 독일어, 한국어 README를 준비하고 프로젝트 저자를 표기하고 중앙 문서 출처를 연결하며 선택한 라이선스를 설명해주세요. 공개하지 마세요.

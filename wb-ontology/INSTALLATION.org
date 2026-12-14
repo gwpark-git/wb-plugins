@@ -1,0 +1,56 @@
+#+title: Installing and checking wb Ontology 0.1.0
+#+language: en
+
+[[file:README.md::Documentation provenance][AI-generated text]]
+
+* Local use
+
+Keep the complete package, including =.codex-plugin/plugin.json=, =plugin.json=,
+the license, notices, examples and tests. The only required runtime is Python
+3.11 or later on POSIX with directory descriptors and no-follow file opens.
+Run the following inside the reviewed package. No package download, build,
+native integration or companion Plugin is needed for local computation.
+
+#+begin_src sh :eval never
+python3 -IB scripts/ontology.py --version
+python3 -IB -m unittest discover -s tests -v
+python3 -IB scripts/ontology.py validate examples/template.json --records examples/records.json
+#+end_src
+
+Expect version 0.1.0, successful tests and five entries. The tests create
+temporary files, exercise the command and check both refusals and recovery.
+Use a real directory rather than a symlink. If necessary use a private,
+physically resolved directory for temporary storage.
+
+* Optional native discovery
+
+Use the collection's reviewed local installer procedure or the receiving
+environment's equivalent. Inspect this package first, including its Python
+files. Select only =wb-ontology=, its version, a distinct local marketplace,
+the receiving workspace and the intended Codex home. No hooks, network
+operation, extra executable, project Profile, service or application
+integration is part of this package. The optional skill is =ontology=.
+
+1. With wb Plugin Installer run =inventory --source= on this package. Bind
+   the source tree digest to the local security review and the exact plan.
+   Review the native configuration scope and use only approved destinations.
+2. Stage the reviewed plan, then run its emitted local registration and
+   installation commands in the selected home. Retain the plan and receipt
+   with the consumer. Use the same home in a fresh runtime.
+3. Check package name, version and enabled state, and the actual skill path
+   with native =plugin/read=. Locate the installation containing that skill.
+   Compare its files with the reviewed snapshot. Run the above commands
+   there, then the [[file:README.md][caption walkthrough]]. A listing alone does not exercise a query.
+4. To withdraw a native installation, use the consumer's matching uninstall
+   procedure for that selection. Preserve other registrations and the
+   separately stored project editions. Recheck discovery in a fresh runtime.
+   A source-only user can return to a retained package and its compatible
+   project edition without any native configuration change.
+
+* Compatibility
+
+Unsupported schemas and unknown fields are refused. Keep the prior reader
+when moving to a new format. A Template version is independent of the Plugin
+version. To verify a second method, use the separate ontology child of
+wb-templates and its own check script. Real projects must first check the
+meaning, access and currency of their selected records.

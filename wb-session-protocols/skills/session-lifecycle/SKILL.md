@@ -54,6 +54,14 @@ Read its named owner guide and latest handoff, then begin the first task-related
 response with a concise summary in
 the user's language: profile/scope, previous work and decisions, unfinished work,
 next action and a clickable recovery path, before GitHub or other task guidance.
+When the first management binding returns `first_use`, include a short,
+optional User Profile suggestion with that summary if the user still needs it.
+For example, `user-JD` and `JD` help identify personal notes like
+`# JD: Check units.` Skip the suggestion for an existing profile or a previous
+decision. The explanation cannot create an account or appoint an Admin.
+If the user missed the summary, recover this confirmed Thread again and
+show it immediately. Distinguish the Connection guide, hooks and assistant
+reply. Never rebind or switch a Profile to repair a display issue.
 Continue any retained user request
 after that summary. Show it once per confirmed Profile activation, including an
 explicit same-Thread transition; do not repeat within that activation or after

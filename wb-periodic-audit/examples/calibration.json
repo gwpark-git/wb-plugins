@@ -1,0 +1,62 @@
+{
+  "frame": {
+    "schema": "wb.audit.frame.v1",
+    "scope": "calibration",
+    "at": "2026-01-02T10:00:00Z",
+    "inputs": {
+      "policy": "4854a088ea53177b7d3a62a95f71da4a8956760a3004f86670710344c869dd19",
+      "channel": "59f006d63bd009b7f1f1d7bd7e29e1f3b9db6505ce784ca3216ea90c6d6dcb11",
+      "receipt": "96cde5c25e5e57fbb2050c968c7fa33cfc533cddd4e356fe959dad52bdef52c7",
+      "limit": "b9a222692543d2600f1f1c5a3d373eeee27f28b2eab4bb89686a2fd2bf0be105",
+      "plot": "828664bc6c209b84e70f38f24ba9fcd5e7efa7941e3ded0c8cdf8f0c1244a014",
+      "grid": "a7bb6f67fc5eb38c60937024fffbc803f1dff7f2851d4f7bbc22ea36bb623f08"
+    },
+    "controls": [
+      "policy"
+    ],
+    "checks": {
+      "read": {
+        "owner": "operator",
+        "uses": [
+          "channel"
+        ],
+        "evidence": [
+          "receipt"
+        ],
+        "limits": [
+          "limit"
+        ],
+        "coverage": "reviewed",
+        "issues": [],
+        "expires": null
+      },
+      "show": {
+        "owner": "author",
+        "uses": [
+          "plot"
+        ],
+        "evidence": [
+          "grid"
+        ],
+        "limits": [],
+        "coverage": "reviewed",
+        "issues": [],
+        "expires": null
+      }
+    }
+  },
+  "current": {
+    "schema": "wb.audit.observation.v1",
+    "scope": "calibration",
+    "at": "2026-01-03T10:00:00Z",
+    "inputs": {
+      "policy": "4854a088ea53177b7d3a62a95f71da4a8956760a3004f86670710344c869dd19",
+      "channel": "90e63d85fa1ab2c8ed65222f3ebd794b1e524b4b7cf84bec451542d0451b2985",
+      "receipt": "96cde5c25e5e57fbb2050c968c7fa33cfc533cddd4e356fe959dad52bdef52c7",
+      "limit": "b9a222692543d2600f1f1c5a3d373eeee27f28b2eab4bb89686a2fd2bf0be105",
+      "plot": "828664bc6c209b84e70f38f24ba9fcd5e7efa7941e3ded0c8cdf8f0c1244a014",
+      "grid": "a7bb6f67fc5eb38c60937024fffbc803f1dff7f2851d4f7bbc22ea36bb623f08"
+    }
+  },
+  "receipts": {}
+}

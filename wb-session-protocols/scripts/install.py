@@ -115,7 +115,13 @@ def initial_profile_changes(root, settings):
              "Registered by Workbench setup as the management Profile.\n\n"
              "* Scope and recovery\nProfile and plugin management for this workspace. Protected changes require the authenticated operator.\n"
              "No previous handoff exists. No conversation is bound by this initialization;\n"
-             "an unbound conversation still selects a profile before work.\n")
+             "an unbound conversation still selects a profile before work.\n\n"
+             "* First selection\n"
+             "Show the scope, prior work, open items, next step and this recovery path after selection.\n"
+             "When bind returns first_use, suggest a User Profile only if it is still needed.\n"
+             "Choosing user-JD and JD helps identify a comment such as =# JD: Check units.=\n"
+             "Keep identity and Admin confirmation separate. If the summary is missing, ask to\n"
+             "recover this selected Profile again in the same Conversation.\n")
     changes = [changed(root, owner_path, guide),
                changed(root, registry.relative_to(root).as_posix(), updated)]
     for item in changes:
@@ -159,7 +165,7 @@ def startup_display_changes(root, settings, destination, previous, initial_profi
                 {"text": "Workspace session and plugin setup/management", "path": initial_profile["owner_path"]}],
                 "last_records": []}
         body = {"schema": GUIDE_SCHEMA, "title": "Profiles",
-                "intro": "Select a profile in Codex to load its latest saved context.", "profiles": curated}
+                "intro": "Choose a Profile in Codex. The first reply should summarize it. If missing, ask to show the selected Profile summary again.", "profiles": curated}
         item = changed(root, guide.relative_to(root).as_posix(), json.dumps(body, ensure_ascii=False, indent=2) + "\n")
         item["preserve_on_restore"] = True
         changes.append(item)

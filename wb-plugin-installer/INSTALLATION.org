@@ -1,6 +1,16 @@
 #+title: wb Plugin Installer — explicit installation and bootstrap
 #+language: en
 
+[[file:README.org::#ai-generation-details][AI-generated text]]
+
+* Collection setup
+For a Plugins, Templates or whole Workbench installation, use the
+[[file:references/first-use.org][first-use guide]] immediately after reviewing this bootstrap and the
+collection helpers. Explain model and usage choices before preparing
+the selected scope. Keep Session setup and any service activation with
+their respective owners. Finish both modes with =doctor=, a visible
+selected Profile summary and any needed recovery guidance.
+
 * Initial bootstrap
 Review this package's manifest pair, skill, installation reference and helper
 before the first invocation. Use the installed wb Security Intake skill, or review
@@ -12,8 +22,10 @@ the installer cannot already be installed before its first installation.
 This package has no hooks/MCP server/app or automatic setup script. The helper
 runs only when invoked. It can stage wb Security Intake, wb Plugin Installer and other
 reviewed declarative plugins in one authorized batch, using the inventory,
-edition-bound audit, plan and stage commands in the reference. Then execute the
-printed native argv under the selected CODEX_HOME, verify a fresh runtime and
+pending review, plan and stage commands in the reference. Check the stage
+receipt. Only with native authority use =check --phase before-native= and run
+the resulting argv under the selected CODEX_HOME. Compare actual cache bytes
+with =check --phase installed=, verify a fresh runtime and
 exercise the installed entrypoint. Do not claim the helper staged/installed
 itself merely from copying this folder.
 
@@ -24,7 +36,7 @@ individual questions only. No timeout or preselected option supplies consent.
 Preserve prior explicit authority and bind actual replies to the final plans.
 See [[file:references/installation.org][the approval interaction and active-setup checks]].
 
-When installing the collection, the four declarative packages and wb Session
+When installing the collection, the selected declarative packages and wb Session
 Protocols have separate plan scopes. Explain their hook selections consistently;
 the declarative plan's empty hooks do not mean the selected active setup has
 none. Complete its emitted native and startup-entrypoint activation commands,
@@ -34,11 +46,14 @@ The current environment is Codex CLI inside a Docker sandbox (Linux/POSIX);
 other environments may require different execution/reconnect integration.
 
 * Native collection installation
-After the same source review and actual authorization, a consumer may use its
-existing reviewed catalog directly instead of staging a new one:
+The following is a direct native example for an already reviewed collection.
+Use it only with actual native authorization, an explicitly chosen Codex home
+and a prior check of the matching catalogue, source and effects. It does not
+perform the helper's v2 staging or evidence checks. For a new installation use
+the [[file:references/installation.org::#handoff][reviewed plan route]].
 #+begin_src sh :eval never
-codex plugin marketplace add /path/to/wb-plugins --json
-codex plugin add wb-plugin-installer@wb-plugins --json
+CODEX_HOME=/consumer/codex-home codex plugin marketplace add /path/to/wb-plugins --json
+CODEX_HOME=/consumer/codex-home codex plugin add wb-plugin-installer@wb-plugins --json
 #+end_src
 Use the actual catalog identity and explicit CODEX_HOME. Registration and
 enablement are native user-scope effects, not guaranteed project isolation.
@@ -49,7 +64,7 @@ separate and perform the same fresh-runtime and installed-entrypoint checks.
 * Removal and upgrades
 Removal of this native plugin uses its actual selector, for example:
 #+begin_src sh :eval never
-codex plugin remove wb-plugin-installer@wb-plugins
+CODEX_HOME=/consumer/codex-home codex plugin remove wb-plugin-installer@wb-plugins
 #+end_src
 The helper's guarded restore handles staging only, not native removal. Preserve
 consumer records and unrelated plugins/marketplaces. Review a changed edition

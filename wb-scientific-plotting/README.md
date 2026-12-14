@@ -44,6 +44,9 @@ Runtime source and package manifests remain at 0.2.0.
 
 ## Practical start
 
+For a time series, inspect the chosen time and pressure columns before styling. A missing note in an unrelated column need not affect numeric selection. If a selected pressure is missing, report the gap before plotting. A label in pascals requires a source for the unit. For a comparison of two series, verify one point and its uncertainty against the table and distinguish both series in grayscale.
+
+
 Choose an authorized dataset or synthetic series. State columns, axes, units and color/monochrome mode. Resolve the style from the maintained template.
 
 Check the series, colors and axes against the selected inputs. Confirm execution separately from source generation.

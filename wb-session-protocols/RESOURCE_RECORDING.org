@@ -13,7 +13,7 @@ snapshots merely because a sandbox connection was reopened.
 :CUSTOM_ID: accounting
 :END:
 
-Session Protocols 0.12.1 distributes [[file:accounting/wb_usage.py][wb-usage 1.0]] as an optional Python command. Its inputs are existing records. Studio owns incremental observation and its live interface. Run =wb-usage= from the measured workspace for observed tokens, =wb-usage --view week= for ISO weeks, or =wb-usage --thread THREAD --view latest= for the last measured request and its matched input/window ratio. The command accepts =--since=, =--until= (UTC dates), and =--as-of= (timestamp with time zone). =--detail= writes machine-readable calls, Turn aggregates, instance links and source cutoffs to standard output. Save selected reports in a private location. =--view largest_uncached= ranks observed responses by uncached input.
+Session Protocols 0.12.2 distributes [[file:accounting/wb_usage.py][wb-usage 1.0]] as an optional Python command. Its inputs are existing records. Studio owns incremental observation and its live interface. Run =wb-usage= from the measured workspace for observed tokens, =wb-usage --view week= for ISO weeks, or =wb-usage --thread THREAD --view latest= for the last measured request and its matched input/window ratio. The command accepts =--since=, =--until= (UTC dates), and =--as-of= (timestamp with time zone). =--detail= writes machine-readable calls, Turn aggregates, instance links and source cutoffs to standard output. Save selected reports in a private location. =--view largest_uncached= ranks observed responses by uncached input.
 
 #+begin_example
 Codex index → exact active/archived rollout → response identity and numeric usage ─┐

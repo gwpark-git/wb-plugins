@@ -1,6 +1,11 @@
 #+title: User-in-loop review — preserved input, bounded work and usable feedback
 #+language: en
 
+* Handle each current request
+Apply [[file:request-records.org::#working-prompt][the working prompt and exceptions]] to every live request. Summarize the intended
+work and proceed under existing authority. Announce each applicable omission.
+The user owns intent. The agent supplies the interpretation and checks.
+
 * Establish the capture and authority
 This review method also owns live request handling across all selected projects.
 For live receipt/status work, read [[file:request-records.org][the full request-records procedure]]

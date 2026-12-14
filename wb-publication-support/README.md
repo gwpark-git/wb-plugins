@@ -5,7 +5,7 @@
 [English](README.md), [Deutsch](README.de.md), [한국어](README.ko.md)
 
 Part of Workbench (`wb`), an independent project. Package ID: `wb-publication-support`; source version:
-**0.5.7**. Source preparation does not update an installed edition.
+**0.5.9**. Source preparation does not update an installed edition.
 
 Prepare complete multilingual repository documentation, author/AI provenance,
 examples, disclaimers and license scope. The new `documentation-system` skill
@@ -18,6 +18,10 @@ Apply the [source-unit documentation review](references/documentation-system.org
 For Git-managed preparation, verify the local source and candidate commits and record their exact identities within the project’s authority. [Git](references/protocol.org#git-commit-and-candidate-identity)
 
 After publication, Workbench verifies the public commit and updates its local `publish` tag while retaining the previous target. [publish](references/protocol.org#verified-publication-tag)
+
+Start with the decision a reader must make. Connect the concept and operating conditions to an example, a failure and the limits of the result. Use a figure when it clarifies a particular relationship. [Technical explanation and reader checks](references/documentation-system.org#technical-explanation).
+
+Look in wb-templates for a fitting style first. Use the Quarto comparison example for ordinary analysis. End with [software citations and license records](references/protocol.org#software-notices) that identify contributors, use, source snapshots, actual editions and applicable notices. Give short IDs in the text and full hashes in a final table.
 
 ## Choose the procedure
 
@@ -73,7 +77,9 @@ For already generated files, the [local document commands](references/document-u
 show how to render an edited Markdown deck, preview HTML, save slide PDF and
 check a copied report without invoking a plugin. The guide is in English.
 
-After installing source 0.5.7, example requests are:
+For analysis outputs, [software citations and license records](references/protocol.org#software-notices) connect the actual upstream snapshot and working revision to the material used and the notices readers should retain. The English procedure covers this edition. Earlier translations retain their dated scope.
+
+After installing source 0.5.9, example requests are:
 
 ```text
 $wb-publication-support:publication-support Prepare complete English, German and Korean README files for ./my-package, credit its actual author, link the central documentation-provenance reference and explain its chosen license. Do not publish.

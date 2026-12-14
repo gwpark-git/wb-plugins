@@ -11,6 +11,13 @@ Use the consumer's selected User Profile and stable User ID. Respect the
 source of directly authored annotations and record the actual machine actor
 for generated interpretations or changes.
 
+When first asked about a personal tag, suggest pairing a stable User ID
+such as `user-JD` with the short label `JD`. Only if the person wants it,
+show `# JD: Check units.` and the compact spelling `#JD:`. For a selected
+comment use `match-comment` on one line. Preserve the spelling, verify
+attribution from context and keep the note separate from requests or grants.
+Skip this suggestion once answered, declined or configured.
+
 In an explicitly authorized initialization, follow the
 [installation procedure](../../INSTALLATION.org). Require the initiating
 human's actual confirmation of the enabled account and highest Admin

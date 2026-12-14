@@ -15,7 +15,7 @@ MAX_SOURCE = 2 * 1024 * 1024
 MAX_REPLY = 256 * 1024
 MAX_REQUEST = 16 * 1024
 MAX_QUERIES = 16
-MODES = ('metadata', 'related', 'outline', 'section', 'search', 'original')
+MODES = ('metadata', 'related', 'checked-related', 'outline', 'section', 'search', 'original')
 
 
 def allowed_route(route):
@@ -140,8 +140,59 @@ def bounded(result):
     return result
 
 
+class Reading:
+    """Share observations only for the lifetime of one selected, local request."""
+
+    def __init__(self, root, admitted, requested=()):
+        self.root, self.admitted = root, admitted
+        self.opened = {}
+        self.requested = set(requested)
+        self.checked = {}
+
+    def open(self, key, *, keep=True):
+        """Check membership before any probe. Cache a miss, never retry another path."""
+        if key not in self.admitted or self.checked.get(key) is False:
+            return None
+        if key not in self.opened:
+            try:
+                source = Source(self.root, self.admitted[key])
+            except (OSError, Invalid):
+                self.checked[key] = False
+                return None
+            self.checked[key] = True
+            # A neighbour check needs only the matching digest. Do not retain
+            # up to 128 document bodies for a query requesting one short list.
+            if not keep:
+                return source
+            self.opened[key] = source
+        return self.opened[key]
+
+    def answer(self, source, mode, query):
+        """The old descriptor view stays available to its trusted local caller."""
+        if mode != 'checked-related':
+            return source.answer(mode, query, self.admitted)
+        require(query is None, 'Unexpected query for this mode')
+        result = source.answer('metadata', None, self.admitted)
+        targets = []
+        for key in dict.fromkeys(source.row['related']):
+            if key not in self.admitted:
+                continue
+            if key not in self.checked:
+                self.open(key, keep=key in self.requested)
+            if self.checked.get(key):
+                targets.append({k: self.admitted[key][k] for k in ('id', 'owner', 'sha256')})
+        # A filtered result cannot support a negative claim or expose omissions.
+        result.update(checked_related=targets, coverage='matching-selected-editions-only')
+        return result
+
+
 def resolve(root, selection_path, source, mode, query=None):
     with selected(root, selection_path) as admitted:
+        if mode == 'checked-related':
+            reading = Reading(root, admitted)
+            origin = reading.open(source)
+            require(origin is not None, 'Source unavailable')
+            return bounded(reading.answer(origin, mode, query))
         require(source in admitted, 'Source unavailable in this selection')
         return bounded(Source(root, admitted[source]).answer(mode, query, admitted))
 
@@ -171,23 +222,15 @@ def resolve_batch(root, selection_path, requests):
         else:
             require('query' not in item, 'Unexpected query for this mode')
     with selected(root, selection_path) as admitted:
-        opened = {}
+        reading = Reading(root, admitted, (item['source'] for item in requests))
         results = []
         for item in requests:
-            key = item['source']
-            if key not in opened:
-                opened[key] = None
-                if key in admitted:
-                    try:
-                        opened[key] = Source(root, admitted[key])
-                    except (OSError, Invalid):
-                        pass
-            source = opened[key]
+            source = reading.open(item['source'])
             if source is None:
                 results.append({'status':'unavailable'})
                 continue
             try:
-                value = bounded(source.answer(item['mode'], item.get('query'), admitted))
+                value = bounded(reading.answer(source, item['mode'], item.get('query')))
                 results.append({'status':'ok','result':value})
             except (Invalid, UnicodeError):
                 results.append({'status':'unresolved'})

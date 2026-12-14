@@ -8,6 +8,9 @@ Use this protocol when the current project operator authorizes systematic recove
 
 The audit recovers why decisions were made, which method a new receiver can apply, where it is maintained, and which executed evidence supports it. Preserve scientific assumptions, reproducibility and rights as specified by their owners. Scope and required depth come from the authorized project and the actual risks and previous coverage.
 
+* Choose the work
+For one change, start with [[file:maintenance.org][Routine Maintenance]] under the project's authority. For a structural review or an explicitly authorized cycle use Comprehensive Maintenance. Keep its three investigations and all stage contributions even when a routine comparison was quiet. Preserve the existing Case and use each method's declared decision criteria. No scheduler or implied new cycle follows.
+
 * Two maintained layers
 This package owns the generic method (Layer A). The receiving project owns its persistent method (Layer B), including scope and protected corpus, authority, topology, exact discovery and operating routes, role requirements, effective procedures, observed corrections and acceptance checks. Use existing owner documents to carry those responsibilities. Store prompts, receipts, findings and historical records in the consumer's cycle record, and progression in its governing task or Case. Layer B must remain usable between cycles.
 

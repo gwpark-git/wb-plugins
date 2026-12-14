@@ -3,12 +3,14 @@
 #+language: en
 
 * Package and dependencies
-=wb-project-knowledge= 0.1.2 owns two skills, shared Org contracts, a context
+=wb-project-knowledge= 0.1.3 owns two skills, shared Org contracts, a context
 template, synthetic selection and optional standard-library Python 3.11+/POSIX
 adapter. No mandatory companion-plugin runtime dependency. No hooks, native
 entrypoint changes, external services, background execution or installation
 side effects. The helper's selected file reads and bundle/receiver writes are
 explicit actions described in [[file:references/local-files.org][the local contract]].
+
+The [[file:references/checked-links.org][one-hop edition check]] uses the same selection and limits. It adds no stored state.
 
 * Source use and installation boundary
 Source creation and tests are not native installation. Reviewed source use may

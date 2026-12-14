@@ -142,6 +142,35 @@ class CIRetry(unittest.TestCase):
         for changes in [dict(thread_id='foreign'),dict(exit_code=True),dict(process_reaped=False),dict(events=list(reversed(native['events'])))]:
             write(p,{**native,**changes});self.refusal('native|Native')
 
+    def test_interrupted_and_legacy_negative_exits_are_not_ci_failures(self):
+        path=next((self.folders[-1]/'checks').glob('*/receipt.json'))
+        receipt=load(path)
+        for marker,code in [('signal',-15),(None,-15),('stop',-15),('timeout',1),('stop',0)]:
+            with self.subTest(marker=marker,code=code):
+                write(path,{**receipt,'exit_code':code,'interrupted':marker})
+                with self.assertRaisesRegex(Refusal,'Interrupted CI'):
+                    self.repin()
+                self.refusal('Interrupted CI')
+        write(path,{**receipt,'exit_code':1,'interrupted':'signal'})
+        self.refusal('Malformed')
+        write(path,receipt)
+        self.repin()
+        self.assertEqual('implemented',self.retry()['stage'])
+
+    def test_uncited_failure_cannot_justify_retry(self):
+        path=next((self.folders[-1]/'checks').glob('*/receipt.json'))
+        receipt=load(path)
+        other='check-'+'a'*32
+        folder=path.parent.parent/other
+        folder.mkdir()
+        for stream in ('stdout','stderr'):
+            write(folder/(stream+'.log'),'')
+        write(folder/'receipt.json',{**receipt,'id':other})
+        write(path,{**receipt,'exit_code':0,'matched_expected_exit':True})
+        with self.assertRaisesRegex(Refusal,'Honest failed CI'):
+            self.repin()
+        self.refusal('Honest failed CI')
+
     def test_malformed_and_forged_check_refuses(self):
         p=next((self.folders[-1]/'checks').glob('*/receipt.json'));r=load(p)
         for changes in [dict(exit_code=True),dict(expected_exit=True),dict(matched_expected_exit=1),dict(matched_expected_exit=True),dict(native_thread_id='foreign'),dict(sources_after={'old':'edition'})]:

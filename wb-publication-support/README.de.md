@@ -5,7 +5,7 @@
 [English (Englisch)](README.md), [Deutsch](README.de.md), [한국어 (Koreanisch)](README.ko.md)
 
 Teil von Workbench (`wb`), einem unabhängigen Projekt. Paket-ID: `wb-publication-support`;
-Quellversion: **0.5.7**. Die Vorbereitung des Quellpakets aktualisiert keine
+Quellversion: **0.5.9**. Die Vorbereitung des Quellpakets aktualisiert keine
 installierte Ausgabe.
 
 Erstellt vollständige mehrsprachige Repository-Dokumentation mit Autor- und
@@ -19,6 +19,10 @@ Die [Quellprüfung (Englisch)](references/documentation-system.org#source-unit-d
 Bei Git-verwalteter Vorbereitung die lokalen Quell- und Kandidaten-Commits prüfen und ihre genauen Kennungen im Rahmen der Projektbefugnis festhalten. [Git](references/protocol.org#git-commit-and-candidate-identity)
 
 Nach der Veröffentlichung prüft Workbench den öffentlichen Commit, aktualisiert das lokale Tag `publish` und bewahrt dessen bisheriges Ziel. [publish](references/protocol.org#verified-publication-tag)
+
+Beginnen Sie mit der Entscheidung des Lesers. Verbinden Sie den Begriff und die Einsatzbedingungen mit einem Beispiel, dem Vorgehen bei Fehlern und den Grenzen des Ergebnisses. Verwenden Sie eine Abbildung, wenn sie einen Zusammenhang verdeutlicht. [Technische Erklärung und Prüfung aus Lesersicht (Englisch)](references/documentation-system.org#technical-explanation).
+
+Suchen Sie zuerst in wb-templates nach einem geeigneten Stil. Für übliche Analysen eignet sich das Quarto-Vergleichsbeispiel. Nennen Sie am Ende in den [Software- und Lizenzangaben](references/protocol.org#software-notices) die Beteiligten, Verwendung, Quellstände, eingesetzten Versionen und geltenden Hinweise. Verwenden Sie kurze Kennungen im Text und vollständige Hashwerte in einer Abschlusstabelle.
 
 ## Verfahren auswählen
 
@@ -80,7 +84,7 @@ auf Englisch, wie man ein bearbeitetes Markdown-Foliendokument rendert, HTML in 
 Vorschau öffnet, Folien als PDF speichert und kopierte Dateien prüft. Dazu ist kein
 Plugin-Aufruf erforderlich.
 
-Beispielanfragen nach Installation der Quellversion 0.5.7:
+Beispielanfragen nach Installation der Quellversion 0.5.9:
 
 ```text
 $wb-publication-support:publication-support Vollständige englische, deutsche und koreanische READMEs für ./my-package vorbereiten, den tatsächlichen Autor nennen, den zentralen Herkunftsnachweis verlinken und die gewählte Lizenz erklären. Nicht veröffentlichen.

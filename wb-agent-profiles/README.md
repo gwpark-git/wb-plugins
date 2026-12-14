@@ -10,6 +10,8 @@ A visiting individual can carry released source background into another Session 
 
 ## English
 
+Choose a role assignment when the method matters. For a named person, check [membership and assignment](references/affiliations.org). For work in your current Thread with someone from another group, use an authorized [visit](references/visits.org). A visit keeps the answer with the host. On return the individual keeps the cleared experience. The source Profile receives a separately cleared account.
+
 Use an **Agent Profile** for a recurring specialty. For example, ask a data reviewer to check units on two supplied figures. The invocation records the assigned scope, the specialist’s profile snapshot and its own findings. For a correction to one figure, the original caller can resume that invocation and check what changed. A Session Profile keeps the project’s saved work; the Agent Profile supplies the specialist’s method and limits.
 
 Keep reusable agent personas such as `P-FEM` and `P-Prompt`, with separate numbered memory for every new invocation. Original callers can resume their own context; completed experience becomes reviewed advisory master lessons only when every instance is done. A short SQLite transaction protects IDs, versions and completion receipts. Read the [skill](skills/agent-profiles/SKILL.md), [lifecycle protocol](references/protocol.org) and, for annotated user feedback, [feedback to execution](references/feedback-to-execution.org).
@@ -28,6 +30,8 @@ python3 -m unittest discover -s tests -v
 
 ## Deutsch
 
+Für eine fachliche Methode genügt ein Rollenauftrag. Bei einer bestimmten Person [Mitgliedschaft und Auftrag](references/affiliations.org) prüfen. Für die Zusammenarbeit im aktuellen Thread mit einer Person aus einer anderen Gruppe einen autorisierten [Besuch](references/visits.org) nutzen. Die Antwort bleibt beim Gastgeber. Bei der Rückkehr erhält die Person ihre freigegebene Erfahrung und das Herkunftsprofil einen gesondert freigegebenen Bericht.
+
 Ein **Agentenprofil (Agent Profile)** eignet sich für eine wiederkehrende Fachrolle. Eine beauftragte Fachrolle kann beispielsweise die Einheiten in zwei ausgewählten Abbildungen prüfen. Der Aufruf hält den Auftragsumfang, die verwendete Profilausgabe und die Ergebnisse fest. Nach einer Korrektur kann derselbe Aufrufer den Auftrag fortsetzen und die Änderung prüfen. Das Arbeitsprofil (Session Profile) hält den Projektstand fest. Das Agentenprofil beschreibt Methode und Grenzen der Fachrolle.
 
 Wiederverwendbare Agentenperspektiven wie `P-FEM` und `P-Prompt` erhalten bei jedem neuen Aufruf eine eigene nummerierte Erinnerung. Der ursprüngliche Aufrufer kann seinen Kontext fortsetzen. Erst wenn alle Instanzen abgeschlossen sind, können überprüfte, beratende Erfahrungen in die Masterfassung einfließen. Kurze SQLite-Transaktionen schützen Kennungen, Versionen und Abschlussnachweise. Den [Skill](skills/agent-profiles/SKILL.md), das englische [Lebenszyklusprotokoll](references/protocol.org) und bei kommentierten Nutzerunterlagen den [Feedback-Ablauf](references/feedback-to-execution.org) ausdrücklich lesen.
@@ -45,6 +49,8 @@ bleiben erhalten. Neue Aufrufe verwenden die aktuelle Profilversion.
 Der [Helfer](scripts/agent_profiles.py) benötigt Python 3.11+ mit Standardbibliotheks-SQLite auf POSIX und einen ausdrücklich gewählten Speicher außerhalb dieses Pakets. Keine Modellaufrufe, Netzwerkzugriffe, Agentenplanung, Prozesssteuerung, Hooks oder Hintergrunddienste. Aufruferkennungen dienen der Herkunftszuordnung, nicht der Betriebssystemauthentifizierung. Gespeicherte Erfahrungen gewähren weder Zustimmung noch wissenschaftliche Bestätigung. [Installation und Entfernung](INSTALLATION.org) unterscheiden Quellverfügbarkeit, native Installation und tatsächliche Nutzung. Generischer Code/Text steht unter [MIT](LICENSE); Verbraucherunterlagen und Forschungsrechte bleiben getrennt. Lokale Vorbereitung erlaubt keine Veröffentlichung.
 
 ## 한국어
+
+전문가의 방법이 필요하면 역할을 배정합니다. 특정 개인이 필요하면 [소속과 배정](references/affiliations.org)을 확인합니다. 다른 그룹의 개인과 현재 대화(Thread)에서 일할 때는 허가된 [방문](references/visits.org)을 사용합니다. 답변은 초대 측에 남습니다. 복귀 시 개인에게는 공유가 허용된 경험이, 원소속 Session Profile에는 별도로 허용된 기록이 남습니다.
 
 **에이전트 프로필(Agent Profile)**은 반복해서 쓰는 전문가 역할입니다. 데이터 검토자에게 지정한 그림 두 장의 단위를 확인해 달라고 하면, 해당 호출에 작업 범위, 사용한 프로필 판본과 결과가 기록됩니다. 그림 하나를 수정한 뒤 원래 호출자가 같은 호출을 재개해 달라진 점을 확인할 수 있습니다. 세션 프로필(Session Profile)은 프로젝트 작업 기록을 보존하고, 에이전트 프로필은 전문가의 방법과 한계를 정합니다.
 

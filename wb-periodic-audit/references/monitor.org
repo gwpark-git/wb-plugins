@@ -14,6 +14,9 @@ The Monitor examines how the audit actually runs. Receive the current authority 
 
 Escalate a material scope, evidence, process or completion problem promptly. Send the stage owner and operator an observed fact, source, consequence, uncertainty and smallest correction. Record the recipient's actual disposition and check the changed affected behavior. Preserve implementation independence and leave permissions with their owners.
 
+* Check an actual consequence
+At a material boundary compare claimed coverage with observed membership or an independent receipt. Record detected changes, confirmed effects and missing observations separately. Check whether a repeated call retrieves a prior operation. Challenge a successful exit that returned an empty or partial result when membership was expected. Use shared observations once and retain the independent interpretation.
+
 * Stage and cycle outputs
 Save a distinct stage handback with cycle, stage, role, actual caller/instance/runtime, conditions, admitted source and action traces, observed work, meaningful limitations and an evidence-linked finding or checked disposition. Include precise tracked coverage and unresolved intervals. The final assessment identifies consequential dependencies, reusable operating routes, concrete efficiency findings from available evidence and whether a later instruction incorporated the correction. Distinguish tool/runtime requirements and migration-ready reusable method. Follow the [[file:coordination.org][stage handoff]] and [[file:agent-profiles.org][profile lifecycle]] for evidence pins and continuity.
 

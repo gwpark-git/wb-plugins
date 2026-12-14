@@ -1,0 +1,169 @@
+#+title: Running and maintaining a local ontology
+#+language: en
+
+[[file:../README.md::Documentation provenance][AI-generated text]]
+
+* Choose a reading
+
+From the [[file:../README.md][walkthrough]], keep =tool= set to the absolute path of
+=scripts/ontology.py=. Invoke each command below after =python3 -IB "$tool"=.
+Words in uppercase are values you provide. A successful command prints a
+JSON object and exits 0. Read its =result=. Only commands that use a stored
+edition return a =receipt=. Validation alone has no receipt.
+A refusal writes a diagnostic to standard error and exits 2. A completed
+calculation may still report a gap or objection.
+
+| Command | What it tells you |
+|---------+-------------------|
+| validate TEMPLATE [--records RECORDS] | Does a proposed definition, optionally with its rows, satisfy the contract? |
+| init TEMPLATE DEST --project ID --audience TEXT | Write a new empty edition in a new directory. Its parent must already exist. |
+| init TEMPLATE DEST --records RECORDS | Start with reviewed records. They already select project and audience. |
+| check EDITION | Verify the three selected files, count outcomes and list available views. |
+| show EDITION KEY | Inspect a record, its explicit dependencies, objections and assessment where applicable. |
+| find EDITION TERM [--scope NAME] [--within CONTEXT] | Match exact keys or case-folded labels and aliases. Restrict aliases with =--within=. Several matches require a choice. |
+| walk EDITION ITEM [--direction in] [--predicate NAME] [--depth N] [--limit N] | Follow only recorded statements. Directions are =out=, =in= and =both=. Stop at unavailable statements. Depth is 1–16 and the edge limit is 1–2,000, default 200. |
+| matrix EDITION VIEW [--focus KEY] | Read a Template-defined view. Focus tests the keys listed below. Partial displays keep full assessments in question views. |
+| impact EDITION --without KEY | See effects of an assumed loss, including unaffected alternative routes and questions whose evidence is still sufficient. |
+| impact EDITION --source LABEL | Withdraw records with this exact source label. Only declared entries participate. Check other uses at the source owner. |
+| compare EDITION ORIGIN TARGET | Read supplied comparisons in this direction only. An empty result leaves the relationship unassessed. |
+| history EDITION SCOPE --known N --effective M | Separate what had been recorded by N from what already applied by M. Return withdrawals separately. |
+| context EDITION QUESTION [--budget N] | Assemble the premises and qualifications for a saved question. |
+| ask EDITION QUERY [--budget N] | Read an unsaved question from an explicitly selected JSON file. |
+| revise EDITION DEST --records RECORDS [--template TEMPLATE] | Check and write a separate successor. Supply the entire proposed input. |
+| diff EDITION SUCCESSOR | Compare the content and verify direct parentage. |
+
+Commands reading an edition accept =--expect SHA256= for its full separately
+retained identifier. With =revise= and =diff= this checks the parent.
+Their output receipt identifies the successor. For example, set =known_first=
+to the full =receipt.edition= retained separately when initializing the
+original, then run
+
+#+begin_src sh :eval never
+python3 -IB "$tool" check "$work/first" --expect "$known_first"
+#+end_src
+
+Focus matches one item ID for items, a statement or one of its endpoints
+or its witness for links, a question or reference for uses and a question
+ID for questions and impact. Use =--without log= to model losing a log,
+then =--focus repeat= to inspect one reached question. History matches its
+item, comparisons match either meaning or the basis, and tables match
+their typed reference columns. A valid key outside that view yields no rows.
+
+Repeat =--without KEY= for joint losses with =show=,
+=walk=, =matrix=, =impact=, =compare=, =history=, =ask= or =context=.
+A view sourced from =impact= requires a loss. A reference can appear only
+once in a withdrawal, including losses expanded from source labels.
+
+* Ask a new question
+
+Here a second editor needs a translated legend. Save this as =query.json=
+in private working storage. Use the first caption edition.
+
+#+begin_src json
+{
+  "scope": "project",
+  "text": "Can another editor check the translated legend?",
+  "limit": "Check evidence for this caption only.",
+  "needs": ["need:legend"],
+  "uses": [
+    {"ref": "caption", "role": "basis", "reason": "Identify the source."},
+    {"ref": "terms", "role": "boundary", "reason": "Retain the use restriction."},
+    {"ref": "need:legend", "role": "basis", "reason": "The translation is absent."}
+  ]
+}
+#+end_src
+
+Run =ask EDITION query.json=. The shared route lacks =need:legend=.
+Supply the selected legend later as an actual item and replace the use.
+A =needs= array is optional. Every new =need:= key must be used. The
+command cannot save or approve the question. Use =revise= to keep a
+reviewed question with its own identity and provenance.
+
+Read =evidence_complete= separately from =status=. A complete reading
+with a known challenge has status =conflict=. The original challenge
+still counts when withdrawn. Losing a mandatory input leaves the
+reading =unresolved= unless a challenge also applies. Withholding the
+question itself makes it unresolved. The =review= state means that
+declared prerequisites are present for inspection.
+
+The preview budget applies to the compact UTF-8 JSON of =preview= only.
+It ranges from 0 to 1,048,576 bytes and defaults to 8,192. The report
+wrapper and indentation are outside that budget. Citations contain
+selected record fields. Original documents are never retrieved. Keep
+one complete route, the shared premises, qualifications and challenges.
+If all routes fail, keep every attempted route. Include optional citations
+only when they fit. See =required_bytes=, =used_bytes= and =omitted=.
+If the mandatory packet will not fit, =preview= is null and the preview
+status is =incomplete=. Raise the budget or narrow the question. Missing
+evidence can be described in a complete packet.
+
+* From an older project to a maintained edition
+
+1. Ask the owner to select a small permitted set. Preserve preexisting
+   files and decide the purpose, audience, issuer and cutoff. Read
+   [[file:contract.org][the contract]]. Keep actual records outside the package.
+2. Start empty or prepare a complete JSON document matching the Template.
+   Use stable local keys, original locators, revision labels and limits.
+   Keep one audience per edition. Record disputed interpretations explicitly.
+   Check the meaning of each direction with the issuer.
+3. Validate, then initialize beside the original material. Check a known
+   example, a counterexample and one withdrawal. Retain the output digest
+   with the scope, software revision and test observations.
+4. Work on a separate draft for a correction. Append history events later
+   than the previous recording order of that scope. Keep existing rows.
+   A key cannot change its category, issuer, scope, kind or link endpoints
+   and predicate across a direct revision. Use fresh keys for new identities.
+   Represent retirement with a state when earlier references must survive.
+5. For a Template change keep its ID, advance its version, adjust the
+   matching records and check every changed rule. For a different method,
+   project or audience start a separate reviewed edition. A compatible
+   shape alone cannot establish compatible meanings.
+6. Read =diff=. The loss scenario removes changed and deleted entries from
+   the prior reading. It is a counterfactual. Check actual successor
+   outcomes and inspect every affected view, particularly when the
+   Template, observation tables, mappings or new entries changed.
+7. For recovery select the retained edition with =--expect= and recheck
+   source eligibility. A missing or corrupt edition must be recovered
+   from a separately trusted copy. A failed write may leave an incomplete
+   directory. Inspect it and choose a new destination. Nothing is replaced.
+
+Each edition stores normalized =template.json=, =records.json= and a
+=receipt.json= with the exact two file digests, direct parent digest and
+derived edition digest. This detects drift under a trusted reference.
+It supplies neither a signature nor write protection. Use local POSIX storage
+controlled by the owner. Select real directories and regular, singly linked
+files. Parent traversal, symlink components and existing destinations are
+refused. File selection assumes trusted operators and stable directories.
+Apply separate controls to hostile writers, large workloads and sensitive
+output. No command decides if the supplying records are authentic, current,
+scientifically valid or safe to disclose.
+
+* Compose local operations in Python
+
+Continue in the shell from the caption walkthrough. Put the reviewed
+module directory on this interpreter's import path only. A caller can
+inspect a view without invoking a CLI, skill, model or service.
+
+#+begin_src sh :eval never
+python3 -IB - "$tool" "$work/first" <<'PY'
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(sys.argv[1]).resolve().parent))
+from wb_ontology import Reading, open_edition
+
+model, receipt = open_edition(sys.argv[2])
+reading = Reading(model, ["index"])
+assert reading.impact()["changes"]["inspect"]["after"]["status"] == "unresolved"
+assert Reading(model).results["inspect"]["status"] == "review"
+PY
+#+end_src
+
+Use =Model(template, records)= for already authorized JSON-compatible
+dictionaries. Treat the resulting model as read-only. Build a fresh reading
+for each scenario. =Reading.matrix(name)=, =ask(query)=, =describe(key)=,
+=context(key)=, =history(scope, known, effective)= and =walk(key)= expose
+the same calculations. Invalid inputs normally raise =ValueError=, and
+filesystem failures can raise =OSError=. Pin this package version when
+integrating locally. The CLI and JSON formats are the supported interchange
+boundary. A caller importing Python modules is responsible for selecting
+the trusted code and supply chain.

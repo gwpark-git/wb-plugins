@@ -1,5 +1,39 @@
 #+title: wb Plugin Installer
 #+language: en
+#+author: Gunwoo Park
+#+version: 0.4.0
+
+[[#ai-generation-details][AI-generated text]]
+
+* How much should I install?
+Choose a [[file:references/first-use.org][first task and a budget]]. Start with a recoverable Session Profile,
+read a Template exercise or try a saved Notebook. Each scope offers
+=minimum= and =normal=. The reviewed Installer resolves lower collections,
+prepares the declarative batch and checks local records with =doctor=.
+Add =--codex= with a reviewed executable to check fresh runtime discovery.
+These collection commands use Python 3.11+ on POSIX. The original
+single-package procedures below remain available.
+
+* Can I prepare a plugin without enabling it?
+
+You want to inspect a local skill before letting other workspaces use it.
+Start with the [[file:references/installation.org::#handoff][review request]]. The Installer identifies the package and
+routes the decision to Security Intake. Review the intended use and the actual
+files. To prepare a copy, the review must cover staging. Record permission
+for that action in the exact plan's decision file. Run =stage= and compare
+the copy with =check --phase staged=.
+
+A decision file that also requests activation exceeds a stage-only review.
+The Installer refuses it before copying. Keep the original decision and record
+only the covered action, or have the owner review the broader use first.
+Activation needs both review and permission for native installation. An enabled
+plugin may be available across workspaces that use the same Codex home.
+
+If the dependency changes before activation, [[file:references/installation.org::#readback][compare the receipt]].
+Recover the original inputs or review the change and prepare a current plan.
+Use the [[file:references/installation.org::#recovery][recovery procedure]] to keep later edits and earlier evidence.
+
+* Package and use
 
 Part of Workbench (=wb=), the project author's independent project.
 Package ID: =wb-plugin-installer=.
@@ -11,9 +45,10 @@ stages declarative skill packages without executing their code or native setup.
 
 Read [[file:INSTALLATION.org][installation/bootstrap]] and use the
 [[file:references/installation.org][installation procedure]] for a candidate.
-[[file:assets/security-attestation.example.json][Review attestation]] and
-[[file:assets/approval.example.json][authorization]] are consumer-local input
-templates; never submit their placeholders as performed evidence.
+The [[file:assets/security-attestation.example.json][pending example]] illustrates the fields.
+Generate the actual form with =request-review=. Complete the [[file:assets/approval.example.json][authorization]]
+only from a real decision and the final plan. Version 0.3.0 accepts earlier
+stage receipts for catalogue recovery. New plans use v2 evidence.
 
 The standalone folder needs no Workbench or Profiles. Dependencies are
 Python 3.10+ stdlib for the helper, wb Security Intake's reviewed procedure and a
@@ -33,6 +68,11 @@ start command in a real PTY instead of returning a manual launcher to the user.
 Codex CLI inside Docker sandbox (Linux/POSIX) is the current project environment;
 other environments and host reconnects need their own actual checks.
 
+Source 0.4.0 adds collection selection and diagnosis with Python 3.11+
+on POSIX. The active component still has its own setup plan. The optional
+runtime observation queries a reviewed local Codex executable and sends no
+model turn. [[file:references/first-use.org][Choose a scope and inspect the evidence]].
+
 License and copyright notice: [[file:LICENSE][LICENSE]].
 
 Source 0.2.3 removes a stale fixed package count from the collection setup
@@ -40,6 +80,25 @@ instructions. Declarative staging and Session Protocols' active setup remain
 separate plans; no installer Python behavior or installed consumer changes follow.
 
 * Practical start
+
+The package appears in a list but the user cannot call the skill. Compare the selected source manifest with the installed entry and scope, then check discovery in a fresh client. If the skill is visible but its operator is absent, record which operation is unavailable. Reinstalling the same files cannot provide an external service.
+
 Select the exact package edition and target environment. Match the install plan to the user's scope and inspect the supplied entry points.
 Verify native discovery and actual permitted use after installation.
 [[file:references/installation.org][Maintained protocol]]
+
+* Author and project information
+
+Gunwoo Park is the author and Project Director of [[https://github.com/gwpark-git/agentic-workbench][Workbench]]. This standalone
+package carries the [[file:LICENSE][MIT grant and copyright notice]]. Retain them with copies.
+In the full wb-plugins collection see =LICENSE_SCOPE.md= at the collection
+root for the scope of the common grant and separately owned materials.
+
+* AI generation details
+:PROPERTIES:
+:CUSTOM_ID: ai-generation-details
+:END:
+
+OpenAI Codex assisted with the English instructions, helper and examples for
+this Plugin Installer edition. The authoring session reported =gpt-6.3-astra=.
+The tests describe specific checks. They supply no security certification.

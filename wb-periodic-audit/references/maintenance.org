@@ -1,0 +1,73 @@
+#+title: Which uses of a result deserve another look?
+#+language: en
+
+[[file:../README.md::#ai-generation-details][AI-generated text]]
+
+* Start with a consequence
+
+A station changes its time unit. One operator reads the exported values. Another prepares a display. Yesterday's review says the display uses a separate preview. Compare the unit and preview independently, then open a known example through each entry. If the display also changes, the recorded dependency is incomplete. If it stays the same, retain the evidence for that particular display. Neither outcome tells you how a third reader interprets the units.
+
+| Decision | Work to do | Result to retain |
+|---+---+---|
+| Did a bounded change matter? | Routine Maintenance. Check the original sources and applicable conditions. Compare with the last reviewed selection. Verify affected use and one counterexample. | A scoped disposition, evidence for the actual effect and an accepted successor or the reason for retaining the former selection. |
+| Do these responsibilities or assumptions still fit? | Comprehensive Maintenance. Obtain authority for the scope and follow the [[file:protocol.org][full cycle]]. Examine omissions and reconsider the decision model itself. | Actual phase outcomes and independent receiving checks. A comparison can inform the inquiry. It cannot complete any stage. |
+| Can we establish the baseline? | Establish or reassess [[file:phase-i.org][the foundation]] when needed. A project with no earlier verification starts with explicit unknowns. | Owner, scope, current baseline, roles, limitations and the recovery route. |
+
+* A routine check
+
+1. Confirm the operator's scope, the receiving owner and the consequence under review. Recover the reviewed version, any unresolved objection and the reference digest from an independent record. Rebuild a missing baseline only from original evidence. Do not silently replace it with today's inventory.
+2. Observe the actual implementation, selection, permission and evidence through their approved owners. Compare a catalogue with an independent entry or consumer. Include additions and omissions. Different bytes establish a source change. Meaning and current rights require separate inspection.
+3. Translate existing relevance or dependency results into input IDs per decision. Preserve alternate paths, direction, scope, known exceptions and questions the map cannot answer in the project records. When possible, inspect one potentially relevant use outside the projection. A project can supply a hand-reviewed list instead of a graph.
+4. Use the command below, or do the same comparison by hand. Withhold an affected reading on loss or change of a governing control. For local loss check remaining paths with the original method. Ask the owner about absent limitations or counterevidence. Never promote a lost objection into agreement.
+5. Check the real effect. Record the original operation, recipient, actual result and independent oracle. With authority, make a reversible correction at its owner, preserve earlier evidence, retest the failure and an unaffected case, then compare again. When a material discrepancy is shared, recurring or unresolved, record its consequence and owner in the existing task. Identify the smallest wider inquiry and the missing decision. Only current authorization can start a cycle.
+6. Close the routine work when every scoped item has a supported disposition and all required local work has been verified. A recorded issue still awaiting required investigation leaves that objective open. Preserve the accepted successor and the reason for each change. Keep an earlier edition with its historical scope.
+
+* Read the packet
+
+The [[file:../scripts/maintenance.py][comparison]] reads one trusted, bounded JSON document on standard input. It never follows IDs as paths. It writes one JSON result or a digest to standard output. Use Python 3.11 or later. The input limit is 4 MiB of UTF-8. Keys are unique. IDs start with an ASCII letter or digit and may also contain =._:/@+-=, up to 256 characters. Times are UTC seconds such as =2026-01-03T10:00:00Z=. Each SHA-256 is 64 lowercase hexadecimal characters. External evidence, identity assignment, interpretation, permission and honest timestamps remain the project owner's responsibility.
+
+** Reviewed frame
+
+See [[file:../examples/calibration-frame.json][the complete frame]]. These are the required fields.
+
+| Field | Meaning |
+|---+---|
+| schema, scope, at | =wb.audit.frame.v1=, operator-defined comparison scope ID and baseline cutoff. |
+| inputs | One to 10,000 selected IDs mapped to digests. Represent materially distinct editions or contexts with distinct IDs. |
+| controls | Explicit array of IDs governing the entire reading. An empty array records a choice of no shared controls. |
+| checks | One to 2,000 named uses. A use names its =owner= ID, nonempty =uses=, independent =evidence= and =limits= ID arrays. The three arrays reference inputs and have disjoint members within a use. A limit can include audience, method, grant, objection or application condition. |
+| coverage, issues, expires | Per use, =reviewed= requires evidence. Select =partial= or =unknown= for gaps. Record an explicit list of open issue IDs and an expiry time or null for no recorded expiry. A null value cannot establish current authorization. |
+
+From the package root, run =python3 -IB scripts/maintenance.py pin < examples/calibration-frame.json=. The expected digest is =85990651909f0560fac9bbfaffbb44061db39161d9e038579c828609131ee5dc=. The program hashes JSON with sorted object keys, compact separators, ASCII escapes and original array order. The digest covers the complete frame including assignments. Verify its basis separately before adopting it.
+
+** Observations and optional receiving records
+
+The [[file:../examples/calibration.json][comparison packet]] contains =frame=, =current= and =receipts=. Current has schema =wb.audit.observation.v1=, the same scope, an equal or later =at= and independently obtained =inputs=. An omitted old ID means it was absent from the returned inventory. A present null value means unavailable. Neither proves deletion. New IDs have no adopted relationship. A previously selected input with no user or control appears under =unassigned=.
+
+Use ={}= for no receipts. To bind a new observation, supply just =frame= and =current= to =python3 -IB scripts/maintenance.py bind=. Give the returned digest and the check ID to the receiver. Keep its actual observation outside the packet. If available, key its record in =receipts= by the check ID.
+
+| Receipt field | Accepted meaning |
+|---+---|
+| comparison, check, receiver | The binding digest, repeated check ID and receiver ID. A changed observation needs fresh evidence. |
+| outcome | =changed=, =unchanged=, =failed= or =unknown= based on the receiving result. |
+| validity | =unknown=, =rerun= or =reuse-candidate= from the applicable verification owner. A changed or failed outcome cannot support reuse. |
+| witness | Digest of separate evidence. Retain the actual record with its owner. An input or comparison digest cannot serve as that evidence. |
+
+The binding detects mismatches. It cannot authenticate the writer, inspect an external observation, establish independence or discover an omitted dependency. A retained witness should identify its check, comparison, receiver, time and tested scope. Compare the actual requirement, method, dependencies, configuration, policy, environment, audience, cutoff, oracle and verifier before reusing a result. An eligible candidate never suppresses a required check.
+
+** Choose and interpret a comparison
+
+Use the [[file:../README.md][worked commands]] with =routine= or =comprehensive= and =--expect= followed by the independently retained frame digest. Exit 2 means invalid input. Exit 3 requires attention. Exit 0 means no trigger was found within the supplied routine scope. Comprehensive mode includes every check for reconsideration and returns 3. It does not start the full assessment.
+
+- =control_stop= names governing inputs that changed or became unavailable. Resolve them before using results. The disposition =withhold= applies even if some individual uses remain reachable.
+- =delta= reports additions, omissions, unavailable and modified sources and unassigned baseline members. =checks= shows each input role, prior issues and current attestations. =reached= means direct incidence in the supplied projection. A longer path belongs to the method that generated that incidence.
+- =selected= and =quiet= partition the checks. =outside_projection= flags changed or failed receiver observations without a recorded local trigger or control stop. A global control stop already affects every use. Investigate discrepancies at the original owner before revising the map.
+- =candidates= retains unchallenged owner suggestions where inputs, membership, expiry and coverage permit review. A candidate may still be selected for comprehensive reassessment. Keep partial and unresolved evidence visible.
+- Accepted comparisons leave all input and Case records untouched. Recover by restoring the verified frame, correcting the observation at its owner and rebinding the exact pair. Preserve the refused observation.
+
+* Software citations and license records
+
+| Material | Citation or notice to retain |
+|---+---|
+| wb Periodic Audit 0.2.0 | Gunwoo Park. The [[file:../scripts/maintenance.py][comparison program]] and calibration material use the project's [[file:../LICENSE][MIT license]]. Keep [[file:../NOTICE.md][the scope notice]] with copies. |
+| Python | Python Software Foundation and contributors. Record the actual interpreter version emitted with the comparison and retain its distribution license and bundled notices when redistributing it. |

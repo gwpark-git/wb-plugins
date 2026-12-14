@@ -719,6 +719,12 @@ def bind(root, config, thread, name, confirmation, create=False):
             atomic(registry, updated)
         elif name not in known:
             raise ValueError("Unknown Profile; explicitly create a new named Profile instead")
+        # Only the initial selection needs the optional welcome. Never persist
+        # a delivery claim, read identity files here or change a binding for it.
+        first_management = (name == "session_management" and not create
+                            and "startup_summary" in config.get("enabled_features", [])
+                            and not any(row.get("profile") == name for row in data.get("bindings", {}).values())
+                            and not owner_record_index(root, config, local(root, known[name]["entry"], config)).exists())
         data.setdefault("bindings", {})[thread] = {
             **(previous or {}), "profile": name, "confirmation": confirmation,
             "confirmed_at_utc": (previous or {}).get("confirmed_at_utc", now()),
@@ -728,6 +734,12 @@ def bind(root, config, thread, name, confirmation, create=False):
             authority.register_selection(_api(), config, data, name, thread, data["bindings"][thread])
         write_json(local(root, config["bindings"], config), data)
     result = {"state": "BOUND", "profile": name, "thread_id": thread}
+    if first_management:
+        result["first_use"] = (
+            "Show the selected Profile summary in the first reply. If there is no configured "
+            "User Profile and the user has not declined, suggest a short identifier once. "
+            "For example, choose user-JD and JD to mark personal comments with # JD: or #JD:. "
+            "A tag cannot authorize a request. Confirm identity and Admin separately.")
     if "startup_summary" in config.get("enabled_features", []):
         result["next"] = "Run startup --thread with this runtime ID, read its named recovery files and display the startup summary now, before proceeding with the retained request."
     return result
@@ -812,6 +824,13 @@ def checked_record(root, config, data):
     return owner, handoff
 
 
+def parking_advice(data):
+    closure = data.get("ui_closure")
+    if isinstance(closure, dict) and closure.get("requested") is True:
+        return "Render the checked notice, then use the supported close control if requested."
+    return "Keep the Conversation open. Continue any confirmed Profile transition using its checked receipt."
+
+
 # Require checked saved evidence. Parking records the lifecycle disposition separately from any UI closure.
 def park(root, config, thread, receipt_file, checks_file):
     with locked(root, config):
@@ -840,11 +859,11 @@ def park(root, config, thread, receipt_file, checks_file):
         if len(entries) != 1 or entries[0]["state"] not in ("SAVED", "PARKED"):
             raise ValueError("Owner record index does not match the saved packet")
         result = {"state": "PARKED", "receipt": receipt_file, "handoff_path": data["handoff_path"],
-                  "ui_closure_observed": False, "next": "Render the checked notice, then use the supported close control if requested."}
+                  "ui_closure_observed": False}
         if data["state"] == "PARKED":
             if entries[0]["state"] != "PARKED" or data.get("checks_file") != checks_file:
                 raise ValueError("Parking replay must match the verified owner receipt")
-            return result
+            return dict(result, next=parking_advice(data))
         if entries[0]["state"] == "PARKED" and entries[0] != index["records"][-1]:
             raise ValueError("A later owner record prevents finishing this interrupted Parking")
         checks_path = local(root, checks_file, config, exists=True)
@@ -866,7 +885,7 @@ def park(root, config, thread, receipt_file, checks_file):
         entries[0]["state"] = "PARKED"
         write_json(index_path, index)
         write_json(receipt, data)
-        return result
+        return dict(result, next=parking_advice(data))
 
 
 # Route only selected lifecycle hooks. Produce an instruction or context result for the declared runtime event.

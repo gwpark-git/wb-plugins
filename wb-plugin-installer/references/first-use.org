@@ -1,0 +1,235 @@
+#+title: Choose a first task and check the installation
+#+language: en
+#+author: Gunwoo Park
+
+[[file:../README.org::#ai-generation-details][Documentation provenance]]
+
+* Choose a scope and a budget
+:PROPERTIES:
+:CUSTOM_ID: choices
+:END:
+
+For example, “Set up wb-templates in minimum mode. I want a local
+exercise today and may add plotting later.” Pick the scope and mode once.
+Use an existing choice. With no preference, explain both modes, suggest
+minimum for limited usage and normal for a full working collection.
+Ask about missing choices together with the existing installation decisions.
+
+| Local source | minimum | normal |
+|---------------+---------+--------|
+| wb-plugins | Recover work in a Session Profile. Include Security Intake, Installer with doctor, User Profile and Session Protocols. | Include the other eligible packages listed in this edition, such as plotting and Ontology when supplied. |
+| wb-templates | Include the Plugins minimum and copy the Ontology exercise for reading by hand. | Include the Plugins normal set and prepare the supplied Template collection for local use. |
+| wb-applications | Include both minima and open the saved Notebook reading with its plot. | Include both normal sets and check the supplied application packages, dependencies and setup guides. |
+
+=wb-applications= names the full Workbench scope. Keep independent owner
+procedures. For example, the offline reading needs no Client. A connected
+Notebook requires its compatible Client and an approved connection.
+Choose the actual services to run separately. No mode authorizes starting
+a server, changing trust or data access, or installing every environment.
+
+Before setup, check the models available in this account and any remaining
+usage allowance. In Codex the person can use =/model= to choose a model
+and reasoning effort where supported. Suggest a lower-cost available
+setting for ordinary questions if usage is tight. Reserve higher effort
+for difficult reviews. Neither mode edits settings or sends model turns.
+Offer one later addition by name, such as “Add scientific plotting.”
+Use the ordinary single-package plan for that addition. Preserve existing
+installations when expanding. Never install another full copy over them.
+
+* Start with local files
+:PROPERTIES:
+:CUSTOM_ID: route
+:END:
+
+Use the [[file:../INSTALLATION.org][inert bootstrap]] before running this code. These collection
+commands use Python 3.11 or later on POSIX and its standard library.
+The original single-package workflow still supports Python 3.10.
+Examples assume sibling directories named as above. Their =-public=
+spellings also work. Give =--root= the directory for the chosen scope.
+Templates automatically resolves Plugins. Applications resolves both.
+If a sibling is absent or ambiguous, name the actual directory with
+=--plugins DIR= or =--templates DIR=. Obtain missing sources from their
+maintainers. Nothing is downloaded or selected from a remote registry.
+
+#+begin_src sh :eval never
+source_dir="$PWD"
+tool="$source_dir/wb-plugins/wb-plugin-installer/scripts/plugin_installer.py"
+scope=wb-templates
+root="$source_dir/wb-templates"
+mode=minimum
+python3 -IB "$tool" start --root "$root" --scope "$scope" --mode "$mode"
+python3 -IB "$tool" inventory --collection "$root" --scope "$scope" --mode "$mode"
+#+end_src
+
+Run from the common parent of the collections. Adjust the tool and
+root paths to the actual absolute locations, including any =-public=
+suffix. Keep the scope name unsuffixed. Give any overrides as absolute
+paths too. Add =--json= to start for exact membership, omissions, owner checks and
+the repair text. Supply the same lower directory arguments and exclusions
+throughout. Use =--collection DIR --scope SCOPE --mode MODE= in place of
+all =--source= arguments on =inventory=, =request-review= and =plan= in
+the [[file:installation.org::#handoff][installation procedure]]. They select the same declarative batch and
+bind the relevant catalogs and supplied collection manifests as controls.
+Stage and activate using reviewed receipts and the operator's decision.
+A script never completes its own security review.
+
+Plan Session Protocols separately. From its reviewed source, prepare
+=python3 -B scripts/install.py plan --workspace DIR --features profile_gate,startup_summary,parking=
+for the recommended feature choice. Save the actual plan. Apply only
+approved settings. Inspect the emitted commands for native activation,
+the normal terminal entrypoint and each selected handler. Keep exact
+approval and the two receipts separate. For a combined installation,
+complete the declarative checks before changing its native configuration
+again. Re-plan any other step whose inputs changed.
+
+For Templates, after review run =python3 -IB tools/export_template.py
+--template ontology --destination NEW= from the Templates root. Omit
+=--template ontology= for normal. Read =practice.md= on the small copy.
+Use the full copy's =tools/verify_manifest.py= when supplied. Follow the
+selected Template's dependency and example instructions before adapting
+it. For Applications, open the supplied
+=wb-notebook/interface-guide/examples/reading.html= in minimum. In normal
+use =python3 -IB verify.py= inside the portable Notebook first. Follow its
+=examples/README.md= and the separate Client instructions before claiming
+a working connection. Consult the supplied catalog for other applications.
+
+* What should appear
+:PROPERTIES:
+:CUSTOM_ID: welcome
+:END:
+Before input, a configured launcher can show a Connection session overview.
+After the person actually selects a Session Profile, show a short first
+reply in their language. For example, “session_management keeps your
+workspace decisions. This is the first visit. Choose a project or check
+an installed tool. Resume here.” Give the actual owner or recovery link.
+On return include the last decisions and open work. Use the existing
+Session Protocols procedure for binding and recovery.
+
+If personal attribution is undecided, recommend an optional stable User
+Profile. For example, match =user-JD= with personal identifier =JD=.
+A researcher may then write =# JD: Check units.= or =#JD: Check units.=.
+It helps recognize a personal comment. Verify authorship from context.
+Avoid =Request= and =DOC= as tags. Those words mark Notebook instructions.
+A name, prefix or Session Profile conveys no account or Admin authority.
+Skip the suggestion after configuration or refusal. Keep the existing
+identity owner's explicit confirmation process. For a new workspace,
+verify the initial human and their explicit Admin decision with the
+User Profile installation procedure before declaring the workspace ready.
+That decision remains separate from the optional personal-tag suggestion.
+A first use can have a valid owner with no saved handoff yet.
+
+* Finish with doctor
+:PROPERTIES:
+:CUSTOM_ID: doctor
+:END:
+Run this after either mode in the consumer workspace. Use the reviewed,
+installed helper when available. Choose the exact sources used above and
+set the real paths of the workspace and native home. No candidate test
+or repair runs. A read-only offline run intentionally leaves discovery open.
+
+#+begin_src sh :eval never
+workspace="$PWD"
+: "${CODEX_HOME:=$HOME/.codex}"
+python3 -IB "$tool" doctor --root "$root" --scope "$scope" --mode "$mode" \
+  --workspace "$workspace" --codex-home "$CODEX_HOME"
+#+end_src
+
+For actual discovery add =--codex /absolute/reviewed/executable=. Select
+the trusted native executable itself, with no symlink route. This starts
+a local Codex app-server for =plugin/read= and =skills/list= in the named
+workspace. Codex may update its own logs or metadata. It creates no model
+turn and checks a fresh runtime. An existing Conversation may still have
+earlier entries. Use only a reviewed runtime and consumer configuration.
+
+Give =--session-plan FILE= the matching Session setup plan to verify
+expected omissions, the chosen features and transformed hook file.
+Keep it private. Without that plan a projected copy remains unconfirmed.
+A plan digest checks integrity. Retain the actual decision separately.
+Add =--summary seen= or =--connection seen= only after observing the
+respective display. Omission gives =unknown=. For a missing display
+use =missing= on that flag and follow the reported repair. For example,
+“I selected the Profile but missed the summary. Please show it again.”
+The operator can append =--summary missing= to the same diagnosis.
+
+- Missing first reply. Keep the Conversation. Run the installed
+  =session_protocols.py startup --thread ID= for the confirmed Thread.
+  Read the named owner and available handoff. Give the summary again.
+  If unbound, offer Profiles and obtain the selection. Report missing
+  records explicitly. Never bind a different Profile as a repair.
+- Missing pre-input overview. Inspect =startup_summary=, the configured
+  guide and the selected launch route. Test the normal terminal entry.
+  Project launch and Host reconnect have separate evidence. For an
+  inactive handler check the expected source and individual trust UI.
+- Wrong version or missing Skill. Check =--json= for source, registered
+  package, cache, selector and visible names. Resolve ambiguous catalogs,
+  compare altered members and review any new edition. Preserve prior
+  snapshots. A disabled selection may be deliberate.
+
+Check for a diagnosis before interpreting the exit code. Argument parsing
+can stop with usage text and exit 2 before a check runs.
+
+After parsing, exit 0 means the selected source plan or requested checks
+matched. Exit 1 means an invalid input or unsuccessful operation. Exit 2
+reports discrepancies and exit 3 reports incomplete evidence. Guide and
+summary observations, trust, actual use, application health and publication
+remain separate. Show the actionable difference first. End normal setup
+with a fresh diagnosis and a relevant usage check. State the reason for
+any gap. A minimal installation can run the same check without a model.
+
+** Read one result
+
+In =--json= use =collections= to check the resolved layers and =optional=
+for what stayed out. =handoff.declarative= omits Session Protocols because
+=handoff.active= gives that package a separate setup. =owner_checks= names
+the next checks at each layer. It does not import candidate tests.
+
+Start with =findings=. For example, the expected =plugins= entry may
+declare 0.4.0 while =registered.version=, =cache.version= and
+=native.version= still show 0.2.3. Review the intended upgrade before
+making any change. With equal editions, inspect =different=, =coverage=
+and =inventories=. Compare the declared =skills= with =native.skills=
+and =native.visible_skills=. A missing observation differs from an empty
+visible list. A state of =unavailable= means that evidence for the
+requested match failed. A working earlier installation can still exist.
+=unresolved= marks incomplete evidence. =observed= covers only these checks.
+
+Treat =startup.summary= and =startup.connection= as reported observations.
+Even a clean result leaves model settings, Admin choice, actual feature
+use and trust with their owners. No commands above send a model turn.
+
+* Reuse the evidence
+:PROPERTIES:
+:CUSTOM_ID: graph
+:END:
+=--json= reports selected Skill names from their front matter. The
+diagnostic checks supplied public package pins and cached bytes. With no
+public inventory it compares the selected manifests and entrypoints,
+not every private file. It looks at local marketplace registrations
+under the selected Plugins root or workspace and the two selected
+configurations. Use the existing Installer receipt for a staged batch.
+Other marketplaces, hidden runtime overrides and unknown Skill formats
+may need their owner's checks. Keep output private.
+
+Optionally add =--graph NEW= to doctor. The two inert files record
+included components, lower scopes, declared Skills and the evidence
+for each selection. Equal names in different catalogs have distinct
+entry IDs, such as =entry.templates.example= and =entry.applications.example=.
+An entry finding includes its catalog in =entry_scope= so a missing
+Application cannot invalidate the same-named Template.
+A mismatch makes the relevant evidence unavailable.
+Unknown discovery stays unresolved. With a reviewed wb Ontology 0.1.0,
+point =ontology= at its =scripts/ontology.py=. Use fresh local directories.
+
+#+begin_src sh :eval never
+python3 -IB "$ontology" validate NEW/template.json --records NEW/records.json
+python3 -IB "$ontology" init NEW/template.json EDITION --records NEW/records.json
+python3 -IB "$ontology" matrix EDITION selection
+python3 -IB "$ontology" matrix EDITION readiness
+python3 -IB "$ontology" impact EDITION --without plugin.wb-security-intake
+#+end_src
+
+The last command asks which decisions lose evidence if that Plugin is
+absent. It changes no installation. A matrix grants no trust or access.
+Keep the selected diagnosis alongside the existing local installation
+records for later maintenance. Re-run after meaningful package changes.
+No watcher, standing registry or mandatory Ontology runtime is added.

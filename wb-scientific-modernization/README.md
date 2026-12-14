@@ -39,6 +39,8 @@ forward and reuse evidence only when it still supports the named scope.
 
 ### Practical start
 
+In a diffusion study, an unchanged trajectory can give a different slope if the fitting window changes. Match the window and time units before attributing the difference to the new solver.
+
 For a fictional equilibrium Brownian dynamics project, enter one scope ID
 in the [evaluation worksheet](assets/code-modernization-evaluation.org).
 Name the original solver, matched conditions, reference and acceptance for
@@ -130,6 +132,8 @@ wiederverwendet, wenn sie den benannten Prüfumfang weiterhin abdecken.
 
 ### Praktischer Einstieg
 
+Bei einer Diffusionsstudie kann dieselbe Trajektorie eine andere Steigung ergeben, wenn sich das Zeitfenster der Anpassung ändert. Gleichen Sie Zeitfenster und Zeiteinheit ab, bevor Sie die Abweichung dem neuen Löser zuschreiben.
+
 Tragen Sie für ein fiktives Gleichgewichtsprojekt zur Brownschen Dynamik
 eine ID für den Prüfumfang in das [Arbeitsblatt (Englisch)](assets/code-modernization-evaluation.org)
 ein. Benennen Sie den ursprünglichen Löser, die abgeglichenen Bedingungen,
@@ -218,6 +222,8 @@ Quantity Verification)**을 구분합니다. 물리량의 원본 대비 회귀 �
 해당 범위에 여전히 유효한 근거는 재사용합니다.
 
 ### 사용 시작 예시
+
+확산을 분석할 때 같은 궤적도 피팅 구간에 따라 기울기가 달라집니다. 차이의 원인을 새 솔버에서 찾기 전에 시간 구간과 단위를 맞추세요.
 
 가상의 평형 브라운 동역학 연구에서 [평가 양식(영문)](assets/code-modernization-evaluation.org)에
 검증 범위 ID를 하나 만들고 원본 솔버, 비교 조건, 참조와 판정 기준을 적습니다.

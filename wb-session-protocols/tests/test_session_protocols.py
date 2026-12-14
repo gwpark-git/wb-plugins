@@ -412,6 +412,26 @@ class InstallationTests(unittest.TestCase):
         self.assertFalse((self.root / ".agents").exists())
         self.assertFalse((self.root / ".session-protocols").exists())
 
+    def test_initial_management_tip_only_on_first_explicit_selection(self):
+        self.replan("--features", "profile_gate,startup_summary,parking", "--startup-integration", "project")
+        self.approve()
+        install.apply(self.plan_path, self.approval_path)
+        root, config = core.configuration(self.root)
+        guide = json.loads((root / config["startup_guide"]).read_text())
+        self.assertIn("first reply", guide["intro"])
+        self.assertNotIn("first_use", core.startup(root, config, "one"))
+        chosen = core.bind(root, config, "one", "session_management", "Use the default")
+        self.assertIn("# JD:", chosen["first_use"])
+        self.assertIn("startup --thread", chosen["next"])
+        recovery = core.startup(root, config, "one")
+        self.assertIn("First selection", (root / recovery["owner_path"]).read_text())
+        self.assertIsNone(recovery["handoff_path"])
+        self.assertNotIn("first_use", recovery)
+        self.assertNotIn("first_use", core.bind(root, config, "one", "session_management", "Keep it"))
+        self.assertNotIn("first_use", core.bind(root, config, "two", "session_management", "Same Profile"))
+        self.assertNotIn("first_use", core.bind(root, config, "third", "ordinary", "Create it", True))
+        self.assertNotIn("first_use", (root / config["bindings"]).read_text())
+
     def test_first_install_creates_selectable_default_without_binding_or_history(self):
         self.assertEqual("session_management", self.plan["initial_profile"]["name"])
         self.approve()

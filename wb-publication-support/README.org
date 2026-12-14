@@ -6,7 +6,7 @@
 [[#ai-generation-details][AI-generated text]]
 
 Part of Workbench (=wb=), the project author's independent project.
-Package ID: =wb-publication-support=; source version 0.5.7.
+Package ID: =wb-publication-support=; source version 0.5.9.
 
 The maintained landing document is [[file:README.md][README.md (English)]], with complete
 [[file:README.de.md][German]] and [[file:README.ko.md][Korean]] translations. It owns the public introduction,
@@ -19,13 +19,14 @@ This Org file is a navigation entry, not a second maintained README edition.
 - [[file:references/documentation-sources.org][Documentation-source policy]]: Markdown/Org reading and source maintenance.
 - [[file:references/documentation-system.org][Documentation-system procedure]]: documentation-only, evidence-review and
   executable-verification modes; separate publication QA and behavior evidence.
+- [[file:references/documentation-system.org::#technical-explanation][Explain a reader decision and choose a figure]].
 - [[file:references/publication-navigation.org][Reader navigation, edition credits, PDF links and example copy]].
 - [[file:references/document-utility-examples.org][Local commands for rendering, previewing, printing and checking finished documents]].
 - [[file:references/feature-help.org][Feature-help procedure]]: three help layers, exact source links, scaffolds and full-inventory audit.
 - [[file:references/multi-perspective-review.org][Bounded multi-perspective review]]: only when requested and delegation is authorized.
 - [[file:INSTALLATION.org][Installation/removal]], [[file:PROVENANCE.org][source ownership]] and [[file:LICENSE][MIT LICENSE]].
 
-Preparing source 0.5.7 does not update an existing installed edition. Direct source use is supported
+Preparing source 0.5.9 does not update an existing installed edition. Direct source use is supported
 and must be reported separately from native installation. The package remains
 declarative, with no scripts, hooks, services or model/network calls.
 
@@ -37,7 +38,7 @@ route to the existing Quarto/Reveal/PPTX templates, preserve mode/authority
 boundaries and finish with actual readable output links.
 
 * Practical application manuals0.5.4
-[[file:references/documentation-system.org#practical-application-manuals][The practical-manual owner]] adds first-use completion paths, complete minimal
+[[file:references/documentation-system.org::#practical-application-manuals][The practical-manual owner]] adds first-use completion paths, complete minimal
 examples/expected outputs and relevant environment diagrams without changing modes
 or authority.
 
@@ -59,6 +60,12 @@ Source 0.5.6 adds [[file:references/protocol.org::#git-commit-and-candidate-iden
 Preserve the reviewed source change and public candidate as local commits
 within the project's authority. Record their exact identities and check
 the candidate tree against its manifest.
+
+Source 0.5.9 uses unique short identifiers in the narrative and a small
+closing table with full file identities for verification.
+
+Source 0.5.8 explains [[file:references/protocol.org::#software-notices][how to write software citations and license records]]
+with the material, its actual use and edition, and the notice to retain.
 
 Source 0.5.7 adds [[file:references/protocol.org::#verified-publication-tag][the local publish tag procedure]]
 for a verified public commit. The procedure records its exact target and

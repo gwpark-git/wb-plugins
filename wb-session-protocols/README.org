@@ -8,6 +8,19 @@ Package ID: =wb-session-protocols=.
 The optional [[file:RESOURCE_RECORDING.org::#accounting][resource accounting command]] reports tokens, context measurements and observed allowance from existing records.
 
 * Start here
+
+For a fresh workspace, see [[file:INSTALLATION.org::#first-reply][what the first reply should contain]]. Source
+0.12.3 gives an initial personal-tag tip for the first explicit selection
+of the prepared management Profile with =startup_summary= enabled. A
+previous binding or saved record suppresses that tip. The normal summary
+still accompanies each confirmed Profile activation.
+
+Source 0.12.2 reports whether a checked Parking receipt calls for closure
+or an open Conversation. During an explicit Profile switch keep the same
+Conversation open. Repeating the operation returns the same next action.
+Use the [[file:PROFILE_SWITCH.org][switch procedure]] for the checks and recovery.
+An existing deployment keeps its own selected helper.
+
 Use a Session Profile when a workstream will outlive one chat. It groups the
 saved decisions, checks and next steps that the agent needs to resume. A
 Conversation/Thread is one chat, and a Connection session is one connection.
@@ -21,6 +34,17 @@ Profile. Look for the fitting method already chosen and the remaining comparison
 Or, explicitly switch the same chat to a teaching workstream. Check the old
 workstream's saved checkpoint and read the new workstream's own recovery summary.
 An absent or invalid handoff leaves a visible gap.
+
+** Which action keeps this Conversation open?
+
+A Profile preserves the working record. A Thread is a conversation. A managed Main is the representative selected by the owner for a particular activation. Opening an existing conversation can restore access to that conversation without changing the owner. Check the [[file:MAIN_AUTHORITY.org][Main and activation]] before sending managed work.
+
+- To recover a conclusion, use the confirmed Profile and verify the referenced handoff. If the record is unavailable, state which part could not be recovered.
+- To change workstreams in this Thread, follow [[file:PROFILE_SWITCH.org][Profile switching]]. Confirm the old record is parked for transition and the target has loaded. Keep the Thread open.
+- To end the conversation, use the live closing procedure. Check that the saved record belongs to this activation and distinguish the notice from actual UI closure.
+- To determine whether a finished Sub reached its parent, look for the [[file:MANAGED_THREADS.org::#sub-returns][matching receipt]]. A stored answer can precede recognition. Check the original allocation and the receipt for the specific report. Earlier allocations keep their original terms and a full batch can defer a report.
+
+The [[file:plugin.json][source manifest]] identifies the current edition. Numbers in the following historical feature headings identify earlier changes. The [[file:README.md][Markdown entry]] also links to workflow accounting.
 
 At the end of a synthetic fitting study, save the remaining comparison and verify its handoff. On a same-Thread switch, inspect the saved source checkpoint and new binding before proceeding in the destination Profile. On explicit closure, read back the saved handoff and Parking receipt, then check whether the client actually closed the Conversation. A completed save supplies a recovery point independently of the client’s terminal state. [[file:PROFILE_SWITCH.org][Switch and recovery]] · [[file:MAIN_AUTHORITY.org][Main writer and activation]]
 

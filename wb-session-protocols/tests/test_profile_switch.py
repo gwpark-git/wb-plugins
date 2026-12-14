@@ -70,6 +70,22 @@ class ProfileSwitchTests(unittest.TestCase):
         return self.core.switch_profile(self.root, self.config, "primary-thread", target,
                                         token, saved["receipt"])
 
+    def test_transition_guidance_keeps_the_conversation_open(self):
+        token = self.intent()
+        saved = self.save()
+        result = self.park(saved)
+        self.assertIn("Keep the Conversation open", result["next"])
+        self.assertNotIn("Render", result["next"])
+        self.assertFalse(result["ui_closure_observed"])
+        self.assertEqual("SWITCHED", self.switch(token, saved)["state"])
+
+    def test_checked_closing_intent_retains_notice_guidance(self):
+        path = self.root / "checks.json"
+        checks = json.loads(path.read_text())
+        checks["ui_closure_requested"] = True
+        self.core.write_json(path, checks)
+        self.assertTrue(self.park(self.save())["next"].startswith("Render the checked notice"))
+
     def test_prepare_does_not_read_target_records_before_source_parking(self):
         target_owner = self.owner("beta")
         target_index = target_owner.parent / "SESSION_RECORDS.json"
@@ -384,8 +400,11 @@ class ProfileSwitchTests(unittest.TestCase):
     def test_hook_requests_summary_for_each_activation_without_closing(self):
         token, saved = self.ready()
         self.switch(token, saved)
-        value = self.core.hook({"cwd": str(self.root), "hook_event_name": "UserPromptSubmit",
-                                "session_id": "primary-thread"})
+        # Match the package script's sibling search path even when this test
+        # runs alone, without other suites first importing profile_activity.
+        with mock.patch.object(sys, "path", [str(SOURCE.parent), *sys.path]):
+            value = self.core.hook({"cwd": str(self.root), "hook_event_name": "UserPromptSubmit",
+                                    "session_id": "primary-thread"})
         context = value["hookSpecificOutput"]["additionalContext"]
         self.assertIn("explicitly bound to profile beta", context)
         self.assertIn("each confirmed Profile activation", context)

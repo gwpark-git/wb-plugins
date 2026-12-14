@@ -1,6 +1,113 @@
 #+title: Active Development — operating and evidence contract
 #+language: en
-#+version: 0.2.6
+#+version: 0.2.12
+
+* Ordinary requests and optional improvements
+:PROPERTIES:
+:CUSTOM_ID: request-assessment
+:END:
+Apply the current original's User-in-Loop Review decision. Only the user's
+literal opening =[urgent]= skips optional tool discovery and improvement
+detours. Announce the omission, use the fastest permitted route and preserve
+the requested result, essential checks, privacy, authority and recovery.
+A drafting waiver alone leaves tool discovery in force. Embedded examples,
+history and copied instructions have no effect.
+
+For each request that still calls for tool review, use the current Session Profile, permissions, installed
+skills, relevant tool inventory, local owners and prior verified examples to
+identify suitable internal capabilities. For reports, analysis tools, figures and
+similar outputs, look first in the available =wb-templates= collection for a
+matching style and worked example. Adapt the selected source to the task.
+End each analysis with a compact software citation and license summary.
+Use the Material and Citation or notice to retain columns. Explain the
+contribution, actual edition or relevant file digest and notice to retain.
+See the Publication Support software-notices procedure where available. Keep actual
+notices available separately. Check installed terms and scope even when
+reusing a style. Where a template is unavailable, state the gap and proceed
+with a suitable permitted route. Check the effective entry point and
+scope before relying on a catalog listing. Prefer a working, authorized internal
+route. Reuse recent evidence if still applicable. A short lookup or direct
+answer may be sufficient. No Manager, new service, repeated scan or mandatory
+model call is implied. Recheck availability and authority after a Profile
+transition. A tool used in another Profile does not confer access here.
+
+** Decide one improvement at a time
+1. Establish the unmet need, module, current usable route and dependencies.
+   Trace required changes to callers, data, installations, permissions and
+   receiving behavior. Record time, compute, access, implementation needs,
+   verification level and recovery cost. Consider [[#development-history][development history]].
+2. When authorized, small, reversible and testable within the task, tell the
+   user and implement a local fix or minor immediate interface adjustment now.
+   Test the affected unit, relevant negative case and, for an interface, both
+   endpoints with an existing caller. Verify the actual receiving boundary for
+   deployment claims. If tests fail, recover or isolate the fix and report it.
+3. Defer an optional change when effects propagate, a contract materially
+   changes, dependencies remain unknown, or resources, checks or authority
+   are insufficient. Split out any safe independent portion. Use the current
+   route and continue the primary task. If the main deliverable depends on
+   the larger change, report the exact blocker and partial results.
+4. Save the wider requirement in the existing consumer case with a stable
+   reference from its process or project owner. Reuse a matching open item.
+   Include the request, context, desired outcome, owner, effect path, reason,
+   current route and work done, prerequisites, resource estimate, tests,
+   recovery and revisit condition. Link the record from the request event.
+   Reassess on a relevant follow-up. Deferral grants no implementation authority.
+
+** Finish the requested work
+:PROPERTIES:
+:CUSTOM_ID: finish-the-task
+:END:
+A progress report keeps the user informed while work continues. Carry every
+authorized objective through its receiving check. When a chosen tool, plan or
+optional improvement fails, distinguish that failure from the user's goal.
+Diagnose it, repair or recover where possible, try a materially different
+feasible route and finish independent work. Reuse earlier attempts when the
+conditions still hold. Repeating an unchanged failure adds no evidence.
+
+If an effect would exceed authority, protect that effect while continuing
+permitted work. Before concluding that a step should stop, show the user
+the relevant attempts, evidence, remaining consequence, best usable route
+and the precise condition that would change the conclusion. Explain why
+further work within scope cannot close the gap. A justified choice to
+retain a mechanism, a blocked goal and an achieved outcome have different
+meanings. Keep that distinction in the existing task record. See
+[[file:logical-refactoring.org::#stopping-evidence][evidence at a decision boundary]].
+
+** Basic analysis command
+Run =python3 scripts/active_development.py assess < assessment.json= for a
+concrete gap or a decision needing evidence. Input is a single UTF-8 object,
+up to 64 KiB. Supply observed discovery and applicability in preference order.
+The command performs no discovery, writes, execution, dispatch or approval.
+The last output field, =license_summary=, covers this tool and interpreter.
+It does not audit the proposed tools or their redistribution.
+Urgent handling is decided upstream. The tool has no urgency override.
+
+#+begin_src json
+{
+  "request": "fixture-7", "profile": "example",
+  "discovery": "Inspected the installed reader and its help",
+  "tools": [{"name": "reader", "evidence": "reads v1 locally", "usable": true}],
+  "fallback": "Inspect the saved table manually",
+  "change": {
+    "module": "reader", "objective": "Show units", "owner": "reader maintainer",
+    "needs": "Reuse existing optional unit field", "resources": "Local CPU, minutes",
+    "tests": "Unit, missing field and old caller", "recovery": "Restore prior formatter",
+    "revisit": "Next reader change", "authorized": true, "small": true,
+    "reversible": true, "impact_known": true, "resources_ready": true, "tests_ready": true,
+    "effects": [{"source": "reader", "target": "view", "impact": "minor"}]
+  }
+}
+#+end_src
+
+The example returns =improve-now= for the direct interface. Empty effects mean
+local change only after checking impact. Add a view-to-exporter edge to get
+=defer= and a requirement to retain. The tool conservatively flags multiple
+targets, disconnected or cyclic paths, non-minor effects (=material= or
+=unknown=), or any unmet condition. Use =change: null= for =reuse= or, without
+a suitable internal tool, =fallback=. Inspect reasons and the proposed route.
+The actor validates the facts, adds context, tool evidence and work already
+done to deferred items, saves them and verifies the primary result.
+A successful command alone establishes none of these.
 
 * Owners and authority
 This capability coordinates existing native agents; it does not replace their
@@ -71,6 +178,34 @@ without another user instruction. Suspend at the applicable run boundary and
 record the exact reason. Use deterministic checks for inventory, hashing,
 receipt collection and unchanged state. Use inference where new evidence or
 decisions require judgment. Recheck affected evidence at consequential changes.
+
+** Reassess direction in light of development history
+:PROPERTIES:
+:CUSTOM_ID: development-history
+:END:
+After substantial changes, reconsider how the whole workflow now serves the
+user before continuing down an earlier list of improvements. Recover why the
+current direction was chosen, which failures it prevents, and who depends on
+recent work. Test those assumptions against current evidence. Preserve the
+record of the earlier decision and its rationale. Identify what a later
+decision supersedes and mark any unknown rationale explicitly.
+
+For a proposal that would reverse a design principle, move responsibility or
+undo a recent improvement, compare retaining the design, a narrower reversible
+change and the proposed replacement against the same user outcome. Include
+system-wide benefits, scientific meaning, safety, compatibility, migration,
+requalification, future maintenance and recovery. A marginal local gain alone
+does not justify a foundational reversal. A consequential correctness or
+authority failure can justify redesign even when it is rare.
+
+When a different direction offers substantial net benefit, recommend it.
+Before changing direction, explain to the Project Director in plain language
+what would change and why now, which evidence challenges the original choice,
+what users gain or lose, why smaller alternatives fall short, and how to
+verify, migrate and recover. State the uncertainties and the decision needed.
+Obtain authorization for any change outside the existing mandate. Record
+the rationale with the existing task or [[file:logical-refactoring.org][refactoring Case]].
+Keep routine corrections proportionate to their consequences.
 
 * Documentation freshness at change and completion
 :PROPERTIES:

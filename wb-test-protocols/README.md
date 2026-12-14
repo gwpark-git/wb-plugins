@@ -6,12 +6,14 @@ Part of **Workbench (`wb`)**, directed by project author **Gunwoo Park**.
 Package: `wb-test-protocols` **0.1.5**. The translations are maintained manually.
 The named Org references own the procedure.
 
-Source 0.1.1 clarifies [composed-workflow evidence](references/protocol.org).
+The 0.1.1 revision introduced guidance on [composed-workflow evidence](references/protocol.org).
 Observe the requested effect through its normal entry point and record the
 scope of each scripted, local and live test. The checker and evidence schema
 retain their current contracts.
 
 ## English
+
+Start with the effect a user can observe. Keep the operation ID fixed across readback. A fresh attempt can yield a second observation of one logical effect. Check the owner and acceptance rule before counting it twice. The [evidence guide](references/evidence.org) also explains how to compare proposed test reuse while the required checks still run.
 
 To review a prior check, compare its frozen inputs with the current dependency closure. A changed oracle or expired validity returns `rerun`. A `reuse-candidate` still requires the verifier to run the applicable suite during shadow evaluation. [Evidence contract](references/evidence.org)
 

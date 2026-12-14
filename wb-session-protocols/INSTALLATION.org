@@ -36,6 +36,40 @@ scrollback and leaves Profile/parking hooks active. A host =sbx run= reconnect i
 a separate check; its success is not inferred from local PTY output.
 Read [[file:STARTUP_GUIDE.org][startup-guide content, launch-path integration and zero-input acceptance checks]].
 
+* The selected Profile's first reply
+:PROPERTIES:
+:CUSTOM_ID: first-reply
+:END:
+Show a small example before finishing installation. A Connection session
+overview can appear before input. Once the person selects =session_management=,
+the assistant's first response names that Profile, the last decisions if
+available, any open work, the next action and the link to the owner or
+handoff. A fresh owner has no prior handoff. A typical reply might be
+“Your session_management Profile looks after this workspace. This is its
+first use. Choose a project or check setup. You can resume here.”
+Give the real local path. Use the user's language.
+
+On the first binding without saved history, =first_use= asks the assistant
+to recommend a personal tag if appropriate. For example, choose =user-JD=
+and the personal identifier =JD= to mark a comment =# JD: Check units.=.
+Skip this for a person who has already configured or declined it. The
+User Profile owner handles explicit identity and any Admin decision.
+Selecting the Session Profile alone changes neither.
+
+If the reply was missed, preserve the current Conversation. The assistant
+runs the selected helper's =startup --thread ID= again for the confirmed
+Thread and presents the recovery summary. For AWAITING_PROFILE give the
+available names and obtain the choice. For missing or invalid records give
+the actual error and obtain owner reconciliation. Never substitute a
+different person's history. A READY JSON result only establishes available
+context. Verify the actual response separately.
+
+If the overview before input was absent, check the selected features,
+guide path and the normal entrypoint. A project-only launcher is an explicit
+manual route. For absent hooks check the installed version, handler source
+and supported trust UI. Repeat the normal entrypoint test after an approved
+repair. Keep a user-declined feature off.
+
 * Completion means configured and verified connection and Profile behavior
 Native package installation and skill discovery alone do not enable Profile
 automation. Inspect the consumer's current =enabled_features= and selected

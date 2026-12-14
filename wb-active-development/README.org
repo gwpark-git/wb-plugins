@@ -1,9 +1,37 @@
 #+title: wb Active Development
 #+language: en
-#+version: 0.2.10
+#+version: 0.2.12
+
+[[#documentation-credit][AI-generated text]]
+
+* Using tools in routine work
+[[file:references/protocol.org::#request-assessment][Select a working internal route and assess an improvement]] before expanding a task. The read-only =assess= command separates a small local or immediate interface change from work to record for later review. The same procedure covers urgent requests.
 
 * Logical refactoring
 Read the [[file:references/logical-refactoring.org][optional case method]] to investigate an existing capability. Its operating section describes fixed check units and receipt recovery in an authorized specialist step. Design review can use the method directly.
+When reconsidering a development direction, [[file:references/protocol.org::#development-history][weigh the original rationale, recent gains and system-wide consequences]] and explain any proposed reversal to the Project Director.
+
+* Did the planned checks finish?
+
+For a fixed set of known checks, [[file:references/logical-refactoring.org::*Operating a fixed check unit][collect the per-item observations]] under one operation. Read the first failure and skipped items before deciding whether another run is warranted. A refusal can be the expected outcome. A repeat lookup identifies the original operation. A materially different plan needs its own evaluation.
+
+A Manager still decides which evidence is adequate and where an unexpected result needs investigation. The [[file:references/protocol.org::#documentation-freshness][documentation review]] follows the changed behavior through its source, user example and receiving view. Record unresolved conditions alongside the result.
+
+For work that continues across checkpoints, [[file:references/protocol.org::#finish-the-task][follow the requested outcome through the last dependency]].
+If a chosen route fails, [[file:references/logical-refactoring.org::#stopping-evidence][explain what else was tried and what the receiver could verify]].
+
+* Did the shorter route preserve the decision?
+
+Use [[file:references/logical-refactoring.org::#programmatic][the worked comparison]] before replacing repeated interpretation with a script.
+The =compare= command checks supplied ordinary, exception and recovery
+observations against explicit expectations. If a route drops a limit
+required by the expectation or changes the audience, the command withholds
+the cost comparison. A correctly reported gap can match. This command runs
+without a Manager, an agent or an installed companion.
+
+Before claiming coverage of the whole system, [[file:references/logical-refactoring.org::#comparison-coverage][check the population]].
+A matched sample may omit an entire decision, including its limitations.
+The guide shows how to detect that omission independently.
 
 * Purpose
 An active native Manager inspects an explicitly authorized software project,
@@ -66,7 +94,7 @@ reviewed full source delta and its actual refusal/regression evidence on upgrade
 
 When testing native caches installed in versioned directories, set =WB_AGENT_PROFILES_HELPER= to the installed companion’s =scripts/agent_profiles.py=. The source checkout uses its sibling package. Frozen reader tests accept =WB_LEGACY_READER_DIR= for the original reader bundle and =WB_LEGACY_ADMISSION_HELPER= for the historical 0.1.2 admission script. An absent historical input is recorded as a skip.
 
-Adapt =policy_paths= in the example configurations to every applicable instruction source in the receiving workspace. The sample names =AGENTS.md= and =operator/study-policy.org=. An absent file refuses bootstrap. An omitted =policy_paths= in an old configuration retains the earlier two-path convention. The operator owns the sources, the inclusion decision and the allowed audience. Supply only the designated rules and confirm the worker received them.
+Adapt =policy_paths= in the example configurations to every applicable instruction source in the receiving workspace. The sample names =AGENTS.md= and =operator/study-policy.org=. An absent file refuses bootstrap. This portable build requires an explicit nonempty list. When migrating a configuration that used implicit paths, name the applicable local files first. The operator owns the sources, the inclusion decision and the allowed audience. Supply only the designated rules and confirm the worker received them.
 
 The 0.2.10 legacy specialist launcher binds a new worker Thread to the parent’s ordinary Session Profile. A receiver upgraded from an ordinary 0.9.9 configuration to 0.12.1 without opting into single Main delivered the specialist instructions in a new native Thread. Use the legacy launcher only on a compatible receiver that admits this binding. With Session Protocols 0.12.1 and the default single-Main policy the owner returns =REUSE_MAIN= before specialist task delivery. Preserve the existing Main and recover by its reported identity. For isolated Main/Sub assignments use a separately commissioned managed SDK/broker receiver and its admission and return procedure. An installed plugin or a passing step-local Check Unit does not qualify the legacy launcher on a single-Main Profile.
 - Linux/POSIX with Python3.11+, SQLite, /proc and process-group signalling.
@@ -431,4 +459,4 @@ Record source changes, local tests, independent verification and researcher acce
 :PROPERTIES:
 :CUSTOM_ID: documentation-credit
 :END:
-Gunwoo Park directed the work. AI assisted in drafting and editing the optional logical refactoring reference.
+Gunwoo Park directed the work. OpenAI Codex assisted with the logical refactoring reference, comparison code and tests.

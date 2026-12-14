@@ -1,6 +1,6 @@
 {
   "name": "wb-session-protocols",
-  "version": "0.12.1",
+  "version": "0.12.3",
   "description": "Recover a shared Session Profile, register independent runtime Sessions and observe their local jobs, or manage a confirmed Codex Conversation.",
   "skills": "./skills/",
   "hooks": "./hooks/hooks.json",

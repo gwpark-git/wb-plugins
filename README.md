@@ -4,9 +4,17 @@
 
 **Project author and workflow direction: Gunwoo Park**
 
-[English](README.md), [Deutsch](README.de.md), [한국어](README.ko.md)
+[English](README.md), [German](README.de.md), [Korean](README.ko.md)
 
-[Current plugin guide](USAGE_GUIDE.md) · Earlier editions: [browser guide](USAGE_GUIDE.html), [slides](SUMMARY.html), [PDF](SUMMARY.pdf)
+[Current plugin guide](USAGE_GUIDE.md) · [browser guide](USAGE_GUIDE.html), [slides](SUMMARY.html), [PDF](SUMMARY.pdf)
+
+**First installation?** Choose `wb-plugins` for Plugins, `wb-templates` to include Templates or `wb-applications` for the full Workbench. Each includes the preceding layers. Try `minimum` for one small task or `normal` for the regular collection. [See the choices](USAGE_GUIDE.md#first-installation) and [check the installation](wb-plugin-installer/references/first-use.org#doctor).
+
+**Can the next reader use the same rule?** A change of reader can change what a plugin may do even when the file is identical. [Try the local comparison](wb-security-intake/references/protocol.org#compare), [trace a missing check](wb-periodic-audit/README.md#which-check-do-i-need) or read the [changes since the last publication](CHANGES-2026-12-14.md).
+
+**Which records matter?** [Try a missing map key](ONTOLOGY.md) and see why a restriction with no arrow can still block a check. [Ontology guide](USAGE_GUIDE.md#wb-ontology)
+
+**Follow a request.** The agent keeps your exact words, explains the intended check and starts with available tools. Start your request with `(request bypass)` to skip drafting. Only an opening `[urgent]` skips optional tool review. The agent announces each exception. [Try both helpers offline](REQUEST_WORKFLOW.md) · [12 December notes](CHANGES-2026-12-12.md)
 
 Follow the [Periodic Audit walkthrough](USAGE_GUIDE.md#wb-periodic-audit) to establish a foundation or resume an authorized audit.
 
@@ -34,7 +42,7 @@ The public checks describe the catalog, documentation and verification scope. [P
 | Read several known sections or recover a group of checks | Try the [three-passage example](USAGE_GUIDE.md#read-three-selected-passages) and [original-operation recovery](USAGE_GUIDE.md#recover-a-grouped-check). |
 | Decide whether earlier software evidence still applies | Examine the inputs, oracle and acceptance owner in [evidence review](USAGE_GUIDE.md#decide-what-a-successful-check-establishes). |
 
-The [November-to-December change summary](CHANGES-2026-12.md) explains the changes to specialist affiliation, context delivery, execution, evidence and local administration. The Markdown guide follows this selection. The browser guide, slides and PDF preserve an earlier documentation edition.
+The [November-to-December change summary](CHANGES-2026-12.md) explains the changes to specialist affiliation, context delivery, execution, evidence and local administration.
 
 ## English
 
@@ -99,24 +107,25 @@ keeps its exact name and does not itself prove pre-input display.
 
 | Plugin | Source version | Purpose |
 | --- | --- | --- |
-| [wb Session Protocols](wb-session-protocols/README.org) | 0.12.1 | Initialize the management Session Profile, resume saved work and manage protected Main and Sub Threads. |
-| [wb Security Intake](wb-security-intake/README.org) | 0.2.2 | Review new packages, skills, prompts and instructions before adoption; recheck integration. |
-| [wb Plugin Installer](wb-plugin-installer/README.org) | 0.2.3 | Plan and stage authorized installations, then verify native installation and installed use. |
+| [wb Session Protocols](wb-session-protocols/README.org) | 0.12.3 | Initialize the management Session Profile, resume saved work and manage protected Main and Sub Threads. |
+| [wb Security Intake](wb-security-intake/README.org) | 0.3.0 | Review new packages, skills, prompts and instructions before adoption; recheck integration. |
+| [wb Plugin Installer](wb-plugin-installer/README.org) | 0.4.0 | Plan and stage authorized installations, then verify native installation and installed use. |
 | [wb Protocol to Plugin](wb-protocol-to-plugin/README.org) | 0.2.2 | Extract a reusable contextual protocol into an independent package. |
-| [wb Periodic Audit](wb-periodic-audit/README.md) | 0.1.4 | Establish the project foundation, execute the 15 recurring audit stages with Monitor and Historian, and verify independent use. |
-| [wb Publication Support](wb-publication-support/README.org) | 0.5.7 | Prepare reader documentation and verify local source and publication-candidate commits. |
+| [wb Periodic Audit](wb-periodic-audit/README.md) | 0.2.0 | Check effects of a change against independent observations. Run the 15 comprehensive stages with Monitor and Historian under current authority. |
+| [wb Publication Support](wb-publication-support/README.org) | 0.5.9 | Prepare reader documentation and verify local source and publication-candidate commits. |
 | [wb Test Protocols](wb-test-protocols/README.md) | 0.1.5 | Design behavior-based tests, challenge weak oracles and link scoped verification claims to reproducible logs. |
 | [wb Docker Migration](wb-docker-migration/README.md) | 0.1.2 | Qualify a replacement Sandbox with a frozen capability baseline and a reviewed comparison. |
-| [wb Project Knowledge](wb-project-knowledge/README.md) | 0.1.2 | Inventoried project-knowledge migration and explicit baseline-aware updates; portable history, preserved provenance and destination conflict decisions. |
+| [wb Project Knowledge](wb-project-knowledge/README.md) | 0.1.3 | Check selected links and local editions, then prepare or reconcile a knowledge handoff. |
+| [wb Ontology](wb-ontology/README.md) | 0.1.0 | Define terms, trace recorded relationships and see which questions depend on a changed source. |
 | [wb Scientific Modernization](wb-scientific-modernization/README.md) | 0.2.0 | Preserve scientific contracts; select change-specific validation and hand off independent templates. |
 | [wb Research Audit](wb-research-audit/README.md) | 0.1.3 | Separate citation provenance from operation-specific rights; invalidate changed evidence and prepare one integrated review. |
 | [wb FEM Model Extraction](wb-fem-model-extraction/README.md) | 0.1.0 | Extract accessible model facts into a solver-independent specification, keeping inferred/missing information explicit. |
 | [wb Agent Profiles](wb-agent-profiles/README.md) | 0.7.1 | Record specialist assignments and snapshots, including optional Affiliated Agent membership in a protected deployment. |
 | [wb Multiagent System](wb-multiagent-system/README.md) | 0.1.5 | Cross-runtime handoffs, receiving decisions, independent evidence and cooperative case-level write claims. |
-| [wb User Profile](wb-user-profile/README.md) | 0.1.0 | Stable human User ID, explicit initial Admin, annotation provenance and project governance. |
-| [wb User-in-Loop Review](wb-user-in-loop-review/README.org) | 0.2.3 | Record every live request with its exact original, order/status/evidence and same-language response; preserve annotated review and explain readiness before a pending approval. |
+| [wb User Profile](wb-user-profile/README.md) | 0.1.1 | Stable human User ID, explicit initial Admin, annotation provenance and project governance. |
+| [wb User-in-Loop Review](wb-user-in-loop-review/README.org) | 0.2.5 | Record every live request with its exact original, order/status/evidence and same-language response; preserve annotated review and explain readiness before a pending approval. |
 | [wb Scientific Plotting](wb-scientific-plotting/README.md) | 0.2.0 | Interpret natural-language plot requests, validate an internal contract and generate readable Matplotlib code using template styles. |
-| [wb Active Development](wb-active-development/README.org) | 0.2.10 | Coordinate active development and QA with source-pinned evidence, recoverable controls and scoped quarantine operations. |
+| [wb Active Development](wb-active-development/README.org) | 0.2.12 | Assess changes, compare scripted work against controls and coordinate authorized development. |
 
 For a new workspace, follow the [Session setup](wb-session-protocols/INSTALLATION.org) and [initial human Admin procedure](wb-user-profile/INSTALLATION.org). The User Profile records an explicitly confirmed human assignment. Protected management also requires a signed decision from that Admin and an operating-system-protected writer. Existing workspaces keep their registered Profiles and bindings.
 
@@ -131,7 +140,7 @@ These are source versions. An existing installation can retain an earlier editio
 until a reviewed update. The requested name `publication_support` is registered
 as `wb-publication-support`, following the collection's identifier convention.
 
-Source 0.5.0 supports an explicitly requested Profile switch within the same
+Session Protocols supports an explicitly requested Profile switch within the same
 Conversation/Thread: save, check and park the current Profile before changing the
 binding and recovering the selected Profile. The Conversation stays open. Read
 the [switching contract](wb-session-protocols/PROFILE_SWITCH.org); existing
@@ -180,7 +189,7 @@ individual review controls without a trust-all bypass.
    entrypoint and the visible summary after Profile selection or recovery.
 
 The project's current environment is **Codex CLI inside a Docker sandbox
-(Linux/POSIX)**. For selected `startup_summary`, source 0.4.7 defaults to reviewed
+(Linux/POSIX)**. For selected `startup_summary`, the setup helper defaults to reviewed
 normal-`codex` entrypoint registration in a recognized sandbox. The installation
 agent must run the emitted activation commands and verify the normal `codex`
 route with a PTY: guide before input, ready composer and retained scrollback.
@@ -230,8 +239,9 @@ then the recovery path and English plus the recent conversation language. Englis
 German and Korean are presets; other languages are marked as AI-generated translations.
 English appears once. Text needs no image library.
 Its optional legacy PNG renderer additionally needs Pillow and
-fonts and has Linux font defaults. wb Security Intake and wb Publication Support are
-declarative guidance, not scanners or runtime access controls. Abrupt termination
+fonts and has Linux font defaults. wb Publication Support provides editorial guidance. wb Security Intake adds
+an optional scope comparison to its review procedure. Runtime permissions
+stay with the receiving system. Abrupt termination
 does not guarantee a final Profile handoff. See [packaging conventions](PACKAGING.org).
 
 ### Attribution, disclaimer and license

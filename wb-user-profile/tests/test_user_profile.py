@@ -45,6 +45,35 @@ class UserProfileTests(unittest.TestCase):
         return self.run_cli("initialize", "--definition", definition, "--confirmation-source", source,
                             "--confirmed-by", actor)
 
+    def test_notebook_marker_does_not_identify_a_person(self):
+        """A valid but ambiguous identifier must leave the request with its owner."""
+        self.profile["profile"].update(personal_identifier="Request", annotation_prefix="#Request:")
+        self.write(self.definition, self.profile)
+        self.assertEqual(self.bootstrap().returncode, 0)
+        result = subprocess.run(self.argv("match-comment"), input="# Request: Explain.", text=True,
+                                capture_output=True, timeout=8, check=True)
+        self.assertEqual(json.loads(result.stdout), {"match": False, "reason": "reserved Notebook marker"})
+
+    def test_personal_comment_is_a_hint_only(self):
+        """Check exact prefixes without echoing the comment or claiming an action."""
+        self.assertEqual(self.bootstrap().returncode, 0)
+        before = self.record.read_bytes()
+        def match(line):
+            return subprocess.run(self.argv("match-comment"), input=line, capture_output=True, text=True, timeout=8)
+        for tag in ("#EXAMPLE:", "# EXAMPLE:", "#\tEXAMPLE:"):
+            result = match("   " + tag + " private words\n")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            row = json.loads(result.stdout)
+            self.assertEqual((row["user_id"], row["prefix"]), ("user-EXAMPLE", tag))
+            self.assertFalse(row["authorship_verified"] or row["request_submitted"])
+            self.assertNotIn("private words", result.stdout)
+        for line in ("# Request: Task", "## EXAMPLE: title", "value # EXAMPLE:",
+                     "# example: note", "# EXAMPLES: note", "# EXAMPLE query"):
+            self.assertEqual(json.loads(match(line).stdout), {"match": False})
+        for bad in ("# EXAMPLE: note\n# EXAMPLE: another", "# EXAMPLE: " + "x" * 8300):
+            self.assertEqual(match(bad).returncode, 2)
+        self.assertEqual(self.record.read_bytes(), before)
+
     def test_fresh_install_and_identical_repeat(self):
         result = self.bootstrap()
         self.assertEqual(0, result.returncode, result.stderr)

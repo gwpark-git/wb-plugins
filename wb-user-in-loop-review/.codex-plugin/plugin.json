@@ -1,7 +1,7 @@
 {
   "name": "wb-user-in-loop-review",
-  "version": "0.2.3",
-  "description": "Preserve exact live requests and annotations, record receipt/order/status, and explain each outcome in its original language.",
+  "version": "0.2.5",
+  "description": "Preserve every live request, summarize a contextual working prompt, explain exceptions and track annotated feedback, evidence and outcomes.",
   "skills": "./skills/",
   "interface": {
     "displayName": "wb User-in-Loop Review",

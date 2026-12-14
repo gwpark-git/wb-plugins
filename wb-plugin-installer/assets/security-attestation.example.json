@@ -1,26 +1,63 @@
 {
-  "schema": "agent-plugins.security-intake-attestation.v1",
+  "schema": "agent-plugins.security-intake-attestation.v2",
   "protocol": "security-intake",
-  "protocol_edition": "0.1.0",
-  "protocol_path": "/consumer/reviewed-wb-security-intake/skills/security-intake/SKILL.md",
-  "protocol_sha256": "REPLACE_WITH_ACTUAL_SHA256",
-  "reviewer": "ACTUAL_REVIEWER_AND_EXPOSURE",
-  "review_record": "/consumer/reviews/PRE_REVIEW.org",
-  "review_record_sha256": "REPLACE_WITH_ACTUAL_SHA256",
+  "subject": {
+    "workspace": "/consumer/workspace",
+    "codex_home": "/consumer/codex-home",
+    "marketplace": "consumer-plugins",
+    "recipient": "local-reader",
+    "native_binary": "/absolute/path/to/codex",
+    "native_binary_sha256": "FROM_REVIEWED_CLIENT",
+    "installer_sha256": "FROM_REVIEWED_INSTALLER",
+    "intake": {
+      "route": "inert-bootstrap",
+      "root": "/reviewed/wb-security-intake",
+      "version": "0.3.0",
+      "pins": {
+        "plugin.json": "FROM_REVIEWED_PROCEDURE",
+        ".codex-plugin/plugin.json": "FROM_REVIEWED_PROCEDURE",
+        "skills/security-intake/SKILL.md": "FROM_REVIEWED_PROCEDURE",
+        "references/protocol.org": "FROM_REVIEWED_PROCEDURE"
+      }
+    },
+    "review_record": "/consumer/reviews/PRE_REVIEW.org",
+    "controls": {
+      "/consumer/rules.lock": "FROM_ADMINISTERED_INPUT"
+    },
+    "excluded_paths": [],
+    "proposed_effects": [
+      "stage",
+      "native-install"
+    ],
+    "hooks": [],
+    "active_integrations": [],
+    "native_scope": "CODEX_HOME including other workspaces using it",
+    "packages": [
+      {
+        "name": "example-plugin",
+        "version": "0.1.0",
+        "source": "/source/example-plugin",
+        "source_tree_sha256": "FROM_INVENTORY",
+        "required_paths": [
+          ".codex-plugin/plugin.json",
+          "plugin.json",
+          "skills/example/SKILL.md"
+        ],
+        "executable_paths": []
+      }
+    ]
+  },
+  "reviewer": "",
+  "reviewed_effects": [],
+  "review_record_sha256": "",
+  "valid_until": null,
   "packages": [
     {
       "name": "example-plugin",
-      "version": "0.1.0",
-      "source_tree_sha256": "FROM_INVENTORY",
-      "inspected_paths": [
-        "plugin.json",
-        ".codex-plugin/plugin.json",
-        "skills/example/SKILL.md"
-      ],
-      "disposition": "READY_WITH_LIMITS",
-      "limitations": [
-        "ACTUAL_UNREAD_SURFACES_OR_VERIFICATION_LIMITS"
-      ]
+      "origin": "",
+      "inspected_paths": [],
+      "disposition": "PENDING",
+      "limitations": []
     }
   ]
 }

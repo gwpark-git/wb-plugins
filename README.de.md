@@ -6,7 +6,15 @@
 
 [Englisch](README.md), [Deutsch](README.de.md), [한국어 (Koreanisch)](README.ko.md)
 
-[Aktueller Plugin-Leitfaden (Englisch)](USAGE_GUIDE.md) · Frühere Ausgaben: [Browserfassung](USAGE_GUIDE.html), [Folien](SUMMARY.html), [PDF](SUMMARY.pdf)
+[Aktueller Plugin-Leitfaden (Englisch)](USAGE_GUIDE.md) · [Browserfassung](USAGE_GUIDE.html), [Folien](SUMMARY.html), [PDF](SUMMARY.pdf)
+
+**Erste Installation?** Wählen Sie `wb-plugins` für Plugins, `wb-templates` für Plugins und Vorlagen oder `wb-applications` für die gesamte Workbench. Jede Stufe schließt die vorherigen ein. Mit `minimum` beginnen Sie mit einer kleinen Aufgabe, mit `normal` erhalten Sie die reguläre Auswahl. [Auswahl](USAGE_GUIDE.md#first-installation) und [Installationsprüfung](wb-plugin-installer/references/first-use.org#doctor) auf Englisch.
+
+**Darf ein anderer Empfänger dieselbe Regel verwenden?** Auch bei einer unveränderten Datei kann ein Wechsel des Empfängers den zulässigen Einsatz ändern. [Vergleich lokal ausprobieren](wb-security-intake/references/protocol.org#compare), [einer fehlenden Prüfung nachgehen](wb-periodic-audit/README.md#which-check-do-i-need) oder die [Änderungen seit der letzten Veröffentlichung](CHANGES-2026-12-14.md) lesen. Die drei Anleitungen sind auf Englisch.
+
+**Welche Unterlagen sind wichtig?** [Entfernen Sie probeweise eine Kartenlegende](ONTOLOGY.md). Eine Nutzungsbedingung kann die Prüfung auch dann verhindern, wenn kein Pfeil auf sie verweist. [Leitfaden zur Ontologie](USAGE_GUIDE.md#wb-ontology)
+
+**Eine Anfrage verfolgen.** Der Agent bewahrt den Wortlaut, erklärt die geplante Prüfung und sucht zuerst nach verfügbaren Werkzeugen. Ein ausdrücklicher Verzicht wie `(request bypass)` überspringt den Entwurf. Nur `[urgent]` direkt am Anfang überspringt die optionale Werkzeugprüfung. Der Agent nennt jede Ausnahme. [Beide Hilfsprogramme offline ausprobieren](REQUEST_WORKFLOW.md) · [Stand vom 12. Dezember](CHANGES-2026-12-12.md)
 
 Das [Periodic-Audit-Beispiel (Englisch)](USAGE_GUIDE.md#wb-periodic-audit) zeigt, wie man die Projektgrundlage schafft oder ein autorisiertes Audit fortsetzt.
 
@@ -35,7 +43,7 @@ Die Prüfungen der öffentlichen Kopie beschreiben den Katalog, die Dokumentatio
 | Mehrere Abschnitte lesen oder eine Prüfgruppe wiederfinden | [Drei Abschnitte lesen](USAGE_GUIDE.md#read-three-selected-passages) und [Ergebnis anhand der ursprünglichen Operation abrufen](USAGE_GUIDE.md#recover-a-grouped-check) |
 | Frühere Prüfergebnisse beurteilen | [Eingaben, Prüfkriterium und Abnahmeverantwortung](USAGE_GUIDE.md#decide-what-a-successful-check-establishes) |
 
-Der [Änderungsbericht auf Englisch](CHANGES-2026-12.md) erläutert Zugehörigkeit von Fachagenten, Kontextübergabe, Ausführung, Nachweise und lokale Administration. Der Markdown-Leitfaden beschreibt die aktuelle Auswahl. Browserfassung, Folien und PDF dokumentieren einen früheren Stand.
+Der [Änderungsbericht auf Englisch](CHANGES-2026-12.md) erläutert Zugehörigkeit von Fachagenten, Kontextübergabe, Ausführung, Nachweise und lokale Administration.
 
 ## Deutsch
 
@@ -115,24 +123,25 @@ Anzeige vor der ersten Eingabe.
 
 | Plugin | Quellversion | Zweck |
 | --- | --- | --- |
-| [wb Session Protocols (Englisch)](wb-session-protocols/README.org) | 0.12.1 | Das Verwaltungsprofil (Session Profile) einrichten, gespeicherte Arbeit fortsetzen und geschützte Main und Sub Threads verwalten. |
-| [wb Security Intake (Englisch)](wb-security-intake/README.org) | 0.2.2 | Neue Pakete, Skills, Prompts und Anweisungen vor der Übernahme prüfen; die Integration nachprüfen. |
-| [wb Plugin Installer (Englisch)](wb-plugin-installer/README.org) | 0.2.3 | Autorisierte Installationen planen und vorbereiten (Staging), anschließend die native Installation und die Anwendung des installierten Pakets prüfen. |
+| [wb Session Protocols (Englisch)](wb-session-protocols/README.org) | 0.12.3 | Das Verwaltungsprofil (Session Profile) einrichten, gespeicherte Arbeit fortsetzen und geschützte Main und Sub Threads verwalten. |
+| [wb Security Intake (Englisch)](wb-security-intake/README.org) | 0.3.0 | Neue Pakete, Skills, Prompts und Anweisungen vor der Übernahme prüfen; die Integration nachprüfen. |
+| [wb Plugin Installer (Englisch)](wb-plugin-installer/README.org) | 0.4.0 | Autorisierte Installationen planen und vorbereiten (Staging), anschließend die native Installation und die Anwendung des installierten Pakets prüfen. |
 | [wb Protocol to Plugin (Englisch)](wb-protocol-to-plugin/README.org) | 0.2.2 | Ein wiederverwendbares, kontextbezogenes Protokoll als eigenständiges Paket extrahieren. |
-| [wb Periodic Audit (Englisch)](wb-periodic-audit/README.md) | 0.1.4 | Projektgrundlage schaffen, die 15 wiederkehrenden Auditschritte mit Monitor und Historian ausführen und die unabhängige Nutzung prüfen. |
-| [wb Publication Support (Englisch)](wb-publication-support/README.org) | 0.5.7 | Leserdokumentation vorbereiten und lokale Commits für Quelle und Veröffentlichungskandidat prüfen. |
+| [wb Periodic Audit (Englisch)](wb-periodic-audit/README.md) | 0.2.0 | Änderungen anhand unabhängiger Beobachtungen prüfen. Bei einer umfassenden Wartung die 15 Phasen mit Monitor und Historian im genehmigten Rahmen durchführen. |
+| [wb Publication Support (Englisch)](wb-publication-support/README.org) | 0.5.9 | Leserdokumentation vorbereiten und lokale Commits für Quelle und Veröffentlichungskandidat prüfen. |
 | [wb Test Protocols](wb-test-protocols/README.md) | 0.1.5 | Verhaltensorientierte Tests entwerfen, schwache Prüfkriterien hinterfragen und eingegrenzte Prüfaussagen mit reproduzierbaren Protokollen verbinden. |
 | [wb Docker Migration (Englisch)](wb-docker-migration/README.md) | 0.1.2 | Die Fähigkeiten einer Ersatz-Sandbox anhand eines festgehaltenen Prüfplans vor und nach dem Wechsel vergleichen. |
-| [wb Project Knowledge](wb-project-knowledge/README.md) | 0.1.2 | Projektwissen mit Inventar migrieren und ausdrücklich angeforderte Updates anhand der tatsächlichen Ausgangsbasis durchführen; portable Historie, Herkunft und zielseitige Konfliktentscheidungen erhalten. |
+| [wb Project Knowledge](wb-project-knowledge/README.md) | 0.1.3 | Ausgewählte Verweise und lokale Fassungen prüfen, Wissen übertragen oder Änderungen abgleichen. |
+| [wb Ontology](wb-ontology/README.md) | 0.1.0 | Begriffe festlegen, dokumentierte Beziehungen verfolgen und prüfen, welche Fragen von einer geänderten Quelle abhängen. |
 | [wb Scientific Modernization](wb-scientific-modernization/README.md) | 0.2.0 | Wissenschaftliche Verträge erhalten, änderungsbezogene Prüfungen auswählen und unabhängige Vorlagen übergeben. |
 | [wb Research Audit](wb-research-audit/README.md) | 0.1.3 | Zitatnachweise und operationenspezifische Rechte trennen, geänderte Nachweise invalidieren und einen integrierten Bericht erstellen. |
 | [wb FEM Model Extraction](wb-fem-model-extraction/README.md) | 0.1.0 | Zugängliche Modellfakten in eine solverunabhängige Spezifikation überführen; Schlussfolgerungen und Lücken kennzeichnen. |
 | [wb Agent Profiles](wb-agent-profiles/README.md) | 0.7.1 | Fachaufträge und deren Rollenstand festhalten, einschließlich optionaler Zugehörigkeit eines Affiliated Agent in einer geschützten Umgebung. |
 | [wb Multiagent System (Englisch)](wb-multiagent-system/README.md) | 0.1.5 | Laufzeitübergreifende Übergaben, Annahmeentscheidungen, unabhängige Prüfung und kooperative Schreibreservierungen je Vorgang. |
-| [wb User Profile (Englisch)](wb-user-profile/README.md) | 0.1.0 | Stabile Kennung für Menschen, ausdrücklich bestätigte Erstverwaltung, Herkunft von Anmerkungen und Projektverantwortung. |
-| [wb User-in-Loop Review (Englisch)](wb-user-in-loop-review/README.org) | 0.2.3 | Jede aktuelle Anfrage mit unverändertem Original, Reihenfolge, Status, Belegen und Antwort in ihrer Sprache erfassen; kommentierte Prüfungen und verständliche Erklärung vor einer ausstehenden Freigabe erhalten. |
+| [wb User Profile (Englisch)](wb-user-profile/README.md) | 0.1.1 | Stabile Kennung für Menschen, ausdrücklich bestätigte Erstverwaltung, Herkunft von Anmerkungen und Projektverantwortung. |
+| [wb User-in-Loop Review (Englisch)](wb-user-in-loop-review/README.org) | 0.2.5 | Jede aktuelle Anfrage mit unverändertem Original, Reihenfolge, Status, Belegen und Antwort in ihrer Sprache erfassen; kommentierte Prüfungen und verständliche Erklärung vor einer ausstehenden Freigabe erhalten. |
 | [wb Scientific Plotting](wb-scientific-plotting/README.md) | 0.2.0 | Natürlichsprachliche Plotwünsche in einen geprüften internen Vertrag und lesbaren Matplotlib-Code mit Template-Stilen überführen. |
-| [wb Active Development](wb-active-development/README.org) | 0.2.10 | Aktive Entwicklung und unabhängige QA mit quellversionsgebundenen Nachweisen, wiederaufnehmbarer Steuerung und gezielten Quarantänevorgängen. |
+| [wb Active Development](wb-active-development/README.org) | 0.2.12 | Änderungen einschätzen, Skriptergebnisse mit Kontrollfällen vergleichen und autorisierte Entwicklung koordinieren. |
 
 Für einen neuen Arbeitsbereich gelten die [Session-Einrichtung (Englisch)](wb-session-protocols/INSTALLATION.org) und das [Verfahren für den ersten menschlichen Admin (Englisch)](wb-user-profile/INSTALLATION.org). Das User Profile hält die ausdrücklich bestätigte Rolle fest. Die geschützte Verwaltung erfordert zusätzlich eine signierte Entscheidung dieses Admins und einen durch das Betriebssystem isolierten Schreibprozess. Bestehende Arbeitsbereiche behalten ihre registrierten Profile und Bindungen.
 
@@ -149,7 +158,7 @@ geprüften Aktualisierung eine frühere Ausgabe behalten. Der angefragte Name
 `publication_support` wird gemäß der Kennungskonvention der Sammlung als
 `wb-publication-support` registriert.
 
-Quelle 0.5.0 unterstützt einen ausdrücklich angeforderten Profilwechsel (Profile
+Session Protocols unterstützt einen ausdrücklich angeforderten Profilwechsel (Profile
 switch) im selben Gespräch (Conversation/Thread): Das aktuelle Profil (Profile)
 wird gespeichert, geprüft und geparkt, bevor die Bindung geändert und das
 ausgewählte Profil wiederhergestellt wird. Das Gespräch bleibt offen. Den
@@ -216,7 +225,7 @@ Hooks vertraut.
    -wiederherstellung (Profile recovery) prüfen.
 
 Die aktuelle Projektumgebung ist **Codex CLI in einer Docker-Sandbox
-(Linux/POSIX)**. Bei ausgewähltem `startup_summary` sieht Quelle 0.4.7 in einer
+(Linux/POSIX)**. Bei ausgewähltem `startup_summary` sieht das Einrichtungsprogramm in einer
 erkannten Sandbox standardmäßig die geprüfte Registrierung des normalen
 `codex`-Starteinstiegs vor. Der Installationsagent muss die ausgegebenen
 Aktivierungsbefehle ausführen und den normalen `codex`-Zugangsweg mit einem PTY
@@ -275,9 +284,10 @@ in der zuletzt verwendeten Gesprächssprache. Englisch, Deutsch und Koreanisch
 sind Voreinstellungen; andere Sprachen werden als KI-generierte Übersetzungen
 gekennzeichnet. Englisch erscheint einmal. Text benötigt keine Bildbibliothek.
 Der optionale ältere PNG-Renderer benötigt zusätzlich Pillow und Schriftarten
-und verwendet Linux-Standardschriftpfade. wb Security Intake und wb Publication
-Support sind deklarative Anleitungen, keine Scanner oder Zugriffskontrollen zur
-Laufzeit. Bei einem abrupten Abbruch ist eine abschließende Profilübergabe
+und verwendet Linux-Standardschriftpfade. wb Publication Support bietet redaktionelle
+Hinweise. Bei der Prüfung mit wb Security Intake lässt sich der Umfang
+optional mit einem Hilfsprogramm vergleichen. Das Zielsystem regelt
+die Zugriffsrechte zur Laufzeit. Bei einem abrupten Abbruch ist eine abschließende Profilübergabe
 (Profile handoff) nicht garantiert. Siehe [Paketkonventionen (Englisch)](PACKAGING.org).
 
 ### Urhebernennung, Haftungsausschluss und Lizenz

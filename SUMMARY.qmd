@@ -4,16 +4,24 @@ subtitle: "Resume a project, assign a specialist, and check the result"
 lang: en
 author: Gunwoo Park
 documentation-provenance: DOCUMENTATION_PROVENANCE.json
-date: 2026-12-03
+date: 2026-12-14
 ---
+
+## What did the researcher ask? {#request}
+
+- “Show missing measurements at 4 ms.” Keep the original and state which rows and counts you will check.
+- Look for an existing reader. A label fix can stay local. Filling blanks changes the estimate and needs a decision.
+- A direct waiver skips drafting. Only an opening `[urgent]` skips optional tool review. Announce each exception.
+
+[Follow a request](USAGE_GUIDE.html#from-a-request-to-a-checked-result), [Try it locally](REQUEST_WORKFLOW.md)
 
 ## Start or move a workspace {#initialize}
 
-- On first setup, record the confirmed human Admin and create the management Session Profile.
-- Before enabling protected Threads, verify the human signing identity, isolated writer and native endpoint.
-- After replacing a Sandbox, compare the same checks against the retained baseline and investigate regressions.
+- Choose `wb-plugins`, `wb-templates` or `wb-applications`. Each includes the preceding layers.
+- Try `minimum` for one task or `normal` for the regular setup. Check your model and allowance.
+- Select your Session Profile. Read the summary. Run `doctor` and compare the visible Skills with the selected source.
 
-[Initial Admin setup](USAGE_GUIDE.html#wb-user-profile), [Migration example](USAGE_GUIDE.html#wb-docker-migration)
+[First installation](USAGE_GUIDE.html#first-installation), [Initial Admin setup](USAGE_GUIDE.html#wb-user-profile), [Migration example](USAGE_GUIDE.html#wb-docker-migration)
 
 ## Two Profiles, one project {#profiles}
 
@@ -31,6 +39,14 @@ date: 2026-12-03
 
 [Resume or switch a workstream](USAGE_GUIDE.html#wb-session-protocols)
 
+## Can a second reader use the rule? {#recipient}
+
+- Reader A may inspect three columns. Reader B asks for the same file.
+- Review the new recipient and intended action. The original digest still identifies the file.
+- When installing a plugin, compare the copied files with the reviewed plan. Check the installed entry separately.
+
+[Compare a use](USAGE_GUIDE.html#wb-security-intake), [Check the installer](USAGE_GUIDE.html#wb-plugin-installer)
+
 ## Check before moving on {#check}
 
 - When a plugin is new, inspect its inputs, dependencies and effects before choosing an installation.
@@ -47,17 +63,25 @@ date: 2026-12-03
 
 [Scientific Modernization examples](USAGE_GUIDE.html#wb-scientific-modernization)
 
-## Audit an evolving project {#periodic-audit}
+## Can a colleague check the figure? {#ontology}
 
-- Establish the project's scope, baseline and role assignments in Phase I.
-- Generate, reconcile and execute a prompt with verification in every phase from II through VI.
-- Have the Monitor follow actual work and the Historian trace decision context. Verify that a fresh receiver can use the reorganized knowledge.
+- The map cites a key. Losing the key breaks the citation.
+- A separate note limits use. Losing the note leaves the citation visible and the permitted use unclear.
+- Follow the reason a record matters. Count the questions reached and check which decisions change.
 
-[Periodic Audit walkthrough](USAGE_GUIDE.html#wb-periodic-audit)
+[Try the example](ONTOLOGY.md), [Read about wb-ontology](USAGE_GUIDE.html#wb-ontology)
+
+## Which checks should I repeat? {#periodic-audit}
+
+- A meter now reports minutes. Routine Maintenance finds the check that reads the changed file.
+- An independent count can reveal a missing link. Comprehensive Maintenance revisits the entire selected set.
+- For an authorized audit, keep the phase evidence, Monitor review and Historian’s account of earlier decisions.
+
+[Try the calibration example](USAGE_GUIDE.html#wb-periodic-audit)
 
 ## Share work people can use {#share}
 
-- Review every selected source unit, script, setting and data contract. Give readers examples and a guide to the source.
+- Start with a suitable wb-templates style. Credit each material and explain the edition you used. Pair short IDs with full hashes at the end.
 - If you request two formats, check each delivered file against the same source edition.
 - For example, keep a validated Reveal.js deck when the requested PowerPoint is still unverified and mark the delivery incomplete.
 

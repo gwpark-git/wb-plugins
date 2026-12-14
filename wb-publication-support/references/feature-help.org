@@ -34,7 +34,7 @@ Do not embed a second complete manual in help strings or copy all detailed text
 into a component. A longer unavailable reason can name the actual current
 precondition; it must not claim a capability that the selected source lacks.
 
-Application manuals/tutorials also apply the [[file:documentation-system.org#practical-application-manuals][practical-manual criterion]]: connect
+Application manuals/tutorials also apply the [[file:documentation-system.org::#practical-application-manuals][practical-manual criterion]]: connect
 the first useful outcome to complete minimal examples and expected checkpoints.
 The three help layers remain distinct; mapping coverage alone is not practical
 execution or human-usability evidence.

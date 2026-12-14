@@ -1,0 +1,32 @@
+{
+  "schema": "wb-test-protocols.practice.v1",
+  "title": "Check a figure handoff",
+  "cases": [
+    {
+      "id": "caption",
+      "title": "Trace a missing register",
+      "mode": "offline",
+      "evidence_kind": "fixture",
+      "prerequisites": [
+        "Run the figure handoff in README.md from the package root with Python 3.11 or later on POSIX. Retain the same shell."
+      ],
+      "action": "Remove the label key for one reading and inspect the path from the missing entry.",
+      "reference": "python3 -IB \"$tool\" impact \"$work/first\" --without index",
+      "oracle": "The caption connects index to inspect. The question changes from review to unresolved.",
+      "refusal_recovery": "An unknown key is refused. Recheck the first edition without a simulated loss."
+    },
+    {
+      "id": "correct",
+      "title": "Return to a known edition",
+      "mode": "offline",
+      "evidence_kind": "fixture",
+      "prerequisites": [
+        "Run the figure handoff in README.md from the package root with Python 3.11 or later on POSIX. Retain the same shell."
+      ],
+      "action": "Run the correction example, check both directories and record their digests.",
+      "reference": "python3 -IB \"$tool\" diff \"$work/first\" \"$work/second\"",
+      "oracle": "Only index changes. The first reading retains one review and the second has one unresolved question.",
+      "refusal_recovery": "A repeated destination is refused. Choose a new one and verify the original digest."
+    }
+  ]
+}

@@ -5,6 +5,10 @@ description: "Prepare complete multilingual publication documentation, provenanc
 
 # publication-support
 
+For analysis tools and reports, check the available wb-templates styles first.
+End each view with [software citations and license records](../../references/protocol.org#software-notices).
+Explain the actual use, version or relevant snapshot, attribution and notices.
+
 Before applying this skill, read the [Org protocol](../../references/protocol.org)
 and [documentation source policy](../../references/documentation-sources.org) in
 full from this installed package. This Markdown file is the discovery/trigger

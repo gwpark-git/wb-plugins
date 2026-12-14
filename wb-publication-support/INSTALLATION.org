@@ -10,11 +10,11 @@ no hooks, MCP servers or background services and needs no hook-trust action.
 After the concrete plan and actual authorization, run its emitted marketplace
 registration and plugin-add commands. A direct local collection selector is
 =wb-publication-support@wb-plugins=; use the actual catalog identity. Freshly
-inspect the selected source edition (currently 0.5.7), enabled skills
+inspect the selected source edition (currently 0.5.9), enabled skills
 =wb-publication-support:publication-support= and
 =wb-publication-support:documentation-system=, and absent hooks/MCP. Execute no
 candidate-supplied setup callback. Existing installations are not updated
-by editing or copying this source; do not claim 0.5.7 is installed without fresh
+by editing or copying this source; do not claim 0.5.9 is installed without fresh
 native evidence.
 
 Load its installed Markdown skill entry and explicitly read the required Org
@@ -52,6 +52,6 @@ route to the existing Quarto/Reveal/PPTX templates, preserve mode/authority
 boundaries and finish with actual readable output links.
 
 * Practical-manual source0.5.4
-Application manuals use the [[file:references/documentation-system.org#practical-application-manuals][single practical-manual criterion]] before authoring.
+Application manuals use the [[file:references/documentation-system.org::#practical-application-manuals][single practical-manual criterion]] before authoring.
 A supplied runnable recipe does not authorize execution. Source use, installed
 reading and actual application remain separate checks.

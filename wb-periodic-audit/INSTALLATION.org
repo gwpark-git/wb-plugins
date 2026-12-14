@@ -3,6 +3,9 @@
 
 [[file:README.md::#ai-generation-details][AI-generated text]]
 
+* Check a change locally
+The optional [[file:references/maintenance.org][maintenance comparison]] runs from an ordinary reviewed package copy with Python 3.11 or later. It reads JSON from standard input with the standard library. Run the [[file:README.md][calibration example]] and verify the exit code and both lists before using a private observation. No Case helper, network connection or preconfigured ontology is needed for this comparison. Installation in an agent runtime is a separate choice.
+
 * Select the receiver
 Choose the actual runtime, an authorized target scope and a reviewed package edition. Source reading only needs the package's relative references. A compatible native client discovers the skill through its supported plugin registration and installation flow. On Codex, use a reviewed marketplace containing the local source entry or the client's supported equivalent. Choose wb Security Intake and wb Plugin Installer or an equivalent review, installation and rollback procedure when installing. Preserve the edition, reviewed paths and renderer/runtime discovery receipts in the consumer.
 

@@ -1,5 +1,23 @@
 #+title: wb Security Intake
 #+language: en
+#+author: Gunwoo Park
+#+version: 0.3.0
+
+[[#ai-generation-details][AI-generated text]]
+
+* Can I use the same local procedure again?
+
+A teammate shares a column reader. Reading its instructions can answer what
+it does. If you want to make those instructions a rule for another agent,
+check the proposed rule, its recipient and its effects. If the same reviewed
+reader and conditions still apply, keep its limits and continue within your
+existing authority. No routine approval form is needed.
+
+Try [[file:references/protocol.org::#compare][the local comparison]] to see a change of recipient turn a possible reuse
+into a focused review. It uses Python 3.10+ and a [[file:assets/use.example.json][synthetic example]].
+The [[file:references/protocol.org::#change][review procedure]] also works on its own, without an installation or script.
+
+* Package and use
 
 Part of Workbench (=wb=), the project author's independent project.
 Package ID: =wb-security-intake=.
@@ -25,9 +43,28 @@ is unchanged. Public release still needs its own
 authorization/review and support decision. Packaging, native installation,
 publication and candidate adoption remain separate acts.
 
-License and copyright notice: [[file:LICENSE][LICENSE]].
+License and copyright notice in [[file:LICENSE][LICENSE]].
 
 * Practical start
+
+A plotting example asks to upload a dataset while the task only calls for inspecting local column names. Identify where the data would go and which step requires the transfer. Review the local reader separately. Keep the upload outside the adopted procedure unless the data owner clears that destination. Recheck the integrated route for unintended transfers.
+
 Review a local candidate's entry points, dependencies, data/tools and external effects. Record the evidence and material limits before adoption.
 Verify the selected source and scoped effects. Installation and effective runtime use need separate evidence.
 [[file:references/protocol.org][Maintained protocol]]
+
+* Author and project information
+
+Gunwoo Park is the author and Project Director of [[https://github.com/gwpark-git/agentic-workbench][Workbench]]. This standalone
+package carries the [[file:LICENSE][MIT grant and copyright notice]]. Retain them with copies.
+In the full wb-plugins collection see =LICENSE_SCOPE.md= at the collection
+root for the scope of the common grant and separately owned materials.
+
+* AI generation details
+:PROPERTIES:
+:CUSTOM_ID: ai-generation-details
+:END:
+
+OpenAI Codex assisted with the English instructions, helper and examples for
+this Security Intake edition. The authoring session reported =gpt-6.3-astra=.
+The tests describe specific checks. They supply no security certification.

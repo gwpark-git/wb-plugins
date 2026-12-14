@@ -1,0 +1,90 @@
+#+title: Which related sources can I inspect?
+#+author: Gunwoo Park, wb Project Director
+#+version: 0.1.3
+#+language: en
+
+[[#credit][AI-generated text]]
+
+* Choose the question
+
+If you want to understand what a source declares, use =related=. It
+reports descriptors from the operator's selection. To follow a link to
+a matching edition, start with =checked-related=. Imagine that an index
+points to a procedure and someone has edited the procedure. The citation
+can still explain the index. The old selection can no longer identify
+the bytes needed to apply that procedure.
+
+This guide extends the resolver modes in the [[file:local-files.org::#local-retrieval][local file contract]].
+Both modes are for a trusted local operator with access to the selected
+files. The operator fixes the root and =wb.knowledge-selection.v1= list.
+Each origin's =related= field declares its outgoing IDs. The separate
+[[file:../assets/selection.example.json][migration example]] uses =wb-project-knowledge.v1= for a transfer. A client must never
+choose this trust boundary. Run on a quiescent POSIX filesystem using
+Python 3.11 or later. No server, migration, SDK or extra dependency is
+required.
+
+* A first check
+
+From the package root, set ROOT to the selected project directory and
+POLICY to the operator's existing selection file. Substitute a real
+selected ID for =index=. The [[file:../tests/test_checked_related.py][synthetic test]] works even without a project.
+
+#+begin_src sh :eval never
+python3 -B -m unittest discover -s tests -p test_checked_related.py
+python3 -B scripts/resolve_knowledge.py --root "$ROOT" --selection "$POLICY" --source index --mode checked-related
+#+end_src
+
+A successful reply identifies the origin by =id=, =owner=, relative =path=
+and the full =sha256= of the selected bytes. Each =checked_related= entry
+contains the target =id=, =owner= and full =sha256=. Follow a returned ID
+with =--mode outline= or a fresh =--mode section --query TITLE= under
+the same operator selection. Read the actual section before using it.
+
+An empty list means no outgoing match was returned. It cannot establish
+that no source exists. Check the original selection with its owner.
+If an edition changed, review what changed before choosing a replacement.
+Never renew an expected hash just to make a check pass.
+
+* Reading and recovery contract
+:PROPERTIES:
+:CUSTOM_ID: contract
+:END:
+
+The resolver's =Reading= opens the origin under the v1 selection and
+checks the file digest. It walks the origin's declared list once, in
+first occurrence order. It skips unselected IDs before any file probe.
+It verifies each selected target against that target's digest. A missing,
+changed or unreadable target contributes no row, count or reason to this
+view. A cycle cannot trigger another hop. A self-reference can be returned
+once. A second edge to the same bytes provides no independent evidence.
+
+=coverage= is always =matching-selected-editions-only=. It describes the
+filter even when every input matches. The mode checks identity of raw
+bytes. Decoding, section selection, interpretation, permissions at later
+use and scientific validation require their own checks. Separate reads
+do not establish simultaneous availability or an atomic snapshot.
+
+A single successful query exits 0. A missing origin, malformed request or
+policy change refuses the response with exit 2. In =--batch=, use the same
+mode without a =query=. The batch retains ordered successful answers and
+returns 3 for a partial result. An unavailable origin occupies one
+=unavailable= slot. An empty target list is a valid answer. Request-local
+observations expire at return. A change to the selection at the final
+check discards the entire response. Use a fresh request after reconciling
+it. The [[file:local-files.org][existing limits]] on input, reply and file size apply.
+
+The operation reads only. It never amends an index or follows a link
+embedded in the document body. The earlier resolver does not support this
+mode. Keep its explicit refusal or check both endpoints separately.
+A descriptor cannot stand in for the checked target.
+
+* Author and project information
+
+Gunwoo Park directed wb Project Knowledge. Keep the [[file:../LICENSE][MIT notice]] with copies.
+
+* AI generation details
+:PROPERTIES:
+:CUSTOM_ID: credit
+:END:
+
+OpenAI Codex assisted with the explanation, implementation and local tests.

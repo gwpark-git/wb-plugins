@@ -1,0 +1,10 @@
+{
+  "name": "wb-ontology",
+  "version": "0.1.0",
+  "description": "Inspect owner-selected operational relationships, scoped questions and change impact with a replaceable data template.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "wb Ontology",
+    "shortDescription": "Build and check a project ontology, compare scoped views and trace evidence."
+  }
+}

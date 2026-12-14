@@ -1,11 +1,16 @@
 #+title: wb Security Intake — explicit installation and removal
 #+language: en
 
+[[file:README.org::#ai-generation-details][AI-generated text]]
+
 * Reviewable installation scope
 Read the manifest, bundled skill and referenced protocol before enabling it.
-The package is declarative: one skill, one protocol and one output template.
-It has no executable setup, hook or external service. Existing user authorization
-governs; preparing this source alone is not an instruction to install globally.
+The declarative skill has an optional, local Python comparison helper.
+Review its source before invocation. It has no executable setup, hook or external
+service. Native installation requires existing user authority. For a first
+installation, independently read the inert procedure before relying on it.
+An installed or separately reviewed wb Plugin Installer can make the review
+request, plan, stage and check local snapshots. A candidate cannot endorse itself.
 
 Explain where the native client stores/enables plugins and whether its enablement
 is user-scoped or project-scoped on the actual runtime. Obtain installation scope
@@ -13,16 +18,20 @@ if not already supplied. No hook selection is needed because this package adds
 none. Do not change other plugins, AGENTS blocks or trust settings by default.
 
 * Native installation
-From an explicitly chosen collection root containing .agents/plugins/marketplace.json:
+These illustrative native steps apply only after review, matching approval,
+preflight of the target Codex home and a verified catalogue selection. Use the
+actual plan arguments. This example assumes a direct reviewed catalogue, named
+=wb-plugins=, with =.agents/plugins/marketplace.json=.
 #+begin_src sh :eval never
-codex plugin marketplace add /path/to/wb-plugins --json
-codex plugin add wb-security-intake@wb-plugins --json
-codex plugin list --json
+CODEX_HOME=/consumer/codex-home codex plugin marketplace add /path/to/wb-plugins --json
+CODEX_HOME=/consumer/codex-home codex plugin add wb-security-intake@wb-plugins --json
+CODEX_HOME=/consumer/codex-home codex plugin list --json
 #+end_src
 Use the actual marketplace name if the consumer registered a different catalog.
 The root portable manifest and Codex compatibility manifest describe the same
 package. Verify the installed version, discovered security-intake skill and
-absence of hooks/scripts/services. Installation success is not evidence that a
+absence of active hooks and services. Try the installed helper's
+[[file:references/protocol.org::#compare][synthetic example]] on the installed bytes. Installation success is not evidence that a
 model followed the protocol. Keep its invocation available as
 =$wb-security-intake:security-intake= on a supporting runtime.
 
@@ -36,7 +45,7 @@ the pre-input Connection guide or change the consumer's startup entrypoint.
 Pin and review a changed package/version before installation. Retain the prior
 consumer review records and report material scope changes. Removal uses:
 #+begin_src sh :eval never
-codex plugin remove wb-security-intake@wb-plugins
+CODEX_HOME=/consumer/codex-home codex plugin remove wb-security-intake@wb-plugins
 #+end_src
 Review records remain consumer-owned. Remove a shared marketplace only after
 checking its other plugins. Neither removal nor a security finding authorizes

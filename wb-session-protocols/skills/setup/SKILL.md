@@ -29,6 +29,12 @@ An unregistered directory or conflicting management owner requires reconciliatio
 The new record starts unbound. The researcher selects a Profile before work.
 Protected administration uses the deployment's authenticated operator entry.
 
+Explain the first use in the user's language. Show what to expect on
+connection and after selecting `session_management`. Confirm a visible
+summary with the recovery link. If either is missing, follow the
+[separate recovery checks](../../INSTALLATION.org#first-reply). Keep the
+personal User Profile suggestion optional and preserve an existing choice.
+
 Ask only for choices not already explicit in the user's request. The
 default recommendation is `profile_gate,startup_summary,parking`: profile
 selection before work, a Connection session overview and a Profile recovery

@@ -1,6 +1,8 @@
 #+title: Candidate intake review
 #+language: en
 
+[[file:../README.org::#ai-generation-details][AI-generated text]]
+
 * Request, source and scope
 - Actual user request and existing authorization:
 - Candidate kind, origin, version/revision, acquisition time and identity:
@@ -30,3 +32,17 @@
 - Separate installation/runtime state:
 - Missing checks, limitations and concrete next action:
 - Consumer-local recovery/evidence routes; no secret values or hidden reasoning:
+
+* Try a local rule
+- Proposed wording and excluded effect
+- Exact wording approved for this recipient, or still pending
+- Receiving action checked and observed result
+
+* Reuse or changed use
+- Earlier record digest and today's independent observation, with any expiry
+- Same or changed purpose, recipient, applicable authority and limitations
+- Actual inputs, dependencies, effects, grants and data destinations checked
+- Which findings still apply, what changed in meaning and what remains on hold
+- For an Installer handoff, procedure route and pins, receiver, proposed effects,
+  origin and actual paths read for each package, plus exclusions and gaps
+- Separate user decision reference, if applicable, and integrated readback

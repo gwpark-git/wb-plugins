@@ -1,7 +1,7 @@
 {
   "name": "wb-plugin-installer",
-  "version": "0.2.3",
-  "description": "Audit, plan, stage and verify explicitly authorized standalone plugin installations.",
+  "version": "0.4.0",
+  "description": "Review local skill packages with Security Intake, bind the plan to actual approval and verify the received copies.",
   "skills": "./skills/",
   "interface": {
     "displayName": "wb Plugin Installer",

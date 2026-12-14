@@ -1,0 +1,46 @@
+{
+  "schema": "wb.intake.use.v1",
+  "current": {
+    "action": "adopt",
+    "origin": "internal-note",
+    "purpose": "label columns locally",
+    "recipient": "reader",
+    "authority": "local-example-only",
+    "capabilities": [
+      "label"
+    ],
+    "data": [
+      "synthetic"
+    ],
+    "inputs": {
+      "source": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "rule": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  "prior": {
+    "scope": {
+      "action": "adopt",
+      "origin": "internal-note",
+      "purpose": "label columns locally",
+      "recipient": "reader",
+      "authority": "local-example-only",
+      "capabilities": [
+        "label"
+      ],
+      "data": [
+        "synthetic"
+      ],
+      "inputs": {
+        "source": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rule": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    },
+    "disposition": "READY_WITH_LIMITS",
+    "limitations": [
+      "No transfer or execution"
+    ],
+    "valid_until": null,
+    "record_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "observed_record_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+}
